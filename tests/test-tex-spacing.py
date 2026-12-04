@@ -55,16 +55,28 @@ class PunctuationSpacingTests(unittest.TestCase):
                   '\n% Comment,$x$\n' + r'\verb|Text,$x$| Text,\$2 Text,\reference{key}')
         self.assertEqual(spacing.rewrite(source), source.replace(r'{Text,$', r'{Text,\,$'))
 
-    def test_mobile_only_break_does_not_hide_the_following_math(self):
-        source = 'Text,\\BookMobileBreak%\n  $x$ and.\\BookMobileBreak 2つ'
-        expected = 'Text,\\,\\BookMobileBreak%\n  $x$ and.\\,\\BookMobileBreak 2つ'
-        self.assertEqual(spacing.rewrite(source), expected)
-        self.assertEqual(spacing.rewrite(expected), expected)
-        self.assertEqual(spacing.rewrite(expected, insert=False, clean=True), source)
-        for unchanged in ('Text,\\BookMobileBreak%\n\\[x\\]', 'Text,\\BookMobileBreak 本文',
-                          'Text,\\BookMobileBreakX$x$'):
+    def test_layout_switch_gets_the_gap_in_each_edition_that_needs_it(self):
+        cases = [
+            # A4 is empty, so the following math decides; mobile breaks the line.
+            ('Text,\\BookMathLayout{}{\\\\}%\n  $x$', 'Text,\\BookMathLayout{\\,}{\\\\}%\n  $x$'),
+            # Each edition starts with its own target.
+            ('Text,\\BookMathLayout{$a$}{\\\\$b$}', 'Text,\\BookMathLayout{\\,$a$}{\\\\$b$}'),
+            ('Text.\\BookMathLayout{2つ}{$x$}', 'Text.\\BookMathLayout{\\,2つ}{\\,$x$}'),
+            # Punctuation inside an argument still follows the normal rule.
+            ('式\\BookMathLayout{a,$x$}{b}', '式\\BookMathLayout{a,\\,$x$}{b}'),
+        ]
+        for source, expected in cases:
+            with self.subTest(source=source):
+                self.assertEqual(spacing.rewrite(source), expected)
+                self.assertEqual(spacing.rewrite(expected), expected)
+                self.assertEqual(spacing.rewrite(expected, insert=False, clean=True), source)
+        for unchanged in ('Text,\\BookMathLayout{}{\\\\}%\n\\[x\\]',
+                          'Text,\\BookMathLayout{}{\\\\} $x$',
+                          'Text,\\BookMathLayout{\\[x\\]}{\\[y\\]}',
+                          'Text,\\BookMathLayoutX{}{}$x$'):
             with self.subTest(unchanged=unchanged):
                 self.assertEqual(spacing.rewrite(unchanged), unchanged)
+                self.assertEqual(spacing.rewrite(unchanged, insert=False, clean=True), unchanged)
 
     def test_display_math_does_not_get_inline_spacing(self):
         source = r'Text.$$x$$ Text.\[x\] Text.\,$$x$$'

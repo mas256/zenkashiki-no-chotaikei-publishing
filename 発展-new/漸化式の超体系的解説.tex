@@ -277,10 +277,6 @@
 
 % 紙面の幅で改行位置だけを切り替える。第1引数は本編、第2引数はスマホ版。
 \newcommand{\BookMathLayout}[2]{\ifdefined\BookMobile#2\else#1\fi}
-% スマホ版でだけ改行する。本編では何も組まない。
-% 句読点の直後に置くと scripts/tex-spacing.py が手前に薄い空白を補うため、
-% スマホ版では改行の前でその空白を取り除く。
-\newcommand{\BookMobileBreak}{\ifdefined\BookMobile\unkern\\\fi}
 \title{漸化式の超体系的解説}
 
 \ifdefined\BookMobile

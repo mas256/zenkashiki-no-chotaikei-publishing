@@ -50,16 +50,15 @@ LITERAL_ARGUMENTS = {
 COMMAND = re.compile(r'\\(?:[a-zA-Z@]+|.)', re.S)
 REFERENCE = re.compile(r'\\(?:ref|sectionref|chapterref|headingref)\*?\s*(?=\{)')
 MANUAL_GAP = re.compile(r'[ \t]*(?:\\,[ \t]*)+')
-# Commands that typeset nothing in the A4 edition. The gap after punctuation
-# is judged by what follows them, including a trailing comment and line break.
-TRANSPARENT = re.compile(r'\\BookMobileBreak(?![A-Za-z@])[ \t]*(?:%[^\n]*\n[ \t]*)?')
+# \BookMathLayout{A4}{mobile} typesets only one argument. After punctuation,
+# each edition is judged by its own argument, or by what follows the command
+# when that argument is empty, and gets its gap inside that argument.
+LAYOUT = re.compile(r'\\BookMathLayout(?![A-Za-z@])')
+LINE_CONTINUATION = re.compile(r'%[^\n]*\n[ \t]*')
 
 
 def spacing_target(text, position, punctuation):
     """Keep decimal points, digit group separators, and display math intact."""
-    transparent = TRANSPARENT.match(text, position)
-    if transparent:
-        position = transparent.end()
     following = text[position:position + 1]
     inline = (following == '$' and not text.startswith('$$', position)) or text.startswith(r'\(', position)
     reference = REFERENCE.match(text, position)
@@ -91,6 +90,36 @@ def group_end(text, start, *, comments=True):
             stack.pop()
         i += 1
     return i
+
+
+def layout_gaps(text, position, punctuation, *, insert, clean):
+    """Apply the punctuation gap inside each edition's \\BookMathLayout argument."""
+    command = LAYOUT.match(text, position)
+    if not command:
+        return text
+    arguments = []
+    end = command.end()
+    for _ in range(2):
+        end = imports.skip_space_and_comments(text, end)
+        if end >= len(text) or text[end] != '{':
+            return text
+        start, end = end + 1, group_end(text, end)
+        arguments.append((start, end - 1))
+    continuation = LINE_CONTINUATION.match(text, end)
+    after = continuation.end() if continuation else end
+    edits = []
+    for start, stop in arguments:
+        gap = MANUAL_GAP.match(text, start, stop) if clean else None
+        body = gap.end() if gap else start
+        if spacing_target(text, body if body < stop else after, punctuation):
+            if gap:
+                spaces = gap[0].replace(r'\,', '')
+                edits.append((start, gap.end(), spaces or (r'\,' if insert else '')))
+            elif insert:
+                edits.append((start, start, r'\,'))
+    for start, stop, replacement in reversed(edits):
+        text = text[:start] + replacement + text[stop:]
+    return text
 
 
 def rewrite(text, *, insert=True, clean=False):
@@ -165,6 +194,7 @@ def rewrite(text, *, insert=True, clean=False):
             continue
         output.append(text[i])
         if not math_end and text[i] in ',.':
+            text = layout_gaps(text, i + 1, i, insert=insert, clean=clean)
             gap = MANUAL_GAP.match(text, i + 1) if clean else None
             if gap and spacing_target(text, gap.end(), i):
                 spaces = gap[0].replace(r'\,', '')
