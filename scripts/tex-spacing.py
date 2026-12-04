@@ -17,6 +17,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import texlex  # noqa: E402  (shared rules for reading TeX)
+from texlex import COMMAND, LITERAL_ENVIRONMENTS, MATH_ENVIRONMENTS, group_end, main_tex  # noqa: E402
 SPEC = importlib.util.spec_from_file_location('book_imports', ROOT / 'scripts/check-tex-inputs.py')
 imports = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(imports)
@@ -52,36 +55,11 @@ latexmk mobile.tex                # スマホ版
 """
 
 
-def main_tex(book):
-    """Return the top-level TeX document, independent of its filename."""
-    candidates = sorted(path for path in book.glob('*.tex') if path.name != imports.GENERATED_MAP)
-    masters = []
-    for path in candidates:
-        source = path.read_text(encoding='utf-8')
-        if re.search(r'\\begin\s*\{document\}', imports_skip_comments(source)):
-            masters.append(path)
-    if len(masters) != 1:
-        raise ValueError(f'Expected one top-level TeX document in {book}, found {len(masters)}')
-    return masters[0].resolve()
-
-
-def imports_skip_comments(text):
-    return re.sub(r'\\(?:[A-Za-z@]+|.)|%[^\n]*',
-                  lambda match: ' ' * len(match[0]) if match[0].startswith('%') else match[0], text)
-
-
-MATH_ENVIRONMENTS = {
-    'math', 'displaymath', 'equation', 'equation*', 'align', 'align*',
-    'alignat', 'alignat*', 'aligned', 'gather', 'gather*', 'multline', 'multline*',
-    'array', 'cases', 'matrix', 'pmatrix', 'bmatrix', 'split', 'eqnarray', 'eqnarray*',
-}
-LITERAL_ENVIRONMENTS = {'verbatim', 'verbatim*', 'Verbatim', 'lstlisting', 'minted', 'comment', 'tikzpicture'}
 LITERAL_ARGUMENTS = {
     'url', 'nolinkurl', 'path', 'href', 'label', 'ref', 'pageref', 'eqref',
     'autoref', 'sectionref', 'chapterref', 'headingref', 'input', 'include',
     'includegraphics', 'bookeqref', 'bookeqbackref', 'BookImport', 'ensuremath',
 }
-COMMAND = re.compile(r'\\(?:[a-zA-Z@]+|.)', re.S)
 REFERENCE = re.compile(r'\\(?:ref|sectionref|chapterref|headingref)\*?\s*(?=\{)')
 MANUAL_GAP = re.compile(r'[ \t]*(?:\\,[ \t]*)+')
 # \BookMathLayout{A4}{mobile} typesets only one argument. After punctuation,
@@ -104,28 +82,6 @@ def spacing_target(text, position, punctuation):
     return bool(inline or reference or (digit and not decimal and not thousands))
 
 
-def group_end(text, start, *, comments=True):
-    """Skip a balanced argument, including nested braces and escaped delimiters."""
-    pairs = {'{': '}', '[': ']'}
-    stack = [pairs[text[start]]]
-    i = start + 1
-    while i < len(text) and stack:
-        if text[i] == '\\':
-            match = COMMAND.match(text, i)
-            i = match.end() if match else i + 1
-            continue
-        if comments and text[i] == '%':
-            end = text.find('\n', i)
-            i = len(text) if end < 0 else end + 1
-            continue
-        if text[i] in pairs:
-            stack.append(pairs[text[i]])
-        elif text[i] == stack[-1]:
-            stack.pop()
-        i += 1
-    return i
-
-
 def layout_gaps(text, position, punctuation, *, insert, clean):
     """Apply the punctuation gap inside each edition's \\BookMathLayout argument."""
     command = LAYOUT.match(text, position)
@@ -134,7 +90,7 @@ def layout_gaps(text, position, punctuation, *, insert, clean):
     arguments = []
     end = command.end()
     for _ in range(2):
-        end = imports.skip_space_and_comments(text, end)
+        end = texlex.skip_space_and_comments(text, end)
         if end >= len(text) or text[end] != '{':
             return text
         start, end = end + 1, group_end(text, end)
@@ -186,7 +142,7 @@ def rewrite(text, *, insert=True, clean=False):
             elif not math_end and command == 'balign':
                 math_end = r'\ealigin'
             elif not math_end and command == 'begin':
-                start = imports.skip_space_and_comments(text, end)
+                start = texlex.skip_space_and_comments(text, end)
                 if start < len(text) and text[start] == '{':
                     end = group_end(text, start)
                     name = text[start + 1:end - 1]
@@ -296,7 +252,7 @@ def rewrite_source(text, path, book, main, **options):
     if not path.is_relative_to(book) or 'figures' in path.relative_to(book).parts or path.name == 'preamble.tex':
         return text
     if path == main:
-        marker = re.search(r'\\begin\s*\{document\}', imports_skip_comments(text))
+        marker = re.search(r'\\begin\s*\{document\}', texlex.mask_comments(text))
         if not marker:
             return text
         return text[:marker.end()] + rewrite(text[marker.end():], **options)
@@ -305,7 +261,7 @@ def rewrite_source(text, path, book, main, **options):
 
 def uses_import_map(main):
     """Books that read the generated map opt in to stable IDs only."""
-    text = imports_skip_comments(main.read_text(encoding='utf-8'))
+    text = texlex.mask_comments(main.read_text(encoding='utf-8'))
     return re.search(r'\\input\s*\{\s*' + re.escape(imports.GENERATED_MAP) + r'\s*\}', text) is not None
 
 

@@ -5,38 +5,16 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import texlex  # noqa: E402  (shared rules for reading TeX)
+
 MANUSCRIPTS = ('基本-new', '発展-new', '新解釈')
-TOKEN = re.compile(r'\\(?:[A-Za-z]+|.)', re.S)
 FRACTION = re.compile(r'\\(?:[dtc]?frac)(?![A-Za-z])')
 LEXEME = re.compile(
     r'\\(?:begin|end)\{[^}]+\}|\\(?:[A-Za-z]+|.)|\$\$|\$|/', re.S,
 )
-
-
-def without_comments(source):
-    # Preserve positions and newlines for diagnostics, and keep escaped percent signs.
-    return re.sub(r'\\(?:[A-Za-z]+|.)|%[^\n]*',
-                  lambda m: ' ' * len(m[0]) if m[0].startswith('%') else m[0],
-                  source)
-
-
-def argument(source, position):
-    while source[position].isspace():
-        position += 1
-    start = position
-    if source[start] != '{':
-        token = TOKEN.match(source, start)
-        return start, token.end() if token else start + 1
-    depth = 1
-    position += 1
-    while depth:
-        token = TOKEN.match(source, position)
-        if token:
-            position = token.end()
-            continue
-        depth += (source[position] == '{') - (source[position] == '}')
-        position += 1
-    return start, position
+without_comments = texlex.mask_comments
+argument = texlex.argument
 
 
 def violations(source):

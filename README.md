@@ -47,7 +47,7 @@ PDFの目次は章・節・項（`chapter` から `subsubsection`）までクリ
 
 本文のカンマ・ピリオドに続くインライン数式・数字・参照（`\ref`、`\sectionref`、`\chapterref`、`\headingref` とそのスター付き形式）の前には、`gen/` の生成時に薄い空白 `\,` を自動挿入します。句読点の直後の `\BookMathLayout{本編}{スマホ版}` は版ごとに判定し、空白が必要な版の引数の先頭に挿入します。対象は基本編・発展編・新解釈で、発展編のA4版・スマホ版には同じ処理を使います。原稿にこの空白を手書きする必要はありません。既存の空白、数式内部の指定、小数点、桁区切り、URL、図の座標は保持します。
 
-`scripts/tex-spacing.py` は実際に読み込む原稿をたどり、リポジトリと同じ階層構造で `gen/` に書き出します。相対パスはそのまま通り、各行は元原稿の同じ行に対応します。自動挿入で置き換えられる手動指定は `python3 scripts/tex-spacing.py --book 発展-new --clean` で削除でき、`--check-clean` で残存を検査できます。数式内や自動挿入の対象外の `\,` は削除しません。
+原稿の読み方（コメント、命令、中括弧の対応、URL・verbatim・TikZ などそのまま扱う範囲）は `scripts/texlex.py` に1つにまとめ、`tex-spacing.py`・`check-tex-inputs.py`・`verify-math-style.py` が共有します。`scripts/tex-spacing.py` は実際に読み込む原稿をたどり、リポジトリと同じ階層構造で `gen/` に書き出します。相対パスはそのまま通り、各行は元原稿の同じ行に対応します。自動挿入で置き換えられる手動指定は `python3 scripts/tex-spacing.py --book 発展-new --clean` で削除でき、`--check-clean` で残存を検査できます。数式内や自動挿入の対象外の `\,` は削除しません。
 
 発展編の子ファイルには配置場所や名前に依存しない `BOOK-FILE-ID` をコメントとして付け、親ファイルは `\BookImport{ID}` で参照します。`gen/` の生成時にPythonがIDと現在の配置からインポート表 `gen/発展-new/.book-import-map.tex` を生成するため、子ファイルを改名・移動してもIDコメントが残っていれば親の参照は変わりません。IDの参照切れや重複があれば場所を示してビルドを止めます。
 

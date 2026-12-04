@@ -65,6 +65,7 @@ jobs:
 
       - name: Verify automatic punctuation spacing and the committed gen/ tree
         run: |
+          python3 tests/test-texlex.py
           python3 tests/test-tex-spacing.py
           python3 scripts/tex-spacing.py --check-clean
           python3 scripts/tex-spacing.py --check
