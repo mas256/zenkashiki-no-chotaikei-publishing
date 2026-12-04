@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Add punctuation spacing in generated TeX inputs, keeping manuscript sources clean."""
+"""Generate gen/, the TeX tree that plain upLaTeX compiles, from the clean manuscripts.
+
+The manuscripts never contain the thin spaces after punctuation; this script
+writes a copy with those spaces into gen/, mirroring the repository layout so
+that every relative \\input, \\import, and import-map path stays valid. Each
+line of a generated file matches the same line of its manuscript, so a TeX
+message about gen/X.tex:N refers to X.tex:N.
+"""
 import argparse
-import gzip
-import hashlib
 import importlib.util
-import json
 import os
 from pathlib import Path
 import re
-import subprocess
+import stat
 import sys
 import tempfile
 
@@ -16,6 +20,36 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location('book_imports', ROOT / 'scripts/check-tex-inputs.py')
 imports = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(imports)
+
+GENERATED = 'gen'
+BOOKS = ('基本-new', '発展-new', '新解釈')
+NOTICE = '% 生成物：{source} から scripts/tex-spacing.py が生成。編集は元原稿で行う。\n'
+PLAIN_LATEXMKRC = """\
+# 生成物：scripts/tex-spacing.py が生成。Pythonを使わずに素の upLaTeX で組む。
+$latex      = 'uplatex -halt-on-error -interaction=nonstopmode -file-line-error %O %S';
+$bibtex     = 'upbibtex %O %B';
+$makeindex  = 'upmendex %O -o %D %S';
+$dvipdf     = 'dvipdfmx %O -o %D %S';
+$pdf_mode   = 3;   # dvi -> pdf (dvipdfmx)
+$max_repeat = 5;
+"""
+README = """\
+# gen/（生成物・編集禁止）
+
+このディレクトリは `scripts/tex-spacing.py` が原稿から生成します。直接編集しても次の生成で上書きされます。
+原稿（`基本-new/`・`発展-new/`・`新解釈/`・`tex/`）を編集してください。
+
+ここにある TeX ソースは、Python を使わずに素の upLaTeX＋dvipdfmx でコンパイルできます。
+
+```bash
+cd gen/発展-new
+latexmk 漸化式の超体系的解説.tex   # A4版
+latexmk mobile.tex                # スマホ版
+```
+
+`latexmk` を使わない場合は `uplatex` を参照が確定するまで（通常3回）実行し、`dvipdfmx` でPDFにします。
+各ファイルの行番号は元原稿と一致します。`gen/X.tex` の N 行目に関するエラーは、`X.tex` の N 行目を直してください。
+"""
 
 
 def main_tex(book):
@@ -209,33 +243,10 @@ def rewrite(text, *, insert=True, clean=False):
     return ''.join(output)
 
 
-def atomic_write(path, data):
-    if path.exists() and path.read_bytes() == data:
-        return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-        stream.write(data)
-    try:
-        os.replace(temporary, path)
-    finally:
-        temporary.unlink(missing_ok=True)
 
 
-def cache_directory(book):
-    return book.parent / 'out/tex-spacing' / book.name
-
-
-def generated_path(path, book, cache):
-    path = path.resolve()
-    if not path.is_relative_to(book.parent):
-        raise ValueError(f'Imported TeX source escapes the repository: {path}')
-    return cache / 'tree' / path.relative_to(book.parent)
-
-
-def id_index(book, cache):
-    return {identifier: [path for path in paths if not path.is_relative_to(cache)]
-            for identifier, paths in imports.file_id_index(book.parent).items()}
+def id_index(repository):
+    return dict(imports.file_id_index(repository))
 
 
 def input_target(command, directory, value, source, book, index):
@@ -259,14 +270,16 @@ def input_target(command, directory, value, source, book, index):
     raise ValueError(f'{source}: imported TeX source not found: {relative}')
 
 
-def source_files(book, cache):
+def source_files(book):
     """Follow the actual import graph, including stable IDs and legacy inputs."""
-    index = id_index(book, cache)
+    book = book.resolve()
+    index = id_index(book.parent)
     found = {}
 
     def visit(path):
         path = path.resolve()
-        generated_path(path, book, cache)  # Validate before reading.
+        if not path.is_relative_to(book.parent):
+            raise ValueError(f'Imported TeX source escapes the repository: {path}')
         if path in found or path.name == imports.GENERATED_MAP:
             return
         text = path.read_bytes().decode('utf-8')
@@ -276,24 +289,6 @@ def source_files(book, cache):
 
     visit(main_tex(book))
     return found, index
-
-
-def generated_input_paths(text, source, book, cache, index):
-    output = []
-    previous = 0
-    for position, command, directory, value, end in imports.references(text):
-        if command == 'bookimport':
-            continue
-        path = input_target(command, directory, value, source, book, index)
-        target = generated_path(path, book, cache)
-        output.append(text[previous:position])
-        if command == 'subimport':
-            output.append(r'\import{' + target.parent.as_posix() + '/}{' + target.name + '}')
-        else:
-            output.append('\\' + command + '{' + target.as_posix() + '}')
-        previous = end
-    output.append(text[previous:])
-    return ''.join(output)
 
 
 def rewrite_source(text, path, book, main, **options):
@@ -308,44 +303,110 @@ def rewrite_source(text, path, book, main, **options):
     return rewrite(text, **options)
 
 
-def prepare(book, cache=None):
-    book = book.resolve()
-    cache = (cache or cache_directory(book)).resolve()
-    sources, index = source_files(book, cache)
-    main = main_tex(book)
-    names = {}
-    for path, source in sources.items():
-        target = generated_path(path, book, cache)
-        processed = generated_input_paths(source, path, book, cache, index)
-        processed = rewrite_source(processed, path, book, main)
-        atomic_write(target, processed.encode('utf-8'))
-        names[target.relative_to(cache).as_posix()] = path.as_posix()
+def uses_import_map(main):
+    """Books that read the generated map opt in to stable IDs only."""
+    text = imports_skip_comments(main.read_text(encoding='utf-8'))
+    return re.search(r'\\input\s*\{\s*' + re.escape(imports.GENERATED_MAP) + r'\s*\}', text) is not None
 
-    # Keep stable IDs in the sources; only the generated map points at copies.
-    mapping = imports.render_map({}, book)
-    for identifier, paths in sorted(index.items()):
-        if len(paths) == 1 and paths[0] in sources:
-            target = generated_path(paths[0], book, cache)
-            mapping += (
-                f'\\expandafter\\def\\csname BookImport@{identifier}\\endcsname'
-                f'{{\\import{{{target.parent.as_posix()}/}}{{{target.name}}}}}\n'
-            )
-    target = generated_path(book / imports.GENERATED_MAP, book, cache)
-    atomic_write(target, mapping.encode('utf-8'))
-    names[target.relative_to(cache).as_posix()] = (book / imports.GENERATED_MAP).as_posix()
-    manifest = cache / 'inputs.json'
-    if manifest.exists():
-        for old in set(json.loads(manifest.read_text(encoding='utf-8'))) - set(names):
-            path = (cache / old).resolve()
-            if path.is_relative_to(cache / 'tree'):
-                path.unlink(missing_ok=True)
-    atomic_write(manifest, (json.dumps(names, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode('utf-8'))
-    return names
+
+def book_files(book):
+    """Return {repository-relative path: content} that gen/ needs for BOOK."""
+    book = book.resolve()
+    repository = book.parent
+    main = main_tex(book)
+    if uses_import_map(main) and imports.validate(book, None):
+        raise ValueError(f'{book.name}: TeX import IDs are inconsistent')
+    sources, index = source_files(book)
+    files = {}
+    for path, text in sources.items():
+        body = rewrite_source(text, path, book, main)
+        if body.count('\n') != text.count('\n'):
+            raise AssertionError(f'{path}: generation must keep every line in place')
+        if not body.endswith('\n'):
+            body += '\n'
+        relative = path.relative_to(repository)
+        files[relative] = body + NOTICE.format(source=relative.as_posix())
+    # Other entry points beside the main file, e.g. the smartphone wrapper.
+    for path in sorted(book.glob('*.tex')):
+        path = path.resolve()
+        if path not in sources and path.name != imports.GENERATED_MAP:
+            text = path.read_text(encoding='utf-8')
+            relative = path.relative_to(repository)
+            files[relative] = text + ('' if text.endswith('\n') else '\n') + NOTICE.format(source=relative.as_posix())
+    if uses_import_map(main):
+        used = {identifier: paths for identifier, paths in index.items()
+                if len(paths) == 1 and paths[0] in sources}
+        files[book.relative_to(repository) / imports.GENERATED_MAP] = imports.render_map(used, book)
+    files[book.relative_to(repository) / '.latexmkrc'] = PLAIN_LATEXMKRC
+    return files
+
+
+def generated_files(repository=ROOT, books=BOOKS):
+    """All of gen/, keyed by path relative to gen/. Shared inputs must agree."""
+    files = {Path('README.md'): README}
+    for name in books:
+        for relative, content in book_files(repository / name).items():
+            if files.setdefault(relative, content) != content:
+                raise AssertionError(f'{relative}: books generate different content')
+    return files
+
+
+def make_writable(path):
+    if path.exists():
+        path.chmod(path.stat().st_mode | stat.S_IWUSR)
+
+
+def atomic_write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        stream.write(data)
+    try:
+        make_writable(path)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def owned(path):
+    """Files this script writes; build outputs left in gen/ by readers are kept."""
+    return path.suffix == '.tex' or path.name in {'.latexmkrc', 'README.md'}
+
+
+def sync(files, target, *, check=False):
+    """Write FILES under TARGET read-only and remove stale ones. Return differences."""
+    expected = {target / relative: content.encode('utf-8') for relative, content in files.items()}
+    present = {path for path in target.rglob('*') if path.is_file() and owned(path)} if target.exists() else set()
+    differences = []
+    for path, data in sorted(expected.items()):
+        if not path.exists():
+            differences.append(f'missing: {path.relative_to(target.parent)}')
+        elif path.read_bytes() != data:
+            differences.append(f'outdated: {path.relative_to(target.parent)}')
+        if not check:
+            if not path.exists() or path.read_bytes() != data:
+                atomic_write(path, data)
+            # Editing gen/ by mistake is the likeliest error; make it fail loudly.
+            path.chmod(stat.S_IREAD | stat.S_IRGRP | stat.S_IROTH)
+    for path in sorted(present - set(expected)):
+        differences.append(f'stale: {path.relative_to(target.parent)}')
+        if not check:
+            make_writable(path)
+            path.unlink()
+    if not check:
+        for directory in sorted((p for p in target.rglob('*') if p.is_dir()), reverse=True):
+            if not any(directory.iterdir()):
+                directory.rmdir()
+    return differences
+
+
+def generate(repository=ROOT, *, check=False):
+    return sync(generated_files(repository), repository / GENERATED, check=check)
 
 
 def clean_sources(book, *, check=False):
     book = book.resolve()
-    sources, _ = source_files(book, cache_directory(book))
+    sources, _ = source_files(book)
     main = main_tex(book)
     count = files = 0
     for path, source in sources.items():
@@ -362,149 +423,28 @@ def clean_sources(book, *, check=False):
     return bool(files)
 
 
-def decode_tex(data):
-    try:
-        return data.decode('utf-8'), 'utf-8'
-    except UnicodeDecodeError:
-        # TeX on Windows can write UTF-8 and CP932 paths on different lines
-        # of the same recorder file. Decode each line independently and
-        # normalize the rewritten recorder to UTF-8 for latexmk.
-        lines = []
-        for line in data.splitlines(keepends=True):
-            try:
-                lines.append(line.decode('utf-8'))
-            except UnicodeDecodeError:
-                try:
-                    lines.append(line.decode('cp932'))
-                except UnicodeDecodeError:
-                    lines.append(line.decode('utf-8', errors='replace'))
-        return ''.join(lines), 'utf-8'
-
-
-def repair_anchors(data):
-    """SyncTeX anchors count bytes since the preceding anchor's start."""
-    result = []
-    position = previous = 0
-    for line in data.splitlines(keepends=True):
-        if re.fullmatch(rb'![0-9]+\r?\n', line):
-            ending = b'\r\n' if line.endswith(b'\r\n') else b'\n'
-            line = b'!' + str(position - previous).encode('ascii') + ending
-            previous = position
-        result.append(line)
-        position += len(line)
-    return b''.join(result)
-
-
-def restore_source_paths(base, book, cache, names, extra_paths=None):
-    paths = {(cache / target).resolve(): source for target, source in names.items()}
-    paths.update(extra_paths or {})
-
-    def source_path(name):
-        return paths.get(Path(name).resolve(), name)
-
-    log = Path(str(base) + '.log')
-    if log.exists():
-        text, encoding = decode_tex(log.read_bytes())
-        for generated, original in sorted(paths.items(), key=lambda item: len(str(item[0])), reverse=True):
-            text = text.replace(generated.as_posix(), original)
-            # LaTeX's file hooks expose CurrentFilePath without a trailing slash.
-            # The manuscript concatenates it with CurrentFile in BOOK-* markers.
-            for marker in ('BOOK-BEGIN:', 'BOOK-END:'):
-                text = text.replace(marker + generated.parent.as_posix() + generated.name,
-                                    marker + original)
-        atomic_write(log, text.encode(encoding))
-
-    recorder = Path(str(base) + '.fls')
-    if recorder.exists():
-        text, encoding = decode_tex(recorder.read_bytes())
-        # The compiler runs in the generated tree. Record absolute paths so
-        # latexmk and editors can resolve dependencies from their own directory.
-        text = re.sub(r'(?m)^INPUT ([^\r\n]+)', lambda m: 'INPUT ' + Path(m[1]).resolve().as_posix(), text)
-        inputs = {line[6:] for line in text.splitlines() if line.startswith('INPUT ')}
-        dependencies = {source_path(name) for name in inputs} | {
-            Path(__file__).resolve().as_posix(), Path(imports.__file__).resolve().as_posix(),
-        }
-        dependencies = {name for name in dependencies if Path(name).is_file()}
-        missing = sorted(dependencies - inputs)
-        atomic_write(recorder, (text + ''.join('INPUT ' + name + '\n' for name in missing)).encode(encoding))
-    for suffix in ['.synctex.gz', '.synctex']:
-        path = Path(str(base) + suffix)
-        if not path.exists():
-            continue
-        compressed = suffix.endswith('.gz')
-        data = gzip.decompress(path.read_bytes()) if compressed else path.read_bytes()
-        text, encoding = decode_tex(data)
-        text = re.sub(r'(?m)^(Input:[0-9]+:)([^\r\n]+)', lambda m: m[1] + source_path(m[2]), text)
-        restored = repair_anchors(text.encode(encoding))
-        atomic_write(path, gzip.compress(restored, mtime=0) if compressed else restored)
-
-
-def compile_tex(arguments, book, cache=None, *, engine='uplatex'):
-    book = book.resolve()
-    cache = (cache or cache_directory(book)).resolve()
-    names = prepare(book, cache)
-    index = id_index(book, cache)
-    working_directory = Path.cwd()
-    directory = working_directory
-    name = None
-    arguments = list(arguments)
-    output_option = False
-    extra_paths = {}
-    for i, argument in enumerate(arguments):
-        if argument.startswith('-output-directory='):
-            directory = (working_directory / argument.split('=', 1)[1]).resolve()
-            arguments[i] = '-output-directory=' + directory.as_posix()
-            output_option = True
-        elif argument == '-output-directory':
-            directory = (working_directory / arguments[i + 1]).resolve()
-            arguments[i + 1] = directory.as_posix()
-            output_option = True
-        elif argument.startswith('-jobname='):
-            name = argument.split('=', 1)[1]
-        elif argument.endswith('.tex'):
-            path = (working_directory / argument).resolve()
-            relative = path.relative_to(book.parent).as_posix() if path.is_relative_to(book.parent) else None
-            if relative and 'tree/' + relative in names:
-                generated = generated_path(path, book, cache)
-            else:
-                # The mobile entry point is a generated wrapper outside BOOK.
-                # Give its inputs the same explicit paths as the manuscript.
-                key = hashlib.sha256(path.as_posix().encode('utf-8')).hexdigest()[:16]
-                generated = cache / 'wrappers' / key / path.name
-                text = generated_input_paths(path.read_bytes().decode('utf-8'), path, book, cache, index)
-                atomic_write(generated, text.encode('utf-8'))
-                extra_paths[generated.resolve()] = path.as_posix()
-            arguments[i] = generated.as_posix()
-    if name is None:
-        name = next(Path(arg).stem for arg in reversed(arguments) if arg.endswith('.tex'))
-    if not output_option:
-        arguments.insert(0, '-output-directory=' + directory.as_posix())
-    # Absolute input paths avoid LaTeX's preference for files in the output
-    # directory while retaining the original working/output directories.
-    run = subprocess.run([engine, *arguments], env={
-        **os.environ, 'max_print_line': os.environ.get('max_print_line', '1000'),
-    })
-    restore_source_paths(directory / name, book, cache, names, extra_paths)
-    return run.returncode
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--book', type=Path, default=Path.cwd(), help='original manuscript directory')
-    parser.add_argument('--prepare', action='store_true')
-    parser.add_argument('--compile', action='store_true')
+    parser.add_argument('--check', action='store_true', help='fail if gen/ is not up to date')
+    parser.add_argument('--book', type=Path, action='append',
+                        help='manuscript directory for --clean / --check-clean (repeatable)')
     parser.add_argument('--clean', action='store_true', help='remove manual gaps covered by automatic spacing')
     parser.add_argument('--check-clean', action='store_true', help='reject redundant manual punctuation gaps')
-    parser.add_argument('arguments', nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    if sum((args.compile, args.prepare, args.clean, args.check_clean)) > 1:
-        parser.error('Choose only one of --prepare, --compile, --clean, --check-clean')
+    if sum((args.check, args.clean, args.check_clean)) > 1:
+        parser.error('Choose only one of --check, --clean, --check-clean')
     if args.clean or args.check_clean:
-        found = clean_sources(args.book, check=args.check_clean)
+        found = False
+        for book in args.book or [ROOT / name for name in BOOKS]:
+            found |= clean_sources(book, check=args.check_clean)
         return int(args.check_clean and found)
-    if args.compile:
-        return compile_tex(args.arguments[1:] if args.arguments[:1] == ['--'] else args.arguments, args.book)
-    prepare(args.book)
+    differences = generate(check=args.check)
+    if args.check:
+        for difference in differences:
+            print(f'gen/ {difference}', file=sys.stderr)
+        if differences:
+            print('Run: python3 scripts/tex-spacing.py', file=sys.stderr)
+        return int(bool(differences))
     return 0
 
 

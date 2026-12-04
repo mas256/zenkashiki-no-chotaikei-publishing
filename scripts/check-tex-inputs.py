@@ -12,7 +12,7 @@ FILE_ID = re.compile(
     r'(?m)^\ufeff?[ \t]*%[ \t]*BOOK-FILE-ID:[ \t]*([A-Za-z0-9][A-Za-z0-9._-]*)[ \t]*\r?$'
 )
 GENERATED_MAP = '.book-import-map.tex'
-SKIP_DIRS = {'.git', 'out', 'site', 'dist', 'node_modules', '__pycache__'}
+SKIP_DIRS = {'.git', 'gen', 'out', 'site', 'dist', 'node_modules', '__pycache__'}
 LITERAL_ENVIRONMENTS = {
     'verbatim', 'verbatim*', 'Verbatim', 'lstlisting', 'minted', 'comment',
     'tikzpicture',
@@ -247,13 +247,13 @@ def validate(book, output):
                     f'\\{command}{{{directory}{value}}}'
                 )
 
-    if not errors:
+    if not errors and output is not None:
         output = output.resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         generated = render_map(index, book)
         if not output.exists() or output.read_text(encoding='utf-8') != generated:
             output.write_text(generated, encoding='utf-8', newline='')
-    else:
+    elif errors:
         for error in errors:
             print(error, file=sys.stderr)
         return 1

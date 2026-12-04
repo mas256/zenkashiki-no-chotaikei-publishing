@@ -87,7 +87,7 @@ function bookFileIndex(root) {
   for (const entry of readdirSync(root,{recursive:true,withFileTypes:true})) {
     if (!entry.isFile() || !entry.name.endsWith(".tex")) continue;
     const full=join(entry.parentPath ?? entry.path,entry.name);
-    if (/(^|[\\/])(\.git|old|tmp|out|node_modules)([\\/]|$)/.test(full.slice(root.length))) continue;
+    if (/(^|[\\/])(\.git|gen|old|tmp|out|node_modules)([\\/]|$)/.test(full.slice(root.length))) continue;
     const id=readFileSync(full,"utf8").match(/^\uFEFF?%\s*BOOK-FILE-ID:\s*(f-[0-9a-f]+)/m)?.[1];
     if (id) index.set(id,full.slice(root.length).replace(/^[\\/]/,""));
   }

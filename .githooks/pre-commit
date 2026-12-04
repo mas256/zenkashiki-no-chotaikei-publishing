@@ -1,0 +1,13 @@
+#!/bin/sh
+# 原稿から gen/ を生成し、コミットに含める。
+# 有効化（クローンごとに1回）: git config core.hooksPath .githooks
+python=python3
+command -v "$python" >/dev/null 2>&1 || python=python
+root=$(git rev-parse --show-toplevel) || exit 1
+"$python" "$root/scripts/tex-spacing.py" --check-clean || {
+  echo "pre-commit: 自動で補う薄い空白 \\, が原稿に手書きされています。" >&2
+  echo "pre-commit: python3 scripts/tex-spacing.py --clean で削除してください。" >&2
+  exit 1
+}
+"$python" "$root/scripts/tex-spacing.py" || exit 1
+git -C "$root" add -A -- gen

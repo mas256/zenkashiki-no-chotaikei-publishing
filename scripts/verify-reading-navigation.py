@@ -14,7 +14,7 @@ BOOK = ROOT / '発展-new'
 def book_file_index():
     index = {}
     for path in ROOT.rglob('*.tex'):
-        if set(path.relative_to(ROOT).parts[:-1]) & {'.git', 'old', 'tmp', 'out', 'node_modules'}:
+        if set(path.relative_to(ROOT).parts[:-1]) & {'.git', 'gen', 'old', 'tmp', 'out', 'node_modules'}:
             continue
         head = path.read_text(encoding='utf-8')[:400]
         m = re.search(r'^\ufeff?%\s*BOOK-FILE-ID:\s*(f-[0-9a-f]+)', head, re.M)
