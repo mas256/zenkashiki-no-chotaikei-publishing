@@ -57,8 +57,8 @@
     底が正で1以外,真数が正であることを確かめて一次の漸化式へ移し,解いた後は指数に戻す.
   \end{bookpoint}
   
-  \noindent\bookblocklink{example-logarithmic-1}{problem}{hint}{【例題】}\par\nobreak
-  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-logarithmic-1}{problem}{hint}]
+  \bookpart{example-logarithmic-1}{problem}
+  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-logarithmic-1}{problem}]
     \item $a_1=2,\quad a_{n+1}=2a_n^2$
     \item $a_1=\frac{1}{2},\quad a_{n+1}=\frac{1}{a_n}$
     \item $a_1=1,\quad a_{n+1}=2^na_n$
@@ -67,8 +67,8 @@
     \item $a_1=1,\quad a_{n+1}=(n+1)a_n$
   \end{enumerate}
   
-  \noindent\bookblocklink{example-logarithmic-1}{hint}{answer}{【方針】}\par\nobreak
-  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-logarithmic-1}{hint}{answer}]
+  \bookpart{example-logarithmic-1}{hint}
+  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-logarithmic-1}{hint}]
     \item $b_n=\log_2a_n$で$b_{n+1}=2b_n+1$に変え,定数項を消します.
     \item 逆数を\bookterm{logarithm}{対数}で符号反転に変えます.
     \item $f(n)=2^n$が指数関数なので,\bookterm{logarithm}{対数}を取ると和の形に帰着できます.
@@ -77,8 +77,8 @@
     \item 階比型としても解けますし,対数型としても解けます.本節では後者の方法でやってみましょう.
   \end{enumerate}
   
-  \noindent\bookblocklink{example-logarithmic-1}{answer}{solution}{【解答】}\par\nobreak
-  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-logarithmic-1}{answer}{solution}]
+  \bookpart{example-logarithmic-1}{answer}
+  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-logarithmic-1}{answer}]
     \item $a_n=2^{2^{n}-1}$
     \item $a_n=2^{(-1)^{n}}$
     \item $a_n=2^{\frac{n(n-1)}{2}}$
@@ -87,11 +87,11 @@
     \item $a_n=n!$
   \end{enumerate}
   
-  \noindent\bookblocklink{example-logarithmic-1}{solution}{problem}{【解法】}\par\nobreak
+  \bookpart{example-logarithmic-1}{solution}
   
   (1),(2),(3),(5),(6)は初項が正で,正の項から次も正になる.\bookterm{induction}{数学的帰納法}より全項が正である.
   (4)は$a_1-1=4>0$と$a_{n+1}-1=(a_n-1)^2$から,\,$a_n-1>0$を保つ.この量に\bookterm{logarithm}{対数}を取る.
-  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-logarithmic-1}{solution}{problem}]
+  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-logarithmic-1}{solution}]
     \item $b_n=\log_2a_n$と置くと,
       \[
         b_{n+1}=2b_n+1,\qquad b_1=1.
@@ -136,13 +136,13 @@
   (3),(6)の$\log$は底が$e$の自然\bookterm{logarithm}{対数}である.
   変形後の真数が$0$や負なら,実数の\bookterm{logarithm}{対数}は取れない.例えば(4)で初項が$1$なら定数\bookterm{sequence}{数列}$a_n=1$となり,\,$\log(a_n-1)$を取らずに扱う.
   
-  \noindent\bookblocklink{check-log-domain}{problem}{answer}{【確認問題】}\par\nobreak
-  \begin{enumerate}[format=\bookitemlink{check-log-domain}{problem}{answer}]
+  \bookpart[【確認問題】]{check-log-domain}{problem}
+  \begin{enumerate}[format=\bookitems{check-log-domain}{problem}]
     \item $a_{n+1}=a_n^2$で,初項が$2,0,-2$の場合を比較せよ.
       最初から実数の\bookterm{logarithm}{対数}を取れるのはどの場合か.取れない場合にも\bookterm{sequence}{数列}は定義されるか.
   \end{enumerate}
-  \noindent\bookblocklink{check-log-domain}{answer}{problem}{【確認の解答】}\par\nobreak
-  \begin{enumerate}[format=\bookitemlink{check-log-domain}{answer}{problem}]
+  \bookpart[【確認の解答】]{check-log-domain}{answer}
+  \begin{enumerate}[format=\bookitems{check-log-domain}{answer}]
     \item 初項$2$ならすべての項が正である.
       初項$0$なら全項が0の数列,初項$-2$なら第2項以降が正である.
       いずれも元の\bookterm{recurrence}{漸化式}は定義される.\bookterm{logarithm}{対数}を取る条件と,元の\bookterm{sequence}{数列}が存在する条件は区別する.

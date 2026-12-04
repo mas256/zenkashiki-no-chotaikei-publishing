@@ -16,32 +16,32 @@
     $f(n)$によってこの後の処理が変わるものの,漸化式の解法としてはここまでである.
     ここからはシグマの計算の能力が問われる話で,この後にやることは等差数列の総和を求めることであったり,等比数列の総和を求めることであったり,あるいは部分分数分解を用いて解くことなどが考えられる.
 
-    \noindent \bookblocklink{example-difference-1}{problem}{answer}{【例題】}
-    \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-difference-1}{problem}{answer}]
+    \noindent \bookpart*{example-difference-1}{problem}
+    \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-difference-1}{problem}]
       \item $\displaystyle a_1=1,\, a_{n+1}=a_n+n$
       \item $\displaystyle a_1=1,\, a_{n+1}=a_n+2^n$
       \item $\displaystyle a_1=0,\, a_{n+1}=a_n+\frac{1}{n(n+1)}$
       \item $\displaystyle a_1=1,\, a_{n+1}=a_n+(n+1)^2$
     \end{enumerate}
 
-    \noindent\bookblocklink{example-difference-1}{hint}{problem}{【方針】}
-    \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-difference-1}{hint}{problem}]
+    \noindent\bookpart*{example-difference-1}{hint}
+    \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-difference-1}{hint}]
       \item 最もシンプルな形の階差数列です.先程の議論を踏まえて解きましょう.
       \item もちろん,\,$f(n)$となる関数には指数関数も含まれます.何にせよやることは\,(1)と同じです.
       \item シグマは部分分数分解で処理しましょう.
       \item 勘の良い人であれば式を見た瞬間に答えがわかるかもしれませんね.これは"あの数列"の総和と同じ見た目になりませんか?.
     \end{enumerate}
 
-    \noindent\bookblocklink{example-difference-1}{answer}{problem}{【解答】}
-    \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-difference-1}{answer}{problem}]
+    \noindent\bookpart*{example-difference-1}{answer}
+    \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-difference-1}{answer}]
       \item $\displaystyle a_n=1+\frac{n(n-1)}{2}$
       \item $\displaystyle a_n=2^n-1$
       \item $\displaystyle a_n=1-\frac{1}{n}$
       \item $\displaystyle a_n=\frac{1}{6}n(n+1)(2n+1)$
     \end{enumerate}
 
-    \noindent\bookblocklink{example-difference-1}{solution}{problem}{【解法】}
-    \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-difference-1}{solution}{problem}]
+    \noindent\bookpart*{example-difference-1}{solution}
+    \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-difference-1}{solution}]
       \item $\displaystyle a_1=1,\,a_{n+1}=a_n+n$\\
             階差型の一般項
             \[

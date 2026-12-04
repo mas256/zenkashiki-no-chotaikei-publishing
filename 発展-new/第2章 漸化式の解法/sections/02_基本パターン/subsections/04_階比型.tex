@@ -96,29 +96,29 @@
   
     また,これらの問題は\sectionref{節：対数型}で扱われる対数型としても解くことができる場合がある.
   
-  \noindent \bookblocklink{example-ratio-1}{problem}{hint}{【例題】}\par\nobreak
-  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-ratio-1}{problem}{hint}]
+  \bookpart{example-ratio-1}{problem}
+  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-ratio-1}{problem}]
     \item $a_1=1,\, a_{n+1}=2na_n$
     \item $a_1=2,\, a_{n+1}=\frac{n+2}{n}a_n$
     \item $a_1=1,\, a_{n+1}=n(n+1)a_n$
   \end{enumerate}
   
-  \noindent\bookblocklink{example-ratio-1}{hint}{answer}{【方針】}\par\nobreak
-  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-ratio-1}{hint}{answer}]
+  \bookpart{example-ratio-1}{hint}
+  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-ratio-1}{hint}]
     \item ラージパイを使って処理するか,$n!$で割ってみましょう.
     \item 階乗以外で割ることもあります.上手く$n$が$n+1$になると$g(n)$も$g(n+1)$になるような$g$を探しましょう.
     \item (1)のように1つの階乗で割るだけではうまくいきません.階乗を2つ掛けたもので割ってみましょう.
   \end{enumerate}
   
-  \noindent\bookblocklink{example-ratio-1}{answer}{solution}{【解答】}\par\nobreak
-  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-ratio-1}{answer}{solution}]
+  \bookpart{example-ratio-1}{answer}
+  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-ratio-1}{answer}]
     \item $a_n=(n-1)!\cdot 2^{n-1}$
     \item $a_n=n(n+1)$
     \item $a_n=n!(n-1)!$
   \end{enumerate}
   
-  \noindent\bookblocklink{example-ratio-1}{solution}{problem}{【解法】}\par\nobreak
-  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitemlink{example-ratio-1}{solution}{problem}]
+  \bookpart{example-ratio-1}{solution}
+  \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-ratio-1}{solution}]
     \item $a_1=1,\, a_{n+1}=2na_n$\\
       両辺を$n!$で割ると,
       \[

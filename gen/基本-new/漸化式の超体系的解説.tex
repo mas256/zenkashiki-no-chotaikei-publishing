@@ -34,6 +34,8 @@
 \setcounter{secnumdepth}{4}
 
 \input{../tex/book-links.tex}
+% 基本編の見出しは、問題から解答へ進み、方針・解答・解法から問題へ戻る。
+\bookpartroute{problem = answer, hint = problem, answer = problem, solution = problem}
 
 % 箇条書き内で式番号を付ける
 \newcommand{\itemeq}[2][]{%

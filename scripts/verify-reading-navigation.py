@@ -52,12 +52,11 @@ def check(pdf=None):
     uses = re.findall(r'\\bookterm\{([^{}#]+)\}\{[^{}]+\}', text)
     assert not set(uses) - terms.keys(), 'A term has no glossary destination'
 
+    # Link targets are derived and checked by tex/book-links.tex while typesetting.
     blocks = re.findall(
-        r'\\bookblocklink\{([^{}#]+)\}\{([^{}#]+)\}\{([^{}#]+)\}', text
+        r'\\bookpart\*?(?:\[[^\]]*\])?\{([^{}#]+)\}\{([^{}#]+)\}', text
     )
-    destinations = {f'book:{group}:{role}' for group, role, _ in blocks}
-    assert all(f'book:{group}:{target}' in destinations for group, _, target in blocks), \
-        'An exercise heading points to a missing block'
+    destinations = {f'book:{group}:{role}' for group, role in blocks}
 
     tags = Counter(re.findall(r'\\booktag\{([^{}#]+)\}\{[^{}]+\}', text))
     returns = Counter(re.findall(r'\\bookeqbackref\{([^{}#]+)\}', text))
@@ -70,7 +69,7 @@ def check(pdf=None):
     checks = next(t for p, t in files.items() if p.name == '03_計算と検算.tex')
     for role in ('problem', 'answer'):
         pattern = (
-            r'\\begin\{enumerate\}\[[^\n]*\\bookitemlink\{reading-check\}\{'
+            r'\\begin\{enumerate\}\[[^\n]*\\bookitems\{reading-check\}\{'
             + role + r'\}[^\n]*\](.*?)\\end\{enumerate\}'
         )
         match = re.search(pattern, checks, re.S)

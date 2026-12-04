@@ -6,7 +6,7 @@
 読んだ説明に対応する題を選べる.
 
 \subsubsection{問題}
-\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitemlink{practice-connections}{problem}{hint}]
+\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitems{practice-connections}{problem}]
   \item $a_1=3$,
     $a_{n+1}=\frac{n+2}{n}a_n+n(n+1)(n+2)$ $(n\ge1)$とする.
     $b_n=\frac{a_n}{n(n+1)}$が満たす漸化式を求め,\bookterm{general}{一般項}を求めよ.
@@ -45,7 +45,7 @@
 \end{enumerate}
 
 \subsubsection{方針}
-\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitemlink{practice-connections}{hint}{answer}]
+\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitems{practice-connections}{hint}]
   \item 割る因子の隣り合う比を確認します.残った\bookterm{difference}{階差}は$n$となります.
     両辺を割った後の式の1つの解から,引く量$v_n$を逆に作ります.
   \item 正値性を先に帰納的に確かめます.
@@ -63,7 +63,7 @@
 \end{enumerate}
 
 \subsubsection{答え}
-\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitemlink{practice-connections}{answer}{solution}]
+\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitems{practice-connections}{answer}]
   \item $b_{n+1}-b_n=n$, $b_1=\frac32$より,
     \[
       a_n=\frac{n(n+1)(n^2-n+3)}2.
@@ -114,7 +114,7 @@
 \end{enumerate}
 
 \subsubsection{解説}
-\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitemlink{practice-connections}{solution}{problem}]
+\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitems{practice-connections}{solution}]
   \item \textbf{両辺を割って階差型にする.}
     $h_n=n(n+1)$は$\frac{h_{n+1}}{h_n}=\frac{n+2}{n}$を満たす.
     両辺を$(n+1)(n+2)$で割ると$b_{n+1}=b_n+n$であり,

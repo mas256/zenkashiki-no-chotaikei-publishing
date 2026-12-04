@@ -115,7 +115,7 @@ jobs:
         run: |
           node scripts/verify-learning-design.mjs --pdf 'gen/発展-new/漸化式の超体系的解説.pdf'
           node scripts/verify-learning-design.mjs --pdf out/mobile/mobile.pdf
-          node tests/verify-learning-navigation.mjs
+          python3 tests/test-book-parts.py
           python3 tests/test-mobile-publishing.py
 
       - name: Verify recurrence connections and floor-function problems with exact arithmetic
