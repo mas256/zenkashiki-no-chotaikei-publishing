@@ -50,10 +50,16 @@ LITERAL_ARGUMENTS = {
 COMMAND = re.compile(r'\\(?:[a-zA-Z@]+|.)', re.S)
 REFERENCE = re.compile(r'\\(?:ref|sectionref|chapterref|headingref)\*?\s*(?=\{)')
 MANUAL_GAP = re.compile(r'[ \t]*(?:\\,[ \t]*)+')
+# Commands that typeset nothing in the A4 edition. The gap after punctuation
+# is judged by what follows them, including a trailing comment and line break.
+TRANSPARENT = re.compile(r'\\BookMobileBreak(?![A-Za-z@])[ \t]*(?:%[^\n]*\n[ \t]*)?')
 
 
 def spacing_target(text, position, punctuation):
     """Keep decimal points, digit group separators, and display math intact."""
+    transparent = TRANSPARENT.match(text, position)
+    if transparent:
+        position = transparent.end()
     following = text[position:position + 1]
     inline = (following == '$' and not text.startswith('$$', position)) or text.startswith(r'\(', position)
     reference = REFERENCE.match(text, position)

@@ -55,6 +55,17 @@ class PunctuationSpacingTests(unittest.TestCase):
                   '\n% Comment,$x$\n' + r'\verb|Text,$x$| Text,\$2 Text,\reference{key}')
         self.assertEqual(spacing.rewrite(source), source.replace(r'{Text,$', r'{Text,\,$'))
 
+    def test_mobile_only_break_does_not_hide_the_following_math(self):
+        source = 'Text,\\BookMobileBreak%\n  $x$ and.\\BookMobileBreak 2つ'
+        expected = 'Text,\\,\\BookMobileBreak%\n  $x$ and.\\,\\BookMobileBreak 2つ'
+        self.assertEqual(spacing.rewrite(source), expected)
+        self.assertEqual(spacing.rewrite(expected), expected)
+        self.assertEqual(spacing.rewrite(expected, insert=False, clean=True), source)
+        for unchanged in ('Text,\\BookMobileBreak%\n\\[x\\]', 'Text,\\BookMobileBreak 本文',
+                          'Text,\\BookMobileBreakX$x$'):
+            with self.subTest(unchanged=unchanged):
+                self.assertEqual(spacing.rewrite(unchanged), unchanged)
+
     def test_display_math_does_not_get_inline_spacing(self):
         source = r'Text.$$x$$ Text.\[x\] Text.\,$$x$$'
         self.assertEqual(spacing.rewrite(source), source)
