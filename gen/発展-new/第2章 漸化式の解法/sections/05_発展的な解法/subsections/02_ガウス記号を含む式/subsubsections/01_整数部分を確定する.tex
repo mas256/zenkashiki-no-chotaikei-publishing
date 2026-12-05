@@ -1,0 +1,63 @@
+% BOOK-FILE-ID: f-c645fd39fc8a
+\subsubsection{整数部分を確定する}\label{節：整数部分を確定する}
+ガウス記号があると,そのままでは式変形ができない.
+まず考えたいのは,ガウス記号の中身の整数部分を確定させて,記号そのものを外してしまうことである.
+整数$k$と実数$x$に対しては
+\[
+  \lfloor k+x\rfloor=k+\lfloor x\rfloor
+\]
+が成り立つので,例えば$a_n$が整数なら
+\[
+  \lfloor a_n+\sqrt3\rfloor=a_n+1
+\]  
+という式変形によってガウス記号を外せる.
+根号が含まれる場合では,その値に近い平方数2つのうち,小さい方の平方数の平方根の正の方を外に出せば整数だけの式にすることができる.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  中身を$k \le X<k+1$の形に挟んでガウス記号を外し,既知の漸化式に帰着させる.
+\end{bookpoint}
+
+\bookpart{example-gauss-role-1}{problem}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-1}{problem}]
+  \item \bookterm{sequence}{数列}を次のように定める.\bookterm{general}{一般項}を求めよ.
+    \BookMathLayout{            \[
+        a_1=1,\qquad
+        a_{n+1}=\left\lfloor\sqrt{a_n^2+4a_n+5}\right\rfloor
+        \quad(n\ge1).
+      \]}{            \[
+        \begin{aligned}
+          a_1&=1,\\
+          a_{n+1}&=\left\lfloor\sqrt{a_n^2+4a_n+5}\right\rfloor
+          \\              &\quad(n\ge1).
+        \end{aligned}
+      \]}
+\end{enumerate}
+
+\bookpart{example-gauss-role-1}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-1}{hint}]
+  \item 整数$a_n$に対して,平方根の中身を$(a_n+2)^2$と$(a_n+3)^2$で挟みます.
+    まず各項が非負整数であることを確かめましょう.
+\end{enumerate}
+
+\bookpart{example-gauss-role-1}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-1}{answer}]
+  \item \[
+      a_n=2n-1\quad(n\ge1).
+    \]
+\end{enumerate}
+
+\bookpart{example-gauss-role-1}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-1}{solution}]
+  \item 初項と漸化式から,帰納的に各項は非負整数となる.
+    非負整数$x$について,
+    \[
+      (x+2)^2\le x^2+4x+5<(x+3)^2
+    \]
+    である(左の差は1,右の差は$2x+4>0$).平方根を取ると,
+    \[
+      x+2\le\sqrt{x^2+4x+5}<x+3
+    \]
+    より$a_{n+1}=a_n+2$.\,\sectionref{節：等差型}に帰着し,\,$a_n=2n-1$を得る.
+\end{enumerate}
+% 生成物：発展-new/第2章 漸化式の解法/sections/05_発展的な解法/subsections/02_ガウス記号を含む式/subsubsections/01_整数部分を確定する.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

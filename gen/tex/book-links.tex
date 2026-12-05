@@ -1,0 +1,339 @@
+% BOOK-FILE-ID: f-9e72811e699c
+% 両版共通のPDF内リンク。パッケージは他の設定の後で読み込む。
+\usepackage[dvipdfmx,bookmarksnumbered,bookmarksopen,linktoc=all,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\usepackage[normalem]{ulem}
+
+% 文字色と字幅を変えず、移動の入口だけに控えめな点線を付ける。
+% 数式中では下線を描かない。
+\DeclareRobustCommand{\booklinkcue}[1]{%
+  \bookcueprepared{#1}%
+}
+\DeclareRobustCommand{\booknavref}[2]{\hyperref[#1]{\booklinkcue{#2}}}
+
+% 用語へのリンクはすべて残す。各節で最初に本文に現れる語だけを装飾する。
+% subsection以下や改ページでは判定をリセットしない。
+% 見出し、目次、見出し参照での出現は本文の初出として数えない。
+\newif\ifbooktermcues
+\booktermcuestrue
+\ExplSyntaxOn
+\tl_new:N \l_book_cue_text_tl
+\int_new:N \l_book_cue_previous_int
+\int_new:N \l_book_cue_current_int
+\int_new:N \l_book_cue_penalty_int
+\cs_new_protected:Npn \bookcueprepared #1
+{
+  \ifmmode #1\else
+    \bgroup
+    \tl_clear:N \l_book_cue_text_tl
+    \int_zero:N \l_book_cue_previous_int
+    \tl_map_inline:nn {#1}
+    {
+      \token_if_cs:NTF ##1
+      { \int_zero:N \l_book_cue_previous_int }
+      {
+        \int_set:Nn \l_book_cue_current_int { `##1 }
+        \int_compare:nNnT {\l_book_cue_current_int} > {255}
+          {
+            \int_compare:nNnT {\l_book_cue_previous_int} > {255}
+              {
+                % ulemの語の中でも、日本語の禁則に従って改行する。
+                \int_set:Nn \l_book_cue_penalty_int
+                {
+                  \tex_prebreakpenalty:D \l_book_cue_current_int
+                  + \tex_postbreakpenalty:D \l_book_cue_previous_int
+                }
+                \tl_put_right:Nx \l_book_cue_text_tl
+                { \exp_not:N \penalty \int_use:N \l_book_cue_penalty_int \exp_not:N \relax }
+              }
+          }
+        \int_set_eq:NN \l_book_cue_previous_int \l_book_cue_current_int
+      }
+      \tl_put_right:Nn \l_book_cue_text_tl {##1}
+    }
+    \markoverwith{\textcolor{black!45}{\rule[-0.7ex]{0.3pt}{0.3pt}}\kern1.5pt}
+    \exp_args:NV \ULon \l_book_cue_text_tl
+  \fi
+}
+\prop_new:N \g_book_seen_terms_prop
+\tl_new:N \l_book_term_key_tl
+\DeclareRobustCommand{\bookterm}[2]
+{
+  \ifmmode
+    \hyperlink{term:#1}{#2}
+  \else
+    \ifbooktermcues
+      \tl_set:Nx \l_book_term_key_tl
+      { \int_use:c {c@chapter} / \int_use:c {c@section} / #1 }
+      \exp_args:NNV \prop_if_in:NnTF \g_book_seen_terms_prop \l_book_term_key_tl
+      { \hyperlink{term:#1}{#2} }
+      {
+        \exp_args:NNV \prop_gput:Nnn \g_book_seen_terms_prop \l_book_term_key_tl {seen}
+        \hyperlink{term:#1}{\booklinkcue{#2}}
+      }
+    \else
+      \hyperlink{term:#1}{#2}
+    \fi
+  \fi
+}
+\ExplSyntaxOff
+\makeatletter
+\pretocmd{\@sect}{\booktermcuesfalse}{}{\PackageError{book-links}{Cannot suppress heading cues}{}}
+\apptocmd{\@sect}{\booktermcuestrue}{}{\PackageError{book-links}{Cannot restore body cues}{}}
+\pretocmd{\@ssect}{\booktermcuesfalse}{}{\PackageError{book-links}{Cannot suppress starred heading cues}{}}
+\apptocmd{\@ssect}{\booktermcuestrue}{}{\PackageError{book-links}{Cannot restore starred body cues}{}}
+\pretocmd{\@makechapterhead}{\booktermcuesfalse}{}{\PackageError{book-links}{Cannot suppress chapter cues}{}}
+\apptocmd{\@makechapterhead}{\booktermcuestrue}{}{\PackageError{book-links}{Cannot restore chapter body cues}{}}
+\pretocmd{\@makeschapterhead}{\booktermcuesfalse}{}{\PackageError{book-links}{Cannot suppress starred chapter cues}{}}
+\apptocmd{\@makeschapterhead}{\booktermcuestrue}{}{\PackageError{book-links}{Cannot restore starred chapter body cues}{}}
+\pretocmd{\@starttoc}{\booktermcuesfalse}{}{\PackageError{book-links}{Cannot suppress contents cues}{}}
+\apptocmd{\@starttoc}{\booktermcuestrue}{}{\PackageError{book-links}{Cannot restore contents body cues}{}}
+\makeatother
+
+% dvipdfmx keeps a broken bann/eann annotation open across pages. Suspend
+% rectangle tracking while the output routine draws running heads/feet;
+% otherwise those unrelated glyphs become part of the body's link rectangle.
+% Body links remain freely breakable, including long heading references.
+\makeatletter
+\newcommand{\booklinkmargin}[1]{%
+  \begingroup
+    \special{pdf:nolink}%
+    \booktermcuesfalse
+    \NoHyper#1\endNoHyper
+    \special{pdf:link}%
+  \endgroup
+}
+\AtBeginDocument{%
+  \patchcmd{\@outputpage}{\hb@xt@\textwidth{\@thehead}}{%
+    \hb@xt@\textwidth{\booklinkmargin{\@thehead}}%
+  }{}{%
+    \PackageError{book-links}{Cannot exclude the running head from links}{}%
+  }%
+  \patchcmd{\@outputpage}{\hb@xt@\textwidth{\@thefoot}}{%
+    \hb@xt@\textwidth{\booklinkmargin{\@thefoot}}%
+  }{}{%
+    \PackageError{book-links}{Cannot exclude the running foot from links}{}%
+  }%
+}
+\makeatother
+
+% 手動の式番号は表示を保ち、参照先を式ごとのIDで区別する。
+% 番号から最初の参照へ、参照から元の式へ戻れる。
+\newcommand{\booktag}[2]{%
+  \tag*{\(\cdots\) (\protect\hyperlink{eqcite:#1}{#2})}\label{eqtag:#1}%
+}
+\DeclareRobustCommand{\bookeqref}[2]{\hyperref[eqtag:#1]{#2}}
+\DeclareRobustCommand{\bookeqbackref}[2]{%
+  \hypertarget{eqcite:#1}{\bookeqref{#1}{#2}}%
+}
+\pdfstringdefDisableCommands{%
+  \def\bookterm#1#2{#2}%
+  \def\booklinkcue#1{#1}%
+  \def\booknavref#1#2{#2}%
+  \def\bookeqref#1#2{#2}%
+  \def\bookeqbackref#1#2{#2}%
+}
+
+% 例題・演習の見出しと項目番号を、問題群ごとにリンクでつなぐ。
+%   \bookpart[見出し]{問題群ID}{部分}   見出しの段落（\noindent 見出し \par\nobreak）
+%   \bookpart*[見出し]{問題群ID}{部分}  見出しの文字とリンクだけ（段落の扱いは周りに任せる）
+%   format=\bookitems{問題群ID}{部分}   enumerate の各番号
+%   \bookproblemref{問題群ID}{番号}{表示}  問題番号への参照
+% 部分は problem・hint・answer・solution。見出しを省くと【例題】【方針】【解答】【解法】。
+% リンク先は、\bookpartroute の候補のうち、その問題群に実際にある最初の部分。
+% 既定は発展編の順（問題→方針→解答→解法→問題。ない部分は飛ばす）。
+% どの部分があるかは aux に記録して次のコンパイルで使う（latexmk が再実行する）。
+% 文書の終わりで、項目番号の重複・欠番・部分間の不一致、参照先のない問題番号、
+% リンク先のない部分を検査し、あればエラーで止める。
+\makeatletter
+\ExplSyntaxOn
+\msg_new:nnn { book-parts } { unknown-role }
+  { Unknown~part~'#1'.~Use~problem,~hint,~answer,~or~solution. }
+\msg_new:nnn { book-parts } { duplicate-item }
+  { Item~#1~appears~twice. }
+\msg_new:nnn { book-parts } { no-target }
+  { Part~#1~has~nothing~to~link~to:~none~of~its~route~targets~exist. }
+\msg_new:nnn { book-parts } { no-problem-list }
+  { Group~#1~numbers~items~but~has~no~numbered~problems. }
+\msg_new:nnn { book-parts } { gap }
+  { Group~#1~has~no~problem~#2;~problem~numbers~must~run~from~1~without~gaps. }
+\msg_new:nnn { book-parts } { mismatch }
+  { #1~numbers~items~#2,~but~the~problems~are~#3. }
+\msg_new:nnn { book-parts } { missing-problem }
+  { \token_to_str:N \bookproblemref \c_space_tl refers~to~#1,~which~does~not~exist. }
+
+\prop_new:N \g_book_part_route_prop
+\prop_new:N \g_book_part_label_prop
+\prop_gset_from_keyval:Nn \g_book_part_label_prop
+  { problem = 【例題】 , hint = 【方針】 , answer = 【解答】 , solution = 【解法】 }
+% リンク先の候補を部分ごとに順に並べる。本ごとにプリアンブルで上書きできる。
+\NewDocumentCommand \bookpartroute { m }
+  { \prop_gset_from_keyval:Nn \g_book_part_route_prop {#1} }
+\bookpartroute
+  {
+    problem  = { hint , answer , solution } ,
+    hint     = { answer , solution , problem } ,
+    answer   = { solution , problem , hint } ,
+    solution = { problem , hint , answer } ,
+  }
+
+\seq_new:N \g__book_part_used_seq     % {ID}{部分}：この実行で現れた部分
+\seq_new:N \g__book_part_groups_seq   % 番号付きの項目を持つ問題群
+\seq_new:N \g__book_part_refs_seq     % {ID}{番号}：\bookproblemref
+\prop_new:N \g__book_part_items_prop  % ID:部分 -> 番号の clist
+\prop_new:N \g__book_part_seen_prop   % ID:部分:番号
+\clist_new:N \l__book_part_route_clist
+\clist_new:N \l__book_part_problems_clist
+\clist_new:N \l__book_part_numbers_clist
+\tl_new:N \l__book_part_next_tl
+\tl_new:N \l__book_part_target_tl
+\tl_new:N \l__book_part_link_tl
+
+% aux から読む：前回の実行でこの部分があった。
+\cs_new_protected:Npn \bookpartpresent #1#2
+  { \cs_gset:cpn { book@present@ #1 @ #2 } { } }
+
+\cs_new_protected:Npn \__book_part_route:n #1
+  {
+    \prop_if_in:NnF \g_book_part_route_prop {#1}
+      { \msg_error:nnn { book-parts } { unknown-role } {#1} }
+    \clist_set:Nx \l__book_part_route_clist
+      { \prop_item:Nn \g_book_part_route_prop {#1} }
+  }
+
+% この部分があることを記録し、リンク先を \l__book_part_next_tl に入れる。
+\cs_new_protected:Npn \__book_part_use:nn #1#2
+  {
+    \__book_part_route:n {#2}
+    \seq_if_in:NnF \g__book_part_used_seq { {#1} {#2} }
+      {
+        \seq_gput_right:Nn \g__book_part_used_seq { {#1} {#2} }
+        \iow_now:Nx \@auxout { \token_to_str:N \bookpartpresent {#1} {#2} }
+      }
+    \cs_gset:cpn { book@present@ #1 @ #2 } { }
+    \tl_clear:N \l__book_part_next_tl
+    \clist_map_inline:Nn \l__book_part_route_clist
+      {
+        \cs_if_exist:cT { book@present@ #1 @ ##1 }
+          { \tl_set:Nn \l__book_part_next_tl {##1} \clist_map_break: }
+      }
+    % 初回（aux がまだない）は最初の候補へ仮にリンクする。
+    \tl_if_empty:NT \l__book_part_next_tl
+      { \tl_set:Nx \l__book_part_next_tl { \clist_item:Nn \l__book_part_route_clist { 1 } } }
+  }
+
+% ログに対象とリンク先を残す（PDF の検査とテストが読む）。
+\cs_new_protected:Npn \__book_part_link:nn #1#2
+  {
+    \iow_log:x { BOOK-TARGET: \l__book_part_target_tl \c_space_tl BOOK-LINK: \l__book_part_link_tl }
+    \exp_args:NV \hypertarget \l__book_part_target_tl
+      { \exp_args:NV \hyperlink \l__book_part_link_tl {#2} }
+  }
+
+\NewDocumentCommand \bookpart { s o m m }
+  {
+    \__book_part_use:nn {#3} {#4}
+    \tl_set:Nn \l__book_part_target_tl { book : #3 : #4 }
+    \tl_set:Nx \l__book_part_link_tl { book : #3 : \l__book_part_next_tl }
+    \IfBooleanF {#1} { \noindent }
+    \__book_part_link:nn { }
+      { \textbf { \IfNoValueTF {#2} { \prop_item:Nn \g_book_part_label_prop {#4} } {#2} } }
+    \IfBooleanF {#1} { \par \nobreak }
+  }
+
+% enumerate の format に指定する。最後の引数は enumitem が渡す番号の表示。
+\NewDocumentCommand \bookitems { m m m }
+  {
+    \__book_part_use:nn {#1} {#2}
+    \tl_set:Nx \l__book_part_target_tl { book : #1 : #2 : \arabic { enumi } }
+    \tl_set:Nx \l__book_part_link_tl
+      { book : #1 : \l__book_part_next_tl : \arabic { enumi } }
+    \__book_part_item:nnx {#1} {#2} { \arabic { enumi } }
+    \__book_part_link:nn { } {#3}
+  }
+
+\cs_new_protected:Npn \__book_part_item:nnn #1#2#3
+  {
+    \prop_if_in:NnT \g__book_part_seen_prop { #1 : #2 : #3 }
+      { \msg_error:nnn { book-parts } { duplicate-item } { #1 : #2 : #3 } }
+    \prop_gput:Nnn \g__book_part_seen_prop { #1 : #2 : #3 } { }
+    \seq_if_in:NnF \g__book_part_groups_seq {#1}
+      { \seq_gput_right:Nn \g__book_part_groups_seq {#1} }
+    \clist_set:Nx \l__book_part_numbers_clist
+      { \prop_item:Nn \g__book_part_items_prop { #1 : #2 } }
+    \clist_put_right:Nn \l__book_part_numbers_clist {#3}
+    \prop_gput:NnV \g__book_part_items_prop { #1 : #2 } \l__book_part_numbers_clist
+  }
+\cs_generate_variant:Nn \__book_part_item:nnn { nnx }
+
+\NewDocumentCommand \bookproblemref { m m m }
+  {
+    \seq_gput_right:Nn \g__book_part_refs_seq { {#1} {#2} }
+    \hyperlink { book:#1:problem:#2 } {#3}
+  }
+
+\cs_new_protected:Npn \__book_part_check_target:nn #1#2
+  {
+    \__book_part_route:n {#2}
+    \bool_set_false:N \l_tmpa_bool
+    \clist_map_inline:Nn \l__book_part_route_clist
+      { \seq_if_in:NnT \g__book_part_used_seq { {#1} {##1} } { \bool_set_true:N \l_tmpa_bool } }
+    \bool_if:NF \l_tmpa_bool
+      { \msg_error:nnn { book-parts } { no-target } { #1 : #2 } }
+  }
+
+\cs_new_protected:Npn \__book_part_check_items:n #1
+  {
+    \prop_if_in:NnTF \g__book_part_items_prop { #1 : problem }
+      {
+        \clist_set:Nx \l__book_part_problems_clist
+          { \prop_item:Nn \g__book_part_items_prop { #1 : problem } }
+        \int_step_inline:nn { \clist_count:N \l__book_part_problems_clist }
+          {
+            \clist_if_in:NnF \l__book_part_problems_clist {##1}
+              { \msg_error:nnnn { book-parts } { gap } {#1} {##1} }
+          }
+        \clist_map_inline:nn { hint , answer , solution }
+          {
+            \prop_if_in:NnT \g__book_part_items_prop { #1 : ##1 }
+              {
+                \clist_set:Nx \l__book_part_numbers_clist
+                  { \prop_item:Nn \g__book_part_items_prop { #1 : ##1 } }
+                \bool_set_false:N \l_tmpa_bool
+                \int_compare:nNnF
+                  { \clist_count:N \l__book_part_numbers_clist }
+                  = { \clist_count:N \l__book_part_problems_clist }
+                  { \bool_set_true:N \l_tmpa_bool }
+                \clist_map_inline:Nn \l__book_part_numbers_clist
+                  {
+                    \clist_if_in:NnF \l__book_part_problems_clist {####1}
+                      { \bool_set_true:N \l_tmpa_bool }
+                  }
+                \bool_if:NT \l_tmpa_bool
+                  {
+                    \msg_error:nnxxx { book-parts } { mismatch } { #1 : ##1 }
+                      { \clist_use:Nn \l__book_part_numbers_clist { , } }
+                      { \clist_use:Nn \l__book_part_problems_clist { , } }
+                  }
+              }
+          }
+      }
+      { \msg_error:nnn { book-parts } { no-problem-list } {#1} }
+  }
+
+\cs_new_protected:Npn \__book_part_check_ref:nn #1#2
+  {
+    \prop_if_in:NnF \g__book_part_seen_prop { #1 : problem : #2 }
+      { \msg_error:nnn { book-parts } { missing-problem } { #1 : problem : #2 } }
+  }
+
+\cs_new_protected:Npn \__book_part_check:
+  {
+    \seq_map_inline:Nn \g__book_part_used_seq { \__book_part_check_target:nn ##1 }
+    \seq_map_inline:Nn \g__book_part_groups_seq { \__book_part_check_items:n {##1} }
+    \seq_map_inline:Nn \g__book_part_refs_seq { \__book_part_check_ref:nn ##1 }
+  }
+\AtEndDocument { \__book_part_check: }
+\ExplSyntaxOff
+\makeatother
+% 生成物：tex/book-links.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。
