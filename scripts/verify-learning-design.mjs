@@ -102,6 +102,8 @@ export function verifyTeX(readText, pdfDestinations = null) {
     for (const m of text.matchAll(/\\input\{([^}]+)\}|\\BookImport\{([^}]+)\}/g)) {
       if (m[2]) { assert(index.has(m[2]),"unknown BookImport "+m[2]); visit(index.get(m[2])); continue; }
       const ref=m[1];
+      // The import map is generated into gen/ only; BookImport IDs use the index.
+      if (/(^|\/)\.book-import-map\.tex$/.test(ref)) continue;
       visit(ref.startsWith("../") ? ref.slice(3) : "発展-new/"+ref);
     }
   }

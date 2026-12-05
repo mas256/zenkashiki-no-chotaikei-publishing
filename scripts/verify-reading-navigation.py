@@ -34,7 +34,10 @@ def source_files():
         text = re.sub(r'(?<!\\)%[^\n]*', '', path.read_text(encoding='utf-8'))
         seen[path] = text
         for name in re.findall(r'\\input\{([^{}]+)\}', text):
-            visit(BOOK / name)
+            # The import map is generated into gen/ only; BookImport IDs are
+            # resolved through the index below.
+            if Path(name).name != '.book-import-map.tex':
+                visit(BOOK / name)
         for identifier in re.findall(r'\\BookImport\{([^{}]+)\}', text):
             assert identifier in index, f'Unknown BookImport {identifier}'
             visit(index[identifier])
