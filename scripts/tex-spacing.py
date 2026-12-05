@@ -25,7 +25,7 @@ imports = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(imports)
 
 GENERATED = 'gen'
-BOOKS = ('基本-new', '発展-new', '新解釈')
+BOOKS = ('発展-new',)
 NOTICE = '% 生成物：{source} から scripts/tex-spacing.py が生成。編集は元原稿で行う。\n'
 PLAIN_LATEXMKRC = """\
 # 生成物：scripts/tex-spacing.py が生成。Pythonを使わずに素の upLaTeX で組む。
@@ -40,7 +40,7 @@ README = """\
 # gen/（生成物・編集禁止）
 
 このディレクトリは `scripts/tex-spacing.py` が原稿から生成します。直接編集しても次の生成で上書きされます。
-原稿（`基本-new/`・`発展-new/`・`新解釈/`・`tex/`）を編集してください。
+原稿（`発展-new/`・`tex/`）を編集してください。
 
 ここにある TeX ソースは、Python を使わずに素の upLaTeX＋dvipdfmx でコンパイルできます。
 

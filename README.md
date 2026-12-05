@@ -6,7 +6,7 @@
 
 ## ローカルでビルド
 
-原稿（`基本-new/`・`発展-new/`・`新解釈/`・`tex/`）は編集用で、コンパイルされるのは `scripts/tex-spacing.py` が原稿から生成する `gen/` です。`gen/` はリポジトリにコミットされており、ダウンロードしたソースは Python を使わずに素の upLaTeX でコンパイルできます。
+原稿（`発展-new/`・`tex/`）は編集用で、コンパイルされるのは `scripts/tex-spacing.py` が原稿から生成する `gen/` です。`gen/` はリポジトリにコミットされており、ダウンロードしたソースは Python を使わずに素の upLaTeX でコンパイルできます。
 
 ```bash
 cd gen/発展-new
@@ -39,7 +39,7 @@ GitHub Actionsでは TeX Live 2025 の固定アーカイブ（`tlnet-final`）�
 
 PDFの目次は章・節・項（`chapter` から `subsubsection`）までクリックでき、本文中の見出し参照もリンクになります。例題・演習問題の番号から対応する解答へ、方針・解答・解法の番号から元の問題へ戻れます。番号のない例題を含め、例題の【例題】・【方針】・【解答】・【解法】の見出しにも同じリンクを付けています。リンク設定は両版共通の `tex/book-links.tex` にあります。
 
-見出しは `\bookpart{問題群ID}{部分}`、番号は `enumerate` の `format=\bookitems{問題群ID}{部分}` で書き、リンク先は書きません。部分（`problem`・`hint`・`answer`・`solution`）のうち、その問題群に実際にあるものを本ごとの順序（`\bookpartroute`）でたどってリンクします。発展編は【例題】→【方針】→【解答】→【解法】→【例題】、基本編は例題と解答の間を往復し、方針・解法から例題へ戻ります。項目番号の重複・欠番・部分間の不一致、存在しない問題番号への `\bookproblemref` は、コンパイル時にエラーで止まります（`python3 tests/test-book-parts.py` で検査を確認できます）。
+見出しは `\bookpart{問題群ID}{部分}`、番号は `enumerate` の `format=\bookitems{問題群ID}{部分}` で書き、リンク先は書きません。部分（`problem`・`hint`・`answer`・`solution`）のうち、その問題群に実際にあるものを本ごとの順序（`\bookpartroute`）でたどってリンクします。発展編は【例題】→【方針】→【解答】→【解法】→【例題】です。順序の異なる本は、プリアンブルで `\bookpartroute` を宣言します。項目番号の重複・欠番・部分間の不一致、存在しない問題番号への `\bookproblemref` は、コンパイル時にエラーで止まります（`python3 tests/test-book-parts.py` で検査を確認できます）。
 
 現在の原稿は、第2章「漸化式の解法」で数列・漸化式の導入から始め、計算や用語を第5章「用語と公式」で確認する構成です。旧第2章の配置変更と章番号の対応は[参照資料の統合](docs/chapter-reference-reorganization-2026-10-11.md)にまとめています。
 
