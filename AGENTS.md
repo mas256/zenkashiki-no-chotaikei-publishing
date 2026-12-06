@@ -4,7 +4,9 @@
 
 - 独立した数式は `\[ ... \]` または `\begin{align*} ... \end{align*}` で組む。複数行を `\[ ... \]` 内の `aligned` で組むこともできる。`$$ ... $$` や番号付き数式環境は使わない。
 - インライン数式はすべて `\displaystyle` で組む。共通プリアンブル `tex/book-math.tex` の `\everymath{\displaystyle}` を使用し、局所的に `\textstyle` や `\tfrac` に戻さない。
-- 本文のカンマ・ピリオド直後のインライン数式・数字・参照の前の薄い空白は `scripts/tex-spacing.py` がビルド時に補う。この用途の `\,` を手書きしない。数式内部などの空白は従来どおり記述する。手動指定の残存は `python3 scripts/tex-spacing.py --book 原稿ディレクトリ --check-clean` で確認する。
+- 本文のカンマ・ピリオド直後のインライン数式・数字・参照の前の薄い空白は `scripts/tex-spacing.py` が `gen/` の生成時に補う。この用途の `\,` を手書きしない。数式内部などの空白は従来どおり記述する。手動指定の残存は `python3 scripts/tex-spacing.py --book 原稿ディレクトリ --check-clean` で確認する。
+- `gen/` は原稿から生成するコンパイル用の TeX ソースで、直接編集しない。原稿を変更したら `python3 scripts/tex-spacing.py` で生成し直し、`gen/` も一緒にコミットする（`git config core.hooksPath .githooks` でコミット時に自動化できる）。生成は行番号を変えないので、`gen/X.tex` の N 行目のエラーは原稿 `X.tex` の N 行目で直す。
+- 例題・演習の見出しは `\bookpart{問題群ID}{部分}`、番号付きの項目は `\begin{enumerate}[format=\bookitems{問題群ID}{部分}]` で書く。部分は `problem`・`hint`・`answer`・`solution` で、見出しの文字は省略時に【例題】【方針】【解答】【解法】になる（別の文字は `\bookpart[【問題】]{…}{…}`）。リンク先は書かない。その問題群にある部分と本ごとの順序（`\bookpartroute`）から決まり、項目番号の重複・欠番・部分間の不一致はコンパイル時にエラーになる。段落の扱いを周りに任せる見出しは `\bookpart*` を使う。
 - 分数は `\frac{分子}{分母}` を使い、除算を `/` で書かない。分数の中に分数がある場合は、外側と内側の分数に必ず `\cfrac` を使う。
 - `\balign ... \ealigin` は `align*`、`\benumrate ... \eenumrate` は `enumerate`、`\bcases ... \ecases` は `cases` と同じ意味で使える。省略コマンドの綴りはこの指定を維持する。標準環境名は `align*`・`enumerate` とする。
 - 共通プリアンブルは基本編・発展編・新解釈から読み込む。スマホ版にも同じ数式設定を適用する。

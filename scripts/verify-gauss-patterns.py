@@ -26,7 +26,7 @@ def verify_sources():
     ids, examples = [], set()
     for path in files:
         source = path.read_text(encoding='utf-8')
-        example = re.search(r'\\bookblocklink\{(example-gauss-role-\d+)\}\{problem\}', source)
+        example = re.search(r'\\bookpart\*?(?:\[[^\]]*\])?\{(example-gauss-role-\d+)\}\{problem\}', source)
         assert example, path.name
         pid = example.group(1)
         assert pid not in examples, f'duplicate example {pid}'
@@ -36,10 +36,10 @@ def verify_sources():
         assert source.count('\\subsubsection{') == 1
         assert source.count('\\begin{enumerate}') == 4
         assert len(re.findall(r'^\s*\\item\b',source,re.M)) == 4
-        for role,dest in [('problem','hint'),('hint','answer'),
-                          ('answer','solution'),('solution','problem')]:
-            assert f'\\bookblocklink{{{pid}}}{{{role}}}{{{dest}}}' in source
-            assert f'\\bookitemlink{{{pid}}}{{{role}}}{{{dest}}}' in source
+        # All four parts exist, so each links to the next (checked while typesetting).
+        for role in ('problem', 'hint', 'answer', 'solution'):
+            assert f'\\bookpart{{{pid}}}{{{role}}}' in source
+            assert f'\\bookitems{{{pid}}}{{{role}}}' in source
             ids.append(f'{pid}:{role}')
         for label in re.findall(r'\\(?:sectionref|chapterref)\{([^}]+)\}',source):
             assert labels.count(label) == 1, f'unresolved or duplicated {label}'
@@ -56,7 +56,7 @@ def verify_sources():
     special = (PRACTICE / '06_発展・特殊型.tex').read_text(encoding='utf-8')
     for source, group, count in [(related,'practice-gauss',3),(special,'practice-special',15)]:
         for role in ('problem','hint','answer','solution'):
-            pattern = (r'\\begin\{enumerate\}\[[^\n]*\\bookitemlink\{'
+            pattern = (r'\\begin\{enumerate\}\[[^\n]*\\bookitems\{'
                        + group + r'\}\{' + role
                        + r'\}[^\n]*\](.*?)\\end\{enumerate\}')
             match = re.search(pattern, source, re.S)
