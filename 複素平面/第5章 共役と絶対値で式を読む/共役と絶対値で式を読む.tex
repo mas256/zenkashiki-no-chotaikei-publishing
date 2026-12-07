@@ -204,7 +204,7 @@ $z\ne0$だから,両辺を$z$で割ると$\overline{z}=\frac{1}{z}$を得る.
 実数条件を共役で調べる手順は,\sectionref{節：平行・垂直・一直線上}と同じである.
 
 次に,$z+\frac{1}{z}$が実数になる条件を調べる.ただし$z\ne0$とする.
-実数であることは$w=\overline{w}$と同じだから,
+$w=z+\frac{1}{z}$とおくと,実数であることは$w=\overline{w}$と同じだから,
 \begin{align*}
   z+\frac{1}{z}&=\overline{z}+\frac{1}{\overline{z}}\\
   (z-\overline{z})-\frac{z-\overline{z}}{z\overline{z}}&=0\\
@@ -220,9 +220,9 @@ $z\ne0$だから,両辺を$z$で割ると$\overline{z}=\frac{1}{z}$を得る.
 $|\alpha|=|\beta|=1$,$\alpha\ne\beta$,$\alpha\ne-\beta$のとき,$\frac{\alpha+\beta}{\alpha-\beta}$は純虚数であることを示せ.
 
 \bookpart{ex-5-2-1}{hint}
-図形の言葉:原点,$\alpha$,$\alpha+\beta$,$\beta$を頂点とする四角形は菱形で,対角線が垂直に交わります.
-
 式の言葉:共役をとり,$\overline{\alpha}=\frac{1}{\alpha}$,$\overline{\beta}=\frac{1}{\beta}$を代入して,$\overline{w}=-w$を導きます.
+
+図形の言葉:原点,$\alpha$,$\alpha+\beta$,$\beta$を頂点とする四角形は菱形で,対角線が垂直に交わります.
 
 \bookpart{ex-5-2-1}{answer}
 $w=\frac{\alpha+\beta}{\alpha-\beta}$とおくと,$\overline{w}=-w$かつ$w\ne0$である.
@@ -278,7 +278,7 @@ $z+\frac{4}{z}=\overline{z}+\frac{4}{\overline{z}}$を整理すると
   z\overline{z}+\overline{\beta}z+\beta\overline{z}+k=0
 \]
 を考える.
-両辺に$|\beta|^2$を加えると,左辺は$(z+\beta)(\overline{z}+\overline{\beta})$と因数分解できて
+$k$を右辺へ移し,両辺に$|\beta|^2$を加えると,左辺は$(z+\beta)(\overline{z}+\overline{\beta})$と因数分解できて
 \[
   |z+\beta|^2=|\beta|^2-k
 \]
@@ -312,7 +312,11 @@ $\gamma$は,この直線に垂直な向きを表す複素数である.
 \FigCVthales
 
 方程式から図形を読むときは,$z$と$\overline{z}$の式に整理して,$z\overline{z}$の項があるかを見る.
-$z\overline{z}$以外に2次の項がない式で,$z\overline{z}$の項があれば円(1点や空集合の場合を除く),なければ直線である.
+$a,k$を実数として,式が
+\[
+  az\overline{z}+\overline{\beta}z+\beta\overline{z}+k=0
+\]
+の形,つまり$z$と$\overline{z}$の係数が互いに共役な形に整理できるとき,$a\ne0$なら円(1点や空集合の場合を除く),$a=0$かつ$\beta\ne0$なら直線である.
 
 \bookpart{ex-5-3-1}{problem}
 次の方程式を満たす点$z$の全体は,どのような図形か.
@@ -323,8 +327,8 @@ $z\overline{z}$以外に2次の項がない式で,$z\overline{z}$の項があれ
 
 \bookpart{ex-5-3-1}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-5-3-1}{hint}]
-  \item 式の言葉:$z\overline{z}$の項があるので,両辺に定数を加えて$(z+\beta)(\overline{z}+\overline{\beta})$の形にします.図形の言葉:$|z-\alpha|=r$の形になれば,中心と半径が読めます.
-  \item 式の言葉:$z\overline{z}$の項がないので,$z=x+iy$を代入して実部をとります.図形の言葉:$x,y$の一次式なら直線です.
+  \item 図形の言葉:$|z-\alpha|=r$の形になれば,中心と半径が読めます.式の言葉:$z\overline{z}$の項があるので,両辺に定数を加えて$(z+\beta)(\overline{z}+\overline{\beta})$の形にします.
+  \item 図形の言葉:$x,y$の一次式になれば直線です.式の言葉:$z\overline{z}$の項がないので,$z=x+iy$を代入して実部をとります.
 \end{enumerate}
 
 \bookpart{ex-5-3-1}{answer}
@@ -336,7 +340,7 @@ $z\overline{z}$以外に2次の項がない式で,$z\overline{z}$の項があれ
 \bookpart{ex-5-3-1}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-5-3-1}{solution}]
   \item $\beta=1+2i$とおくと$\overline{\beta}=1-2i$,$|\beta|^2=5$である.
-    両辺に5を加えると,左辺は$(z+\beta)(\overline{z}+\overline{\beta})$になり,
+    $-4$を右辺へ移し,両辺に5を加えると,左辺は$(z+\beta)(\overline{z}+\overline{\beta})$になり,
     \[
       |z+1+2i|^2=9
     \]
@@ -349,9 +353,9 @@ $z\overline{z}$以外に2次の項がない式で,$z\overline{z}$の項があれ
 2点A$(1+i)$,B$(5+3i)$について,$\frac{z-\alpha}{z-\beta}$が純虚数となる点$z$の全体を求めよ.ただし$\alpha=1+i$,$\beta=5+3i$とする.
 
 \bookpart{ex-5-3-2}{hint}
-図形の言葉:ABを見込む角が直角になる点は,ABを直径とする円周上にあります.
-
 式の言葉:$u=\frac{z-\alpha}{z-\beta}$が純虚数であることを,$u+\overline{u}=0$と書いて展開します.
+
+図形の言葉:ABを見込む角が直角になる点は,ABを直径とする円周上にあります.
 
 \bookpart{ex-5-3-2}{answer}
 中心$3+2i$,半径$\sqrt{5}$の円からA,Bを除いたもの.
@@ -401,7 +405,7 @@ $1-k^2\ne0$だから,$z\overline{z}$の係数が1になるように割れば,\se
 中心と半径は,この式を読むより,直線ABとの交点から決めるほうが速い.
 条件$|z-\alpha|=k|z-\beta|$は,$z$を直線ABについて対称に移しても変わらない.
 従って円の中心は直線AB上にあり,直線ABとの2つの交点が直径の両端になる.
-直線AB上でこの条件を満たす点は,線分ABを$k:1$に内分する点Pと,外分する点Qである(\sectionref{節：距離と内分・外分}).
+直線AB上でこの条件を満たす点は,線分ABを$k:1$に内分する点Pと,外分する点Qである(\sectionref{節：複素数と点・ベクトル}).
 \[
   \mathrm{P}\left(\frac{\alpha+k\beta}{1+k}\right),\quad
   \mathrm{Q}\left(\frac{\alpha-k\beta}{1-k}\right)
@@ -427,7 +431,7 @@ $k=1$のときは$1-k^2=0$となって$z\overline{z}$の項が消え,垂直二�
   z\overline{z}-iz+i\overline{z}-3=0
 \]
 となる.
-$|i|^2=1$を両辺に加えれば$|z+i|^2=4$だから,中心$-i$,半径2の円である.
+$-3$を右辺へ移し,$|i|^2=1$を両辺に加えれば$|z+i|^2=4$だから,中心$-i$,半径2の円である.
 
 別の方法で確かめる.
 $k=2$,$\alpha=3i$,$\beta=0$とすると,内分点は$\frac{3i}{3}=i$,外分点は$\frac{3i}{1-2}=-3i$である.
@@ -494,6 +498,8 @@ $\frac{z-1}{z+1}=\frac{(z-1)(\overline{z}+1)}{|z+1|^2}$であり,分子の虚部
 このとき$\angle\mathrm{A}z\mathrm{B}=\frac{\pi}{3}$であり,円周角の定理の逆から,$z$はABを弦とし中心角が$\frac{2\pi}{3}$の円の上にある.
 中心を$(0,h)$($h>0$)とすると,$\tan\frac{\pi}{3}=\frac{1}{h}$から$h=\frac{1}{\sqrt{3}}$であり,半径は$\sqrt{1+h^2}=\frac{2}{\sqrt{3}}$である.
 中心が実軸の上側にあるから,円の実軸より上の部分は優弧であり,そこでの円周角は中心角の半分の$\frac{\pi}{3}$になる.
+逆に,この円の実軸より上の部分にある点は,$\mathrm{Im}\,z>0$であり,$\angle\mathrm{A}z\mathrm{B}=\frac{\pi}{3}$である.
+虚部が正だから偏角は0と$\pi$の間にあり,その大きさが見込む角に等しいので,$\arg\frac{z-1}{z+1}=\frac{\pi}{3}$となる.
 端点A,Bは除く.
 
 \begin{bookpoint}
@@ -529,7 +535,7 @@ $z-\beta=(z-\alpha)+(\alpha-\beta)$と分けて三角不等式を使うと
 \]
 となり,$|z-\beta|\ge|\alpha-\beta|-r$を得る.
 最大値は$|\alpha-\beta|+r$である.
-最小値は,点$\beta$が円の外側にあれば$|\alpha-\beta|-r$である.
+最小値は,点$\beta$が円の外側または円周上にあれば$|\alpha-\beta|-r$である.
 内側にあれば,$r=|z-\alpha|\le|z-\beta|+|\beta-\alpha|$から$r-|\alpha-\beta|$になる.
 \FigCVmaxmin
 
@@ -543,9 +549,9 @@ $z-\beta=(z-\alpha)+(\alpha-\beta)$と分けて三角不等式を使うと
 複素数$z$が$|z-1-i|=2$を満たして動くとき,$|z+2+3i|$の最大値と最小値,およびそのときの$z$を求めよ.
 
 \bookpart{ex-5-6-1}{hint}
-図形の言葉:円の中心と定点を通る直線が,円と交わる2点で,距離が最大・最小になります.
-
 式の言葉:三角不等式で値を押さえ,等号が成り立つ向きの$z$が円の上にあることを確かめます.
+
+図形の言葉:円の中心と定点を通る直線が,円と交わる2点で,距離が最大・最小になります.
 
 \bookpart{ex-5-6-1}{answer}
 最大値7($z=\frac{11+13i}{5}$),最小値3($z=\frac{-1-3i}{5}$)
@@ -612,9 +618,13 @@ $|z-1|+|z+1|=4$を満たす点$z$の軌跡を,次の2通りで求め,手数を�
     \]
     すなわち$z\overline{z}=3+\frac{s^2}{16}$となる.
     ここで$z\overline{z}=x^2+y^2$,$s=2x$と座標に戻すと,$x^2+y^2=3+\frac{x^2}{4}$であり,$\frac{x^2}{4}+\frac{y^2}{3}=1$を得る.
+    逆に,この楕円の上の点であることの確かめは(2)で行う.
   \item $P^2=(x-1)^2+y^2$,$Q^2=(x+1)^2+y^2$とおくと,$Q^2-P^2=4x=4(Q-P)$だから$Q-P=x$である.
     $P+Q=4$と合わせて$Q=2+\frac{x}{2}$を得る.
     これを$Q^2$に代入すると,$(x+1)^2+y^2=\left(2+\frac{x}{2}\right)^2$であり,整理して$\frac{x^2}{4}+\frac{y^2}{3}=1$を得る.
+    逆に,この楕円の上の点では$|x|\le2$だから$Q=2+\frac{x}{2}>0$である.
+    また$y^2=3-\frac{3x^2}{4}$より$P^2=(x-1)^2+y^2=\left(2-\frac{x}{2}\right)^2$であり,$2-\frac{x}{2}>0$だから$P=2-\frac{x}{2}$となる.
+    よって$P+Q=4$が成り立つ.
     (1)と(2)は同じ変形をたどり,(1)は最後に座標へ戻る分だけ長くなる.
 \end{enumerate}
 

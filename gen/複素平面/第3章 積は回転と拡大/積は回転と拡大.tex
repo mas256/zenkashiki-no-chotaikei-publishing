@@ -121,19 +121,18 @@ $z=x+iy$に$i$を掛けると,\,$i^2=-1$より
 点$(x,y)$が点$(-y,x)$に移るのである.
 たとえば$2+i$は$i(2+i)=-1+2i$に移る.
 \FigCIIIi
-原点Oから$z$,\,$iz$へのベクトルは$(x,y)$,\,$(-y,x)$で,内積は$x(-y)+yx=0$だから直角をなし,長さはどちらも$\sqrt{x^2+y^2}$で等しい.
-また,この操作は点$(1,0)$を点$(0,1)$に移す,つまり実軸の正の向きを虚軸の正の向きへ移すので,向きは反時計回りである.
-したがって,\,$iz$は$z$を原点のまわりに$\frac\pi2$($90^\circ$)だけ回転した点である.
-この向きは,次の節の積の定理からも確かめられる.
+$z\ne0$のとき,\,$z=\rho(\cos\theta+i\sin\theta)$とおくと,\,$\cos\left(\theta+\frac\pi2\right)=-\sin\theta$,\,$\sin\left(\theta+\frac\pi2\right)=\cos\theta$より
+\begin{align*}
+  iz&=\rho(-\sin\theta+i\cos\theta)\\
+  &=\rho\left\{\cos\left(\theta+\frac\pi2\right)+i\sin\left(\theta+\frac\pi2\right)\right\}
+\end{align*}
+である.
+絶対値は$\rho$のままで,偏角が$\frac\pi2$だけ増える.
+したがって,\,$iz$は$z$を原点のまわりに反時計回りに$\frac\pi2$($90^\circ$)だけ回転した点である.
 
 $i$を2回掛けると,\,$\frac\pi2$の回転が2回続いて半周の回転になる.
 $i\cdot(iz)=i^2z=-z$は,\,$z$を原点のまわりに半周($\pi$)回した点と一致し,それは$z$と原点について対称な点だった.
 $i^2=-1$という式は,「$90^\circ$の回転を2回続けると$180^\circ$の回転になる」ことの言い換えである.
-
-負の数どうしの積が正になることも,回転で読める.
-数直線の上で,\,$-1$を掛けることは原点のまわりの半周の回転である.
-2回続ければ一周して元に戻るので,\,$(-1)(-1)=1$となる.
-$(-2)(-3)$なら,\,$1$に$-3$を掛けて$3$倍し半周,さらに$-2$を掛けて$2$倍し半周するので,合わせて$6$倍して一周,つまり$6$になる.
 
 和は平行移動であり,正の実数倍は原点からの拡大,\,$i$倍は$90^\circ$の回転だった.
 では,\,$a+bi$のような一般の複素数を掛けると何が起こるだろうか.
@@ -215,11 +214,6 @@ $\alpha\ne0$のとき
 特に$\frac1z$の絶対値は$\frac1{|z|}$,偏角は$-\arg z$である.
 この逆数の極形式は\sectionref{節：1/zによる変換}で使う.
 
-特別な場合を確かめておこう.
-$i=\cos\frac\pi2+i\sin\frac\pi2$なので,\,$i$を掛けることは$\frac\pi2$の回転であり,前の節の結果と合う.
-正の実数$a$の偏角は$0$なので,\,$a$を掛けても回転は起こらず,\,$a$倍の拡大だけが起こる.
-負の実数$-a$の偏角は$\pi$なので,半周回して$a$倍する.
-
 $z=\rho(\cos\theta+i\sin\theta)$に$\overline z$を掛けるとどうなるだろうか.
 $|\overline z|=\rho$,\,$\overline z$の偏角は$-\theta$なので,積の偏角は$\theta+(-\theta)=0$となり
 \[
@@ -288,64 +282,6 @@ $\sqrt3+i=2\left(\cos\frac\pi6+i\sin\frac\pi6\right)$の偏角に$\frac\pi3$を�
     $\frac1{1-i}=\frac{1+i}2$で,実際に$\frac{1+i}2(2+6i)=-2+4i$となる.
 \end{enumerate}
 
-\section{点のまわりの回転}\label{節：点のまわりの回転}
-積の回転は,原点のまわりのものだった.
-原点以外の点$\alpha$を中心にして,\,$z$を回転し拡大した点$w$は,次の3段で求まる.
-\begin{enumerate}[label=(\roman*),parsep=3pt]
-  \item $\alpha$が原点に来るように平行移動する.\,$z$は$z-\alpha$に移る.
-  \item 原点のまわりの回転と拡大として,複素数$\beta$を掛ける.\,$\beta(z-\alpha)$になる.
-  \item 最初と逆向きに平行移動する.\,$\alpha$を足して$\beta(z-\alpha)+\alpha$になる.
-\end{enumerate}
-したがって
-\[
-  w=\beta(z-\alpha)+\alpha
-\]
-である.
-$\beta=\rho(\cos\varphi+i\sin\varphi)$のとき,\,$w$は$z$を点$\alpha$のまわりに$\varphi$だけ回転し,\,$\alpha$からの距離を$\rho$倍した点である.
-式を$w-\alpha=\beta(z-\alpha)$と書けば,「$\alpha$から見た$w$は,\,$\alpha$から見た$z$の$\beta$倍」と読める.
-\FigCIIIcenter
-
-$\varphi$が負なら,時計回りの回転になる.
-$|\beta|=1$なら距離は変わらず,回転だけが起こる.
-点$\alpha$を中心に反時計回りに$\frac\pi2$だけ回すなら$\beta=i$,時計回りなら$\beta=-i$である.
-
-この式の使い方は2通りある.
-\begin{enumerate}[label=(\roman*),parsep=3pt]
-  \item $\alpha,\beta$が分かっていて,点$z$の像$w$を求める.
-    たとえば点$2$を,点$i$を中心に$\frac\pi2$だけ回した点は$w=i(2-i)+i=1+3i$である.
-  \item 点$z$が点$w$に移ることが分かっていて,\,$\beta$を決める.
-    $z\ne\alpha$なら$\beta=\frac{w-\alpha}{z-\alpha}$であり,その絶対値が拡大率,偏角が回転角を表す.
-    たとえば点$1+i$を中心に点$3+i$が点$1+3i$に移るなら,\,$\beta=\frac{2i}2=i$で$\frac\pi2$の回転である.
-\end{enumerate}
-図形の像を求める使い方は\sectionref{節：一次式による変換}で扱う.
-
-\begin{bookpoint}
-  \textbf{POINT}\par
-  点$\alpha$を中心に$\beta$を掛ける回転と拡大で,\,$z$は$w=\beta(z-\alpha)+\alpha$に移る.
-  回転角は$\arg\beta$,拡大率は$|\beta|$である.
-\end{bookpoint}
-
-\bookpart{ex-3-3-1}{problem}
-正方形ABCDは,頂点が反時計回りにA,B,C,Dと並び,中心がM$(1+2i)$,頂点AがA$(4+3i)$である.頂点B,C,Dを表す複素数を求めよ.
-
-\bookpart{ex-3-3-1}{hint}
-図形の言葉:Mを中心にAを$\frac\pi2$,\,$\pi$,\,$\frac{3\pi}2$だけ反時計回りに回した点が,B,C,Dです.
-式の言葉:回転の式$w=\beta(z-\mu)+\mu$に,\,$\beta=i,-1,-i$を入れます.
-
-\bookpart{ex-3-3-1}{answer}
-B$(5i)$,C$(-2+i)$,D$(2-i)$
-
-\bookpart{ex-3-3-1}{solution}
-Mを表す複素数を$\mu=1+2i$,Aを表す複素数を$\alpha=4+3i$とすると,\,$\alpha-\mu=3+i$である.
-Mを中心に$\alpha$を$\frac\pi2$,\,$\pi$,\,$\frac{3\pi}2$回した点が,それぞれB,C,Dなので
-\begin{align*}
-  \mathrm{B}&=\mu+i(\alpha-\mu)=1+2i+(-1+3i)=5i,\\
-  \mathrm{C}&=\mu-(\alpha-\mu)=1+2i-(3+i)=-2+i,\\
-  \mathrm{D}&=\mu-i(\alpha-\mu)=1+2i-(-1+3i)=2-i
-\end{align*}
-となる.
-ACの中点が$\frac{(4+3i)+(-2+i)}2=1+2i$でMと一致することも確かめられる.
-
 \section{ド・モアブルの定理}\label{節：ド・モアブルの定理}
 積の定理を繰り返し使おう.
 $z=\rho(\cos\theta+i\sin\theta)$に$z$を掛けるたびに,絶対値は$\rho$倍,偏角は$\theta$だけ増える.
@@ -355,7 +291,7 @@ $z=\rho(\cos\theta+i\sin\theta)$に$z$を掛けるたびに,絶対値は$\rho$�
 \]
 である.
 $|z|>1$なら点$z,z^2,z^3,\ldots$は原点から遠ざかりながら渦を巻き,\,$|z|=1$なら単位円の上を一定の角ずつ進む.
-特に$\theta=\frac{2\pi}n$なら$z^n$で一周して$1$に戻り,点$1,z,\ldots,z^{n-1}$は円周を$n$等分する.
+特に$|z|=1$で$\theta=\frac{2\pi}n$なら$z^n$で一周して$1$に戻り,点$1,z,\ldots,z^{n-1}$は円周を$n$等分する.
 \FigCIIIspiral
 
 $|z|=1$の場合を,式にしておこう.
@@ -413,7 +349,7 @@ $n=3$では
   &=3\sin\theta-4\sin^3\theta
 \end{align*}
 を得る.
-数IIで加法定理から導いた3倍角の公式と一致する.
+数IIで加法定理から導ける3倍角の公式と一致する.
 
 \begin{bookpoint}
   \textbf{POINT}\par
@@ -502,7 +438,8 @@ $k=n$のときは$\theta$が$2\pi$増えるだけで$k=0$の点に戻るので,�
 である.
 
 解は絶対値が等しく,偏角が$\frac{2\pi}n$ずつ増えていく.
-したがって,解は原点を中心とする半径$\sqrt[n]{r}$の円周を$n$等分する点,つまり正$n$角形の頂点である.
+したがって,解は原点を中心とする半径$\sqrt[n]{r}$の円周を$n$等分する点である.
+$n\ge3$のときは正$n$角形の頂点で,\,$n=2$のときは原点について対称な2点になる.
 \FigCIIIroot
 
 特に$w=1$の解を\textbf{1の$n$乗根}という.
@@ -521,7 +458,7 @@ $n=6$なら$\omega=\frac{1+\sqrt3\,i}2$で,\,6個の解は図の正六角形の�
 \FigCIIIunit
 
 $\omega^n=\cos2\pi+i\sin2\pi=1$なので,\,$\omega$のべきは$n$ごとに同じ値を繰り返す($\omega^{n+m}=\omega^m$).
-$\omega$を掛けることは,積の定理より原点のまわりに$\frac{2\pi}n$だけ回すことで,正$n$角形の頂点を一つ隣へ移す.
+$\omega$を掛けることは,積の定理より原点のまわりに$\frac{2\pi}n$だけ回すことで,円周上の点を一つ隣の点へ移す.
 また,\,1の$n$乗根どうしの積は,\,$n$乗すると$1$になるので,やはり1の$n$乗根である.
 
 $\omega\ne1$なので,等比数列の和の公式より
@@ -530,9 +467,9 @@ $\omega\ne1$なので,等比数列の和の公式より
 \]
 である.
 特に$n=3$なら$1+\omega+\omega^2=0$となる.
-この和を$n$で割った値は$n$個の頂点の重心なので,正$n$角形の重心が中心の原点にあることを表している.
+この和を$n$で割った値は$n$個の点の重心なので,重心が中心の原点にあることを表している.
 
-次に,頂点$1$から他の頂点までの距離の積を求めよう.
+次に,点$1$から他の点までの距離の積を求めよう.
 $n$次式$z^n-1$は,相異なる$n$個の数$\omega^k$を解にもち,最高次の係数が$1$なので
 \[
   z^n-1=\prod_{k=0}^{n-1}(z-\omega^k)
@@ -548,12 +485,12 @@ $z=1$を代入すれば
   n=\prod_{k=1}^{n-1}(1-\omega^k)
 \]
 を得る.
-$|1-\omega^k|$は頂点$1$と頂点$\omega^k$の距離なので,両辺の絶対値を取ると,頂点$1$から他の$n-1$個の頂点までの距離の積が$n$になる.
+$|1-\omega^k|$は点$1$と点$\omega^k$の距離なので(\sectionref{節：共役複素数と絶対値}),両辺の絶対値を取ると,点$1$から他の$n-1$個の点までの距離の積が$n$になる.
 たとえば正方形($n=4$)では,距離は$\sqrt2,2,\sqrt2$で積は$4$である.
 
 \begin{bookpoint}
   \textbf{POINT}\par
-  $z^n=w$の解は,絶対値$\sqrt[n]{|w|}$,偏角$\frac{\arg w+2k\pi}n$($k=0,1,\ldots,n-1$)の$n$個で,正$n$角形の頂点をなす.
+  $z^n=w$の解は,絶対値$\sqrt[n]{|w|}$,偏角$\frac{\arg w+2k\pi}n$($k=0,1,\ldots,n-1$)の$n$個で,円周を$n$等分する($n\ge3$なら正$n$角形の頂点をなす).
   1の$n$乗根は$\omega^k$($\omega=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$)で,その和は$0$である.
 \end{bookpoint}
 
@@ -625,8 +562,7 @@ $z=x+iy$($x,y$は実数)とおいて展開し,実部と虚部を比べる.
 $y=\frac2x$を代入して整理すると$x^4-3x^2-4=0$,すなわち$(x^2-4)(x^2+1)=0$を得る.
 $x$は実数なので$x^2=4$,\,$x=\pm2$で,\,$y=\pm1$(複号同順)となり,\,$z=\pm(2+i)$が求まる.
 
-偏角が分かりやすい数なら,極形式で解くほうが速い.
-$z^2=-2+2\sqrt3\,i=4\left(\cos\frac{2\pi}3+i\sin\frac{2\pi}3\right)$なら,絶対値は$2$,偏角は$\frac\pi3$(と$\frac\pi3+\pi$)で,\,$z=\pm(1+\sqrt3\,i)$とすぐに求まる.
+偏角がきれいな数は,\,\sectionref{節：n乗根と1のn乗根}で$n=2$とした場合として,極形式で解くほうが速い.
 $3+4i$のように偏角がきれいでない数は,\,$x+iy$とおくほうが確実である.
 座標で解くほうが速い場面は,\,\sectionref{節：座標で解く場面}でも扱う.
 
@@ -698,5 +634,67 @@ $p=-1,\ q=3$.ほかの解は$1-2i$と$-1$.
 定数項を比べて$5r=5$より$r=1$.
 よって$p=r-2=-1$,\,$q=5-2r=3$で,残りの解は$z+1=0$より$-1$である.
 $1+2i$を代入しても,\,$(1+2i)^3=-11-2i$,\,$(1+2i)^2=-3+4i$から$-11-2i-(-3+4i)+3(1+2i)+5=0$となり,確かめられる.
+
+\section{点のまわりの回転}\label{節：点のまわりの回転}
+積の回転は,原点のまわりのものだった.
+原点以外の点を中心にした回転は,どう表せるだろうか.
+この節では,\,$\alpha$は掛ける数ではなく,回転の中心を表す.
+点$\alpha$を中心にして,\,$z$を回転し拡大した点$w$は,次の3段で求まる.
+\begin{enumerate}[label=(\roman*),parsep=3pt]
+  \item $\alpha$が原点に来るように平行移動する.\,$z$は$z-\alpha$に移る.
+  \item 原点のまわりの回転と拡大として,複素数$\beta$を掛ける.\,$\beta(z-\alpha)$になる.
+  \item 最初と逆向きに平行移動する.\,$\alpha$を足して$\beta(z-\alpha)+\alpha$になる.
+\end{enumerate}
+したがって
+\[
+  w=\beta(z-\alpha)+\alpha
+\]
+である.
+$\beta=\rho(\cos\varphi+i\sin\varphi)$のとき,\,$w$は$z$を点$\alpha$のまわりに$\varphi$だけ回転し,\,$\alpha$からの距離を$\rho$倍した点である.
+式を$w-\alpha=\beta(z-\alpha)$と書けば,「$\alpha$から見た$w$は,\,$\alpha$から見た$z$の$\beta$倍」と読める.
+\FigCIIIcenter
+
+$\varphi$が負なら,時計回りの回転になる.
+$|\beta|=1$なら距離は変わらず,回転だけが起こる.
+点$\alpha$を中心に反時計回りに$\frac\pi2$だけ回すなら$\beta=i$,時計回りなら$\beta=-i$である.
+
+この式の使い方は2通りある.
+\begin{enumerate}[label=(\roman*),parsep=3pt]
+  \item $\alpha,\beta$が分かっていて,点$z$の像$w$を求める.
+    たとえば点$2$を,点$i$を中心に$\frac\pi2$だけ回した点は$w=i(2-i)+i=1+3i$である.
+  \item 点$z$が点$w$に移ることが分かっていて,\,$\beta$を決める.
+    $z\ne\alpha$なら$\beta=\frac{w-\alpha}{z-\alpha}$であり,その絶対値が拡大率,偏角が回転角を表す.
+    たとえば点$1+i$を中心に点$3+i$が点$1+3i$に移るなら,\,$\beta=\frac{2i}2=i$で$\frac\pi2$の回転である.
+\end{enumerate}
+図形の像を求める使い方は\sectionref{節：一次式による変換}で扱う.
+(ii)の商$\frac{w-\alpha}{z-\alpha}$は,\,3点を結ぶ線分の長さの比と,その間の角を表している.
+次の章では,この商で三角形の形を読む.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  点$\alpha$を中心に$\beta$を掛ける回転と拡大で,\,$z$は$w=\beta(z-\alpha)+\alpha$に移る.
+  回転角は$\arg\beta$,拡大率は$|\beta|$である.
+\end{bookpoint}
+
+\bookpart{ex-3-3-1}{problem}
+正方形ABCDは,頂点が反時計回りにA,B,C,Dと並び,中心がM$(1+2i)$,頂点AがA$(4+3i)$である.頂点B,C,Dを表す複素数を求めよ.
+
+\bookpart{ex-3-3-1}{hint}
+図形の言葉:Mを中心にAを$\frac\pi2$,\,$\pi$,\,$\frac{3\pi}2$だけ反時計回りに回した点が,B,C,Dです.
+式の言葉:回転の式$w=\beta(z-\mu)+\mu$に,\,$\beta=i,-1,-i$を入れます.
+
+\bookpart{ex-3-3-1}{answer}
+B$(5i)$,C$(-2+i)$,D$(2-i)$
+
+\bookpart{ex-3-3-1}{solution}
+Mを表す複素数を$\mu=1+2i$,Aを表す複素数を$\alpha=4+3i$とすると,\,$\alpha-\mu=3+i$である.
+Mを中心に$\alpha$を$\frac\pi2$,\,$\pi$,\,$\frac{3\pi}2$回した点が,それぞれB,C,Dなので
+\begin{align*}
+  \mathrm{B}&=\mu+i(\alpha-\mu)=1+2i+(-1+3i)=5i,\\
+  \mathrm{C}&=\mu-(\alpha-\mu)=1+2i-(3+i)=-2+i,\\
+  \mathrm{D}&=\mu-i(\alpha-\mu)=1+2i-(-1+3i)=2-i
+\end{align*}
+となる.
+ACの中点が$\frac{(4+3i)+(-2+i)}2=1+2i$でMと一致することも確かめられる.
 \end{bookcolumns}
 % 生成物：複素平面/第3章 積は回転と拡大/積は回転と拡大.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

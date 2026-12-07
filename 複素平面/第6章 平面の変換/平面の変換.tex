@@ -209,17 +209,13 @@ $y$が実数全体を動くと,$w$は原点を除くこの円全体を描く.
 \end{bookpoint}
 
 \section{円・直線の像と反転}\label{節：円・直線の像と反転}
-円と直線は,\sectionref{節：円と直線の方程式}の展開形を使うと一つの式で書ける.
+円と直線は,\sectionref{節：円と直線の方程式}の形を使うと一つの式で書ける.
 $A,C$を実数,$\beta$を複素数として,
 \[
   Az\overline z+\overline{\beta}z+\beta\overline z+C=0
 \]
 とおく.ただし$|\beta|^2>AC$とする.
-$A\ne0$なら,両辺を$A$で割って平方完成すると
-\[
-  \left|z+\frac{\beta}{A}\right|^2=\frac{|\beta|^2-AC}{A^2}
-\]
-となり,中心$-\frac{\beta}{A}$,半径$\frac{\sqrt{|\beta|^2-AC}}{|A|}$の円を表す.
+$A\ne0$なら,中心$-\frac{\beta}{A}$,半径$\frac{\sqrt{|\beta|^2-AC}}{|A|}$の円を表す.
 $A=0$なら$\beta\ne0$で,$2\,\mathrm{Re}(\overline{\beta}z)=-C$の直線を表す.
 円$|z-\gamma|=r$は,$A=1,\ \beta=-\gamma,\ C=|\gamma|^2-r^2$の場合にあたる.
 直線$ax+by+c=0$は,$A=0,\ \beta=\frac{a+bi}{2},\ C=c$の場合にあたる.
@@ -237,11 +233,12 @@ $A'=C,\ \beta'=\overline{\beta},\ C'=A$とおけば,これは
 であり,$|\beta'|^2-A'C'=|\beta|^2-AC>0$である.
 $w\ne0$の範囲では,これらの変形はすべて同値である.
 つまり,$w=\frac{1}{z}$は円・直線を円・直線に移す.
-前節の直線$x=1$は$A=0,\ \beta=1,\ C=-2$の場合で,像は
+前節の直線$x=1$は,上の規則では$A=0,\ \beta=\frac{1}{2},\ C=-1$の場合である.
+ここでは全体を2倍して$\beta=1,\ C=-2$とおくと,像は
 \[
   -2w\overline w+w+\overline w=0
 \]
-すなわち$\left|w-\frac{1}{2}\right|=\frac{1}{2}$である.
+すなわち,原点を除いて$\left|w-\frac{1}{2}\right|=\frac{1}{2}$である.
 
 面白い話をしよう.
 円と直線が入れ替わることがある.
@@ -384,9 +381,8 @@ $f(z)=\alpha z+\beta$を次々に施した点列
 \]
 を考える.
 $\alpha=1$なら毎回$\beta$だけ平行移動するだけなので,$\alpha\ne1$とする.
-数列の漸化式と同じ形なので,特性方程式の解を引いて等比型に直せる.
-$f(\gamma)=\gamma$,すなわち$\gamma=\alpha\gamma+\beta$を満たす点$\gamma$を,$f$の不動点という.
-$\gamma=\frac{\beta}{1-\alpha}$である.
+\sectionref{節：一次式による変換}で見た回転の中心$\gamma=\frac{\beta}{1-\alpha}$は,$f(\gamma)=\gamma$を満たす点で,$f$の不動点という.
+数列の漸化式と同じ形なので,特性方程式の解である$\gamma$を引いて等比型に直せる.
 $z_{n+1}=\alpha z_n+\beta$から$\gamma=\alpha\gamma+\beta$を引くと,
 \[
   z_{n+1}-\gamma=\alpha(z_n-\gamma)
@@ -408,7 +404,7 @@ $|\alpha|>1$なら,回転しながら$\gamma$から遠ざかる.
 $|\alpha|<1$のとき,$|z_n-\gamma|=|\alpha|^n|z_0-\gamma|\to0$なので,$z_n\to\gamma$である.
 $|\alpha|>1$で$z_0\ne\gamma$なら,$|z_n-\gamma|\to\infty$となる.
 また,$\alpha=\cos\frac{2\pi}{m}+i\sin\frac{2\pi}{m}$のように$\alpha$が1の$m$乗根($\alpha\ne1$)なら,$\alpha^m=1$より$z_m=z_0$となり,点列は周期$m$で同じ$m$個の点を巡る.
-これらは,$\gamma$を中心とする正$m$角形の頂点である.
+$m\ge3$で$z_0\ne\gamma$なら,これらは$\gamma$を中心とする正$m$角形の頂点である.
 
 \bookpart{ex-6-5-1}{problem}
 $z_0=0,\ z_{n+1}=\frac{1+i}{2}z_n+1$で定まる点列$z_n$について,次の問いに答えよ.

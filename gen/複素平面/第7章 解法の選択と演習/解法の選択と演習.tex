@@ -17,17 +17,20 @@
   \node[above right]at(M){M};
 }}
 
-% 図: 標準問7の領域。半径4の円板のうち Re z >= 2。交点は 2±2√3 i(角度 ±60°)。
+% 図: 標準問7の領域。中心2・半径2の円板のうち 30°<=arg z<=60°。
+% 境界の点は 3+√3 i(角30°,r=2√3)と 1+√3 i(角60°,r=2)。P は 4i に最も近い円周上の点 (2-2/√5, 4/√5)。
 \newcommand{\FigCVIIaregion}{\BookGraph{標準問7の領域}{
   \begin{scope}[scale=.65]
-    \fill[black!15](2,-3.4641)--(2,\,3.4641)arc(60:-60:4)--cycle;
+    \fill[black!15](0,\,0)--(3,\,1.7321)arc(60:120:2)--cycle;
     \draw[->](-.\,5,\,0)--(4.8,\,0)node[right]{実軸};
-    \draw[->](0,-4.2)--(0,\,4.5)node[above]{虚軸};
-    \draw(2,-3.4641)--(2,\,3.4641);
-    \draw(60:4)arc(60:-60:4);
-    \node[below left]at(2,\,0){2};\node[below right]at(4,\,0){4};
-    \node[above right]at(2,\,3.4641){$2+2\sqrt3\,i$};
-    \node[below right]at(2,-3.4641){$2-2\sqrt3\,i$};
+    \draw[->](0,-.\,5)--(0,\,4.6)node[above]{虚軸};
+    \draw(0,\,0)--(3,\,1.7321)arc(60:120:2)--cycle;
+    \draw[dashed](0,\,4)--(1.1056,\,1.7889);
+    \draw[dashed](4,\,0)--(3,\,1.7321);
+    \fill(0,\,4)circle(1.5pt)(4,\,0)circle(1.5pt)(3,\,1.7321)circle(1.5pt)(1.1056,\,1.7889)circle(1.5pt);
+    \node[left]at(0,\,4){$4i$};\node[below]at(4,\,0){4};
+    \node[right]at(3,\,1.7321){$3+\sqrt3\,i$};
+    \node[above left]at(1.1056,\,1.7889){P};
   \end{scope}
 }}
 
@@ -46,26 +49,26 @@
   % ------------------------------------------------------------
   \section{解法を選ぶ}\label{節：解法を選ぶ}
   図形の問題を解く道具は,複素数のほかに,座標,ベクトル,三角関数がある.
-  それぞれの強みと弱みを並べる.
+  条件を見て最初の一手を決めれば,あとは計算になる.
+  次の表は,条件ごとの最初の一手と,その根拠になる節の番号である.
   \begin{center}
     \small
     \renewcommand{\arraystretch}{1.3}
     \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{l|p{8zw}|p{8zw}}
-      方法&強み&弱み\\ \hline
-      複素数&回転と拡大が積で書ける&実部と虚部に別々の条件があると不便\\
-      座標&条件が実数の式になる&回転が成分の式になり長い\\
-      ベクトル&角の $\cos$ や射影を扱える&回転を直接書けない\\
-      三角関数&角が主役の問題に素直&和積などで計算が重い
+    \begin{tabular}{p{8zw}|p{11zw}|c}
+      条件&最初の一手&節\\ \hline
+      実数,\,3点が一直線上,平行&回転比が実数,または $w=\overline{w}$&\ref{節：平行・垂直・一直線上}\\
+      垂直,直径の円&回転比が純虚数,または $w=-\overline{w}$&\ref{節：平行・垂直・一直線上}\\
+      角,辺の比,三角形の形&回転比 $u$ を作り,\,$|u|$ と $\arg u$ を読む&\ref{節：三角形の形}\\
+      回転して作る点,正多角形&回転の式 $\gamma=u(\beta-\alpha)+\alpha$ を立てる&\ref{節：点のまわりの回転}\\
+      1の $n$ 乗根&$\omega^k$ と書く&\ref{節：n乗根と1のn乗根}\\
+      単位円上 $|z|=1$&$\overline{z}=\frac{1}{z}$ で $\overline{z}$ を消す&\ref{節：単位円上の点}\\
+      距離,絶対値,円,軌跡&2乗して $|z|^2=z\overline{z}$ で展開する&\ref{節：絶対値を外す}\\
+      実部と虚部に別々の条件&$z=x+iy$ とおく&\ref{節：座標で解く場面}\\
+      角の $\cos$,射影&内積で書く&\ref{節：内積・外積とベクトル}
     \end{tabular}
   \end{center}
-  選ぶ目安は次のとおりである.
-  \begin{itemize}
-    \item 回転,正多角形,\,1の $n$ 乗根,\,3点が一直線上や同一円周上にある条件,単位円が出てきたら,複素数を使う.
-    \item 角の $\cos$ や射影を求めるなら,ベクトルを使う.
-    \item 実部と虚部に別々の条件が付くなら,\,$z=x+iy$ とおいて座標で解く.
-  \end{itemize}
-  同じ問題を,三つの方法で解き比べてみよう.
+  同じ問題を,四つの方法で解き比べてみよう.
 
   \bookpart{ex-7-1-1}{problem}
   三角形 ABC の外側に,辺 AB, AC をそれぞれ一辺とする正方形 ABDE, ACFG を作る.
@@ -75,7 +78,7 @@
   \bookpart{ex-7-1-1}{hint}
   図形の言葉では,正方形の隣り合う辺は $90^\circ$ の回転で移り合います.
   式の言葉では,A を原点にとり,回転を $\pm i$ の積で書きます.
-  複素数,座標,ベクトルの順に解き比べます.
+  複素数,座標,ベクトル,三角関数の順に解き比べます.
 
   \bookpart{ex-7-1-1}{answer}
   A を原点とし,A, B, C が反時計回りに並ぶとして,ベクトルを複素数で表すと,\,$\overrightarrow{\mathrm{EG}}=2i\,\overrightarrow{\mathrm{AM}}$ である.
@@ -111,7 +114,7 @@
   $\vec b=\overrightarrow{\mathrm{AB}}$, $\vec c=\overrightarrow{\mathrm{AC}}$, $\theta=\angle\mathrm{BAC}$ とおく.
   $\overrightarrow{\mathrm{AE}}\perp\vec b$, $\overrightarrow{\mathrm{AG}}\perp\vec c$ で,長さはそれぞれ $|\vec b|,\,|\vec c|$ である.
   回転を書く式がないので,角を足し引きして内積を求める.
-  $\angle\mathrm{BAG}=\angle\mathrm{CAE}=90^\circ+\theta$ だから,
+  向き付きの角で見れば $\angle\mathrm{BAG}=\angle\mathrm{CAE}=90^\circ+\theta$ だから,
   \[
     \vec b\cdot\overrightarrow{\mathrm{AG}}=\vec c\cdot\overrightarrow{\mathrm{AE}}=|\vec b||\vec c|\cos(90^\circ+\theta)
   \]
@@ -132,7 +135,7 @@
   \sectionref{節：積と商の図形的意味}で見たとおり,複素数の積は,この加法定理を一つの積にまとめたものである.
 
   \paragraphbf{解き比べ}
-  三つの解法の差は,回転の書き方に集まる.
+  四つの解法の差は,回転の書き方に集まる.
   複素数では回転が一つの積になり,垂直と長さは $i$ 倍の読み取りで済む.
   \begin{center}
     \small
@@ -191,11 +194,11 @@
         \item $z\ne1$ とする.\,$\frac{z-4}{z-1}$ が純虚数となる点 $z$ は,どんな図形を描くか.
         \item (1)と(2)の図形の共有点を表す複素数をすべて求めよ.
       \end{enumerate}
-    \item 複素数 $z$ が $|z|\le4$ かつ $|z-4|\le|z|$ を満たして動く.\,$z$ の偏角 $\theta$ は $-\pi<\theta\le\pi$ で考える.
+    \item 複素数 $z$ が $|z-2|\le2$ かつ $\frac{\pi}{6}\le\arg z\le\frac{\pi}{3}$ を満たして動く.
       \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item $|z|$ の最大値と最小値を求めよ.
-        \item $\theta$ のとりうる値の範囲を求めよ.
-        \item $z$ が動く領域の面積を求めよ.
+        \item $|z|$ の最大値と,そのときの $z$ を求めよ.
+        \item $|z-4i|$ の最小値を求めよ.
+        \item $|z-4|$ の最小値を求めよ.
       \end{enumerate}
   \end{enumerate}
 
@@ -207,7 +210,7 @@
     \item $u=\frac{\gamma-\alpha}{\beta-\alpha}$ とおき,与えられた式を $u$ の2次方程式に直します.\,$|u|$ と $\arg u$ から,辺の比と角を読みます.
     \item 右辺を極形式で書き,\,$z$ も極形式でおきます.\,6つの点は同じ円周上に並ぶので,三角形に分けて面積を足します.
     \item 絶対値は2乗して,\,$z\overline{z}$ を使って展開します.(2)は $w=\frac{z-4}{z-1}$ とおいて $w+\overline{w}=0$ を使い,円周上の点のうち,\,$w$ が定まらない点と $w=0$ になる点を落とさないようにします.
-    \item $|z-4|\le|z|$ も2乗して展開すると,領域が半平面になります.円板との共通部分を図にかき,端の点から $|z|$ と偏角の範囲を読みます.
+    \item 領域は,円板と,原点を頂点とする角の領域の共通部分です.図にかき,\,$z=r(\cos\theta+i\sin\theta)$ とおいて,円板の条件を $r$ と $\theta$ の不等式にします.(2)(3)は,定点から領域までの最短距離です.円周上の最も近い点が領域に入るかを確かめます.
   \end{enumerate}
 
   \subsubsection*{答え}
@@ -242,9 +245,9 @@
       \end{enumerate}
     \item
       \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item 最大値 $4$,最小値 $2$
-        \item $-\frac{\pi}{3}\le\theta\le\frac{\pi}{3}$
-        \item $\frac{16}{3}\pi-4\sqrt3$
+        \item 最大値 $2\sqrt3$,\,$z=3+\sqrt3\,i$
+        \item $2\sqrt5-2$
+        \item $2$
       \end{enumerate}
   \end{enumerate}
 
@@ -373,22 +376,45 @@
       \par\smallskip\noindent\textbf{【(1),(2)の別解】}\par
       (1)は,\,2点 $1,\,4$ からの距離の比が $1:2$ である点の集まりである.線分の内分点 $2$ と外分点 $-2$ を直径の両端とする円なので,\,$|z|=2$ となる.
       (2)は,点 $z$ から見て $1$ と $4$ が直角に見える条件である.\,$1$ と $4$ を直径の両端とする円は,中心 $\frac52$,半径 $\frac32$ で,上の結果と一致する.
-    \item $|z-4|^2\le|z|^2$ を展開すると $16\le4(z+\overline{z})$ すなわち $\mathrm{Re}\,z\ge2$ となる.
-      領域は,原点を中心とする半径 $4$ の円板のうち,直線 $\mathrm{Re}\,z=2$ の右側の部分である.
-      直線と円の交点は $2\pm2\sqrt3\,i$ である.
+    \item $|z-2|^2\le4$ を展開すると $z\overline{z}-2(z+\overline{z})\le0$ であり,\,$|z|^2\le4\,\mathrm{Re}\,z$ となる.
+      $z=r(\cos\theta+i\sin\theta)$($r>0$)とおくと $r^2\le4r\cos\theta$ なので,領域は
+      \[
+        \frac{\pi}{6}\le\theta\le\frac{\pi}{3},\qquad 0<r\le4\cos\theta
+      \]
+      である.原点を通る円板のうち,偏角が $\frac{\pi}{6}$ から $\frac{\pi}{3}$ の部分にあたる.
       \FigCVIIaregion
 
-      (1) 領域内では $|z|\ge\mathrm{Re}\,z\ge2$ で,\,$z=2$ で等号が成り立つ.最大は円周上の点で $4$ である.
+      (1) $\theta$ が $\frac{\pi}{6}$ から $\frac{\pi}{3}$ まで動くとき,\,$\cos\theta\le\cos\frac{\pi}{6}=\frac{\sqrt3}{2}$ なので,\,$r\le4\cos\theta\le2\sqrt3$ である.
+      等号は $\theta=\frac{\pi}{6}$,\,$r=2\sqrt3$ のときで,\,$z=2\sqrt3\left(\cos\frac{\pi}{6}+i\sin\frac{\pi}{6}\right)=3+\sqrt3\,i$ である.
+      $|z-2|=|1+\sqrt3\,i|=2$ だから,この点は領域にある.
 
-      (2) 偏角は,\,2つの交点 $2\pm2\sqrt3\,i$ の方向で最大・最小になり,\,$\arg(2\pm2\sqrt3\,i)=\pm\frac{\pi}{3}$ である.
-      $-\pi<\theta\le\pi$ と断ったのは,正の実軸をまたぐ範囲を一つの区間で書くためである.
-      $0\le\theta<2\pi$ で測ると,\,$0\le\theta\le\frac{\pi}{3}$ と $\frac{5\pi}{3}\le\theta<2\pi$ の2つに分かれる.
-
-      (3) 中心角 $\frac{2\pi}{3}$ の扇形から,原点と2つの交点でできる三角形を引くと,
+      (2) 中心 $2$ と点 $4i$ の距離は $|4i-2|=2\sqrt5$ で,\,$4i$ は円板の外にある.
+      円板の点と定点の距離の最小値は,中心と定点を結ぶ線分が円周と交わる点 P で決まる(\sectionref{節：絶対値の最大・最小}).
       \[
-        \frac12\cdot4^2\cdot\frac{2\pi}{3}-\frac12\cdot4\sqrt3\cdot2=\frac{16}{3}\pi-4\sqrt3
+        \mathrm{P}=2+2\cdot\frac{4i-2}{2\sqrt5}=\left(2-\frac{2}{\sqrt5}\right)+\frac{4}{\sqrt5}\,i
       \]
-      である.
+      である.ただし,P が領域に入っているかを確かめなければならない.
+      P の虚部と実部の比は
+      \[
+        \frac{4}{\sqrt5}\div\left(2-\frac{2}{\sqrt5}\right)=\frac{2}{\sqrt5-1}=\frac{\sqrt5+1}{2}
+      \]
+      で,\,$\left(\sqrt5+1\right)^2=6+2\sqrt5<12$ より $\frac{1}{\sqrt3}<1<\frac{\sqrt5+1}{2}<\sqrt3$ である.
+      よって $\frac{\pi}{6}<\arg\mathrm{P}<\frac{\pi}{3}$ で,P は領域にある.
+      最小値は $|4i-2|-2=2\sqrt5-2$ である.
+
+      (3) 点 $4$ は円周上にあるが,偏角が $0$ なので領域の外にある.
+      $|z-4|^2=r^2-8r\cos\theta+16$ を平方完成すると
+      \[
+        |z-4|^2=(r-4\cos\theta)^2+16\sin^2\theta
+      \]
+      となる.\,$r=4\cos\theta$ は領域の境界の円周上で,\,$(r-4\cos\theta)^2\ge0$ の等号をとれる.
+      また $\frac{\pi}{6}\le\theta\le\frac{\pi}{3}$ では $\sin\theta$ は増加するので,\,$\sin^2\theta\ge\frac14$ である.
+      よって $|z-4|^2\ge4$ で,等号は $\theta=\frac{\pi}{6}$,\,$r=2\sqrt3$,すなわち $z=3+\sqrt3\,i$ のときである.
+      最小値は $2$ である.
+
+      \par\smallskip\noindent\textbf{【(3)の別解】}\par
+      領域は,直線 $\arg z=\frac{\pi}{6}$ について点 $4$ と反対側にあるので,領域の点と $4$ の距離は,\,$4$ からこの直線までの距離 $4\sin\frac{\pi}{6}=2$ 以上である.
+      垂線の足は,原点から $4\cos\frac{\pi}{6}=2\sqrt3$ の点 $3+\sqrt3\,i$ で,(1)の点と一致し,領域にある.
   \end{enumerate}
 
   \BookImport{ch7-s34}

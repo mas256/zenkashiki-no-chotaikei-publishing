@@ -71,6 +71,7 @@ $\alpha=3+i$,$\beta=1+2i$のとき,$\alpha+\beta=4+3i$である.
 実部どうし,虚部どうしを足すので,点$(3,1)$と点$(1,2)$の成分を足した点$(4,3)$になる.
 原点Oから$\alpha,\beta$へのベクトルを足すと$\alpha+\beta$へのベクトルになることと同じで,O,$\alpha$,$\alpha+\beta$,$\beta$は平行四辺形の頂点をなす(3点O,$\alpha$,$\beta$が一直線上にないとき).
 \FigCIIsum
+点$z$に$\alpha$を足すことは,平面のすべての点を$\alpha$だけ平行移動することである.
 $-\beta$は$\beta$と原点について対称な点なので,差$\alpha-\beta$は$\alpha$に$-\beta$を足した点である.
 また,実数$k$について,$k\alpha$は原点Oと$\alpha$を通る直線の上にあり,Oからの距離が$|k|$倍になる.
 複素数どうしの積が平面で何を起こすかは,実数倍のようには簡単に言えない.
@@ -82,7 +83,15 @@ $-\beta$は$\beta$と原点について対称な点なので,差$\alpha-\beta$�
   \overrightarrow{\mathrm{AB}}=\beta-\alpha
 \]
 という差である.
-内分点や外分点の式も,位置ベクトルと同じ形になる(\sectionref{節：距離と内分・外分}).
+内分点や外分点の式も,位置ベクトルと同じ形になる.
+$m,n$を正の数とすると,線分ABを$m:n$に内分する点,外分する点を表す複素数は,それぞれ
+\begin{align*}
+  &\frac{n\alpha+m\beta}{m+n},\\
+  &\frac{-n\alpha+m\beta}{m-n}\quad(m\ne n)
+\end{align*}
+である.
+特に,線分ABの中点は$\frac{\alpha+\beta}{2}$,三角形ABCの重心は$\frac{\alpha+\beta+\gamma}{3}$である.
+たとえばA$(1+2i)$,B$(4-i)$を$2:1$に内分する点は$\frac{(1+2i)+2(4-i)}{3}=3$,外分する点は$-(1+2i)+2(4-i)=7-4i$である.
 
 \bookpart{ex-2-1-1}{problem}
 複素平面上の3点A$(1+2i)$,B$(4+i)$,C$(5+4i)$について,この順に頂点が並ぶ平行四辺形ABCDの頂点Dを表す複素数を求めよ.
@@ -102,6 +111,33 @@ $\overrightarrow{\mathrm{AB}}=\overrightarrow{\mathrm{DC}}$より$\beta-\alpha=\
 である.
 実際,$\gamma-\delta=3-i=\beta-\alpha$となって確かめられる.
 
+\bookpart{ex-2-1-2}{problem}
+三角形ABCの辺BC,CA,ABの中点が,それぞれ$2+i$,$-1+3i$,$1-2i$であるとき,頂点A,B,Cを表す複素数$\alpha,\beta,\gamma$を求めよ.
+
+\bookpart{ex-2-1-2}{hint}
+図形の言葉:3つの中点から,元の三角形を作り直します.\par
+式の言葉:中点の式を3本の等式にして,連立一次方程式として解きます.
+
+\bookpart{ex-2-1-2}{answer}
+$\alpha=-2,\ \beta=4-4i,\ \gamma=6i$
+
+\bookpart{ex-2-1-2}{solution}
+中点の式から
+\begin{align*}
+  \beta+\gamma&=2(2+i),\\
+  \gamma+\alpha&=2(-1+3i),\\
+  \alpha+\beta&=2(1-2i)
+\end{align*}
+が成り立つ.
+3式を足して2で割ると$\alpha+\beta+\gamma=2+2i$である.
+ここから第1式,第2式,第3式をそれぞれ引いて
+\begin{align*}
+  \alpha&=(2+2i)-2(2+i)=-2,\\
+  \beta&=(2+2i)-2(-1+3i)=4-4i,\\
+  \gamma&=(2+2i)-2(1-2i)=6i
+\end{align*}
+を得る.
+
 \section{共役複素数と絶対値}\label{節：共役複素数と絶対値}
 複素数$z=x+iy$に対して,$\overline z=x-iy$を$z$の\textbf{共役複素数}という.
 たとえば$1+2i$と$1-2i$は互いに共役である.
@@ -114,8 +150,16 @@ $\overrightarrow{\mathrm{AB}}=\overrightarrow{\mathrm{DC}}$より$\beta-\alpha=\
 \]
 であり,たとえば$|3+4i|=\sqrt{9+16}=5$である.
 $z$と$\overline z$は実軸について対称だから,$|\overline z|=|z|$も成り立つ.
-2点間の距離への一般化は\sectionref{節：距離と内分・外分}で扱う.
 \FigCIIconj
+
+2点A$(\alpha)$,B$(\beta)$の距離も,絶対値で書ける.
+AからBへ向かうベクトルを表す複素数は$\beta-\alpha$なので,線分ABの長さは
+\[
+  \mathrm{AB}=|\beta-\alpha|
+\]
+である.
+$|z|$は,2点の一方が原点の場合にあたる.
+たとえばA$(1+2i)$,B$(4-i)$なら$\mathrm{AB}=|3-3i|=3\sqrt2$である.
 
 $z$と$\overline z$を掛けてみよう.
 \[
@@ -155,6 +199,7 @@ $|\alpha\beta|=|\alpha||\beta|$は,\sectionref{節：積と商の図形的意味
   \textbf{POINT}\par
   $\overline z$は$z$と実軸について対称な点であり,$|z|^2=z\overline z$が成り立つ.
   共役を取る操作は,和・積・商・累乗と順序を入れ替えられる.
+  2点A$(\alpha)$,B$(\beta)$の距離は$|\beta-\alpha|$である.
 \end{bookpoint}
 
 \bookpart{ex-2-2-1}{problem}
@@ -216,8 +261,8 @@ $z=x+iy$を代入すると,左辺は$(2x-y)+(x+2y)i$,右辺は$(2x-y)-(x+2y)i$�
 $z^2$が実数になる複素数$z$の全体は,複素平面上でどのような図形か.
 
 \bookpart{ex-2-3-1}{hint}
+図形の言葉:答えは実軸・虚軸の言葉で言える形を目指します.
 式の言葉:$z^2=\overline{z^2}=\overline z^{\,2}$と書いて,因数分解します.
-図形の言葉:得られた条件を,実軸と虚軸の言葉に言い直します.
 
 \bookpart{ex-2-3-1}{answer}
 実軸全体と虚軸全体(原点を含む)
@@ -250,7 +295,7 @@ $z=x+iy$とおくと$z^2=x^2-y^2+2xyi$なので,実数になる条件$xy=0$と�
 
 $\theta$を$\theta+2k\pi$($k$は整数)に取り替えても同じ点を表すので,偏角は$2\pi$の整数倍を除いて決まる.
 偏角どうしの等式は,$2\pi$の整数倍を除いて成り立つものとする.
-値を一つに決めたいときは,$0\le\theta<2\pi$に取る.
+値を一つに決めたいときは,$0\le\theta<2\pi$に取る(範囲の取り直しは\sectionref{節：角と回転}で一度だけ行う).
 $z=0$は原点で$\rho=0$なので,偏角は定まらない.
 
 共役や符号を変えた数の極形式は,$z=\rho(\cos\theta+i\sin\theta)$から読み取れる.

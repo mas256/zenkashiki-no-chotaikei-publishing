@@ -17,6 +17,7 @@
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
     \item[複素平面] 複素数$z=x+iy$を点$(x,y)$に対応させた平面. \booknavref{節：複素数と点・ベクトル}{説明へ.}
     \item[実軸・虚軸] 複素平面の横軸と縦軸.実数は実軸の上に,純虚数は虚軸の上(原点を除く)に並ぶ. \booknavref{節：複素数と点・ベクトル}{説明へ.}
+    \item[内分点・外分点] 線分を$m:n$に内分・外分する点.位置ベクトルと同じ形の式で表せる. \booknavref{節：複素数と点・ベクトル}{説明へ.}
     \item[共役複素数] $z=x+iy$に対する$\overline{z}=x-iy$.$z$と実軸について対称な点である. \booknavref{節：共役複素数と絶対値}{説明へ.}
     \item[絶対値] 原点から点$z$までの距離$|z|=\sqrt{x^2+y^2}$. \booknavref{節：共役複素数と絶対値}{説明へ.}
     \item[実部・虚部] $z=x+iy$の$x$と$y$.$\mathrm{Re}\,z$,$\mathrm{Im}\,z$と書く. \booknavref{節：実数と純虚数の条件}{説明へ.}
@@ -33,7 +34,6 @@
   \end{description}
   \paragraphbf{回転で図形を読む}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
-    \item[内分点・外分点] 線分を$m:n$に内分・外分する点.位置ベクトルと同じ形の式で表せる. \booknavref{節：距離と内分・外分}{説明へ.}
     \item[回転比] 3点A$(\alpha)$,B$(\beta)$,C$(\gamma)$について,$\frac{\gamma-\alpha}{\beta-\alpha}$のこと.絶対値が$\mathrm{AC}:\mathrm{AB}$,偏角が$\angle\mathrm{BAC}$を表す. \booknavref{節：角と回転}{説明へ.}
     \item[外積] 2つのベクトル$(a,b)$,$(c,d)$について$ad-bc$のこと.平行四辺形の符号付きの面積である. \booknavref{節：内積・外積とベクトル}{説明へ.}
   \end{description}
@@ -62,12 +62,24 @@
 
   \paragraphbf{複素数を平面に表す}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[内分点・外分点] $m,n$を正の数とする.線分ABを$m:n$に内分する点,外分する点は
+    \begin{align*}
+      &\frac{n\alpha+m\beta}{m+n},\\
+      &\frac{-n\alpha+m\beta}{m-n}\quad(m\ne n)
+    \end{align*}
+    である.
+    中点は$\frac{\alpha+\beta}{2}$,三角形ABCの重心は$\frac{\alpha+\beta+\gamma}{3}$である. \booknavref{節：複素数と点・ベクトル}{本文へ.}
     \item[絶対値と共役] $z=x+iy$のとき
     \begin{align*}
       |z|&=\sqrt{x^2+y^2},\\
       |z|^2&=z\overline{z}
     \end{align*}
     \booknavref{節：共役複素数と絶対値}{本文へ.}
+    \item[距離] 2点A$(\alpha)$,B$(\beta)$の距離は
+    \[
+      \mathrm{AB}=|\beta-\alpha|
+    \]
+    である. \booknavref{節：共役複素数と絶対値}{本文へ.}
     \item[共役の演算] $\beta\ne0$,$n$は正の整数とする.
     \begin{align*}
       \overline{\alpha+\beta}&=\overline{\alpha}+\overline{\beta},\\
@@ -159,18 +171,6 @@
   \end{description}
   \paragraphbf{回転で図形を読む}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
-    \item[距離] 2点A$(\alpha)$,B$(\beta)$の距離は
-    \[
-      \mathrm{AB}=|\beta-\alpha|
-    \]
-    である. \booknavref{節：距離と内分・外分}{本文へ.}
-    \item[内分点・外分点] $m,n$を正の数とする.線分ABを$m:n$に内分する点,外分する点は
-    \begin{align*}
-      &\frac{n\alpha+m\beta}{m+n},\\
-      &\frac{-n\alpha+m\beta}{m-n}\quad(m\ne n)
-    \end{align*}
-    である.
-    中点は$\frac{\alpha+\beta}{2}$,三角形ABCの重心は$\frac{\alpha+\beta+\gamma}{3}$である. \booknavref{節：距離と内分・外分}{本文へ.}
     \item[回転比] A$(\alpha)$,B$(\beta)$,C$(\gamma)$について
     \[
       u=\frac{\gamma-\alpha}{\beta-\alpha},\qquad

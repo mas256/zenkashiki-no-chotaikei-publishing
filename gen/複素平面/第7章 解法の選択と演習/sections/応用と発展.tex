@@ -66,7 +66,7 @@
   \item 図形の言葉:外心が原点なので,\,3点は単位円上にあります.垂直は,比が純虚数であることです.\par
     式の言葉:$\overline\alpha=\frac{1}{\alpha}$などで共役を消し,\,$\frac{\beta+\gamma}{\gamma-\beta}$が純虚数になることを確かめます.
   \item 図形の言葉:頂点間の距離の積です.\par
-    式の言葉:$x^7-1$の因数分解に$x=1$を代入し,距離を$|1-\omega^k|$と書きます.
+    式の言葉:距離を$|1-\omega^k|$と書き,\,\sectionref{節：n乗根と1のn乗根}で求めた距離の積の結果を,\,$n=7$として使います.
   \item 図形の言葉:$\omega^4$は$\omega$の共役で,和は実軸への射影の2倍です.\par
     式の言葉:$a,b$の和と積から2次方程式を作ります.符号で2解を区別します.
   \item 図形の言葉:$1+\cos\theta+i\sin\theta$は,\,$1$と$\cos\theta+i\sin\theta$の和です.\par
@@ -137,17 +137,9 @@
     \par\noindent
     (2)~$G$を表す複素数は$\frac{\alpha+\beta+\gamma}{3}$で,\,$O$は原点である.
     したがって$\overrightarrow{OH}=3\overrightarrow{OG}$であり,\,$O,G,H$は一直線上にある.
-  \item (1)~$1$の7乗根$\omega^k$は$x^7-1=0$の解なので,
-    \begin{align*}
-      x^7-1&=(x-1)(x-\omega)(x-\omega^2)\\
-      &\quad\cdots(x-\omega^6).
-    \end{align*}
-    両辺を$x-1$で割ると,
-    \[
-      1+x+\cdots+x^6=\prod_{k=1}^{6}(x-\omega^k)
-    \]
-    である.\,$x=1$を代入して$\prod_{k=1}^{6}(1-\omega^k)=7$を得る.
-    $A_0A_k=|1-\omega^k|$だから,求める積は$7$である.
+  \item (1)~$A_0$は点$1$で,\,$A_0A_k=|1-\omega^k|$である.
+    \sectionref{節：n乗根と1のn乗根}で示したとおり,頂点$1$から他の$n-1$個の頂点までの距離の積は$n$である.
+    $n=7$だから,求める積は$7$である.
     \par\noindent
     (2)~$\varphi=\frac{k\pi}{7}$とおくと$\omega^k=\cos2\varphi+i\sin2\varphi$で,
     \begin{align*}
@@ -244,6 +236,7 @@
     \end{align*}
     初項$\frac{\sqrt3}{8}$,公比$\frac{1}{4}$の無限等比級数なので,和は$\frac{\sqrt3}{8}\cdot\frac{4}{3}=\frac{\sqrt3}{6}$である.
   \item $\omega=\cos\frac{2\pi}{3}+i\sin\frac{2\pi}{3}$とおく.\,$\omega^3=1,\ 1+\omega+\omega^2=0$である.
+    $L,M,N$を表す複素数を$l,m,n$とする.
     三角形$PBC$は$BC$の外側にあり,\,$B,C,P$は時計回りに並ぶ.
     中心$L$のまわりに$B$を$-\frac{2\pi}{3}$回転すると$C$に移るので,\,$\gamma-l=\omega^2(\beta-l)$.これを解いて
     \[
@@ -262,6 +255,8 @@
       (l-n)+\omega(m-n)=0.
     \]
     ここで$-\omega=\cos\left(-\frac{\pi}{3}\right)+i\sin\left(-\frac{\pi}{3}\right)$だから,\,$l-n$は$m-n$を$-\frac{\pi}{3}$回転して得られる.
+    $m=n$とすると$\beta+\omega\alpha+\omega^2\gamma=0$で,\,$\omega^2$を掛けて$\gamma-\alpha=-\omega(\beta-\alpha)$を得る.
+    これは三角形$ABC$が時計回りの正三角形の場合だから,反時計回りの仮定より$m\ne n$である.
     すなわち$NL=NM$かつ$\angle MNL=\frac{\pi}{3}$なので,三角形$LMN$は正三角形である.
     \par\noindent
     (2)~3つの式の分子を足すと$(1-\omega^2)(\alpha+\beta+\gamma)$となるので,
@@ -416,7 +411,7 @@
     (1)の1対1対応から,求める範囲は,\,$\mathrm{Re}\,w>0$の半平面のうち線分$-2\le w\le2$にある点を除いたもの,すなわち$0<w\le2$の実数を除いたものである.
     線分の右半分を除き忘れないようにしよう.
   \item 外側の正方形の中心は,辺$AB$の中点から,\,$\overrightarrow{AB}$を$-\frac{\pi}{2}$回転して半分にしたベクトルだけ動かした点である.
-    $\alpha,\beta,\gamma,\delta$を頂点を表す複素数として,
+    $A,B,C,D$を表す複素数を$\alpha,\beta,\gamma,\delta$,\,$P,Q,R,S$を表す複素数を$p,q,r,s$として,
     \begin{align*}
       p&=\frac{\alpha+\beta}{2}-i\cdot\frac{\beta-\alpha}{2}\\
       &=\frac{1+i}{2}\alpha+\frac{1-i}{2}\beta
