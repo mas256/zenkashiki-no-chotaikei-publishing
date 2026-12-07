@@ -1,0 +1,396 @@
+% BOOK-FILE-ID: ch7-main
+% chapter: 解法の選択と演習(7.1 解法を選ぶ, 7.2 標準)。7.3 応用・7.4 発展は ch7-s34 が書く。
+
+% 図: 7.1 の例題。A を原点, B(2.5,0.4), C(0.7,1.9)。E は B を -90°, G は C を +90° 回した点。
+\newcommand{\FigCVIIasquares}{\BookGraph{三角形と外側の2つの正方形}{
+  \coordinate(A)at(0,\,0);\coordinate(B)at(2.5,.\,4);\coordinate(C)at(.\,7,\,1.9);
+  \coordinate(E)at(.\,4,-2.5);\coordinate(D)at(2.9,-2.1);
+  \coordinate(G)at(-1.9,.\,7);\coordinate(F)at(-1.2,\,2.6);\coordinate(M)at(1.6,\,1.15);
+  \draw(A)--(B)--(C)--cycle;
+  \draw(A)--(B)--(D)--(E)--cycle;
+  \draw(A)--(C)--(F)--(G)--cycle;
+  \draw[dashed](E)--(G);
+  \draw[very thick](A)--(M);
+  \fill(M)circle(1.2pt);
+  \node[below left]at(A){A};\node[right]at(B){B};\node[above right]at(C){C};
+  \node[right]at(D){D};\node[below]at(E){E};\node[above]at(F){F};\node[left]at(G){G};
+  \node[above right]at(M){M};
+}}
+
+% 図: 標準問7の領域。半径4の円板のうち Re z >= 2。交点は 2±2√3 i(角度 ±60°)。
+\newcommand{\FigCVIIaregion}{\BookGraph{標準問7の領域}{
+  \begin{scope}[scale=.65]
+    \fill[black!15](2,-3.4641)--(2,\,3.4641)arc(60:-60:4)--cycle;
+    \draw[->](-.\,5,\,0)--(4.8,\,0)node[right]{実軸};
+    \draw[->](0,-4.2)--(0,\,4.5)node[above]{虚軸};
+    \draw(2,-3.4641)--(2,\,3.4641);
+    \draw(60:4)arc(60:-60:4);
+    \node[below left]at(2,\,0){2};\node[below right]at(4,\,0){4};
+    \node[above right]at(2,\,3.4641){$2+2\sqrt3\,i$};
+    \node[below right]at(2,-3.4641){$2-2\sqrt3\,i$};
+  \end{scope}
+}}
+
+\chapter{解法の選択と演習}\label{章：解法の選択と演習}
+\begin{bookcolumns}
+
+  第2章から第6章で,道具を一つずつ手に入れてきた.
+  ところが,入試の問題には「回転の問題」「軌跡の問題」といった札は付いていない.
+  \sectionref{節：解法を選ぶ}で道具を選ぶ目安をつかみ,\,\sectionref{節：標準}から先の演習で,選んだ道具を使って最後まで解き切ろう.
+
+  演習は標準,応用,発展の3段で,各問は問題,方針,答え,解説の順に並ぶ.
+  まず問題だけを読み,手が止まったら方針だけを見よう.
+  答えが合ったあとも,解説と自分の解き方を比べるとよい.
+  方針・答え・解説の番号は問題の番号とつながっていて,押すと行き来できる.
+
+  % ------------------------------------------------------------
+  \section{解法を選ぶ}\label{節：解法を選ぶ}
+  図形の問題を解く道具は,複素数のほかに,座標,ベクトル,三角関数がある.
+  それぞれの強みと弱みを並べる.
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{l|p{8zw}|p{8zw}}
+      方法&強み&弱み\\ \hline
+      複素数&回転と拡大が積で書ける&実部と虚部に別々の条件があると不便\\
+      座標&条件が実数の式になる&回転が成分の式になり長い\\
+      ベクトル&角の $\cos$ や射影を扱える&回転を直接書けない\\
+      三角関数&角が主役の問題に素直&和積などで計算が重い
+    \end{tabular}
+  \end{center}
+  選ぶ目安は次のとおりである.
+  \begin{itemize}
+    \item 回転,正多角形,\,1の $n$ 乗根,\,3点が一直線上や同一円周上にある条件,単位円が出てきたら,複素数を使う.
+    \item 角の $\cos$ や射影を求めるなら,ベクトルを使う.
+    \item 実部と虚部に別々の条件が付くなら,\,$z=x+iy$ とおいて座標で解く.
+  \end{itemize}
+  同じ問題を,三つの方法で解き比べてみよう.
+
+  \bookpart{ex-7-1-1}{problem}
+  三角形 ABC の外側に,辺 AB, AC をそれぞれ一辺とする正方形 ABDE, ACFG を作る.
+  辺 BC の中点を M とするとき,\,$\mathrm{AM}\perp\mathrm{EG}$ かつ $\mathrm{EG}=2\,\mathrm{AM}$ であることを示せ.
+  \FigCVIIasquares
+
+  \bookpart{ex-7-1-1}{hint}
+  図形の言葉では,正方形の隣り合う辺は $90^\circ$ の回転で移り合います.
+  式の言葉では,A を原点にとり,回転を $\pm i$ の積で書きます.
+  複素数,座標,ベクトルの順に解き比べます.
+
+  \bookpart{ex-7-1-1}{answer}
+  A を原点とし,A, B, C が反時計回りに並ぶとして,ベクトルを複素数で表すと,\,$\overrightarrow{\mathrm{EG}}=2i\,\overrightarrow{\mathrm{AM}}$ である.
+
+  \bookpart{ex-7-1-1}{solution}
+  \noindent\textbf{複素数で解く}\par
+  A を原点とし,A, B, C は反時計回りに並ぶとする(逆回りなら図を裏返す).
+  B, C を表す複素数を $\beta,\gamma$ とする.
+  外側の正方形は,AB の右側と AC の左側にできるので,E は B を $-90^\circ$,G は C を $+90^\circ$ 回転した点である.
+  \[
+    \mathrm{E}:-i\beta,\qquad \mathrm{G}:i\gamma,\qquad \mathrm{M}:\frac{\beta+\gamma}{2}
+  \]
+  したがって
+  \[
+    \overrightarrow{\mathrm{EG}}=i\gamma-(-i\beta)=2i\cdot\frac{\beta+\gamma}{2}=2i\,\overrightarrow{\mathrm{AM}}
+  \]
+  となる.\,$i$ 倍は長さを変えずに $90^\circ$ 回すので,\,$\mathrm{AM}\perp\mathrm{EG}$ であり,\,$\mathrm{EG}=2\,\mathrm{AM}$ である.
+
+  \par\smallskip\noindent\textbf{座標で解く}\par
+  A を原点とし,B$(b_1,b_2)$, C$(c_1,c_2)$ とおく.
+  点 $(x,y)$ を $90^\circ$ 回転すると $(-y,x)$ になるので,
+  \[
+    \mathrm{E}(b_2,-b_1),\qquad \mathrm{G}(-c_2,c_1)
+  \]
+  である.よって
+  \begin{align*}
+    \overrightarrow{\mathrm{EG}}&=\bigl(-(b_2+c_2),\ b_1+c_1\bigr),\\
+    \overrightarrow{\mathrm{AM}}&=\frac12\bigl(b_1+c_1,\ b_2+c_2\bigr)
+  \end{align*}
+  となる.内積は $\frac12\{-(b_2+c_2)(b_1+c_1)+(b_1+c_1)(b_2+c_2)\}=0$ で,成分の2乗の和を比べると $\mathrm{EG}^2=4\,\mathrm{AM}^2$ である.
+
+  \par\smallskip\noindent\textbf{ベクトルで解く}\par
+  $\vec b=\overrightarrow{\mathrm{AB}}$, $\vec c=\overrightarrow{\mathrm{AC}}$, $\theta=\angle\mathrm{BAC}$ とおく.
+  $\overrightarrow{\mathrm{AE}}\perp\vec b$, $\overrightarrow{\mathrm{AG}}\perp\vec c$ で,長さはそれぞれ $|\vec b|,\,|\vec c|$ である.
+  回転を書く式がないので,角を足し引きして内積を求める.
+  $\angle\mathrm{BAG}=\angle\mathrm{CAE}=90^\circ+\theta$ だから,
+  \[
+    \vec b\cdot\overrightarrow{\mathrm{AG}}=\vec c\cdot\overrightarrow{\mathrm{AE}}=|\vec b||\vec c|\cos(90^\circ+\theta)
+  \]
+  である.これを使うと
+  \begin{align*}
+    \overrightarrow{\mathrm{AM}}\cdot\overrightarrow{\mathrm{EG}}&=\frac12(\vec b+\vec c)\cdot(\overrightarrow{\mathrm{AG}}-\overrightarrow{\mathrm{AE}})\\
+    &=\frac12\bigl(\vec b\cdot\overrightarrow{\mathrm{AG}}-\vec c\cdot\overrightarrow{\mathrm{AE}}\bigr)=0
+  \end{align*}
+  となる.また $\angle\mathrm{EAG}=180^\circ-\theta$ より $\overrightarrow{\mathrm{AG}}\cdot\overrightarrow{\mathrm{AE}}=-\vec b\cdot\vec c$ なので,
+  \[
+    \mathrm{EG}^2=|\vec c|^2+|\vec b|^2+2\,\vec b\cdot\vec c=|\vec b+\vec c|^2=4\,\mathrm{AM}^2
+  \]
+  である.
+
+  \par\smallskip\noindent\textbf{三角関数で解く}\par
+  座標の解法で B$(b\cos s,\,b\sin s)$ のように極座標を使うと,回転は角に $\mp\frac{\pi}{2}$ を足す操作になる.
+  ただし長さの確認には加法定理が要る.
+  \sectionref{節：積と商の図形的意味}で見たとおり,複素数の積は,この加法定理を一つの積にまとめたものである.
+
+  \paragraphbf{解き比べ}
+  三つの解法の差は,回転の書き方に集まる.
+  複素数では回転が一つの積になり,垂直と長さは $i$ 倍の読み取りで済む.
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{l|p{8zw}|p{8zw}}
+      方法&回転の書き方&間違えやすい点\\ \hline
+      複素数&$\pm i$ を掛ける&回る向きの符号\\
+      座標&$(x,y)\to(-y,x)$&成分の符号\\
+      ベクトル&角で内積を求める&角の足し引き\\
+      三角関数&角に $\mp\frac{\pi}{2}$ を足す&加法定理の符号
+    \end{tabular}
+  \end{center}
+
+  \begin{bookpoint}
+    \textbf{POINT}\par
+    方法は,回転が出てくるか,実部と虚部に別々の条件が付くかで決める.
+    どちらも当てはまらないときは,条件が短い式になる方法を選ぶ.
+  \end{bookpoint}
+
+  % ------------------------------------------------------------
+  \section{標準}\label{節：標準}
+  標準の7問は,第2章から第5章までの内容で解ける.
+
+  \subsubsection*{問題}
+  \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{pr-std}{problem}]
+    \item $z=\frac{1+\sqrt3\,i}{1+i}$ とする.
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $z$ を極形式で表せ.
+        \item $z^n$ が実数となる最小の正の整数 $n$ と,そのときの $z^n$ の値を求めよ.
+        \item $z^n$ が $1000$ より大きい実数となる最小の正の整数 $n$ と,そのときの $z^n$ の値を求めよ.
+      \end{enumerate}
+    \item 複素数 $\alpha,\beta$ が $|\alpha|=2,\,|\beta|=3,\,|\alpha+\beta|=4$ を満たす.
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $|\alpha-\beta|$ の値を求めよ.
+        \item $\frac{\beta}{\alpha}$ を求めよ.
+      \end{enumerate}
+    \item 複素平面上の2点 A$(-1+i)$, B$(3+3i)$ を2頂点とする正三角形 ABC について,次の問いに答えよ.
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item 頂点 C を表す複素数をすべて求めよ.
+        \item (1)の2つの点を C とする2つの正三角形の重心の間の距離を求めよ.
+      \end{enumerate}
+    \item 相異なる3点 A$(\alpha)$, B$(\beta)$, C$(\gamma)$ が
+      \[
+        3\alpha^2+4\beta^2+\gamma^2=6\alpha\beta+2\beta\gamma
+      \]
+      を満たすとき,\,$\triangle\mathrm{ABC}$ の3辺の長さの比と,\,3つの内角の大きさを求めよ.
+    \item 次の問いに答えよ.
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $z^6=-64$ を満たす複素数 $z$ をすべて求めよ.
+        \item (1)の解を表す6点を頂点とする六角形の面積を求めよ.
+      \end{enumerate}
+    \item 複素数 $z$ について,次の問いに答えよ.
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $|z-4|=2|z-1|$ を満たす点 $z$ は,どんな図形を描くか.
+        \item $z\ne1$ とする.\,$\frac{z-4}{z-1}$ が純虚数となる点 $z$ は,どんな図形を描くか.
+        \item (1)と(2)の図形の共有点を表す複素数をすべて求めよ.
+      \end{enumerate}
+    \item 複素数 $z$ が $|z|\le4$ かつ $|z-4|\le|z|$ を満たして動く.\,$z$ の偏角 $\theta$ は $-\pi<\theta\le\pi$ で考える.
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $|z|$ の最大値と最小値を求めよ.
+        \item $\theta$ のとりうる値の範囲を求めよ.
+        \item $z$ が動く領域の面積を求めよ.
+      \end{enumerate}
+  \end{enumerate}
+
+  \subsubsection*{方針}
+  \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{pr-std}{hint}]
+    \item 分子と分母をそれぞれ極形式にして商を作ります.\,$z^n$ は偏角を $n$ 倍して考え,実数になる条件を $n$ についての整数の条件に直します.
+    \item $|\alpha+\beta|^2$ を $(\alpha+\beta)(\overline{\alpha}+\overline{\beta})$ で展開すると,\,$\overline{\alpha}\beta$ の実部が現れます.\,$\frac{\beta}{\alpha}$ は分母と分子に $\overline{\alpha}$ を掛けて見ます.
+    \item 正三角形なら,AC は AB を A のまわりに $\pm60^\circ$ 回転した辺です.回転は $\cos(\pm60^\circ)+i\sin(\pm60^\circ)$ を掛けて表します.
+    \item $u=\frac{\gamma-\alpha}{\beta-\alpha}$ とおき,与えられた式を $u$ の2次方程式に直します.\,$|u|$ と $\arg u$ から,辺の比と角を読みます.
+    \item 右辺を極形式で書き,\,$z$ も極形式でおきます.\,6つの点は同じ円周上に並ぶので,三角形に分けて面積を足します.
+    \item 絶対値は2乗して,\,$z\overline{z}$ を使って展開します.(2)は $w=\frac{z-4}{z-1}$ とおいて $w+\overline{w}=0$ を使い,円周上の点のうち,\,$w$ が定まらない点と $w=0$ になる点を落とさないようにします.
+    \item $|z-4|\le|z|$ も2乗して展開すると,領域が半平面になります.円板との共通部分を図にかき,端の点から $|z|$ と偏角の範囲を読みます.
+  \end{enumerate}
+
+  \subsubsection*{答え}
+  \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{pr-std}{answer}]
+    \item
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $z=\sqrt2\left(\cos\frac{\pi}{12}+i\sin\frac{\pi}{12}\right)$
+        \item $n=12,\quad z^{12}=-64$
+        \item $n=24,\quad z^{24}=4096$
+      \end{enumerate}
+    \item
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $\sqrt{10}$
+        \item $\frac{\beta}{\alpha}=\frac38\pm\frac{3\sqrt{15}}{8}\,i$
+      \end{enumerate}
+    \item
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $(1-\sqrt3)+(2+2\sqrt3)\,i,\quad(1+\sqrt3)+(2-2\sqrt3)\,i$
+        \item $\frac{2\sqrt{15}}{3}$
+      \end{enumerate}
+    \item $\mathrm{AB}:\mathrm{BC}:\mathrm{CA}=1:\sqrt3:2$,\quad $\angle\mathrm{A}=60^\circ,\ \angle\mathrm{B}=90^\circ,\ \angle\mathrm{C}=30^\circ$
+    \item
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $z=\pm\sqrt3\pm i,\ \pm2i$(複号は任意の組合せ)
+        \item $6\sqrt3$
+      \end{enumerate}
+    \item
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item 原点を中心とする半径 $2$ の円
+        \item 中心 $\frac52$,半径 $\frac32$ の円から,\,2点 $1,\,4$ を除いたもの
+        \item $z=\frac{8\pm6i}{5}$
+      \end{enumerate}
+    \item
+      \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item 最大値 $4$,最小値 $2$
+        \item $-\frac{\pi}{3}\le\theta\le\frac{\pi}{3}$
+        \item $\frac{16}{3}\pi-4\sqrt3$
+      \end{enumerate}
+  \end{enumerate}
+
+  \subsubsection*{解説}
+  \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{pr-std}{solution}]
+    \item (1) 分子は $1+\sqrt3\,i=2\left(\cos\frac{\pi}{3}+i\sin\frac{\pi}{3}\right)$,分母は $1+i=\sqrt2\left(\cos\frac{\pi}{4}+i\sin\frac{\pi}{4}\right)$ である.
+      商の絶対値は絶対値の商,偏角は偏角の差なので,
+      \[
+        z=\sqrt2\left(\cos\frac{\pi}{12}+i\sin\frac{\pi}{12}\right)
+      \]
+      となる.
+
+      (2) ド・モアブルの定理より
+      \[
+        z^n=2^{\frac n2}\left(\cos\frac{n\pi}{12}+i\sin\frac{n\pi}{12}\right)
+      \]
+      である.実数になるのは $\sin\frac{n\pi}{12}=0$,すなわち $\frac{n}{12}$ が整数のときで,最小は $n=12$ である.
+      このとき $z^{12}=2^6(\cos\pi+i\sin\pi)=-64$ である.
+
+      (3) $n=12m$($m$ は正の整数)とすると,\,$z^n=2^{6m}\cos m\pi=(-1)^m64^m$ である.
+      $1000$ より大きいのは,\,$m$ が偶数で $64^m>1000$ のときなので,最小は $m=2$ すなわち $n=24$ で,\,$z^{24}=4096$ である.
+
+      \par\smallskip\noindent\textbf{【別解】}\par
+      $z$ を掛けるたびに,点は $15^\circ$ ずつ回転しながら $\sqrt2$ 倍される.
+      実軸上に戻るのは,回転の合計が $180^\circ$ の倍数になるときで,\,$15^\circ\times n$ がそうなる最小の $n$ は $12$ である.
+      直接計算しても $z^2=\sqrt3+i$ となり,偏角は $\frac{\pi}{6}$ なので,\,$z^{12}=(z^2)^6$ の偏角は $\pi$ である.
+    \item $|\alpha+\beta|^2$ を展開すると,
+      \[
+        |\alpha+\beta|^2=|\alpha|^2+|\beta|^2+\overline{\alpha}\beta+\alpha\overline{\beta}
+      \]
+      である.\,$\alpha\overline{\beta}$ は $\overline{\alpha}\beta$ の共役なので,後ろの2項の和は $2\,\mathrm{Re}(\overline{\alpha}\beta)$ である.
+      条件を入れて
+      \[
+        16=4+9+2\,\mathrm{Re}(\overline{\alpha}\beta)\quad\text{より}\quad \mathrm{Re}(\overline{\alpha}\beta)=\frac32
+      \]
+      を得る.
+
+      (1) $|\alpha-\beta|^2=|\alpha|^2+|\beta|^2-2\,\mathrm{Re}(\overline{\alpha}\beta)=4+9-3=10$ より,\,$|\alpha-\beta|=\sqrt{10}$ である.
+
+      (2) $\frac{\beta}{\alpha}=\frac{\overline{\alpha}\beta}{|\alpha|^2}$ なので,実部は $\frac{3}{2}\cdot\frac14=\frac38$ である.
+      絶対値は $\frac{|\beta|}{|\alpha|}=\frac32$ なので,虚部を $t$ とすると $\frac{9}{64}+t^2=\frac94$ となり,\,$t=\pm\frac{3\sqrt{15}}{8}$ である.
+      $\alpha=2,\ \beta=\frac34+\frac{3\sqrt{15}}{4}\,i$ とすると,\,$|\beta|=3$, $|\alpha+\beta|=4$ を満たすので,条件を満たす $\alpha,\beta$ は実際に存在する.
+
+      \par\smallskip\noindent\textbf{【別解】}\par
+      $w=\frac{\beta}{\alpha}$ とおくと,\,$|w|=\frac32$ で,\,$|\alpha+\beta|=|\alpha||1+w|$ より $|1+w|=2$ である.
+      $|1+w|^2=1+|w|^2+2\,\mathrm{Re}\,w$ に入れると $4=1+\frac94+2\,\mathrm{Re}\,w$ となり,\,$\mathrm{Re}\,w=\frac38$ を得る.
+      $\alpha$ で割ることは,平面全体を回転・拡大して $\alpha$ を $1$ に移すことにあたり,条件の形は変わらない.
+    \item A, B を表す複素数を $\alpha=-1+i,\,\beta=3+3i$ とすると,\,$\beta-\alpha=4+2i$ である.
+
+      (1) 正三角形なら AC=AB, $\angle\mathrm{BAC}=60^\circ$ なので,C は B を A のまわりに $\pm60^\circ$ 回転した点である.
+      \begin{align*}
+        \gamma-\alpha&=(\beta-\alpha)\left(\frac12\pm\frac{\sqrt3}{2}\,i\right)\\
+        &=(4+2i)\left(\frac12\pm\frac{\sqrt3}{2}\,i\right)\\
+        &=(2\mp\sqrt3)+(1\pm2\sqrt3)\,i
+      \end{align*}
+      $\alpha=-1+i$ を加えて,\,$\gamma=(1\mp\sqrt3)+(2\pm2\sqrt3)\,i$(複号同順)を得る.
+
+      \par\smallskip\noindent\textbf{【(1)の別解】}\par
+      AB の中点 $\frac{\alpha+\beta}{2}=1+2i$ から,AB に垂直な向きへ高さ $\frac{\sqrt3}{2}|\beta-\alpha|$ だけ進んでもよい.
+      この移動は $\pm\frac{\sqrt3}{2}\,i(\beta-\alpha)=\pm(-\sqrt3+2\sqrt3\,i)$ と書けるので,同じ2点が得られる.
+
+      (2) 2つの点を $\gamma_1,\gamma_2$ とすると,重心は $\frac{\alpha+\beta+\gamma_k}{3}$ なので,重心の差は $\frac{\gamma_1-\gamma_2}{3}$ である.
+      $\gamma_1-\gamma_2=(\beta-\alpha)\cdot\sqrt3\,i$ なので,距離は
+      \[
+        \frac{\sqrt3}{3}|\beta-\alpha|=\frac{\sqrt3}{3}\cdot2\sqrt5=\frac{2\sqrt{15}}{3}
+      \]
+      である.
+    \item $\beta-\alpha\ne0$ である.三角形の形は回転比 $\frac{\gamma-\alpha}{\beta-\alpha}$ だけで決まるので,与えられた式をこの形に直す.
+      左辺から右辺を引くと,\,$\gamma-\alpha$ と $\beta-\alpha$ を使って次のように整理できる.
+      \begin{align*}
+        &3\alpha^2+4\beta^2+\gamma^2-6\alpha\beta-2\beta\gamma\\
+        &=(\gamma-\alpha)^2-2(\gamma-\alpha)(\beta-\alpha)\\
+        &\qquad+4(\beta-\alpha)^2
+      \end{align*}
+      これが $0$ なので,\,$(\beta-\alpha)^2$ で割り,\,$u=\frac{\gamma-\alpha}{\beta-\alpha}$ とおくと,
+      \[
+        u^2-2u+4=0,\qquad u=1\pm\sqrt3\,i=2\left(\cos\frac{\pi}{3}\pm i\sin\frac{\pi}{3}\right)
+      \]
+      となる.\,$|u|=2$ より $\mathrm{AC}=2\,\mathrm{AB}$ で,\,$\arg u=\pm\frac{\pi}{3}$ より $\angle\mathrm{A}=60^\circ$ である.
+      さらに $\frac{\gamma-\beta}{\beta-\alpha}=u-1=\pm\sqrt3\,i$ なので,\,$\mathrm{BC}=\sqrt3\,\mathrm{AB}$ で,BC と AB は垂直である.
+      よって $\angle\mathrm{B}=90^\circ$, $\angle\mathrm{C}=30^\circ$,辺の比は $1:\sqrt3:2$ である.
+      複号は三角形の向きの違いで,形は変わらない.
+
+      確かめとして,\,$\alpha=0,\,\beta=1,\,\gamma=1+\sqrt3\,i$ は与えられた式を満たす.
+      左辺は $4+\gamma^2=2+2\sqrt3\,i$,右辺は $2\gamma=2+2\sqrt3\,i$ で一致し,\,$\mathrm{AB}=1$, $\mathrm{BC}=\sqrt3$, $\mathrm{CA}=2$ である.
+    \item (1) $-64=64(\cos\pi+i\sin\pi)$ である.
+      $z=r(\cos\theta+i\sin\theta)$ とおくと,ド・モアブルの定理より $r^6=64$, $6\theta=\pi+2k\pi$ なので,
+      \begin{align*}
+        z&=2\left\{\cos\left(\frac{\pi}{6}+\frac{k\pi}{3}\right)\right.\\
+        &\qquad\left.+i\sin\left(\frac{\pi}{6}+\frac{k\pi}{3}\right)\right\}\\
+        &\qquad(k=0,1,\ldots,5)
+      \end{align*}
+      である.具体的には
+      \[
+        z=\sqrt3+i,\ \ 2i,\ \ -\sqrt3+i,\ \ -\sqrt3-i,\ \ -2i,\ \ \sqrt3-i
+      \]
+      となる.
+
+      (2) 6点は,原点を中心とする半径 $2$ の円周を $60^\circ$ ごとに分ける.
+      原点と隣り合う2点でできる三角形の面積は $\frac12\cdot2\cdot2\sin60^\circ=\sqrt3$ で,これが6個あるので $6\sqrt3$ である.
+
+      \par\smallskip\noindent\textbf{【別解】}\par
+      解の一つ $z_0=\sqrt3+i$ に $\omega=\cos\frac{\pi}{3}+i\sin\frac{\pi}{3}$ を掛けるたびに,次の解が得られる.
+      $z_0\omega^k$($k=0,1,\ldots,5$)が6個の解のすべてで,\,$\omega$ を掛けることは $60^\circ$ の回転なので,\,6点は正六角形の頂点になる.
+      外接円の半径を $r$ とする正 $n$ 角形の面積は $\frac n2r^2\sin\frac{2\pi}{n}$ で,\,$n=6,\,r=2$ から $6\sqrt3$ を確かめられる.
+    \item (1) 両辺を2乗して展開すると,
+      \[
+        z\overline{z}-4z-4\overline{z}+16=4z\overline{z}-4z-4\overline{z}+4
+      \]
+      となり,\,$z\overline{z}=4$ すなわち $|z|=2$ である.
+
+      (2) $w=\frac{z-4}{z-1}$ が純虚数であることは,\,$w+\overline{w}=0$ かつ $w\ne0$ ということである.
+      \[
+        (z-4)(\overline{z}-1)+(\overline{z}-4)(z-1)=0
+      \]
+      を展開すると $2z\overline{z}-5z-5\overline{z}+8=0$ となり,
+      \[
+        \left|z-\frac52\right|^2=\frac94
+      \]
+      を得る.中心 $\frac52$,半径 $\frac32$ の円である.
+      この円は $z=1$ と $z=4$ を通る.\,$z=1$ では $w$ が定まらず,\,$z=4$ では $w=0$ で純虚数ではないので,この2点を除く.
+
+      (3) (1)より $z\overline{z}=4$ なので,(2)の式は $8-5(z+\overline{z})+8=0$ となり,\,$z+\overline{z}=\frac{16}{5}$ である.
+      実部は $\frac85$ で,\,$|z|=2$ より虚部は $\pm\frac65$ である.この2点は $1,\,4$ ではないので,\,$z=\frac{8\pm6i}{5}$ である.
+
+      \par\smallskip\noindent\textbf{【(1),(2)の別解】}\par
+      (1)は,\,2点 $1,\,4$ からの距離の比が $1:2$ である点の集まりである.線分の内分点 $2$ と外分点 $-2$ を直径の両端とする円なので,\,$|z|=2$ となる.
+      (2)は,点 $z$ から見て $1$ と $4$ が直角に見える条件である.\,$1$ と $4$ を直径の両端とする円は,中心 $\frac52$,半径 $\frac32$ で,上の結果と一致する.
+    \item $|z-4|^2\le|z|^2$ を展開すると $16\le4(z+\overline{z})$ すなわち $\mathrm{Re}\,z\ge2$ となる.
+      領域は,原点を中心とする半径 $4$ の円板のうち,直線 $\mathrm{Re}\,z=2$ の右側の部分である.
+      直線と円の交点は $2\pm2\sqrt3\,i$ である.
+      \FigCVIIaregion
+
+      (1) 領域内では $|z|\ge\mathrm{Re}\,z\ge2$ で,\,$z=2$ で等号が成り立つ.最大は円周上の点で $4$ である.
+
+      (2) 偏角は,\,2つの交点 $2\pm2\sqrt3\,i$ の方向で最大・最小になり,\,$\arg(2\pm2\sqrt3\,i)=\pm\frac{\pi}{3}$ である.
+      $-\pi<\theta\le\pi$ と断ったのは,正の実軸をまたぐ範囲を一つの区間で書くためである.
+      $0\le\theta<2\pi$ で測ると,\,$0\le\theta\le\frac{\pi}{3}$ と $\frac{5\pi}{3}\le\theta<2\pi$ の2つに分かれる.
+
+      (3) 中心角 $\frac{2\pi}{3}$ の扇形から,原点と2つの交点でできる三角形を引くと,
+      \[
+        \frac12\cdot4^2\cdot\frac{2\pi}{3}-\frac12\cdot4\sqrt3\cdot2=\frac{16}{3}\pi-4\sqrt3
+      \]
+      である.
+  \end{enumerate}
+
+  \BookImport{ch7-s34}
+\end{bookcolumns}
+% 生成物：複素平面/第7章 解法の選択と演習/解法の選択と演習.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

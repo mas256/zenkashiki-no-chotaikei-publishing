@@ -1,0 +1,129 @@
+% BOOK-FILE-ID: ch8-main
+% chapter: 背景と広がり
+
+% 単位円上の点 e^{i\theta}. 8.1 の終わりで使う.
+\newcommand{\FigCVIIIunit}{\BookGraph{単位円上の点 $e^{i\theta}$}{
+    \draw[->](-2.1,0)--(2.3,0)node[right]{実軸};
+    \draw[->](0,-2.1)--(0,2.4)node[above]{虚軸};
+    \draw(0,0)circle(1.8);
+    \coordinate(P)at(50:1.8);
+    \draw[very thick,->](0,0)--(P)node[above right]{$e^{i\theta}$};
+    \draw(.6,0)arc(0:50:.6);
+    \node at(25:.95){$\theta$};
+    \fill(1.8,0)circle(1.3pt)node[below right]{$1$};
+    \fill(0,1.8)circle(1.3pt)node[above left,fill=white,inner sep=1pt]{$i=e^{\frac{\pi}{2}i}$};
+    \fill(-1.8,0)circle(1.3pt)node[below left,fill=white,inner sep=1pt]{$-1=e^{\pi i}$};
+    \fill(0,-1.8)circle(1.3pt)node[below right]{$-i$};
+  }}
+
+\chapter{背景と広がり}\label{章：背景と広がり}
+\begin{bookcolumns}
+  \textbf{この章の内容は高校の範囲外である.}
+  ここで紹介する記号や定理は,答案では使わない.
+  読み飛ばしても,ほかの章を読むのに支障はない.
+  ここでは,本編の事実を別の側から眺める.
+
+  \section{オイラーの公式}\label{節：オイラーの公式}
+  \sectionref*{節：積と商の図形的意味}で見たとおり,積の偏角は偏角の和になる.
+  角が足し合わされるこの形は,指数法則
+  \[
+    a^pa^q=a^{p+q}
+  \]
+  で指数が足し合わされる形とそっくりである.
+
+  この類似は偶然ではない.
+  大学では,指数関数 $e^x$ を複素数 $x$ にまで広げると,実数 $\theta$ に対して
+  \[
+    e^{i\theta}=\cos\theta+i\sin\theta
+  \]
+  が成り立つことが示される.
+  これをオイラーの公式という.
+  導出には級数展開を使い,高校の範囲外なので書かない.
+  ここでは,右辺の短い書き方として読んでよい.
+  高校の数学では,この書き方を使わない.
+  答案ではこれまでどおり $\cos\theta+i\sin\theta$ と書く.
+
+  この書き方では,積の定理は
+  \[
+    e^{i\varphi}e^{i\theta}=e^{i(\varphi+\theta)}
+  \]
+  と,指数法則そのままの形になる.
+  $|e^{i\theta}|=1$ であるから,$e^{i\theta}$ を掛けることは,拡大を伴わない,原点のまわりの $\theta$ だけの回転である.
+  極形式は $z=\rho e^{i\theta}$ と短くなる.
+  本編の結果も,指数の計算として読み直せる.
+  \begin{itemize}
+    \item ド・モアブルの定理(\sectionref*{節：ド・モアブルの定理})は,指数法則 $(a^p)^q=a^{pq}$ にあたる.
+    \[
+      \left(e^{i\theta}\right)^n=e^{in\theta}
+    \]
+    \item 回転の式(\sectionref*{節：点のまわりの回転})は,中心 $\alpha$,回転角 $\varphi$,拡大率 $\rho$ のとき,次のようになる.
+    \[
+      w=\rho e^{i\varphi}(z-\alpha)+\alpha
+    \]
+    \item 1の $n$ 乗根(\sectionref*{節：n乗根と1のn乗根})は,$\omega=e^{\frac{2\pi}{n}i}$ とおくと,次の $n$ 個である.
+    \[
+      \omega^k=e^{\frac{2k\pi}{n}i}\quad(k=0,1,\ldots,n-1)
+    \]
+    \item $|z|=1$ のとき $\overline{z}=\frac{1}{z}$(\sectionref*{節：単位円上の点})は,$z=e^{i\theta}$ とおけば,$\overline{z}=e^{-i\theta}=\frac{1}{z}$ と読める.
+  \end{itemize}
+
+  $\theta=\pi$ とおくと
+  \[
+    e^{i\pi}=\cos\pi+i\sin\pi=-1
+  \]
+  となる.
+  \sectionref*{節：iを掛ける}で,$-1$ を掛けることを原点のまわりの $180^\circ$ の回転と見た.
+  それと同じことを言っている.
+  $\theta=\frac{\pi}{2}$ のときは $e^{\frac{\pi}{2}i}=i$ で,これを2回掛けると $\left(e^{\frac{\pi}{2}i}\right)^2=e^{i\pi}$ となり,$i^2=-1$ に戻る.
+  $e^{i\pi}=-1$ を移項した $e^{i\pi}+1=0$ は,$e,\ i,\ \pi,\ 1,\ 0$ が一つの式に並ぶ式として知られている.
+  \FigCVIIIunit
+
+  \section{代数学の基本定理}\label{節：代数学の基本定理}
+  2次方程式の解は,$i$ を付け加えて数を広げれば,複素数に収まった.
+  次数が上がっても,これ以上数を広げる必要はない.
+  それを保証するのが,次の定理である.
+
+  \textbf{代数学の基本定理}\quad
+  $n$ を1以上の整数とし,$a_0,a_1,\ldots,a_n$ を複素数($a_n\ne0$)とする.
+  このとき,$n$ 次方程式
+  \[
+    a_nz^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0=0
+  \]
+  は,複素数の範囲に,重複を数えてちょうど $n$ 個の解をもつ.
+
+  重複を数えるとは,たとえば $z^2-2z+1=0$ を $(z-1)^2=0$ と直して,解 $z=1$ を2個と数えることである.
+  同じことを因数分解で言えば,左辺は
+  \[
+    a_n(z-\alpha_1)(z-\alpha_2)\cdots(z-\alpha_n)
+  \]
+  の形に書ける.
+  ここで $\alpha_1,\alpha_2,\ldots,\alpha_n$ は複素数で,同じ値が並んでもよい.
+  証明は高校の範囲外であり,ここでは書かない.
+  答案では,この定理に頼らずに,解を具体的に求めて確かめる.
+
+  本編の結果は,この定理とつながっている.
+  $z^n=1$ は $n$ 次方程式だから,解は多くても $n$ 個である.
+  \sectionref*{節：n乗根と1のn乗根}では,$\omega=\cos\frac{2\pi}{n}+i\sin\frac{2\pi}{n}$ のべき $\omega^k$($k=0,1,\ldots,n-1$)が,$z^n=1$ のちょうど $n$ 個の異なる解になることを,極形式で確かめた.
+  解の個数は定理の主張と一致し,左辺は
+  \[
+    z^n-1=(z-1)(z-\omega)(z-\omega^2)\cdots(z-\omega^{n-1})
+  \]
+  と因数分解できる.
+
+  実数係数の方程式なら,もう一つのことが言える.
+  \sectionref*{節：複素数の方程式を解く}で,虚数解は共役複素数とペアになることを見た.
+  これと定理を合わせると,実数係数の多項式は,実数係数の1次式と2次式の積に因数分解できる.
+  虚数解 $\alpha$ と $\overline{\alpha}$ の組が,実数係数の2次式
+  \[
+    (z-\alpha)(z-\overline{\alpha})=z^2-2(\mathrm{Re}\,\alpha)z+|\alpha|^2
+  \]
+  になるからである.
+  特に,実数係数の奇数次の方程式は,実数解を少なくとも1つもつ.
+  解は重複を数えて全部で奇数個あり,虚数解は2個ずつの組で現れるから,組にならない解は実数である.
+
+  \paragraphbf{この先へ}
+  本書で扱わなかった先には,複素関数論がある.
+  大学では,複素数を変数とする関数 $f(z)$ を微分・積分し,正則関数や複素積分を学ぶ.
+  代数学の基本定理も,複素関数論のリウヴィルの定理を使うと,短く証明できる.
+
+\end{bookcolumns}

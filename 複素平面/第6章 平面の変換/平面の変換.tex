@@ -1,0 +1,459 @@
+% BOOK-FILE-ID: ch6-main
+% 第6章の図。名前は \FigCVI で始める。
+\newcommand{\FigCVIinv}{\BookGraph{点$z$,$\frac{1}{\overline{z}}$,$\frac{1}{z}$の位置}{
+  \draw[->](-1.8,0)--(2.7,0)node[right]{実軸};
+  \draw[->](0,-1.8)--(0,2.1)node[above]{虚軸};
+  \draw[dashed](0,0)circle(1.6);
+  \draw[thick](0,0)--(35:2.4);
+  \draw[dotted](35:1.0667)--(-35:1.0667);
+  \fill(35:2.4)circle(1.5pt)node[above right]{$z$};
+  \fill(35:1.0667)circle(1.5pt)node[above left]{$\frac{1}{\overline{z}}$};
+  \fill(-35:1.0667)circle(1.5pt)node[below right]{$\frac{1}{z}$};
+  \node[below left]at(0,0){O};
+  \node[below]at(1.6,0){$1$};
+}}
+
+\newcommand{\FigCVIcorr}{\BookGraph{$w=\frac{1}{z}$による直線と円の像($z$平面と$w$平面)}{
+  \draw[->](-.4,0)--(1.9,0);\draw[->](0,-1.25)--(0,1.25);
+  \node at(.8,1.55){$z$平面};
+  \draw[very thick](1,-1.15)--(1,1.15);
+  \draw[dashed](.5,0)circle(.5);
+  \draw(1,0)circle(.5);
+  \node[right]at(1,1.0){$\ell$};
+  \node[below]at(.5,-.5){$C_1$};
+  \node[below right]at(1.35,-.35){$C_2$};
+  \begin{scope}[shift={(2.8,0)}]
+    \draw[->](-.4,0)--(2.3,0);\draw[->](0,-1.25)--(0,1.25);
+    \node at(1,1.55){$w$平面};
+    \draw[dashed](1,-1.15)--(1,1.15);
+    \draw[very thick](.5,0)circle(.5);
+    \draw(1.3333,0)circle(.6667);
+    \node[right]at(1,1.0){$C_1'$};
+    \node[below]at(.5,-.5){$\ell'$};
+    \node[below right]at(1.8,-.47){$C_2'$};
+  \end{scope}
+}}
+
+\newcommand{\FigCVIellipse}{\BookGraph{$|z|=\frac{3}{2}$の像(楕円)と$|z|=1$の像(線分)}{
+  \draw[->](-2.4,0)--(2.4,0)node[right]{実軸};
+  \draw[->](0,-1.1)--(0,1.5)node[above]{虚軸};
+  \draw(0,0)ellipse(2.1667 and .8333);
+  \draw[very thick](-2,0)--(2,0);
+  \fill(2,0)circle(1.5pt)node[below]{$2$};
+  \fill(-2,0)circle(1.5pt)node[below]{$-2$};
+  \node[below right]at(.1,0){$|z|=1$};
+  \node[above right]at(.3,.9){$|z|=\frac{3}{2}$};
+}}
+
+\newcommand{\FigCVIspiral}{\BookGraph{$|\alpha|<1$のときの点列$z_n$}{
+  \draw[->](-.5,0)--(4.2,0)node[right]{実軸};
+  \draw[->](0,-.9)--(0,2.9)node[above]{虚軸};
+  \begin{scope}[shift={(1,.6)}]
+    \draw[thick](0:3)--(50:2.4)--(100:1.92)--(150:1.536)--(200:1.2288)--(250:.983)--(300:.7864)--(350:.6291);
+    \foreach \Ang/\Rad in {0/3,50/2.4,100/1.92,150/1.536,200/1.2288,250/.983,300/.7864,350/.6291}{\fill(\Ang:\Rad)circle(1.5pt);}
+    \node[right]at(0:3){$z_0$};
+    \node[above right]at(50:2.4){$z_1$};
+    \node[above]at(100:1.92){$z_2$};
+    \fill(0,0)circle(1.5pt)node[below left]{$\gamma$};
+  \end{scope}
+}}
+
+\chapter{平面の変換}\label{章：平面の変換}
+\begin{bookcolumns}
+平面上の点$z$に点$w$を対応させる規則を$w=f(z)$と書き,$w$を$f$による$z$の像という.
+$z$が図形$F$の上を動くときに$w$が描く図形も,$F$の像という.
+以下では$z=x+iy$,$w=u+iv$($x,y,u,v$は実数)とおく.
+直線や円は,どんな図形に移るのだろうか.
+
+\section{一次式による変換}\label{節：一次式による変換}
+$\alpha\ne0$と$\beta$を複素数の定数として,$w=\alpha z+\beta$による像を考える.
+\sectionref{節：積と商の図形的意味}で見たとおり,$\alpha z$は$z$を原点のまわりに$\arg\alpha$だけ回転して$|\alpha|$倍した点である.
+$w$は,これを$\beta$だけ平行移動した点になる.
+回転・拡大・平行移動はどれも図形を相似な図形に移すので,直線は直線に,円は円(半径は$|\alpha|$倍)に,三角形は相似な三角形に移る.
+$\alpha\ne1$なら,$\gamma=\frac{\beta}{1-\alpha}$とおいて$w=\alpha(z-\gamma)+\gamma$と書けるので,点$\gamma$を中心とする回転と拡大でもある(\sectionref{節：点のまわりの回転}).
+
+像は次の手順で求める.
+\begin{enumerate}
+  \item $w=\alpha z+\beta$を$z=\frac{w-\beta}{\alpha}$と解く.
+  \item $z$が満たす条件に代入し,$w$が満たす条件に直す.
+  \item $w$の条件を,図形として読む.
+\end{enumerate}
+$\alpha\ne0$なので$z$と$w$は一対一に対応し,得られた図形が像のすべてになる.
+この手順は,以降の節でも変わらない.
+
+\bookpart{ex-6-1-1}{problem}
+$w=(1+i)z+i$によって,次の図形はどんな図形に移るか.
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-1-1}{problem}]
+  \item 円$|z-1|=2$
+  \item 直線$\mathrm{Re}\,z=1$
+\end{enumerate}
+
+\bookpart{ex-6-1-1}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-1-1}{hint}]
+  \item 図形の言葉:円は円に移り,中心は同じ変換で移ります.\par
+    式の言葉:$z=\frac{w-i}{1+i}$を$|z-1|=2$に代入します.
+  \item 図形の言葉:直線は直線に移ります.\par
+    式の言葉:$z=\frac{w-i}{1+i}$の実部を$w=u+iv$で表し,$\mathrm{Re}\,z=1$に代入します.
+\end{enumerate}
+
+\bookpart{ex-6-1-1}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-1-1}{answer}]
+  \item 中心$1+2i$,半径$2\sqrt2$の円
+  \item 直線$u+v=3$
+\end{enumerate}
+
+\bookpart{ex-6-1-1}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-1-1}{solution}]
+  \item $z=\frac{w-i}{1+i}$を代入すると,
+    \begin{align*}
+      \left|\frac{w-i}{1+i}-1\right|&=2\\
+      \left|\frac{w-i-(1+i)}{1+i}\right|&=2
+    \end{align*}
+    となる.$|1+i|=\sqrt2$なので,$|w-(1+2i)|=2\sqrt2$を得る.
+    中心は$z=1$の像$(1+i)+i=1+2i$に一致している.
+    半径は,$|1+i|=\sqrt2$倍の$2\sqrt2$である.
+  \item $z=\frac{(w-i)(1-i)}{2}$の実部は$\frac{u+v-1}{2}$である.
+    これが1に等しいので,$u+v=3$を得る.
+\end{enumerate}
+
+\section{\texorpdfstring{$w=\frac{1}{z}$ による変換}{w=1/z による変換}}\label{節：1/zによる変換}
+$w=\frac{1}{z}$は$z\ne0$の点について考える.
+$z=1+i$のとき,
+\[
+  \frac{1}{z}=\frac{1-i}{(1+i)(1-i)}=\frac{1-i}{2}
+\]
+である.
+原点からの距離は$\sqrt2$から$\frac{1}{\sqrt2}$になり,偏角は$\frac{\pi}{4}$から$-\frac{\pi}{4}$に変わった.
+一般の$z$でも同じことが起こる.
+$z=\rho(\cos\theta+i\sin\theta)$とおくと,\sectionref{節：積と商の図形的意味}の結果より
+\[
+  \frac{1}{z}=\frac{1}{\rho}\bigl(\cos(-\theta)+i\sin(-\theta)\bigr)
+\]
+なので,
+\[
+  |w|=\frac{1}{|z|},\qquad \arg w=-\arg z
+\]
+となる.
+ただし,偏角は$2\pi$の整数倍を除いて考える.
+
+もう一つの見方もある.
+$z\overline z=|z|^2$より$\frac{1}{z}=\frac{\overline z}{|z|^2}$と書ける.
+同様に,$\frac{1}{\overline z}=\frac{z}{|z|^2}$は,原点から$z$の向きに伸ばした半直線の上にあり,原点からの距離が$\frac{1}{|z|}$の点である.
+$\frac{1}{z}$は,この点を実軸について対称に移した点にほかならない.
+図の単位円の半径を1とすると,原点から$z$までの距離と,$\frac{1}{\overline z}$までの距離の積は1である.
+$z$が単位円の外側にあれば,$\frac{1}{\overline z}$は内側にある.
+\FigCVIinv
+
+特別な点を見ておこう.
+$|z|=1$なら$\frac{1}{z}=\overline z$なので,単位円上の点は,実軸について対称な点に移る.
+$|z|>1$の点は$|w|<1$に,$|z|<1$の点は$|w|>1$に移る.
+実軸上の点$x$($x\ne0$)は実軸上の点$\frac{1}{x}$へ,虚軸上の点$iy$($y\ne0$)は虚軸上の点$-\frac{i}{y}$へ移る.
+
+次に,直線$x=1$の像を調べる.
+$z=1+iy$($y$は実数)のとき,
+\[
+  w=\frac{1}{1+iy}=\frac{1-iy}{1+y^2}
+\]
+なので,$u=\frac{1}{1+y^2}$,$v=-\frac{y}{1+y^2}$である.
+よって
+\[
+  u^2+v^2=\frac{1+y^2}{(1+y^2)^2}=\frac{1}{1+y^2}=u
+\]
+となり,
+\[
+  \left(u-\frac{1}{2}\right)^2+v^2=\frac{1}{4}
+\]
+を得る.
+$y$が実数全体を動くと,$w$は原点を除くこの円全体を描く.
+直線が,原点を通る円に移ったのだ.
+一般の場合は次節で示す.
+
+\bookpart{ex-6-2-1}{problem}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-2-1}{problem}]
+  \item $z=-1+\sqrt3\,i$のとき,$w=\frac{1}{z}$を$a+bi$の形で表せ.
+  \item $1<|z|<2$かつ$\mathrm{Im}\,z>0$を満たす点$z$全体の,$w=\frac{1}{z}$による像を求めよ.
+\end{enumerate}
+
+\bookpart{ex-6-2-1}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-2-1}{hint}]
+  \item 図形の言葉:原点からの距離を逆数にして,偏角の符号を変えます.\par
+    式の言葉:$z$の極形式を作り,$\frac{1}{z}$の極形式に直します.
+  \item 図形の言葉:原点からの距離は$\frac{1}{|z|}$になり,上半平面は下半平面に移ります.\par
+    式の言葉:$z=\rho(\cos\theta+i\sin\theta)$とおき,$\rho$と$\theta$の範囲から$|w|$と$\arg w$の範囲を読みます.
+\end{enumerate}
+
+\bookpart{ex-6-2-1}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-2-1}{answer}]
+  \item $w=-\frac{1}{4}-\frac{\sqrt3}{4}i$
+  \item $\frac{1}{2}<|w|<1$かつ$\mathrm{Im}\,w<0$を満たす点の全体(下半平面にある半円環)
+\end{enumerate}
+
+\bookpart{ex-6-2-1}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-2-1}{solution}]
+  \item $z=2\left(\cos\frac{2\pi}{3}+i\sin\frac{2\pi}{3}\right)$なので,
+    \begin{align*}
+      w&=\frac{1}{2}\left(\cos\frac{2\pi}{3}-i\sin\frac{2\pi}{3}\right)\\
+      &=\frac{1}{2}\left(-\frac{1}{2}-\frac{\sqrt3}{2}i\right)
+    \end{align*}
+    となる.
+  \item $z=\rho(\cos\theta+i\sin\theta)$とおくと,条件は$1<\rho<2$,$0<\theta<\pi$である.
+    $w=\frac{1}{\rho}\bigl(\cos(-\theta)+i\sin(-\theta)\bigr)$より,$|w|=\frac{1}{\rho}$は$\frac{1}{2}$と$1$の間を動き,$\arg w=-\theta$は$-\pi$と$0$の間を動く.
+    したがって$\mathrm{Im}\,w<0$である.
+    逆に,この条件を満たす$w$に対して$z=\frac{1}{w}$を作ると,もとの条件を満たす.
+\end{enumerate}
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $w=\frac{1}{z}$は,絶対値を逆数にして,偏角の符号を変える.
+  原点から$z$の向きの半直線上で距離を逆数にした点を,実軸について対称に移したものと見ると,図に描ける.
+\end{bookpoint}
+
+\section{円・直線の像と反転}\label{節：円・直線の像と反転}
+円と直線は,\sectionref{節：円と直線の方程式}の展開形を使うと一つの式で書ける.
+$A,C$を実数,$\beta$を複素数として,
+\[
+  Az\overline z+\overline{\beta}z+\beta\overline z+C=0
+\]
+とおく.ただし$|\beta|^2>AC$とする.
+$A\ne0$なら,両辺を$A$で割って平方完成すると
+\[
+  \left|z+\frac{\beta}{A}\right|^2=\frac{|\beta|^2-AC}{A^2}
+\]
+となり,中心$-\frac{\beta}{A}$,半径$\frac{\sqrt{|\beta|^2-AC}}{|A|}$の円を表す.
+$A=0$なら$\beta\ne0$で,$2\,\mathrm{Re}(\overline{\beta}z)=-C$の直線を表す.
+円$|z-\gamma|=r$は,$A=1,\ \beta=-\gamma,\ C=|\gamma|^2-r^2$の場合にあたる.
+直線$ax+by+c=0$は,$A=0,\ \beta=\frac{a+bi}{2},\ C=c$の場合にあたる.
+また,$z=0$を通るのは$C=0$のときである.
+
+この式に$z=\frac{1}{w}$を代入し,$w\overline w\ (\ne0)$を掛けると,
+\[
+  Cw\overline w+\beta w+\overline{\beta}\,\overline w+A=0
+\]
+となる.
+$A'=C,\ \beta'=\overline{\beta},\ C'=A$とおけば,これは
+\[
+  A'w\overline w+\overline{\beta'}w+\beta'\overline w+C'=0
+\]
+であり,$|\beta'|^2-A'C'=|\beta|^2-AC>0$である.
+$w\ne0$の範囲では,これらの変形はすべて同値である.
+つまり,$w=\frac{1}{z}$は円・直線を円・直線に移す.
+前節の直線$x=1$は$A=0,\ \beta=1,\ C=-2$の場合で,像は
+\[
+  -2w\overline w+w+\overline w=0
+\]
+すなわち$\left|w-\frac{1}{2}\right|=\frac{1}{2}$である.
+
+面白い話をしよう.
+円と直線が入れ替わることがある.
+$A=0$は直線,$C=0$は原点を通る図形を表し,この二つが入れ替わるからだ.
+\begin{center}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{rcl}
+    原点を通る円 & $\leftrightarrow$ & 原点を通らない直線\\
+    原点を通らない円 & $\leftrightarrow$ & 原点を通らない円\\
+    原点を通る直線 & $\leftrightarrow$ & 原点を通る直線
+  \end{tabular}
+\end{center}
+左が$z$平面,右が$w$平面の図形である.
+円は$A\ne0$,原点を通らないのは$C\ne0$であり,$(A,C)$が$(C,A)$に変わるので,この対応になる.
+原点を通る図形は,$z=0$が対象外なので原点を除いて考える.
+原点を通る直線は,実軸について対称な直線に移る.
+\FigCVIcorr
+
+\paragraphbf{脇道:反転(高校の範囲外)}
+点$\mathrm{P}(z)$($z\ne0$)に,半直線$\mathrm{OP}$上で$\mathrm{OP}\cdot\mathrm{OP'}=1$を満たす点$\mathrm{P'}$を対応させる変換を,原点を中心とする半径1の円に関する反転という.
+$\mathrm{P'}$は$\frac{1}{\overline z}$にあたり,$w=\frac{1}{z}$は,反転してから実軸について対称に移す変換である.
+反転は円・直線を円・直線に移す変換として知られているが,答案では用いず,上のように代入して示す.
+
+\paragraphbf{領域の像}
+$w=\frac{1}{z}$は,$z\ne0$の点と$w\ne0$の点を一対一に対応させる.
+よって領域の像は,不等式に$z=\frac{1}{w}$を代入して$w$の不等式として読めば求まる.
+先に境界の像を求めておくと,内部の1点の像を調べて,像がどちら側かを確かめられる.
+
+\bookpart{ex-6-3-1}{problem}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-3-1}{problem}]
+  \item 円$|z-2|=2$から原点を除いた図形の,$w=\frac{1}{z}$による像を求めよ.
+  \item 領域$\mathrm{Re}\,z>1$の,$w=\frac{1}{z}$による像を求めよ.
+\end{enumerate}
+
+\bookpart{ex-6-3-1}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-3-1}{hint}]
+  \item 図形の言葉:原点を通る円なので,像は原点を通らない直線になります.\par
+    式の言葉:展開形に$z=\frac{1}{w}$を代入し,$w\overline w$を掛けます.
+  \item 図形の言葉:境界は原点を通らない直線なので,その像は原点を通る円です.内側か外側かは1点で調べます.\par
+    式の言葉:$\mathrm{Re}\,\frac{1}{w}$を$u,v$で表し,不等式に代入します.
+\end{enumerate}
+
+\bookpart{ex-6-3-1}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-3-1}{answer}]
+  \item 直線$u=\frac{1}{4}$(すなわち$\mathrm{Re}\,w=\frac{1}{4}$)
+  \item 円の内部$\left|w-\frac{1}{2}\right|<\frac{1}{2}$
+\end{enumerate}
+
+\bookpart{ex-6-3-1}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-3-1}{solution}]
+  \item $|z-2|^2=4$を展開すると,$z\overline z-2z-2\overline z=0$である.
+    $z=\frac{1}{w}$を代入し,$w\overline w$を掛けると,
+    \[
+      1-2\overline w-2w=0
+    \]
+    となる.$w+\overline w=2u$なので,$u=\frac{1}{4}$を得る.
+    この直線は原点を通らないので,円から原点を除いた図形が,直線全体に移る.
+  \item $w=u+iv\ (\ne0)$のとき,$\mathrm{Re}\,\frac{1}{w}=\frac{u}{u^2+v^2}$である.
+    これが1より大きい条件は,$u^2+v^2>0$を掛けて$u>u^2+v^2$,すなわち
+    \[
+      \left(u-\frac{1}{2}\right)^2+v^2<\frac{1}{4}
+    \]
+    である.
+    この領域に$w=0$は含まれないので,そのまま答えになる.
+    境界$\mathrm{Re}\,z=1$の像は円$\left|w-\frac{1}{2}\right|=\frac{1}{2}$である.
+    内部の点$z=2$の像$w=\frac{1}{2}$は円の中心なので,像は円の内側と確かめられる.
+\end{enumerate}
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $w=\frac{1}{z}$は,円・直線を円・直線に移す.
+  原点を通る円は原点を通らない直線に,原点を通らない円は原点を通らない円に移る.
+\end{bookpoint}
+
+\section{\texorpdfstring{$z+\frac{1}{z}$ の像}{z+1/z の像}}\label{節：z+1/zの像}
+$w=z+\frac{1}{z}$による円$|z|=r$($r>0$)の像を調べよう.
+$z=r(\cos\theta+i\sin\theta)$とおくと$\frac{1}{z}=\frac{1}{r}(\cos\theta-i\sin\theta)$なので,
+\[
+  w=\left(r+\frac{1}{r}\right)\cos\theta+i\left(r-\frac{1}{r}\right)\sin\theta
+\]
+となる.
+$r\ne1$のとき,$a=r+\frac{1}{r}$,$b=\left|r-\frac{1}{r}\right|$とおくと$a>b>0$で,$u=a\cos\theta$,$v=\pm b\sin\theta$なので,
+\[
+  \frac{u^2}{a^2}+\frac{v^2}{b^2}=\cos^2\theta+\sin^2\theta=1
+\]
+である.
+$\theta$が動くと,$w$はこの楕円全体を描く.
+楕円$\frac{u^2}{a^2}+\frac{v^2}{b^2}=1$($a>b>0$)の焦点は$\pm\sqrt{a^2-b^2}$である.
+ここで$a^2-b^2=\left(r+\frac{1}{r}\right)^2-\left(r-\frac{1}{r}\right)^2=4$なので,焦点は$r$によらず$\pm2$である.
+図は$r=\frac{3}{2}$の場合で,$a=\frac{13}{6}$,$b=\frac{5}{6}$である.
+$r=1$のときは$w=2\cos\theta$なので,線分$-2\le w\le2$になる.
+$z$と$\frac{1}{z}$は同じ$w$に移るから,$r$と$\frac{1}{r}$の円は同じ楕円に移る.
+\FigCVIellipse
+
+この変換は,円を伸ばす操作とも読める.
+$|z|=r$のとき$\frac{1}{z}=\frac{\overline z}{r^2}$なので,$z=x+iy$とおくと,
+\begin{align*}
+  w&=z+\frac{\overline z}{r^2}\\
+  &=\left(1+\frac{1}{r^2}\right)x+i\left(1-\frac{1}{r^2}\right)y
+\end{align*}
+である.
+円を,実軸方向と虚軸方向に別々の倍率で伸ばした図形が,楕円なのだ.
+$r=1$では虚軸方向の倍率が0になり,線分につぶれる.
+
+逆に,$w$が与えられたとき,$z$は$z^2-wz+1=0$の解である.
+解と係数の関係より2解の積は1で,一方が$z$なら他方は$\frac{1}{z}$である.
+$z+\frac{1}{z}$が実数になるのは,$z$が実数か$|z|=1$のときである(\sectionref{節：単位円上の点}).
+実数$z$の像は$|w|\ge2$,$|z|=1$の像は$-2\le w\le2$である.
+実数$w$について確かめると,判別式$w^2-4$が0以上なら$z$は実数で,負なら$z$は共役な虚数の2解となり,積が1より$|z|=1$である.
+
+\bookpart{ex-6-4-1}{problem}
+$|z|=2$のとき,$w=z+\frac{1}{z}$が描く曲線の方程式を求め,その焦点を答えよ.
+
+\bookpart{ex-6-4-1}{hint}
+図形の言葉:円を,実軸方向と虚軸方向に別々の倍率で伸ばした楕円になります.\par
+式の言葉:$z=2(\cos\theta+i\sin\theta)$とおき,$w$の実部と虚部を$\theta$の式で書きます.
+
+\bookpart{ex-6-4-1}{answer}
+楕円$\frac{4u^2}{25}+\frac{4v^2}{9}=1$,焦点は$w=\pm2$
+
+\bookpart{ex-6-4-1}{solution}
+$\frac{1}{z}=\frac{1}{2}(\cos\theta-i\sin\theta)$なので,
+\[
+  w=\frac{5}{2}\cos\theta+\frac{3}{2}i\sin\theta
+\]
+である.
+$u=\frac{5}{2}\cos\theta$,$v=\frac{3}{2}\sin\theta$より,$\left(\frac{2u}{5}\right)^2+\left(\frac{2v}{3}\right)^2=1$を得る.
+$\frac{25}{4}-\frac{9}{4}=4$なので,焦点は$\pm2$である.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $|z|=r$のとき,$w=z+\frac{1}{z}$の像は,$r\ne1$なら焦点$\pm2$の楕円,$r=1$なら線分$-2\le w\le2$である.
+  $z=r(\cos\theta+i\sin\theta)$とおいて,実部と虚部を分ける.
+\end{bookpoint}
+
+\section{変換を繰り返す}\label{節：変換を繰り返す}
+$f(z)=\alpha z+\beta$を次々に施した点列
+\[
+  z_{n+1}=\alpha z_n+\beta\quad(n=0,1,2,\ldots)
+\]
+を考える.
+$\alpha=1$なら毎回$\beta$だけ平行移動するだけなので,$\alpha\ne1$とする.
+数列の漸化式と同じ形なので,特性方程式の解を引いて等比型に直せる.
+$f(\gamma)=\gamma$,すなわち$\gamma=\alpha\gamma+\beta$を満たす点$\gamma$を,$f$の不動点という.
+$\gamma=\frac{\beta}{1-\alpha}$である.
+$z_{n+1}=\alpha z_n+\beta$から$\gamma=\alpha\gamma+\beta$を引くと,
+\[
+  z_{n+1}-\gamma=\alpha(z_n-\gamma)
+\]
+となるので,
+\[
+  z_n-\gamma=\alpha^n(z_0-\gamma)
+\]
+である.
+
+この式は,\sectionref{節：点のまわりの回転}の回転の式を繰り返したものである.
+点列は,$\gamma$のまわりに毎回$\arg\alpha$だけ回転し,$\gamma$からの距離が毎回$|\alpha|$倍になる.
+$z_0\ne\gamma$とする.
+$|\alpha|<1$なら,点列は回転しながら$\gamma$へ近づき,渦巻き状になる.
+$|\alpha|=1$なら,$\gamma$を中心とする半径$|z_0-\gamma|$の円周上を回り続ける.
+$|\alpha|>1$なら,回転しながら$\gamma$から遠ざかる.
+\FigCVIspiral
+
+$|\alpha|<1$のとき,$|z_n-\gamma|=|\alpha|^n|z_0-\gamma|\to0$なので,$z_n\to\gamma$である.
+$|\alpha|>1$で$z_0\ne\gamma$なら,$|z_n-\gamma|\to\infty$となる.
+また,$\alpha=\cos\frac{2\pi}{m}+i\sin\frac{2\pi}{m}$のように$\alpha$が1の$m$乗根($\alpha\ne1$)なら,$\alpha^m=1$より$z_m=z_0$となり,点列は周期$m$で同じ$m$個の点を巡る.
+これらは,$\gamma$を中心とする正$m$角形の頂点である.
+
+\bookpart{ex-6-5-1}{problem}
+$z_0=0,\ z_{n+1}=\frac{1+i}{2}z_n+1$で定まる点列$z_n$について,次の問いに答えよ.
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-5-1}{problem}]
+  \item $z_n$が近づく点を求めよ.
+  \item 点$z_0,z_1,z_2,\ldots$を順に結んだ折れ線の長さの総和を求めよ.
+\end{enumerate}
+
+\bookpart{ex-6-5-1}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-5-1}{hint}]
+  \item 図形の言葉:渦巻き状に近づく先は,回転の中心$\gamma$です.\par
+    式の言葉:$\gamma=\frac{1+i}{2}\gamma+1$を解き,$z_n-\gamma$の等比で極限を調べます.
+  \item 図形の言葉:各線分の長さは,回転と縮小で一定の比で小さくなります.\par
+    式の言葉:$\alpha=\frac{1+i}{2}$とおくと$z_{n+1}-z_n=(\alpha-1)(z_n-\gamma)$です.この絶対値を求め,無限等比級数の和を計算します.
+\end{enumerate}
+
+\bookpart{ex-6-5-1}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-5-1}{answer}]
+  \item $1+i$
+  \item $2+\sqrt2$
+\end{enumerate}
+
+\bookpart{ex-6-5-1}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-6-5-1}{solution}]
+  \item $\alpha=\frac{1+i}{2}$とおく.
+    $\gamma=\alpha\gamma+1$より$\gamma=\frac{1}{1-\alpha}=\frac{2}{1-i}=1+i$である.
+    $|\alpha|=\frac{1}{\sqrt2}<1$なので,$|z_n-\gamma|=|\alpha|^n|z_0-\gamma|\to0$となり,$z_n$は$1+i$に近づく.
+    実際,$z_1=1,\ z_2=\frac{3}{2}+\frac{1}{2}i$と,$1+i$のまわりを回りながら近づいている.
+  \item $z_{n+1}-z_n=(z_{n+1}-\gamma)-(z_n-\gamma)=(\alpha-1)(z_n-\gamma)$である.
+    ここで$|\alpha-1|=\left|\frac{-1+i}{2}\right|=\frac{1}{\sqrt2}$であり,$|z_0-\gamma|=|-1-i|=\sqrt2$なので,
+    \begin{align*}
+      |z_{n+1}-z_n|&=|\alpha-1|\,|\alpha|^n|z_0-\gamma|\\
+      &=\left(\frac{1}{\sqrt2}\right)^n
+    \end{align*}
+    である.
+    公比$\frac{1}{\sqrt2}$の無限等比級数の和なので,総和は
+    \[
+      \cfrac{1}{1-\cfrac{1}{\sqrt2}}=\frac{\sqrt2}{\sqrt2-1}=2+\sqrt2
+    \]
+    である.
+\end{enumerate}
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $z_{n+1}=\alpha z_n+\beta$は,不動点$\gamma$を引くと$z_n-\gamma=\alpha^n(z_0-\gamma)$になる.
+  点列は$\gamma$のまわりの回転と拡大の繰り返しで,$|\alpha|<1$なら$\gamma$に近づく.
+\end{bookpoint}
+\end{bookcolumns}

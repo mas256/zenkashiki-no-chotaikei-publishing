@@ -1,0 +1,701 @@
+% BOOK-FILE-ID: ch3-main
+% chapter: 積は回転と拡大
+
+\newcommand{\FigCIIIi}{\BookGraph{$i$を掛けると$\frac\pi2$だけ回転する}{
+  \draw[->](-2.4,0)--(2.7,0)node[right]{実軸};
+  \draw[->](0,-1.5)--(0,2.6)node[above]{虚軸};
+  \node[below right]at(0,0){O};
+  \draw[very thick,->](0,0)--(1.9,.9)node[right]{$z$};
+  \draw[very thick,->](0,0)--(-.9,1.9)node[above]{$iz$};
+  \draw[very thick,->](0,0)--(-1.9,-.9)node[left]{$-z$};
+  \draw(25.35:.5)arc(25.35:115.35:.5);
+  \draw(115.35:.8)arc(115.35:205.35:.8);
+  \node at(70:.85){$\frac\pi2$};
+  \node at(160:1.15){$\frac\pi2$};
+}}
+
+\newcommand{\FigCIIIsim}{\BookGraph{同じ向きに相似な2つの三角形}{
+  \draw[->](-1,0)--(2.4,0)node[right]{実軸};
+  \draw[->](0,-.3)--(0,2.9)node[above]{虚軸};
+  \node[below left]at(0,0){O};
+  \coordinate(U)at(1.5,0);
+  \coordinate(A)at(35:1.95);
+  \coordinate(Z)at(60:1.8);
+  \coordinate(AZ)at(95:2.34);
+  \draw[thick](0,0)--(U)--(A)--cycle;
+  \draw[thick,dashed](0,0)--(Z)--(AZ)--cycle;
+  \fill(U)circle(1.2pt)node[below]{$1$};
+  \fill(A)circle(1.2pt)node[right]{$\alpha$};
+  \fill(Z)circle(1.2pt)node[right]{$z$};
+  \fill(AZ)circle(1.2pt)node[above]{$\alpha z$};
+  \draw(.5,0)arc(0:35:.5);
+  \node at(18:.75){$\varphi$};
+  \draw(60:.7)arc(60:95:.7);
+  \node at(77:.95){$\varphi$};
+}}
+
+\newcommand{\FigCIIIcenter}{\BookGraph{点$\alpha$を中心とする回転と拡大}{
+  \draw[->](-.3,0)--(4.2,0)node[right]{実軸};
+  \draw[->](0,-.3)--(0,3.1)node[above]{虚軸};
+  \node[below left]at(0,0){O};
+  \coordinate(C)at(1.4,.9);
+  \coordinate(Z)at($(C)+(10:2)$);
+  \coordinate(W)at($(C)+(70:1.5)$);
+  \draw[very thick](C)--(Z);
+  \draw[very thick](C)--(W);
+  \draw[->]($(C)+(10:.8)$)arc(10:70:.8);
+  \node at($(C)+(40:1.15)$){$\arg\beta$};
+  \fill(C)circle(1.5pt)node[below left]{$\alpha$};
+  \fill(Z)circle(1.5pt)node[right]{$z$};
+  \fill(W)circle(1.5pt)node[above]{$w$};
+}}
+
+\newcommand{\FigCIIIspiral}{\BookGraph{$z,z^2,z^3,\ldots$の並び(左は$|z|>1$,右は$|z|=1$)}{
+  \draw[->](-2.1,0)--(1.7,0);
+  \draw[->](0,-2.2)--(0,1.8);
+  \node[below left]at(0,0){O};
+  \draw[gray](0:1.1)--(40:1.232)--(80:1.38)--(120:1.545)--(160:1.731)--(200:1.939)--(240:2.172);
+  \foreach \kk/\rr in {0/1.1,1/1.232,2/1.38,3/1.545,4/1.731,5/1.939,6/2.172}{
+    \fill(40*\kk:\rr)circle(1.3pt);
+  }
+  \node[below right]at(0:1.1){$1$};
+  \node[above right]at(40:1.232){$z$};
+  \node[above]at(80:1.38){$z^2$};
+  \node[above left]at(120:1.545){$z^3$};
+  \begin{scope}[shift={(4.2,0)}]
+    \draw[->](-1.7,0)--(1.8,0);
+    \draw[->](0,-1.6)--(0,1.7);
+    \node[below left]at(0,0){O};
+    \draw[dashed](0,0)circle(1.3);
+    \draw(0:1.3)--(60:1.3)--(120:1.3)--(180:1.3)--(240:1.3)--(300:1.3)--cycle;
+    \foreach \kk in {0,...,5}{\fill(60*\kk:1.3)circle(1.3pt);}
+    \node[below right]at(0:1.3){$1$};
+    \node[above right]at(60:1.3){$z$};
+    \node[above left]at(120:1.3){$z^2$};
+    \node[left]at(180:1.3){$z^3$};
+    \node[below left]at(240:1.3){$z^4$};
+    \node[below right]at(300:1.3){$z^5$};
+  \end{scope}
+}}
+
+\newcommand{\FigCIIIroot}{\BookGraph{$z^3=8$の解}{
+  \draw[->](-3.0,0)--(2.4,0)node[right]{実軸};
+  \draw[->](0,-2)--(0,2)node[above]{虚軸};
+  \node[below left]at(0,0){O};
+  \draw[dashed](0,0)circle(1.6);
+  \draw[thick](0:1.6)--(120:1.6)--(240:1.6)--cycle;
+  \fill(0:1.6)circle(1.5pt)node[above right]{$2$};
+  \fill(120:1.6)circle(1.5pt)node[above left]{$-1+\sqrt3\,i$};
+  \fill(240:1.6)circle(1.5pt)node[below left]{$-1-\sqrt3\,i$};
+}}
+
+\newcommand{\FigCIIIunit}{\BookGraph{1の6乗根}{
+  \draw[->](-2.2,0)--(2.4,0)node[right]{実軸};
+  \draw[->](0,-2)--(0,2)node[above]{虚軸};
+  \node[below left]at(0,0){O};
+  \draw[dashed](0,0)circle(1.6);
+  \draw[thick](0:1.6)--(60:1.6)--(120:1.6)--(180:1.6)--(240:1.6)--(300:1.6)--cycle;
+  \foreach \kk in {0,...,5}{\fill(60*\kk:1.6)circle(1.5pt);}
+  \node[below right]at(0:1.6){$1$};
+  \node[above right]at(60:1.6){$\omega$};
+  \node[above left]at(120:1.6){$\omega^2$};
+  \node[left]at(180:1.6){$\omega^3$};
+  \node[below left]at(240:1.6){$\omega^4$};
+  \node[below right]at(300:1.6){$\omega^5$};
+  \draw(.5,0)arc(0:60:.5);
+  \node at(30:.8){$\frac\pi3$};
+}}
+
+\chapter{積は回転と拡大}\label{章：積は回転と拡大}
+\begin{bookcolumns}
+和は,平面の上では平行移動だった(\sectionref{節：複素数と点・ベクトル}).
+では,積は何をするのだろうか.
+一番簡単な$i$を掛けるところから,調べてみよう.
+
+\section{\texorpdfstring{$i$を掛ける}{iを掛ける}}\label{節：iを掛ける}
+$z=x+iy$に$i$を掛けると,$i^2=-1$より
+\[
+  iz=i(x+iy)=-y+ix
+\]
+となる.
+点$(x,y)$が点$(-y,x)$に移るのである.
+たとえば$2+i$は$i(2+i)=-1+2i$に移る.
+\FigCIIIi
+原点Oから$z$,$iz$へのベクトルは$(x,y)$,$(-y,x)$で,内積は$x(-y)+yx=0$だから直角をなし,長さはどちらも$\sqrt{x^2+y^2}$で等しい.
+また,この操作は点$(1,0)$を点$(0,1)$に移す,つまり実軸の正の向きを虚軸の正の向きへ移すので,向きは反時計回りである.
+したがって,$iz$は$z$を原点のまわりに$\frac\pi2$($90^\circ$)だけ回転した点である.
+この向きは,次の節の積の定理からも確かめられる.
+
+$i$を2回掛けると,$\frac\pi2$の回転が2回続いて半周の回転になる.
+$i\cdot(iz)=i^2z=-z$は,$z$を原点のまわりに半周($\pi$)回した点と一致し,それは$z$と原点について対称な点だった.
+$i^2=-1$という式は,「$90^\circ$の回転を2回続けると$180^\circ$の回転になる」ことの言い換えである.
+
+負の数どうしの積が正になることも,回転で読める.
+数直線の上で,$-1$を掛けることは原点のまわりの半周の回転である.
+2回続ければ一周して元に戻るので,$(-1)(-1)=1$となる.
+$(-2)(-3)$なら,$1$に$-3$を掛けて$3$倍し半周,さらに$-2$を掛けて$2$倍し半周するので,合わせて$6$倍して一周,つまり$6$になる.
+
+和は平行移動であり,正の実数倍は原点からの拡大,$i$倍は$90^\circ$の回転だった.
+では,$a+bi$のような一般の複素数を掛けると何が起こるだろうか.
+$(a+bi)z=az+b\,(iz)$なので,$z$を$a$倍した点に,$z$を$90^\circ$回して$b$倍した点を足すことになる.
+この動きが,実は原点のまわりの回転と拡大になる.
+次の節で確かめよう.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $z$に$i$を掛けると,$z$は原点のまわりに$\frac\pi2$($90^\circ$)回転した点$iz$に移る.
+  $z=x+iy$のとき$iz=-y+ix$である.
+\end{bookpoint}
+
+\bookpart{ex-3-1-1}{problem}
+複素平面上の原点OとA$(2+3i)$を隣り合う頂点とする正方形OABCについて,残りの頂点B,Cを表す複素数を求めよ.
+
+\bookpart{ex-3-1-1}{hint}
+図形の言葉:OCはOAと直角で長さが等しい線分です.
+式の言葉:Aを表す複素数に$\pm i$を掛けてCを求め,$\overrightarrow{\mathrm{OB}}=\overrightarrow{\mathrm{OA}}+\overrightarrow{\mathrm{OC}}$からBを求めます.
+
+\bookpart{ex-3-1-1}{answer}
+B$(-1+5i)$,C$(-3+2i)$,または,B$(5+i)$,C$(3-2i)$
+
+\bookpart{ex-3-1-1}{solution}
+A,B,Cを表す複素数を$\alpha,\beta,\gamma$とする.
+OCはOAを原点のまわりに$\pm\frac\pi2$だけ回転したものなので,$\gamma=\pm i\alpha$である.
+$i\alpha=i(2+3i)=-3+2i$である.
+$\gamma=i\alpha=-3+2i$のとき,$\beta=\alpha+\gamma=-1+5i$.
+$\gamma=-i\alpha=3-2i$のとき,$\beta=\alpha+\gamma=5+i$.
+OAの両側に1つずつ,正方形ができる.
+
+\section{積と商の図形的意味}\label{節：積と商の図形的意味}
+一般の複素数$\alpha$を$z$に掛けてみよう.
+$\alpha,z$を極形式で
+\[
+  \alpha=\rho_1(\cos\varphi+i\sin\varphi),\qquad
+  z=\rho_2(\cos\theta+i\sin\theta)
+\]
+と表す($\rho_1,\rho_2>0$).
+積を展開し,加法定理を使うと
+\begin{align*}
+  \alpha z&=\rho_1\rho_2\{(\cos\varphi\cos\theta-\sin\varphi\sin\theta)\\
+  &\qquad+i(\sin\varphi\cos\theta+\cos\varphi\sin\theta)\}\\
+  &=\rho_1\rho_2\{\cos(\varphi+\theta)+i\sin(\varphi+\theta)\}
+\end{align*}
+となる.
+右辺は極形式なので,$\alpha z$の絶対値は$\rho_1\rho_2$,偏角は$\varphi+\theta$である.
+\[
+  |\alpha z|=|\alpha||z|,\qquad
+  \arg(\alpha z)=\arg\alpha+\arg z
+\]
+$\alpha,z$の一方が$0$のときは積も$0$で,絶対値の式は成り立つ.
+\sectionref{節：共役複素数と絶対値}で保留した$|\alpha\beta|=|\alpha||\beta|$も,これで示せたことになる.
+
+したがって,$\alpha z$は,$z$を原点のまわりに$\arg\alpha$だけ回転し,原点からの距離を$|\alpha|$倍した点である.
+「回転と拡大」と呼ぶときの拡大には,$|\alpha|<1$のときの縮小も含める.
+積による回転と拡大が,本書の道具①である.
+
+\FigCIIIsim
+図で,原点O,点$1$,点$\alpha$を頂点とする三角形と,原点O,点$z$,点$\alpha z$を頂点とする三角形を見比べよう.
+$z$を掛けることは,点$1$を点$z$に,点$\alpha$を点$\alpha z$に移し,原点を動かさない.
+これは原点のまわりの回転と拡大なので,2つの三角形は同じ向きに相似である.
+図形の言葉で言えば,$\alpha$を掛けるとは,点$1$を点$\alpha$に移す回転と拡大のことだ.
+この見方は\sectionref{節：角と回転}で使う.
+
+割り算は,逆数から考える.
+$\alpha\ne0$のとき
+\[
+  \frac1\alpha=\frac1{\rho_1}\{\cos(-\varphi)+i\sin(-\varphi)\}
+\]
+である.
+実際,右辺と$\alpha$の積は,絶対値が$\rho_1\cdot\frac1{\rho_1}=1$,偏角が$\varphi+(-\varphi)=0$となって$1$に等しい.
+これと積の定理を合わせると
+\begin{align*}
+  \frac z\alpha&=z\cdot\frac1\alpha\\
+  &=\frac{\rho_2}{\rho_1}\{\cos(\theta-\varphi)+i\sin(\theta-\varphi)\}
+\end{align*}
+だから,$\alpha$で割ることは,逆向きに$\arg\alpha$だけ回転して$\frac1{|\alpha|}$倍することである.
+特に$\frac1z$の絶対値は$\frac1{|z|}$,偏角は$-\arg z$である.
+この逆数の極形式は\sectionref{節：1/zによる変換}で使う.
+
+特別な場合を確かめておこう.
+$i=\cos\frac\pi2+i\sin\frac\pi2$なので,$i$を掛けることは$\frac\pi2$の回転であり,前の節の結果と合う.
+正の実数$a$の偏角は$0$なので,$a$を掛けても回転は起こらず,$a$倍の拡大だけが起こる.
+負の実数$-a$の偏角は$\pi$なので,半周回して$a$倍する.
+
+$z=\rho(\cos\theta+i\sin\theta)$に$\overline z$を掛けるとどうなるだろうか.
+$|\overline z|=\rho$,$\overline z$の偏角は$-\theta$なので,積の偏角は$\theta+(-\theta)=0$となり
+\[
+  z\overline z=\rho^2(\cos0+i\sin0)=\rho^2
+\]
+と実数になる.
+$z\overline z$が実数になるのは,$z$と$\overline z$の偏角が打ち消し合うからである.
+これが$|z|^2=z\overline z$を,回転から見たときの理由である.
+\sectionref{節：絶対値を外す}では,この等式で絶対値の式を計算する.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $|\alpha z|=|\alpha||z|$,$\arg(\alpha z)=\arg\alpha+\arg z$であり,$\alpha$を掛けることは,原点のまわりの$\arg\alpha$の回転と$|\alpha|$倍の拡大である.
+  $\alpha$で割ることは,その逆の回転と$\frac1{|\alpha|}$倍である.
+\end{bookpoint}
+
+\bookpart{ex-3-2-1}{problem}
+原点のまわりに$\frac\pi3$($60^\circ$)だけ回転し,原点からの距離を2倍にする変換がある.この変換で点$\sqrt3+i$が移る点を求めよ.
+
+\bookpart{ex-3-2-1}{hint}
+図形の言葉:回転角は$\frac\pi3$,拡大率は2です.
+式の言葉:この変換を,ある複素数を掛ける操作として書き,$\sqrt3+i$に掛けます.
+
+\bookpart{ex-3-2-1}{answer}
+$4i$
+
+\bookpart{ex-3-2-1}{solution}
+掛ける複素数は,絶対値が2,偏角が$\frac\pi3$なので
+\[
+  \alpha=2\left(\cos\frac\pi3+i\sin\frac\pi3\right)=1+\sqrt3\,i
+\]
+である.
+よって求める点は
+\[
+  (1+\sqrt3\,i)(\sqrt3+i)=\sqrt3+i+3i-\sqrt3=4i
+\]
+となる.
+$\sqrt3+i=2\left(\cos\frac\pi6+i\sin\frac\pi6\right)$の偏角に$\frac\pi3$を足すと$\frac\pi2$,絶対値は$2\times2=4$なので,$4i$と一致する.
+
+\bookpart{ex-3-2-2}{problem}
+複素数$1-i$を掛ける変換について,次の問いに答えよ.
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-3-2-2}{problem}]
+  \item この変換は,原点のまわりのどのような回転と,何倍の拡大か.また,点$-2+4i$の像Qを求めよ.
+  \item Qを元の点$-2+4i$に戻す変換は,複素数を掛ける操作として書くと,どのような回転と何倍の拡大か.
+\end{enumerate}
+
+\bookpart{ex-3-2-2}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-3-2-2}{hint}]
+  \item 図形の言葉:回転角と拡大率を読み取ります.式の言葉:$1-i$を極形式に直します.
+  \item 図形の言葉:逆向きの回転と,拡大率の逆数です.式の言葉:割る数を考え,商の極形式を使います.
+\end{enumerate}
+
+\bookpart{ex-3-2-2}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-3-2-2}{answer}]
+  \item $-\frac\pi4$の回転(時計回りに$\frac\pi4$)と$\sqrt2$倍の拡大.Q$(2+6i)$.
+  \item $\frac\pi4$の回転と$\frac1{\sqrt2}$倍の拡大(掛ける複素数は$\frac{1+i}2$).
+\end{enumerate}
+
+\bookpart{ex-3-2-2}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-3-2-2}{solution}]
+  \item $1-i=\sqrt2\left\{\cos\left(-\frac\pi4\right)+i\sin\left(-\frac\pi4\right)\right\}$なので,偏角$-\frac\pi4$,絶対値$\sqrt2$である.
+    像は$(1-i)(-2+4i)=-2+4i+2i+4=2+6i$.
+    絶対値は$\sqrt{20}$から$\sqrt{40}=\sqrt2\cdot\sqrt{20}$になっている.
+  \item 戻すには$1-i$で割ればよい.
+    $\frac1{1-i}$の絶対値は$\frac1{\sqrt2}$,偏角は$-\left(-\frac\pi4\right)=\frac\pi4$である.
+    $\frac1{1-i}=\frac{1+i}2$で,実際に$\frac{1+i}2(2+6i)=-2+4i$となる.
+\end{enumerate}
+
+\section{点のまわりの回転}\label{節：点のまわりの回転}
+積の回転は,原点のまわりのものだった.
+原点以外の点$\alpha$を中心にして,$z$を回転し拡大した点$w$は,次の3段で求まる.
+\begin{enumerate}[label=(\roman*),parsep=3pt]
+  \item $\alpha$が原点に来るように平行移動する.$z$は$z-\alpha$に移る.
+  \item 原点のまわりの回転と拡大として,複素数$\beta$を掛ける.$\beta(z-\alpha)$になる.
+  \item 最初と逆向きに平行移動する.$\alpha$を足して$\beta(z-\alpha)+\alpha$になる.
+\end{enumerate}
+したがって
+\[
+  w=\beta(z-\alpha)+\alpha
+\]
+である.
+$\beta=\rho(\cos\varphi+i\sin\varphi)$のとき,$w$は$z$を点$\alpha$のまわりに$\varphi$だけ回転し,$\alpha$からの距離を$\rho$倍した点である.
+式を$w-\alpha=\beta(z-\alpha)$と書けば,「$\alpha$から見た$w$は,$\alpha$から見た$z$の$\beta$倍」と読める.
+\FigCIIIcenter
+
+$\varphi$が負なら,時計回りの回転になる.
+$|\beta|=1$なら距離は変わらず,回転だけが起こる.
+点$\alpha$を中心に反時計回りに$\frac\pi2$だけ回すなら$\beta=i$,時計回りなら$\beta=-i$である.
+
+この式の使い方は2通りある.
+\begin{enumerate}[label=(\roman*),parsep=3pt]
+  \item $\alpha,\beta$が分かっていて,点$z$の像$w$を求める.
+    たとえば点$2$を,点$i$を中心に$\frac\pi2$だけ回した点は$w=i(2-i)+i=1+3i$である.
+  \item 点$z$が点$w$に移ることが分かっていて,$\beta$を決める.
+    $z\ne\alpha$なら$\beta=\frac{w-\alpha}{z-\alpha}$であり,その絶対値が拡大率,偏角が回転角を表す.
+    たとえば点$1+i$を中心に点$3+i$が点$1+3i$に移るなら,$\beta=\frac{2i}2=i$で$\frac\pi2$の回転である.
+\end{enumerate}
+図形の像を求める使い方は\sectionref{節：一次式による変換}で扱う.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  点$\alpha$を中心に$\beta$を掛ける回転と拡大で,$z$は$w=\beta(z-\alpha)+\alpha$に移る.
+  回転角は$\arg\beta$,拡大率は$|\beta|$である.
+\end{bookpoint}
+
+\bookpart{ex-3-3-1}{problem}
+正方形ABCDは,頂点が反時計回りにA,B,C,Dと並び,中心がM$(1+2i)$,頂点AがA$(4+3i)$である.頂点B,C,Dを表す複素数を求めよ.
+
+\bookpart{ex-3-3-1}{hint}
+図形の言葉:Mを中心にAを$\frac\pi2$,$\pi$,$\frac{3\pi}2$だけ反時計回りに回した点が,B,C,Dです.
+式の言葉:回転の式$w=\beta(z-\mu)+\mu$に,$\beta=i,-1,-i$を入れます.
+
+\bookpart{ex-3-3-1}{answer}
+B$(5i)$,C$(-2+i)$,D$(2-i)$
+
+\bookpart{ex-3-3-1}{solution}
+Mを表す複素数を$\mu=1+2i$,Aを表す複素数を$\alpha=4+3i$とすると,$\alpha-\mu=3+i$である.
+Mを中心に$\alpha$を$\frac\pi2$,$\pi$,$\frac{3\pi}2$回した点が,それぞれB,C,Dなので
+\begin{align*}
+  \mathrm{B}&=\mu+i(\alpha-\mu)=1+2i+(-1+3i)=5i,\\
+  \mathrm{C}&=\mu-(\alpha-\mu)=1+2i-(3+i)=-2+i,\\
+  \mathrm{D}&=\mu-i(\alpha-\mu)=1+2i-(-1+3i)=2-i
+\end{align*}
+となる.
+ACの中点が$\frac{(4+3i)+(-2+i)}2=1+2i$でMと一致することも確かめられる.
+
+\section{ド・モアブルの定理}\label{節：ド・モアブルの定理}
+積の定理を繰り返し使おう.
+$z=\rho(\cos\theta+i\sin\theta)$に$z$を掛けるたびに,絶対値は$\rho$倍,偏角は$\theta$だけ増える.
+したがって
+\[
+  |z^n|=|z|^n,\qquad\arg z^n=n\arg z
+\]
+である.
+$|z|>1$なら点$z,z^2,z^3,\ldots$は原点から遠ざかりながら渦を巻き,$|z|=1$なら単位円の上を一定の角ずつ進む.
+特に$\theta=\frac{2\pi}n$なら$z^n$で一周して$1$に戻り,点$1,z,\ldots,z^{n-1}$は円周を$n$等分する.
+\FigCIIIspiral
+
+$|z|=1$の場合を,式にしておこう.
+整数$n$について次が成り立つ.
+これを\textbf{ド・モアブルの定理}という.
+\[
+  (\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta
+\]
+$n\ge1$のときは,数学的帰納法で示す.
+$n=1$のときは明らかである.
+$n=k$のとき成り立つと仮定すると,積の計算(加法定理)から
+\begin{align*}
+  &(\cos\theta+i\sin\theta)^{k+1}\\
+  &=(\cos k\theta+i\sin k\theta)(\cos\theta+i\sin\theta)\\
+  &=\cos(k\theta+\theta)+i\sin(k\theta+\theta)
+\end{align*}
+となり,$n=k+1$のときも成り立つ.
+よって,$n\ge1$のすべての整数で成り立つ.
+$n=0$のときは,両辺とも$1$である.
+$n=-m$($m\ge1$)のときは,$m$の場合と逆数の極形式から
+\begin{align*}
+  (\cos\theta+i\sin\theta)^{-m}
+  &=\frac1{(\cos\theta+i\sin\theta)^m}\\
+  &=\frac1{\cos m\theta+i\sin m\theta}\\
+  &=\cos(-m\theta)+i\sin(-m\theta)
+\end{align*}
+となる.
+一般に,$z=\rho(\cos\theta+i\sin\theta)$($\rho>0$)なら,整数$n$について$z^n=\rho^n(\cos n\theta+i\sin n\theta)$である.
+
+累乗の計算は,極形式に直して絶対値を$n$乗し,偏角を$n$倍すればよい.
+たとえば$1+i=\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)$より
+\begin{align*}
+  (1+i)^{10}&=(\sqrt2)^{10}\left(\cos\frac{10\pi}4+i\sin\frac{10\pi}4\right)\\
+  &=32\left(\cos\frac{5\pi}2+i\sin\frac{5\pi}2\right)\\
+  &=32i
+\end{align*}
+である.
+$z^n$が実数になるのは$\sin n\theta=0$,つまり$n\theta$が$\pi$の整数倍のときである.
+純虚数になるのは$\cos n\theta=0$かつ$z^n\ne0$,つまり$n\theta$が$\frac\pi2$の奇数倍のときである.
+$z^n=1$になるのは$|z|=1$かつ$n\theta$が$2\pi$の整数倍のときである.
+
+ド・モアブルの定理の右辺は$\cos n\theta+i\sin n\theta$なので,左辺を二項定理で展開し,実部と虚部を比べれば,$\cos n\theta$と$\sin n\theta$が$\cos\theta,\sin\theta$の式で表せる.
+$\theta$は実数なので,$\cos\theta,\sin\theta$も実数である.
+$n=3$では
+\begin{align*}
+  (\cos\theta+i\sin\theta)^3
+  &=(\cos^3\theta-3\cos\theta\sin^2\theta)\\
+  &\qquad+i(3\cos^2\theta\sin\theta-\sin^3\theta)
+\end{align*}
+なので,$\sin^2\theta=1-\cos^2\theta$,$\cos^2\theta=1-\sin^2\theta$を使うと
+\begin{align*}
+  \cos3\theta&=\cos^3\theta-3\cos\theta\sin^2\theta\\
+  &=4\cos^3\theta-3\cos\theta,\\
+  \sin3\theta&=3\cos^2\theta\sin\theta-\sin^3\theta\\
+  &=3\sin\theta-4\sin^3\theta
+\end{align*}
+を得る.
+数IIで加法定理から導いた3倍角の公式と一致する.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$($n$は整数).
+  累乗は,絶対値を$n$乗し,偏角を$n$倍して求める.
+  二項定理で展開した式と比べると,$\cos n\theta$や$\sin n\theta$が求まる.
+\end{bookpoint}
+
+\bookpart{ex-3-4-1}{problem}
+$z=3-\sqrt3\,i$とする.$z^n$が実数になる最小の正の整数$n$を求めよ.また,そのときの$z^n$の値を求めよ.
+
+\bookpart{ex-3-4-1}{hint}
+図形の言葉:偏角を$n$倍した点が,実軸の上に来る場合です.
+式の言葉:$z$を極形式に直し,$n\theta$が$\pi$の整数倍になる条件を考えます.
+
+\bookpart{ex-3-4-1}{answer}
+$n=6$,$z^6=-1728$
+
+\bookpart{ex-3-4-1}{solution}
+$|z|=\sqrt{9+3}=2\sqrt3$,$\cos\theta=\frac{\sqrt3}2$,$\sin\theta=-\frac12$より$\theta=\frac{11\pi}6$なので
+\[
+  z=2\sqrt3\left(\cos\frac{11\pi}6+i\sin\frac{11\pi}6\right)
+\]
+である.
+ド・モアブルの定理より$z^n=(2\sqrt3)^n(\cos n\theta+i\sin n\theta)$であり,これが実数になるのは$\sin n\theta=0$のとき,すなわち$\frac{11n\pi}6$が$\pi$の整数倍,$\frac{11n}6$が整数のときである.
+11と6は互いに素なので,$n$は6の倍数であり,最小は$n=6$である.
+このとき
+\[
+  z^6=(2\sqrt3)^6(\cos11\pi+i\sin11\pi)=1728\cdot(-1)=-1728
+\]
+となる.
+
+\bookpart{ex-3-4-2}{problem}
+$\cos5\theta$を$\cos\theta$の多項式で表せ.
+
+\bookpart{ex-3-4-2}{hint}
+図形の言葉:偏角を5倍した点の実部が$\cos5\theta$です.
+式の言葉:$(\cos\theta+i\sin\theta)^5$を二項定理で展開し,実部を取ります.$\sin^2\theta=1-\cos^2\theta$で$\cos\theta$だけの式にします.
+
+\bookpart{ex-3-4-2}{answer}
+$\cos5\theta=16\cos^5\theta-20\cos^3\theta+5\cos\theta$
+
+\bookpart{ex-3-4-2}{solution}
+実数$p=\cos\theta$,$q=\sin\theta$とおく.
+ド・モアブルの定理と二項定理より
+\begin{align*}
+  \cos5\theta+i\sin5\theta
+  &=(p+iq)^5\\
+  &=p^5+5ip^4q-10p^3q^2\\
+  &\qquad-10ip^2q^3+5pq^4+iq^5
+\end{align*}
+である.
+実部を比べると,$q^2=1-p^2$より
+\begin{align*}
+  \cos5\theta&=p^5-10p^3q^2+5pq^4\\
+  &=p^5-10p^3(1-p^2)+5p(1-p^2)^2\\
+  &=16p^5-20p^3+5p
+\end{align*}
+となる.
+$\theta=0$で両辺が$1$,$\theta=\pi$で両辺が$-1$となり,値も合う.
+
+\section{\texorpdfstring{$n$乗根と1の$n$乗根}{n乗根と1のn乗根}}\label{節：n乗根と1のn乗根}
+$n$を2以上の整数,$w\ne0$として,方程式$z^n=w$を解こう.
+$w=r(\cos\varphi+i\sin\varphi)$,$z=\rho(\cos\theta+i\sin\theta)$($r,\rho>0$)とおくと,ド・モアブルの定理より
+\[
+  \rho^n(\cos n\theta+i\sin n\theta)=r(\cos\varphi+i\sin\varphi)
+\]
+である.
+絶対値と偏角を比べると,$\rho^n=r$,$n\theta=\varphi+2k\pi$($k$は整数)を得る.
+解き方は次の3段にまとめられる.
+\begin{enumerate}[label=(\roman*),parsep=3pt]
+  \item $w$を極形式$r(\cos\varphi+i\sin\varphi)$に直す.
+  \item $z=\rho(\cos\theta+i\sin\theta)$とおいて$z^n$を作り,絶対値と偏角を比べる.
+  \item $k=0,1,\ldots,n-1$を代入して解を並べる.
+\end{enumerate}
+$k=n$のときは$\theta$が$2\pi$増えるだけで$k=0$の点に戻るので,異なる解はちょうど$n$個で
+\begin{align*}
+  z&=\sqrt[n]{r}\left\{\cos\frac{\varphi+2k\pi}n+i\sin\frac{\varphi+2k\pi}n\right\}\\
+  &\qquad(k=0,1,\ldots,n-1)
+\end{align*}
+となる.
+たとえば$z^3=8=8(\cos0+i\sin0)$なら$\rho=2$,$\theta=0,\frac{2\pi}3,\frac{4\pi}3$なので
+\[
+  z=2,\quad-1+\sqrt3\,i,\quad-1-\sqrt3\,i
+\]
+である.
+
+解は絶対値が等しく,偏角が$\frac{2\pi}n$ずつ増えていく.
+したがって,解は原点を中心とする半径$\sqrt[n]{r}$の円周を$n$等分する点,つまり正$n$角形の頂点である.
+\FigCIIIroot
+
+特に$w=1$の解を\textbf{1の$n$乗根}という.
+$r=1$,$\varphi=0$なので,解は$\cos\frac{2k\pi}n+i\sin\frac{2k\pi}n$($k=0,1,\ldots,n-1$)である.
+\[
+  \omega=\cos\frac{2\pi}n+i\sin\frac{2\pi}n
+\]
+とおくと,ド・モアブルの定理より$k$番目の解は$\omega^k$であり,1の$n$乗根は
+\[
+  1,\ \omega,\ \omega^2,\ \ldots,\ \omega^{n-1}
+\]
+の$n$個である.
+$\omega$は$n$ごとに決まる数で,$n$が変われば別の数を表す.
+一般の$z^n=w$の解も,1つの解に$1,\omega,\ldots,\omega^{n-1}$を掛けたものである.
+$n=6$なら$\omega=\frac{1+\sqrt3\,i}2$で,6個の解は図の正六角形の頂点になる.
+\FigCIIIunit
+
+$\omega^n=\cos2\pi+i\sin2\pi=1$なので,$\omega$のべきは$n$ごとに同じ値を繰り返す($\omega^{n+m}=\omega^m$).
+$\omega$を掛けることは,積の定理より原点のまわりに$\frac{2\pi}n$だけ回すことで,正$n$角形の頂点を一つ隣へ移す.
+また,1の$n$乗根どうしの積は,$n$乗すると$1$になるので,やはり1の$n$乗根である.
+
+$\omega\ne1$なので,等比数列の和の公式より
+\[
+  1+\omega+\omega^2+\cdots+\omega^{n-1}=\frac{1-\omega^n}{1-\omega}=0
+\]
+である.
+特に$n=3$なら$1+\omega+\omega^2=0$となる.
+この和を$n$で割った値は$n$個の頂点の重心なので,正$n$角形の重心が中心の原点にあることを表している.
+
+次に,頂点$1$から他の頂点までの距離の積を求めよう.
+$n$次式$z^n-1$は,相異なる$n$個の数$\omega^k$を解にもち,最高次の係数が$1$なので
+\[
+  z^n-1=\prod_{k=0}^{n-1}(z-\omega^k)
+\]
+と因数分解できる.
+$z^n-1=(z-1)(1+z+\cdots+z^{n-1})$と見比べて$z-1$で割ると
+\[
+  1+z+\cdots+z^{n-1}=\prod_{k=1}^{n-1}(z-\omega^k)
+\]
+である.
+$z=1$を代入すれば
+\[
+  n=\prod_{k=1}^{n-1}(1-\omega^k)
+\]
+を得る.
+$|1-\omega^k|$は頂点$1$と頂点$\omega^k$の距離なので,両辺の絶対値を取ると,頂点$1$から他の$n-1$個の頂点までの距離の積が$n$になる.
+たとえば正方形($n=4$)では,距離は$\sqrt2,2,\sqrt2$で積は$4$である.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $z^n=w$の解は,絶対値$\sqrt[n]{|w|}$,偏角$\frac{\arg w+2k\pi}n$($k=0,1,\ldots,n-1$)の$n$個で,正$n$角形の頂点をなす.
+  1の$n$乗根は$\omega^k$($\omega=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$)で,その和は$0$である.
+\end{bookpoint}
+
+\bookpart{ex-3-5-1}{problem}
+方程式$z^4=-8+8\sqrt3\,i$の解をすべて求め,複素平面上で,それらが作る図形を答えよ.
+
+\bookpart{ex-3-5-1}{hint}
+図形の言葉:解は,原点を中心とする円周を4等分する点です.
+式の言葉:右辺を極形式で表し,絶対値と偏角を比べます.
+
+\bookpart{ex-3-5-1}{answer}
+$z=\sqrt3+i,\ -1+\sqrt3\,i,\ -\sqrt3-i,\ 1-\sqrt3\,i$.原点を中心とする半径2の円に内接する正方形の頂点.
+
+\bookpart{ex-3-5-1}{solution}
+$|-8+8\sqrt3\,i|=\sqrt{64+192}=16$で,偏角は$\frac{2\pi}3$なので
+\[
+  -8+8\sqrt3\,i=16\left(\cos\frac{2\pi}3+i\sin\frac{2\pi}3\right)
+\]
+である.
+$z=\rho(\cos\theta+i\sin\theta)$とおくと$\rho^4=16$,$4\theta=\frac{2\pi}3+2k\pi$なので,$\rho=2$,$\theta=\frac\pi6+\frac{k\pi}2$($k=0,1,2,3$)となる.
+$\theta=\frac\pi6,\frac{2\pi}3,\frac{7\pi}6,\frac{5\pi}3$のとき,$2(\cos\theta+i\sin\theta)$はそれぞれ$\sqrt3+i,\ -1+\sqrt3\,i,\ -\sqrt3-i,\ 1-\sqrt3\,i$である.
+偏角が$\frac\pi2$ずつ異なる半径2の円周上の4点なので,正方形の頂点をなす.
+
+\bookpart{ex-3-5-2}{problem}
+$\omega=\cos\frac{2\pi}3+i\sin\frac{2\pi}3$のとき,次の値を求めよ.
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-3-5-2}{problem}]
+  \item $\omega^{100}+\omega^{50}+1$
+  \item $(1+\omega)^{10}$
+\end{enumerate}
+
+\bookpart{ex-3-5-2}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-3-5-2}{hint}]
+  \item 図形の言葉:$\omega$のべきは,3個の点を順に繰り返します.式の言葉:指数を3で割った余りに直し,$1+\omega+\omega^2=0$を使います.
+  \item 図形の言葉:$1+\omega$は$\omega^2$と原点について対称な点です.式の言葉:$1+\omega=-\omega^2$と変形します.
+\end{enumerate}
+
+\bookpart{ex-3-5-2}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-3-5-2}{answer}]
+  \item $0$
+  \item $\omega^2=-\frac12-\frac{\sqrt3}2i$
+\end{enumerate}
+
+\bookpart{ex-3-5-2}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-3-5-2}{solution}]
+  \item $\omega^3=1$で,$100=3\cdot33+1$,$50=3\cdot16+2$なので,$\omega^{100}=\omega$,$\omega^{50}=\omega^2$である.
+    よって与式は$\omega+\omega^2+1=0$となる.
+  \item $1+\omega+\omega^2=0$より$1+\omega=-\omega^2$なので
+    \[
+      (1+\omega)^{10}=(-\omega^2)^{10}=\omega^{20}=\omega^{18}\cdot\omega^2=\omega^2
+    \]
+    である.
+    $\omega^2=\cos\frac{4\pi}3+i\sin\frac{4\pi}3=-\frac12-\frac{\sqrt3}2i$.
+\end{enumerate}
+
+\section{複素数の方程式を解く}\label{節：複素数の方程式を解く}
+係数が複素数の2次方程式$\alpha z^2+\beta z+\gamma=0$($\alpha\ne0$)も,実数係数の場合と同じ平方完成で
+\[
+  z=\frac{-\beta\pm\sqrt{\beta^2-4\alpha\gamma}}{2\alpha}
+\]
+と解ける.
+ここで$\sqrt{\ }$は,2乗すると$\beta^2-4\alpha\gamma$になる複素数(2つある)のどちらかを表す.
+
+そこで,$z^2=\delta$($\delta=p+qi$,$p,q$は実数)の解を求めたい.
+$z=x+iy$($x,y$は実数)とおいて展開し,実部と虚部を比べる.
+\[
+  x^2-y^2=p,\qquad2xy=q
+\]
+たとえば$z^2=3+4i$なら$x^2-y^2=3$,$xy=2$である.
+$y=\frac2x$を代入して整理すると$x^4-3x^2-4=0$,すなわち$(x^2-4)(x^2+1)=0$を得る.
+$x$は実数なので$x^2=4$,$x=\pm2$で,$y=\pm1$(複号同順)となり,$z=\pm(2+i)$が求まる.
+
+偏角が分かりやすい数なら,極形式で解くほうが速い.
+$z^2=-2+2\sqrt3\,i=4\left(\cos\frac{2\pi}3+i\sin\frac{2\pi}3\right)$なら,絶対値は$2$,偏角は$\frac\pi3$(と$\frac\pi3+\pi$)で,$z=\pm(1+\sqrt3\,i)$とすぐに求まる.
+$3+4i$のように偏角がきれいでない数は,$x+iy$とおくほうが確実である.
+座標で解くほうが速い場面は,\sectionref{節：座標で解く場面}でも扱う.
+
+実数係数の方程式$f(z)=0$の解が$\alpha$なら,$\overline\alpha$も解である.
+実際,係数が実数なので,共役の演算の性質(\sectionref{節：共役複素数と絶対値})より
+\[
+  f(\overline\alpha)=\overline{f(\alpha)}=\overline0=0
+\]
+となる.
+たとえば$z^3-4z^2+6z-4=0$の解の一つが$1+i$なら,$1-i$も解である.
+$(z-1-i)(z-1+i)=z^2-2z+2$で割ると$z^3-4z^2+6z-4=(z^2-2z+2)(z-2)$となり,残りの解は$2$と分かる.
+
+解と係数の関係は,複素数係数でも成り立つ.
+$\alpha z^2+\beta z+\gamma=0$の2解を$z_1,z_2$とすると,$\alpha z^2+\beta z+\gamma=\alpha(z-z_1)(z-z_2)$なので,係数を比べて
+\[
+  z_1+z_2=-\frac\beta\alpha,\qquad z_1z_2=\frac\gamma\alpha
+\]
+である.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $z^2=p+qi$は,$(x+iy)^2$とおいて実部と虚部を比べて解く.偏角がきれいなら極形式でもよい.
+  実数係数の方程式では,虚数解は共役とペアで現れる.
+\end{bookpoint}
+
+\bookpart{ex-3-6-1}{problem}
+2次方程式$z^2-(3+i)z+2+2i=0$を解け.
+
+\bookpart{ex-3-6-1}{hint}
+図形の言葉:解の公式に現れる平方根は,原点について対称な2点です.
+式の言葉:判別式を求め,その平方根を$x+iy$とおいて実部と虚部を比べます.
+
+\bookpart{ex-3-6-1}{answer}
+$z=2,\ 1+i$
+
+\bookpart{ex-3-6-1}{solution}
+判別式は
+\[
+  (3+i)^2-4(2+2i)=8+6i-8-8i=-2i
+\]
+である.
+$(x+iy)^2=-2i$とおくと,$x^2-y^2=0$,$2xy=-2$.
+$x^2=y^2$より$y=\pm x$で,$xy=-1$を満たすのは$y=-x$,$x^2=1$のときなので,$x+iy=\pm(1-i)$である.
+よって
+\[
+  z=\frac{(3+i)\pm(1-i)}2=2,\ 1+i
+\]
+となる.
+解と係数の関係で確かめると,和は$2+(1+i)=3+i$,積は$2(1+i)=2+2i$で,与式の係数と合う.
+
+\bookpart{ex-3-6-2}{problem}
+実数$p,q$を係数とする方程式$z^3+pz^2+qz+5=0$が,解$1+2i$をもつ.$p,q$の値と,ほかの解を求めよ.
+
+\bookpart{ex-3-6-2}{hint}
+図形の言葉:虚数解は,実軸について対称な点とペアで現れます.
+式の言葉:$1+2i$と$1-2i$を解にもつ2次式で割り切れることを使い,商を実数係数の1次式とおきます.
+
+\bookpart{ex-3-6-2}{answer}
+$p=-1,\ q=3$.ほかの解は$1-2i$と$-1$.
+
+\bookpart{ex-3-6-2}{solution}
+係数が実数なので,$1-2i$も解である.
+左辺を$f(z)$とおくと,$f(z)$は$(z-1-2i)(z-1+2i)=z^2-2z+5$で割り切れる.
+商は実数係数の1次式$z+r$($r$は実数)と書けて
+\[
+  f(z)=(z^2-2z+5)(z+r)=z^3+(r-2)z^2+(5-2r)z+5r
+\]
+である.
+定数項を比べて$5r=5$より$r=1$.
+よって$p=r-2=-1$,$q=5-2r=3$で,残りの解は$z+1=0$より$-1$である.
+$1+2i$を代入しても,$(1+2i)^3=-11-2i$,$(1+2i)^2=-3+4i$から$-11-2i-(-3+4i)+3(1+2i)+5=0$となり,確かめられる.
+\end{bookcolumns}

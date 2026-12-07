@@ -1,0 +1,316 @@
+% BOOK-FILE-ID: ch2-main
+% chapter: 複素数を平面に表す
+
+\newcommand{\FigCIIpoints}{\BookGraph{複素平面上の点}{
+  \draw[->](-1.6,\,0)--(3.9,\,0)node[right]{実軸};
+  \draw[->](0,-1.6)--(0,\,2.8)node[above]{虚軸};
+  \node[below left]at(0,\,0){O};
+  \draw[dashed](3,\,0)--(3,\,2)--(0,\,2);
+  \draw[dashed](-1,\,0)--(-1,-1)--(0,-1);
+  \fill(3,\,2)circle(1.6pt)node[above right]{$3+2i$};
+  \fill(-1,-1)circle(1.6pt)node[below left]{$-1-i$};
+  \node[below]at(3,\,0){$3$};\node[left]at(0,\,2){$2$};
+  \node[above]at(-1,\,0){$-1$};\node[right]at(0,-1){$-1$};
+}}
+
+\newcommand{\FigCIIsum}{\BookGraph{和は平行四辺形の頂点になる}{
+  \draw[->](-.\,4,\,0)--(4.8,\,0)node[right]{実軸};
+  \draw[->](0,-.\,4)--(0,\,3.6)node[above]{虚軸};
+  \node[below left]at(0,\,0){O};
+  \draw[dashed](3,\,1)--(4,\,3)--(1,\,2);
+  \draw[very thick,->](0,\,0)--(3,\,1)node[below right]{$\alpha$};
+  \draw[very thick,->](0,\,0)--(1,\,2)node[above left]{$\beta$};
+  \draw[very thick,->](0,\,0)--(4,\,3)node[above right]{$\alpha+\beta$};
+}}
+
+\newcommand{\FigCIIconj}{\BookGraph{共役複素数と絶対値}{
+  \draw[->](-.\,4,\,0)--(4.0,\,0)node[right]{実軸};
+  \draw[->](0,-2.4)--(0,\,2.6)node[above]{虚軸};
+  \node[below left]at(0,\,0){O};
+  \draw[dashed](2.4,-1.8)--(2.4,\,1.8);
+  \draw[dashed](0,\,1.8)--(2.4,\,1.8);
+  \draw[dashed](0,-1.8)--(2.4,-1.8);
+  \draw[very thick,->](0,\,0)--(2.4,\,1.8)node[above right]{$z=x+iy$};
+  \draw[very thick,->](0,\,0)--(2.4,-1.8)node[below right]{$\overline z=x-iy$};
+  \node[above left]at(1.2,.\,9){$|z|$};
+  \node[below left]at(2.4,\,0){$x$};
+  \node[left]at(0,\,1.8){$y$};\node[left]at(0,-1.8){$-y$};
+}}
+
+\newcommand{\FigCIIpolar}{\BookGraph{極形式(距離$\rho$と偏角$\theta$)}{
+  \draw[->](-.\,3,\,0)--(4.6,\,0)node[right]{実軸};
+  \draw[->](0,-.\,25)--(0,\,3.4)node[above]{虚軸};
+  \node[below left]at(0,\,0){O};
+  \coordinate(P)at(3.4,\,2.3);
+  \draw[very thick,->](0,\,0)--(P)node[above]{$z=x+iy$};
+  \draw[dashed](P)--(3.4,\,0);
+  \draw[dashed](P)--(0,\,2.3);
+  \draw(.\,65,\,0)arc(0:34:.\,65);
+  \node at(1.1,.\,4){$\theta$};
+  \node[above left]at(1.7,\,1.15){$\rho$};
+  \node[below]at(3.4,\,0){$x$};
+  \node[left]at(0,\,2.3){$y$};
+}}
+
+\chapter{複素数を平面に表す}\label{章：複素数を平面に表す}
+\begin{bookcolumns}
+数IIで複素数$x+iy$を学んだとき,\,$x$と$y$は実数の組として並んでいた.
+実数の組なら,座標平面の点と同じ扱いができる.
+面白いことに,複素数の計算は,この平面の上で図形の操作として見えてくる.
+まずは複素数を,平面の点として置くところから始めよう.
+
+\section{複素数と点・ベクトル}\label{節：複素数と点・ベクトル}
+複素数$z=x+iy$($x,y$は実数)に,座標平面の点$(x,y)$を対応させる.
+こうして複素数を点で表した平面を\textbf{複素平面}といい,横軸を\textbf{実軸},縦軸を\textbf{虚軸}という.
+たとえば$3+2i$は点$(3,2)$,\,$-1-i$は点$(-1,-1)$である.
+実数は実軸の上に,純虚数は虚軸の上(原点を除く)に並ぶ.
+\FigCIIpoints
+
+複素数の和は,平面の上でどう見えるだろうか.
+$\alpha=3+i$,\,$\beta=1+2i$のとき,\,$\alpha+\beta=4+3i$である.
+実部どうし,虚部どうしを足すので,点$(3,1)$と点$(1,2)$の成分を足した点$(4,3)$になる.
+原点Oから$\alpha,\beta$へのベクトルを足すと$\alpha+\beta$へのベクトルになることと同じで,O,\,$\alpha$,\,$\alpha+\beta$,\,$\beta$は平行四辺形の頂点をなす(3点O,\,$\alpha$,\,$\beta$が一直線上にないとき).
+\FigCIIsum
+$-\beta$は$\beta$と原点について対称な点なので,差$\alpha-\beta$は$\alpha$に$-\beta$を足した点である.
+また,実数$k$について,\,$k\alpha$は原点Oと$\alpha$を通る直線の上にあり,Oからの距離が$|k|$倍になる.
+複素数どうしの積が平面で何を起こすかは,実数倍のようには簡単に言えない.
+それは\chapterref{章：積は回転と拡大}で調べよう.
+
+点A$(\alpha)$から点B$(\beta)$へのベクトルは,既習の位置ベクトルでは$\overrightarrow{\mathrm{AB}}=\overrightarrow{\mathrm{OB}}-\overrightarrow{\mathrm{OA}}$と書いた.
+点Aの位置ベクトルを複素数$\alpha$と同じものとみれば,これは
+\[
+  \overrightarrow{\mathrm{AB}}=\beta-\alpha
+\]
+という差である.
+内分点や外分点の式も,位置ベクトルと同じ形になる(\sectionref{節：距離と内分・外分}).
+
+\bookpart{ex-2-1-1}{problem}
+複素平面上の3点A$(1+2i)$,B$(4+i)$,C$(5+4i)$について,この順に頂点が並ぶ平行四辺形ABCDの頂点Dを表す複素数を求めよ.
+
+\bookpart{ex-2-1-1}{hint}
+図形の言葉:向かい合う辺ABとDCが平行で長さが等しいので,\,$\overrightarrow{\mathrm{AB}}=\overrightarrow{\mathrm{DC}}$です.
+式の言葉:A,B,C,Dを表す複素数を$\alpha,\beta,\gamma,\delta$として,\,$\beta-\alpha=\gamma-\delta$を解きます.
+
+\bookpart{ex-2-1-1}{answer}
+$2+5i$
+
+\bookpart{ex-2-1-1}{solution}
+$\overrightarrow{\mathrm{AB}}=\overrightarrow{\mathrm{DC}}$より$\beta-\alpha=\gamma-\delta$なので,
+\[
+  \delta=\alpha+\gamma-\beta=(1+2i)+(5+4i)-(4+i)=2+5i
+\]
+である.
+実際,\,$\gamma-\delta=3-i=\beta-\alpha$となって確かめられる.
+
+\section{共役複素数と絶対値}\label{節：共役複素数と絶対値}
+複素数$z=x+iy$に対して,\,$\overline z=x-iy$を$z$の\textbf{共役複素数}という.
+たとえば$1+2i$と$1-2i$は互いに共役である.
+点$(x,-y)$は点$(x,y)$と実軸について対称なので,\,$\overline z$は$z$と実軸について対称な点である.
+
+原点Oから点$z$までの距離を$z$の\textbf{絶対値}といい,\,$|z|$と書く.
+三平方の定理より
+\[
+  |z|=\sqrt{x^2+y^2}
+\]
+であり,たとえば$|3+4i|=\sqrt{9+16}=5$である.
+$z$と$\overline z$は実軸について対称だから,\,$|\overline z|=|z|$も成り立つ.
+2点間の距離への一般化は\sectionref{節：距離と内分・外分}で扱う.
+\FigCIIconj
+
+$z$と$\overline z$を掛けてみよう.
+\[
+  z\overline z=(x+iy)(x-iy)=x^2-(iy)^2=x^2+y^2
+\]
+となり,\,$|z|^2$に等しい.
+\[
+  |z|^2=z\overline z
+\]
+たとえば$(3+4i)(3-4i)=9+16=25=|3+4i|^2$である.
+絶対値は根号を含むので扱いにくいが,\,2乗すれば$z\overline z$という積になる.
+これが,本書で道具②と呼ぶ,共役と絶対値による計算の出発点である.
+
+共役を取る操作は,和・積・商・累乗と順序を入れ替えられる.
+\begin{align*}
+  \overline{\alpha+\beta}&=\overline\alpha+\overline\beta,\\
+  \overline{\alpha\beta}&=\overline\alpha\,\overline\beta,\\
+  \overline{\left(\frac\alpha\beta\right)}&=\frac{\overline\alpha}{\overline\beta},\\
+  \overline{z^n}&=\overline z^{\,n}
+\end{align*}
+ただし,商では$\beta\ne0$,累乗では$n$は正の整数とする.
+和は実部どうし,虚部どうしの和なので明らかである.
+積は,\,$\alpha=a+bi$,\,$\beta=c+di$とおくと
+\begin{align*}
+  \overline{\alpha\beta}&=\overline{(ac-bd)+(ad+bc)i}\\
+  &=(ac-bd)-(ad+bc)i\\
+  &=(a-bi)(c-di)=\overline\alpha\,\overline\beta
+\end{align*}
+である.
+商は,\,$\gamma=\frac\alpha\beta$とおいて$\alpha=\gamma\beta$の両辺の共役を取れば,\,$\overline\alpha=\overline\gamma\,\overline\beta$から従う.
+累乗は,積の式を繰り返せばよい.
+実数は共役を取っても変わらないので,係数が実数の式では,\,$z$を$\overline z$に変えると式全体が共役になる.
+たとえば$\overline{z^2+3z+5}=\overline z^{\,2}+3\overline z+5$である.
+$|\alpha\beta|=|\alpha||\beta|$は,\,\sectionref{節：積と商の図形的意味}で示す.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $\overline z$は$z$と実軸について対称な点であり,\,$|z|^2=z\overline z$が成り立つ.
+  共役を取る操作は,和・積・商・累乗と順序を入れ替えられる.
+\end{bookpoint}
+
+\bookpart{ex-2-2-1}{problem}
+複素数$z$が$z+\overline z=-2$,\,$z\overline z=10$を満たすとき,\,$z$を求めよ.
+
+\bookpart{ex-2-2-1}{hint}
+図形の言葉:実部が$-1$で,原点からの距離が$\sqrt{10}$の点です.
+式の言葉:$z$と$\overline z$を2解とする2次方程式を作ります.
+
+\bookpart{ex-2-2-1}{answer}
+$z=-1+3i,\ -1-3i$
+
+\bookpart{ex-2-2-1}{solution}
+\[
+  (t-z)(t-\overline z)=t^2-(z+\overline z)t+z\overline z=t^2+2t+10
+\]
+なので,\,$z$と$\overline z$は$t^2+2t+10=0$の2解である.
+これを解くと$t=-1\pm3i$を得る.
+$z=-1+3i$なら$\overline z=-1-3i$,\,$z=-1-3i$なら$\overline z=-1+3i$であり,どちらも条件を満たす.
+図形の言葉で確かめると,\,$x=-1$と$x^2+y^2=10$から$y=\pm3$となり,同じ2点が得られる.
+
+\section{実数と純虚数の条件}\label{節：実数と純虚数の条件}
+$z=x+iy$について,\,$z+\overline z=2x$,\,$z-\overline z=2iy$である.
+したがって,実部と虚部は$z$と$\overline z$だけで
+\[
+  \mathrm{Re}\,z=\frac{z+\overline z}{2},\qquad
+  \mathrm{Im}\,z=\frac{z-\overline z}{2i}
+\]
+と書ける.
+
+これを使うと,実数と純虚数の条件が等式で書ける.
+$z$が実数であるとは$y=0$のことで,\,$z-\overline z=2iy$より$z=\overline z$と同じである.
+$z$が純虚数であるとは$x=0$かつ$y\ne0$のことで,\,$z+\overline z=2x$より$z=-\overline z$かつ$z\ne0$と同じである.
+\begin{align*}
+  z\text{が実数}&\iff z=\overline z,\\
+  z\text{が純虚数}&\iff z=-\overline z\ \text{かつ}\ z\ne0
+\end{align*}
+純虚数に$0$は含まれないので,\,$z\ne0$を書き忘れないようにしよう.
+
+「実数になる」という図形の条件は,等式一本で書ける.
+たとえば,\,$(2+i)z$が実数になる$z$を求めよう.
+$w=(2+i)z$とおくと,\,$w$が実数であるための条件は$w=\overline w$である.
+$\overline w=(2-i)\overline z$なので,条件は
+\[
+  (2+i)z=(2-i)\overline z
+\]
+となる.
+$z=x+iy$を代入すると,左辺は$(2x-y)+(x+2y)i$,右辺は$(2x-y)-(x+2y)i$である.
+実部は常に等しく,虚部が等しいのは$x+2y=0$のときなので,\,$z$は原点を通る直線$x+2y=0$の上にある.
+一直線上にある条件や垂直の条件も,同じ手順で等式に直せる(\sectionref{節：平行・垂直・一直線上}).
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $z$が実数であることは$z=\overline z$,純虚数であることは$z=-\overline z$かつ$z\ne0$と書ける.
+  「実数になる」という条件は,共役との等式一本で表せる.
+\end{bookpoint}
+
+\bookpart{ex-2-3-1}{problem}
+$z^2$が実数になる複素数$z$の全体は,複素平面上でどのような図形か.
+
+\bookpart{ex-2-3-1}{hint}
+式の言葉:$z^2=\overline{z^2}=\overline z^{\,2}$と書いて,因数分解します.
+図形の言葉:得られた条件を,実軸と虚軸の言葉に言い直します.
+
+\bookpart{ex-2-3-1}{answer}
+実軸全体と虚軸全体(原点を含む)
+
+\bookpart{ex-2-3-1}{solution}
+$z^2$が実数であるための条件は$z^2=\overline{z^2}$,すなわち$z^2=\overline z^{\,2}$である.
+\[
+  z^2-\overline z^{\,2}=(z-\overline z)(z+\overline z)=0
+\]
+より,\,$z=\overline z$または$z=-\overline z$.
+前者は$z$が実数,後者は$z$が純虚数または$0$であることを表す.
+したがって,\,$z$は実軸の上か虚軸の上にあり,原点も含む.
+$z=x+iy$とおくと$z^2=x^2-y^2+2xyi$なので,実数になる条件$xy=0$とも一致する.
+
+\section{極形式と偏角}\label{節：極形式と偏角}
+複素数$z\ne0$を,原点からの距離$\rho=|z|$と,実軸の正の部分から反時計回りに測った角$\theta$で表そう.
+これは極座標$(\rho,\theta)$と同じで,\,$x=\rho\cos\theta$,\,$y=\rho\sin\theta$より
+\[
+  z=\rho(\cos\theta+i\sin\theta)
+\]
+となる.
+これを$z$の\textbf{極形式}といい,\,$\theta$を$z$の\textbf{偏角}と呼んで$\arg z$と書く.
+角は弧度法で測る.
+たとえば$1+i$は$\rho=\sqrt2$,\,$\theta=\frac\pi4$なので,
+\[
+  1+i=\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)
+\]
+と表せる.
+\FigCIIpolar
+
+$\theta$を$\theta+2k\pi$($k$は整数)に取り替えても同じ点を表すので,偏角は$2\pi$の整数倍を除いて決まる.
+偏角どうしの等式は,\,$2\pi$の整数倍を除いて成り立つものとする.
+値を一つに決めたいときは,\,$0\le\theta<2\pi$に取る.
+$z=0$は原点で$\rho=0$なので,偏角は定まらない.
+
+共役や符号を変えた数の極形式は,\,$z=\rho(\cos\theta+i\sin\theta)$から読み取れる.
+$\cos(-\theta)=\cos\theta$,\,$\sin(-\theta)=-\sin\theta$より
+\begin{align*}
+  \overline z&=\rho\{\cos(-\theta)+i\sin(-\theta)\},\\
+  -z&=\rho\{\cos(\theta+\pi)+i\sin(\theta+\pi)\}
+\end{align*}
+なので,偏角は$\overline z$が$-\theta$,\,$-z$が$\theta+\pi$である.
+$-z$は$z$より偏角が$\pi$だけ大きい.
+偏角が増えるとは原点のまわりを反時計回りに進むことなので,\,$-z$は$z$を原点のまわりに半周だけ回した点である.
+
+前の節の条件を,偏角で読んでみよう.
+$z=\overline z$は,絶対値が等しいので偏角が等しい,すなわち$\theta=-\theta$を意味し,\,$2\theta$が$2\pi$の整数倍で$\theta=0,\pi$を得る.
+こうして,実数は偏角が$0$(正の実数)か$\pi$(負の実数)の複素数と分かる.
+$-\overline z$の偏角は$\pi-\theta$なので,\,$z=-\overline z$では$2\theta$が$\pi$に$2\pi$の整数倍を加えた値になり,\,$\theta=\frac\pi2,\frac{3\pi}2$,つまり$\pm\frac\pi2$を得る.
+純虚数は偏角が$\pm\frac\pi2$の複素数である.
+
+極形式を求めるには,図に点を描いて象限と角を見るのが確実である.
+たとえば$-1+i$は$\rho=\sqrt2$,\,$\cos\theta=-\frac1{\sqrt2}$,\,$\sin\theta=\frac1{\sqrt2}$なので,第2象限の$\theta=\frac{3\pi}4$である.
+また$-\sqrt3-i$は$\rho=2$,\,$\cos\theta=-\frac{\sqrt3}2$,\,$\sin\theta=-\frac12$なので,第3象限の$\theta=\frac{7\pi}6$である.
+$\tan\theta=\frac1{\sqrt3}$だけから$\theta=\frac\pi6$としてしまうと,第3象限の点を第1象限の点と取り違える.
+$\cos\theta$と$\sin\theta$の符号は,両方とも確かめよう.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $z=\rho(\cos\theta+i\sin\theta)$で,\,$\rho=|z|$,\,$\theta=\arg z$である.
+  偏角は$2\pi$の整数倍の違いを除いて決まるので,値を答えるときは範囲を決めておく.
+\end{bookpoint}
+
+\bookpart{ex-2-4-1}{problem}
+次の複素数を極形式で表せ.ただし,偏角は$0\le\theta<2\pi$とする.
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-2-4-1}{problem}]
+  \item $\sqrt3-3i$
+  \item $-4i$
+  \item $\frac12-\frac12i$
+\end{enumerate}
+
+\bookpart{ex-2-4-1}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-2-4-1}{hint}]
+  \item 図形の言葉:第4象限の点です.式の言葉:$\rho$を求め,\,$\cos\theta$と$\sin\theta$の値から偏角を決めます.
+  \item 図形の言葉:虚軸の上の点です.式の言葉:偏角は,軸の上にある点から直接読み取ります.
+  \item 図形の言葉:第4象限の点で,実部と虚部の大きさが等しい点です.式の言葉:$\rho$は分数のまま計算します.
+\end{enumerate}
+
+\bookpart{ex-2-4-1}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-2-4-1}{answer}]
+  \item $2\sqrt3\left(\cos\frac{5\pi}3+i\sin\frac{5\pi}3\right)$
+  \item $4\left(\cos\frac{3\pi}2+i\sin\frac{3\pi}2\right)$
+  \item $\frac{\sqrt2}2\left(\cos\frac{7\pi}4+i\sin\frac{7\pi}4\right)$
+\end{enumerate}
+
+\bookpart{ex-2-4-1}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{ex-2-4-1}{solution}]
+  \item $\rho=\sqrt{3+9}=2\sqrt3$.
+    $\cos\theta=\frac{\sqrt3}{2\sqrt3}=\frac12$,\,$\sin\theta=\frac{-3}{2\sqrt3}=-\frac{\sqrt3}2$なので,第4象限の$\theta=\frac{5\pi}3$.
+  \item $-4i$は虚軸の負の部分にあり,\,$\rho=4$.
+    偏角は$\frac{3\pi}2$である.
+  \item $\rho=\sqrt{\frac14+\frac14}=\frac{\sqrt2}2$.
+    $\cos\theta=\frac12\cdot\frac2{\sqrt2}=\frac{\sqrt2}2$,\,$\sin\theta=-\frac{\sqrt2}2$なので,第4象限の$\theta=\frac{7\pi}4$.
+\end{enumerate}
+\end{bookcolumns}
+% 生成物：複素平面/第2章 複素数を平面に表す/複素数を平面に表す.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。
