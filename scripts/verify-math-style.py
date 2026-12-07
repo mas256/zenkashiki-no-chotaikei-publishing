@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import texlex  # noqa: E402  (shared rules for reading TeX)
 
-MANUSCRIPTS = ('発展-new',)
+MANUSCRIPTS = ('発展-new', '複素平面')
 FRACTION = re.compile(r'\\(?:[dtc]?frac)(?![A-Za-z])')
 LEXEME = re.compile(
     r'\\(?:begin|end)\{[^}]+\}|\\(?:[A-Za-z]+|.)|\$\$|\$|/', re.S,

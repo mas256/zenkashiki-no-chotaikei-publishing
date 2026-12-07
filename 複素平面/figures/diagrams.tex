@@ -1,0 +1,53 @@
+% BOOK-FILE-ID: f-c0a1f9e2d7b1
+% 教科書の本文幅に合わせて使用するTikZ図（floatなし）。
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\tikzset{box/.style={draw,rounded corners=2pt,align=center,inner sep=5pt,minimum height=.65cm}}
+\newcommand{\BookFigureCaption}[1]{%
+  \refstepcounter{figure}%
+  \par\smallskip
+  {\footnotesize 図\thefigure\quad #1}\par
+}
+% Concept maps may fill the column; ordinary graphs retain the
+% scale=0.8 convention used in the characteristic-equation section.
+\newcommand{\BookDiagram}[2]{%
+  \par\smallskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \resizebox{\linewidth}{!}{%
+      \begin{tikzpicture}[>=Stealth,line cap=round,line join=round,
+          every node/.style={font=\small}]
+        #2
+      \end{tikzpicture}%
+    }%
+    \BookFigureCaption{#1}%
+  \end{minipage}%
+  \par\smallskip
+}
+\newcommand{\BookGraph}[2]{%
+  \par\smallskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=0.8,>=Stealth,line cap=round,line join=round,
+        every node/.style={font=\small}]
+      #2
+    \end{tikzpicture}%
+    \BookFigureCaption{#1}%
+  \end{minipage}%
+  \par\smallskip
+}
+
+\newcommand{\BookFigPolar}{\BookGraph{複素数を距離と偏角で表す}{
+
+    \draw[->](-.3,0)--(4.6,0)node[right]{実軸};\draw[->](0,-.25)--(0,3.4)node[above]{虚軸};
+    \coordinate(P)at(3.4,2.3);\draw[very thick,->](0,0)--(P)node[above]{$z=x+iy$};
+    \draw[dashed](P)--(3.4,0);\draw(.65,0)arc(0:34:.65);
+    \node at(1.1,.4){$\theta$};\node at(1.65,1.35){$\rho$};\node[below]at(3.4,0){$x$};\node[left]at(0,2.3){$y$};
+  }}
+
+\newcommand{\BookFigComplexRotation}{\BookGraph{複素数の積は回転と伸縮を同時に表す}{
+
+    \draw[->](-.3,0)--(4.7,0)node[right]{実軸};\draw[->](0,-.2)--(0,3.65)node[above]{虚軸};
+    \draw[very thick,->](0,0)--(3.1,.7)node[right]{$z$};\draw[very thick,->](0,0)--(2.35,2.8)node[above]{$cz$};
+    \draw[dashed,->](1.1,.25)arc(13:50:1.15);\node at(1.5,.95){回転};
+  }}
+

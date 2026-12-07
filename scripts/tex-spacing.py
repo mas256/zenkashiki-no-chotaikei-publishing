@@ -25,7 +25,7 @@ imports = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(imports)
 
 GENERATED = 'gen'
-BOOKS = ('発展-new',)
+BOOKS = ('発展-new', '複素平面')
 NOTICE = '% 生成物：{source} から scripts/tex-spacing.py が生成。編集は元原稿で行う。\n'
 PLAIN_LATEXMKRC = """\
 # 生成物：scripts/tex-spacing.py が生成。Pythonを使わずに素の upLaTeX で組む。
