@@ -1,0 +1,323 @@
+% BOOK-FILE-ID: ch9-main
+% chapter: 用語と公式
+
+\chapter{用語と公式}\label{章：用語と公式}
+\begin{bookcolumns}
+  \section{用語一覧}\label{節：用語一覧}
+  本文で使う用語と,その定義がある場所をまとめる.
+  各用語の短い説明と参照先を,章の順に示す.
+  \paragraphbf{本書の言葉}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[図形の言葉・式の言葉] 例題の【方針】で,図形としての言い方と式としての言い方を,対にして書くときの呼び方. \booknavref{節：本書について}{説明へ.}
+    \item[脇道] 高校の範囲を超える話.「高校の範囲外」と明記して短く書き,答案では使わない. \booknavref{節：記号と表記}{説明へ.}
+    \item[道具②] 共役と絶対値による計算.$|z|^2=z\overline{z}$が出発点になる. \booknavref{節：共役複素数と絶対値}{説明へ.}
+    \item[道具①] 積による回転と拡大. \booknavref{節：積と商の図形的意味}{説明へ.}
+  \end{description}
+  \paragraphbf{複素数を平面に表す}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[複素平面] 複素数$z=x+iy$を点$(x,y)$に対応させた平面. \booknavref{節：複素数と点・ベクトル}{説明へ.}
+    \item[実軸・虚軸] 複素平面の横軸と縦軸.実数は実軸の上に,純虚数は虚軸の上(原点を除く)に並ぶ. \booknavref{節：複素数と点・ベクトル}{説明へ.}
+    \item[共役複素数] $z=x+iy$に対する$\overline{z}=x-iy$.$z$と実軸について対称な点である. \booknavref{節：共役複素数と絶対値}{説明へ.}
+    \item[絶対値] 原点から点$z$までの距離$|z|=\sqrt{x^2+y^2}$. \booknavref{節：共役複素数と絶対値}{説明へ.}
+    \item[実部・虚部] $z=x+iy$の$x$と$y$.$\mathrm{Re}\,z$,$\mathrm{Im}\,z$と書く. \booknavref{節：実数と純虚数の条件}{説明へ.}
+    \item[純虚数] 実部が0で,虚部が0でない複素数.$z=-\overline{z}$かつ$z\ne0$と同じである. \booknavref{節：実数と純虚数の条件}{説明へ.}
+    \item[極形式] $z=\rho(\cos\theta+i\sin\theta)$($\rho=|z|$)の形の表し方. \booknavref{節：極形式と偏角}{説明へ.}
+    \item[偏角] 極形式の$\theta$.$\arg z$と書く.$2\pi$の整数倍を除いて定まり,$z=0$では定まらない. \booknavref{節：極形式と偏角}{説明へ.}
+  \end{description}
+  \paragraphbf{積は回転と拡大}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[回転と拡大] 原点のまわりに回転し,原点からの距離を一定倍する変換.縮小も含める. \booknavref{節：積と商の図形的意味}{説明へ.}
+    \item[ド・モアブルの定理] 整数$n$について$(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$が成り立つこと. \booknavref{節：ド・モアブルの定理}{説明へ.}
+    \item[$n$乗根] 方程式$z^n=w$の解.$w\ne0$なら異なる$n$個で,正$n$角形の頂点をなす. \booknavref{節：n乗根と1のn乗根}{説明へ.}
+    \item[1の$n$乗根] 方程式$z^n=1$の解.$\omega=\cos\frac{2\pi}{n}+i\sin\frac{2\pi}{n}$として,$1,\ \omega,\ \ldots,\ \omega^{n-1}$の$n$個である. \booknavref{節：n乗根と1のn乗根}{説明へ.}
+  \end{description}
+  \paragraphbf{回転で図形を読む}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[内分点・外分点] 線分を$m:n$に内分・外分する点.位置ベクトルと同じ形の式で表せる. \booknavref{節：距離と内分・外分}{説明へ.}
+    \item[回転比] 3点A$(\alpha)$,B$(\beta)$,C$(\gamma)$について,$\frac{\gamma-\alpha}{\beta-\alpha}$のこと.絶対値が$\mathrm{AC}:\mathrm{AB}$,偏角が$\angle\mathrm{BAC}$を表す. \booknavref{節：角と回転}{説明へ.}
+    \item[外積] 2つのベクトル$(a,b)$,$(c,d)$について$ad-bc$のこと.平行四辺形の符号付きの面積である. \booknavref{節：内積・外積とベクトル}{説明へ.}
+  \end{description}
+  \paragraphbf{共役と絶対値で式を読む}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[平行四辺形の法則] 平行四辺形の2本の対角線の長さの2乗の和が,4辺の長さの2乗の和に等しいこと. \booknavref{節：絶対値を外す}{説明へ.}
+    \item[アポロニウスの円] $k>0$,$k\ne1$として,方程式$|z-\alpha|=k|z-\beta|$の表す円. \booknavref{節：アポロニウスの円}{説明へ.}
+    \item[三角不等式] $|\alpha+\beta|\le|\alpha|+|\beta|$.等号が成り立つのは$\overline{\alpha}\beta$が0以上の実数のときで,$\alpha,\beta$が0でなければ,同じ向きに並ぶときである. \booknavref{節：絶対値の最大・最小}{説明へ.}
+  \end{description}
+  \paragraphbf{平面の変換}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[像] 規則$w=f(z)$によって点$z$に対応する点$w$.図形の上を動く点が描く図形も,その図形の像という. \booknavref{章：平面の変換}{説明へ.}
+    \item[反転] 原点を中心とする半径1の円に関する反転.点P$(z)$に,半直線OP上で$\mathrm{OP}\cdot\mathrm{OP'}=1$を満たす点P$'$を対応させる(高校の範囲外). \booknavref{節：円・直線の像と反転}{説明へ.}
+    \item[不動点] 変換$f$で$f(\gamma)=\gamma$を満たす点$\gamma$. \booknavref{節：変換を繰り返す}{説明へ.}
+  \end{description}
+  \paragraphbf{背景と広がり}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[オイラーの公式] 実数$\theta$について$e^{i\theta}=\cos\theta+i\sin\theta$が成り立つこと(高校の範囲外). \booknavref{節：オイラーの公式}{説明へ.}
+    \item[代数学の基本定理] 複素数係数の$n$次方程式は,複素数の範囲に,重複を数えてちょうど$n$個の解をもつこと(高校の範囲外). \booknavref{節：代数学の基本定理}{説明へ.}
+    \item[複素関数論] 複素数を変数とする関数を微分・積分する,大学の分野. \booknavref{節：代数学の基本定理}{説明へ.}
+  \end{description}
+
+  \section{公式のまとめ}\label{節：公式のまとめ}
+  公式を章ごとに並べる.
+  導き方は参照先の節にある.
+
+  \paragraphbf{複素数を平面に表す}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[絶対値と共役] $z=x+iy$のとき
+    \begin{align*}
+      |z|&=\sqrt{x^2+y^2},\\
+      |z|^2&=z\overline{z}
+    \end{align*}
+    \booknavref{節：共役複素数と絶対値}{本文へ.}
+    \item[共役の演算] $\beta\ne0$,$n$は正の整数とする.
+    \begin{align*}
+      \overline{\alpha+\beta}&=\overline{\alpha}+\overline{\beta},\\
+      \overline{\alpha\beta}&=\overline{\alpha}\,\overline{\beta},\\
+      \overline{\left(\frac{\alpha}{\beta}\right)}&=\frac{\overline{\alpha}}{\overline{\beta}},\\
+      \overline{z^n}&=\overline{z}^{\,n}
+    \end{align*}
+    \booknavref{節：共役複素数と絶対値}{本文へ.}
+    \item[実部と虚部] 実部・虚部を$z,\overline{z}$で書く.
+    \[
+      \mathrm{Re}\,z=\frac{z+\overline{z}}{2},\qquad
+      \mathrm{Im}\,z=\frac{z-\overline{z}}{2i}
+    \]
+    \booknavref{節：実数と純虚数の条件}{本文へ.}
+    \item[実数と純虚数の条件] 実数か純虚数かを,共役との等式で判定する.
+    \begin{align*}
+      z\text{が実数}&\iff z=\overline{z},\\
+      z\text{が純虚数}&\iff z=-\overline{z}\ \text{かつ}\ z\ne0
+    \end{align*}
+    \booknavref{節：実数と純虚数の条件}{本文へ.}
+    \item[極形式] $\rho=|z|$,$\theta=\arg z$として
+    \[
+      z=\rho(\cos\theta+i\sin\theta)
+    \]
+    と表す.
+    共役と$-z$の極形式は
+    \begin{align*}
+      \overline{z}&=\rho\{\cos(-\theta)+i\sin(-\theta)\},\\
+      -z&=\rho\{\cos(\theta+\pi)+i\sin(\theta+\pi)\}
+    \end{align*}
+    である. \booknavref{節：極形式と偏角}{本文へ.}
+  \end{description}
+  \paragraphbf{積は回転と拡大}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[$i$を掛ける] $z=x+iy$に$i$を掛けると$\frac{\pi}{2}$の回転になる.
+    \[
+      iz=-y+ix
+    \]
+    \booknavref{節：iを掛ける}{本文へ.}
+    \item[積の定理] 積の絶対値と偏角は次のとおり.
+    \[
+      |\alpha z|=|\alpha||z|,\qquad
+      \arg(\alpha z)=\arg\alpha+\arg z
+    \]
+    \booknavref{節：積と商の図形的意味}{本文へ.}
+    \item[商と逆数] $\alpha=\rho_1(\cos\varphi+i\sin\varphi)$,$z=\rho_2(\cos\theta+i\sin\theta)$($\rho_1,\rho_2>0$)のとき
+    \begin{align*}
+      \frac{1}{\alpha}&=\frac{1}{\rho_1}\{\cos(-\varphi)+i\sin(-\varphi)\},\\
+      \frac{z}{\alpha}&=\frac{\rho_2}{\rho_1}\{\cos(\theta-\varphi)+i\sin(\theta-\varphi)\}
+    \end{align*}
+    \booknavref{節：積と商の図形的意味}{本文へ.}
+    \item[回転の式] 点$\alpha$を中心とする回転と拡大.
+    \[
+      w=\beta(z-\alpha)+\alpha
+    \]
+    回転角は$\arg\beta$,拡大率は$|\beta|$である.
+    $z\ne\alpha$なら$\beta=\frac{w-\alpha}{z-\alpha}$である. \booknavref{節：点のまわりの回転}{本文へ.}
+    \item[ド・モアブルの定理] $n$は整数とする.
+    \[
+      (\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta
+    \]
+    $z=\rho(\cos\theta+i\sin\theta)$($\rho>0$)なら$z^n=\rho^n(\cos n\theta+i\sin n\theta)$である. \booknavref{節：ド・モアブルの定理}{本文へ.}
+    \item[$n$乗根] $w=r(\cos\varphi+i\sin\varphi)$($r>0$)として,$z^n=w$の解は
+    \begin{align*}
+      z&=\sqrt[n]{r}\left\{\cos\frac{\varphi+2k\pi}{n}+i\sin\frac{\varphi+2k\pi}{n}\right\}\\
+      &\qquad(k=0,1,\ldots,n-1)
+    \end{align*}
+    の$n$個である. \booknavref{節：n乗根と1のn乗根}{本文へ.}
+    \item[1の$n$乗根] $\omega=\cos\frac{2\pi}{n}+i\sin\frac{2\pi}{n}$とおくと,$z^n=1$の解は
+    \[
+      1,\ \omega,\ \omega^2,\ \ldots,\ \omega^{n-1}
+    \]
+    である.
+    和と積について次が成り立つ.
+    \begin{align*}
+      1+\omega+\omega^2+\cdots+\omega^{n-1}&=0,\\
+      z^n-1&=\prod_{k=0}^{n-1}(z-\omega^k),\\
+      n&=\prod_{k=1}^{n-1}(1-\omega^k)
+    \end{align*}
+    \booknavref{節：n乗根と1のn乗根}{本文へ.}
+    \item[2次方程式] $\alpha z^2+\beta z+\gamma=0$($\alpha\ne0$)の解と,2解$z_1,z_2$の関係は
+    \begin{align*}
+      z&=\frac{-\beta\pm\sqrt{\beta^2-4\alpha\gamma}}{2\alpha},\\
+      z_1+z_2&=-\frac{\beta}{\alpha},\qquad z_1z_2=\frac{\gamma}{\alpha}
+    \end{align*}
+    である.
+    $z^2=p+qi$($p,q$は実数)は,$z=x+iy$とおいて$x^2-y^2=p$,$2xy=q$を解く.
+    実数係数の方程式$f(z)=0$では,$\alpha$が解なら$\overline{\alpha}$も解である. \booknavref{節：複素数の方程式を解く}{本文へ.}
+  \end{description}
+  \paragraphbf{回転で図形を読む}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[距離] 2点A$(\alpha)$,B$(\beta)$の距離は
+    \[
+      \mathrm{AB}=|\beta-\alpha|
+    \]
+    である. \booknavref{節：距離と内分・外分}{本文へ.}
+    \item[内分点・外分点] $m,n$を正の数とする.線分ABを$m:n$に内分する点,外分する点は
+    \begin{align*}
+      &\frac{n\alpha+m\beta}{m+n},\\
+      &\frac{-n\alpha+m\beta}{m-n}\quad(m\ne n)
+    \end{align*}
+    である.
+    中点は$\frac{\alpha+\beta}{2}$,三角形ABCの重心は$\frac{\alpha+\beta+\gamma}{3}$である. \booknavref{節：距離と内分・外分}{本文へ.}
+    \item[回転比] A$(\alpha)$,B$(\beta)$,C$(\gamma)$について
+    \[
+      u=\frac{\gamma-\alpha}{\beta-\alpha},\qquad
+      |u|=\frac{\mathrm{AC}}{\mathrm{AB}}
+    \]
+    であり,$\arg u$は$\angle\mathrm{BAC}$を表す.
+    $\gamma=u(\beta-\alpha)+\alpha$とも書ける. \booknavref{節：角と回転}{本文へ.}
+    \item[実数かどうかの判定] $z,w$($w\ne0$)について
+    \[
+      \frac{z}{w}\text{が実数}\iff z\overline{w}=\overline{z}w
+    \]
+    である.
+    純虚数なら$z\overline{w}=-\overline{z}w$かつ$z\ne0$になる. \booknavref{節：平行・垂直・一直線上}{本文へ.}
+    \item[正三角形の同値条件] 相異なる3点について,三角形ABCが正三角形であることは
+    \[
+      \alpha^2+\beta^2+\gamma^2=\alpha\beta+\beta\gamma+\gamma\alpha
+    \]
+    と同値である. \booknavref{節：三角形の形}{本文へ.}
+    \item[内積と外積] $\alpha=a+bi$,$\beta=c+di$のとき
+    \[
+      \overline{\alpha}\beta=(ac+bd)+(ad-bc)i
+    \]
+    であり,実部が内積,虚部が外積である.
+    三角形ABCの面積は,$w=\beta-\alpha$,$z=\gamma-\alpha$として
+    \[
+      S=\frac{1}{2}\left|\mathrm{Im}\,(\overline{w}z)\right|
+    \]
+    である. \booknavref{節：内積・外積とベクトル}{本文へ.}
+  \end{description}
+  \paragraphbf{共役と絶対値で式を読む}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[和と差の絶対値] 複号同順で
+    \begin{align*}
+      |\alpha\pm\beta|^2&=(\alpha\pm\beta)(\overline{\alpha}\pm\overline{\beta})\\
+      &=|\alpha|^2+|\beta|^2\pm\left(\alpha\overline{\beta}+\overline{\alpha}\beta\right)
+    \end{align*}
+    である.
+    平行四辺形の法則は次の式になる.
+    \[
+      |\alpha+\beta|^2+|\alpha-\beta|^2=2\left(|\alpha|^2+|\beta|^2\right)
+    \]
+    \booknavref{節：絶対値を外す}{本文へ.}
+    \item[単位円上の点] $z\ne0$とする.
+    \[
+      |z|=1\Leftrightarrow\overline{z}=\frac{1}{z}
+    \]
+    である.
+    $z+\frac{1}{z}$が実数になるのは,$z$が実数のとき,または$|z|=1$のときである. \booknavref{節：単位円上の点}{本文へ.}
+    \item[円] 中心$\alpha$,半径$r$の円は$|z-\alpha|=r$で,展開すると
+    \[
+      z\overline{z}-\overline{\alpha}z-\alpha\overline{z}+|\alpha|^2-r^2=0
+    \]
+    である.
+    実数$k$について,方程式
+    \[
+      z\overline{z}+\overline{\beta}z+\beta\overline{z}+k=0
+    \]
+    は$|z+\beta|^2=|\beta|^2-k$となる.
+    右辺が正なら中心$-\beta$,半径$\sqrt{|\beta|^2-k}$の円である. \booknavref{節：円と直線の方程式}{本文へ.}
+    \item[直線] 次の三通りに書ける.
+    \begin{align*}
+      |z-\alpha|&=|z-\beta|,\\
+      \frac{z-\alpha}{\beta-\alpha}&\text{が実数},\\
+      \overline{\gamma}z+\gamma\overline{z}&=k
+    \end{align*}
+    3つ目では$\gamma\ne0$,$k$は実数である.
+    線分ABを直径とする円は,$\frac{z-\alpha}{z-\beta}$が純虚数($z\ne\alpha,\beta$)になる点の全体である. \booknavref{節：円と直線の方程式}{本文へ.}
+    \item[アポロニウスの円] $\alpha\ne\beta$,$k>0$,$k\ne1$のとき
+    \[
+      |z-\alpha|=k|z-\beta|
+    \]
+    は円である.
+    直径の両端は,線分ABを$k:1$に内分する点Pと外分する点Qで
+    \[
+      \mathrm{P}\left(\frac{\alpha+k\beta}{1+k}\right),\quad
+      \mathrm{Q}\left(\frac{\alpha-k\beta}{1-k}\right)
+    \]
+    である.
+    中心は$\frac{\alpha-k^2\beta}{1-k^2}$,半径は$\frac{k|\alpha-\beta|}{|1-k^2|}$である. \booknavref{節：アポロニウスの円}{本文へ.}
+    \item[三角不等式] 次が成り立つ.
+    \[
+      |\alpha+\beta|\le|\alpha|+|\beta|
+    \]
+    点$z$が円$|z-\alpha|=r$の上を動くとき,$|z-\beta|$の最大値は$|\alpha-\beta|+r$である.
+    最小値は,点$\beta$が円の外側にあれば$|\alpha-\beta|-r$,内側にあれば$r-|\alpha-\beta|$である. \booknavref{節：絶対値の最大・最小}{本文へ.}
+  \end{description}
+  \paragraphbf{平面の変換}
+  \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
+    \item[一次式による変換] $\alpha\ne0$のとき$w=\alpha z+\beta$は,$\alpha\ne1$なら
+    \[
+      w=\alpha(z-\gamma)+\gamma,\qquad\gamma=\frac{\beta}{1-\alpha}
+    \]
+    と書ける. \booknavref{節：一次式による変換}{本文へ.}
+    \item[$w=\frac{1}{z}$] $z\ne0$のとき
+    \[
+      |w|=\frac{1}{|z|},\qquad \arg w=-\arg z
+    \]
+    であり,$\frac{1}{z}=\frac{\overline{z}}{|z|^2}$とも書ける. \booknavref{節：1/zによる変換}{本文へ.}
+    \item[円・直線の像] $A,C$を実数,$\beta$を複素数とし,$|\beta|^2>AC$とする.
+    \[
+      Az\overline{z}+\overline{\beta}z+\beta\overline{z}+C=0
+    \]
+    は,$A\ne0$なら円,$A=0$なら直線を表す.
+    $z=\frac{1}{w}$を代入すると
+    \[
+      Cw\overline{w}+\beta w+\overline{\beta}\,\overline{w}+A=0
+    \]
+    となり,円・直線は円・直線に移る.
+    原点を通る円は原点を通らない直線に,原点を通らない円は原点を通らない円に移る. \booknavref{節：円・直線の像と反転}{本文へ.}
+    \item[$z+\frac{1}{z}$の像] $|z|=r$($r>0$)のとき,$z=r(\cos\theta+i\sin\theta)$とおくと
+    \[
+      w=\left(r+\frac{1}{r}\right)\cos\theta+i\left(r-\frac{1}{r}\right)\sin\theta
+    \]
+    となる.
+    $r\ne1$なら焦点$\pm2$の楕円,$r=1$なら線分$-2\le w\le2$である. \booknavref{節：z+1/zの像}{本文へ.}
+    \item[点列] $z_{n+1}=\alpha z_n+\beta$($\alpha\ne1$)の不動点は$\gamma=\frac{\beta}{1-\alpha}$で,
+    \[
+      z_n-\gamma=\alpha^n(z_0-\gamma)
+    \]
+    である. \booknavref{節：変換を繰り返す}{本文へ.}
+  \end{description}
+
+  \paragraphbf{図形の条件を式にする}
+  A$(\alpha)$,B$(\beta)$,C$(\gamma)$の回転比を$u=\frac{\gamma-\alpha}{\beta-\alpha}$とする.
+  右端の数は,条件を扱う節の番号である.
+  \begin{center}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{|l|l|c|}\hline
+      図形の言葉&式の言葉&節\\\hline
+      実数&$z=\overline{z}$&\ref{節：実数と純虚数の条件}\\\hline
+      純虚数&$z=-\overline{z}$,$z\ne0$&\ref{節：実数と純虚数の条件}\\\hline
+      3点A,B,Cが一直線上&$u$が実数&\ref{節：平行・垂直・一直線上}\\\hline
+      AB$\perp$AC&$u$が純虚数&\ref{節：平行・垂直・一直線上}\\\hline
+      AB$\parallel$CD&$\frac{\delta-\gamma}{\beta-\alpha}$が実数&\ref{節：平行・垂直・一直線上}\\\hline
+      AB$\perp$CD&$\frac{\delta-\gamma}{\beta-\alpha}$が純虚数&\ref{節：平行・垂直・一直線上}\\\hline
+      二等辺三角形&$|u|=1$&\ref{節：三角形の形}\\\hline
+      直角二等辺三角形&$u=\pm i$&\ref{節：三角形の形}\\\hline
+      正三角形&$u=\frac{1\pm\sqrt3\,i}{2}$&\ref{節：三角形の形}\\\hline
+      単位円上の点&$\overline{z}=\frac{1}{z}$&\ref{節：単位円上の点}\\\hline
+      2点から等距離&$|z-\alpha|=|z-\beta|$&\ref{節：円と直線の方程式}\\\hline
+      中心$\alpha$,半径$r$の円&$|z-\alpha|=r$&\ref{節：円と直線の方程式}\\\hline
+      ABを直径とする円&$\frac{z-\alpha}{z-\beta}$が純虚数&\ref{節：円と直線の方程式}\\\hline
+      アポロニウスの円&$|z-\alpha|=k|z-\beta|$&\ref{節：アポロニウスの円}\\\hline
+    \end{tabular}
+  \end{center}
+  二等辺三角形と直角二等辺三角形では,等しい2辺が交わる頂点をAにとる.
+
+\end{bookcolumns}
