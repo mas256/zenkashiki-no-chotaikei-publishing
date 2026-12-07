@@ -69,7 +69,7 @@ $z$が図形$F$の上を動くときに$w$が描く図形も,$F$の像という.
 $\alpha\ne0$と$\beta$を複素数の定数として,$w=\alpha z+\beta$による像を考える.
 \sectionref{節：積と商の図形的意味}で見たとおり,$\alpha z$は$z$を原点のまわりに$\arg\alpha$だけ回転して$|\alpha|$倍した点である.
 $w$は,これを$\beta$だけ平行移動した点になる.
-回転・拡大・平行移動はどれも図形を相似な図形に移すので,直線は直線に,円は円(半径は$|\alpha|$倍)に,三角形は相似な三角形に移る.
+回転・拡大・平行移動はどれも図形を相似な図形に移すので,直線は直線に,円は円(半径は$|\alpha|$倍)に移る.
 $\alpha\ne1$なら,$\gamma=\frac{\beta}{1-\alpha}$とおいて$w=\alpha(z-\gamma)+\gamma$と書けるので,点$\gamma$を中心とする回転と拡大でもある(\sectionref{節：点のまわりの回転}).
 
 像は次の手順で求める.
@@ -79,7 +79,6 @@ $\alpha\ne1$なら,$\gamma=\frac{\beta}{1-\alpha}$とおいて$w=\alpha(z-\gamma
   \item $w$の条件を,図形として読む.
 \end{enumerate}
 $\alpha\ne0$なので$z$と$w$は一対一に対応し,得られた図形が像のすべてになる.
-この手順は,以降の節でも変わらない.
 
 \bookpart{ex-6-1-1}{problem}
 $w=(1+i)z+i$によって,次の図形はどんな図形に移るか.
@@ -136,15 +135,12 @@ $z=\rho(\cos\theta+i\sin\theta)$とおくと,\sectionref{節：積と商の図�
 となる.
 ただし,偏角は$2\pi$の整数倍を除いて考える.
 
-もう一つの見方もある.
 $z\overline z=|z|^2$より$\frac{1}{z}=\frac{\overline z}{|z|^2}$と書ける.
 同様に,$\frac{1}{\overline z}=\frac{z}{|z|^2}$は,原点から$z$の向きに伸ばした半直線の上にあり,原点からの距離が$\frac{1}{|z|}$の点である.
 $\frac{1}{z}$は,この点を実軸について対称に移した点にほかならない.
 図の単位円の半径を1とすると,原点から$z$までの距離と,$\frac{1}{\overline z}$までの距離の積は1である.
-$z$が単位円の外側にあれば,$\frac{1}{\overline z}$は内側にある.
 \FigCVIinv
 
-特別な点を見ておこう.
 $|z|=1$なら$\frac{1}{z}=\overline z$なので,単位円上の点は,実軸について対称な点に移る.
 $|z|>1$の点は$|w|<1$に,$|z|<1$の点は$|w|>1$に移る.
 実軸上の点$x$($x\ne0$)は実軸上の点$\frac{1}{x}$へ,虚軸上の点$iy$($y\ne0$)は虚軸上の点$-\frac{i}{y}$へ移る.
@@ -242,7 +238,6 @@ $w\ne0$の範囲では,これらの変形はすべて同値である.
 
 面白い話をしよう.
 円と直線が入れ替わることがある.
-$A=0$は直線,$C=0$は原点を通る図形を表し,この二つが入れ替わるからだ.
 \begin{center}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{rcl}
@@ -333,7 +328,6 @@ $r=1$のときは$w=2\cos\theta$なので,線分$-2\le w\le2$になる.
 $z$と$\frac{1}{z}$は同じ$w$に移るから,$r$と$\frac{1}{r}$の円は同じ楕円に移る.
 \FigCVIellipse
 
-この変換は,円を伸ばす操作とも読める.
 $|z|=r$のとき$\frac{1}{z}=\frac{\overline z}{r^2}$なので,$z=x+iy$とおくと,
 \begin{align*}
   w&=z+\frac{\overline z}{r^2}\\
@@ -380,7 +374,7 @@ $f(z)=\alpha z+\beta$を次々に施した点列
   z_{n+1}=\alpha z_n+\beta\quad(n=0,1,2,\ldots)
 \]
 を考える.
-$\alpha=1$なら毎回$\beta$だけ平行移動するだけなので,$\alpha\ne1$とする.
+$\alpha=1$なら毎回$\beta$だけ平行移動するので,$\alpha\ne1$とする.
 \sectionref{節：一次式による変換}で見た回転の中心$\gamma=\frac{\beta}{1-\alpha}$は,$f(\gamma)=\gamma$を満たす点で,$f$の不動点という.
 数列の漸化式と同じ形なので,特性方程式の解である$\gamma$を引いて等比型に直せる.
 $z_{n+1}=\alpha z_n+\beta$から$\gamma=\alpha\gamma+\beta$を引くと,

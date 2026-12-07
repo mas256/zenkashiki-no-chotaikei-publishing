@@ -112,7 +112,6 @@
 \chapter{共役と絶対値で式を読む}\label{章：共役と絶対値で式を読む}
 \begin{bookcolumns}
 第4章では,角と形の条件を回転比に入れて調べた.
-この章で扱うのは距離である.
 $|z-\alpha|$は点$z$と点$\alpha$の距離だから,円や垂直二等分線,距離の最大・最小といった問題には,絶対値の式が並ぶ.
 絶対値は根号を含むので,そのままでは計算しにくい.
 そこで第2章の$|z|^2=z\overline{z}$を使って根号を外す.共役と絶対値による計算,つまり道具②の出番である.
@@ -134,7 +133,6 @@ $z\overline{z}$が実数になるのは,\,\sectionref{節：積と商の図形�
 展開の中の$\alpha\overline{\beta}+\overline{\alpha}\beta$は,互いに共役な2数の和だから実数であり,\,$2\,\mathrm{Re}\left(\overline{\alpha}\beta\right)$に等しい.
 \sectionref{節：内積・外積とベクトル}で見たように$\overline{\alpha}\beta$の実部は内積だから,この展開は,長さの2乗を内積で書いたベクトルの式と同じものである.
 
-次に,\,$|\alpha+\beta|^2$と$|\alpha-\beta|^2$を並べる.
 上の展開から
 \begin{align*}
   |\alpha+\beta|^2+|\alpha-\beta|^2&=2\left(|\alpha|^2+|\beta|^2\right)\\
@@ -143,7 +141,7 @@ $z\overline{z}$が実数になるのは,\,\sectionref{節：積と商の図形�
 を得る.
 上の式は平行四辺形の法則で,\,2本の対角線の長さの2乗の和が,\,4辺の長さの2乗の和に等しいことを表す.
 下の式からは,\,2本の対角線の長さが等しいとき$\alpha\overline{\beta}+\overline{\alpha}\beta=0$となる.
-$\alpha\ne0$,\,$\beta\ne0$のとき,\,$\frac{\alpha}{\beta}=\frac{\alpha\overline{\beta}}{|\beta|^2}$であり,分母は正の実数だから,\,$\alpha\overline{\beta}$の実部が0であることと,\,$\frac{\alpha}{\beta}$が純虚数であることは同じである.
+$\alpha\ne0$,\,$\beta\ne0$のとき,\,$\alpha\overline{\beta}$の実部が0であることと,\,$\frac{\alpha}{\beta}$が純虚数であることは同じである(\sectionref{節：平行・垂直・一直線上}).
 結論から言えば,\,$\alpha\ne0$,\,$\beta\ne0$のとき,\,$|\alpha+\beta|=|\alpha-\beta|$であることと,\,$\frac{\alpha}{\beta}$が純虚数であることは同値である.
 対角線の長さが等しい平行四辺形は長方形だから,隣り合う2辺が垂直ということである.
 \FigCVpara
@@ -201,7 +199,6 @@ $z\ne0$だから,両辺を$z$で割ると$\overline{z}=\frac{1}{z}$を得る.
   &=\frac{\beta+\alpha}{\alpha\beta+1}=w
 \end{align*}
 最後の変形では,分子と分母に$\alpha\beta$を掛けた.
-実数条件を共役で調べる手順は,\,\sectionref{節：平行・垂直・一直線上}と同じである.
 
 次に,\,$z+\frac{1}{z}$が実数になる条件を調べる.ただし$z\ne0$とする.
 $w=z+\frac{1}{z}$とおくと,実数であることは$w=\overline{w}$と同じだから,
@@ -214,7 +211,6 @@ $w=z+\frac{1}{z}$とおくと,実数であることは$w=\overline{w}$と同じ�
 2行目では,\,$\frac{1}{z}-\frac{1}{\overline{z}}=-\frac{z-\overline{z}}{z\overline{z}}$を使った.
 従って$z=\overline{z}$または$z\overline{z}=1$であり,\,$z+\frac{1}{z}$が実数になるのは,\,$z$が0でない実数のとき,または$|z|=1$のときである.
 ここで両辺を$z-\overline{z}$で割ってしまうと,\,$z$が実数の場合が消える.
-因数分解のまま,二つの場合を並べよう.
 
 \bookpart{ex-5-2-1}{problem}
 $|\alpha|=|\beta|=1$,\,$\alpha\ne\beta$,\,$\alpha\ne-\beta$のとき,\,$\frac{\alpha+\beta}{\alpha-\beta}$は純虚数であることを示せ.
@@ -287,7 +283,6 @@ $k$を右辺へ移し,両辺に$|\beta|^2$を加えると,左辺は$(z+\beta)(\o
 右辺が0なら1点だけで,負なら解はない.
 $z\overline{z}$の係数が1でないときは,その係数で割ってから読む.
 
-次に,直線を考える.
 直線は,次の三通りに書ける.
 \begin{enumerate}[label=(\roman*),parsep=3pt]
   \item 2点A$(\alpha)$,B$(\beta)$から等距離にある点の全体:$|z-\alpha|=|z-\beta|$
@@ -579,7 +574,7 @@ $|z-\beta|=|(z-\alpha)+(\alpha-\beta)|\le2+5=7$であり,等号は$z-\alpha$が$
 複素数のまま書くと$z^2+\overline{z}^2=2$となるが,円や直線の型に当てはまらず,この式から図形は読み取れない.
 
 また,距離の和が一定の楕円や,焦点までの距離と直線までの距離が等しい放物線は,複素数にしても手数が減らない.
-絶対値が二つ足されていて,\,2乗しても$z\overline{z}$の式一本にならないからである.
+楕円は絶対値が二つ足されていて,放物線は直線までの距離を含むので,どちらも2乗しても$z\overline{z}$の式一本にならないからである.
 空間の図形には,そもそも複素平面が使えない.
 どの方法を選ぶかの目安は,\,\sectionref{節：解法を選ぶ}で扱う.
 

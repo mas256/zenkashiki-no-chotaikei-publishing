@@ -4,14 +4,13 @@
 \chapter{用語と公式}\label{章：用語と公式}
 \begin{bookcolumns}
   \section{用語一覧}\label{節：用語一覧}
-  本文で使う用語と,その定義がある場所をまとめる.
-  各用語の短い説明と参照先を,章の順に示す.
+  本文で使う用語と,その定義がある場所を,章の順にまとめる.
   \paragraphbf{本書の言葉}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
     \item[図形の言葉・式の言葉] 例題の【方針】で,図形としての言い方と式としての言い方を,対にして書くときの呼び方. \booknavref{節：本書について}{説明へ.}
     \item[脇道] 高校の範囲を超える話.「高校の範囲外」と明記して短く書き,答案では使わない. \booknavref{節：記号と表記}{説明へ.}
-    \item[道具②] 共役と絶対値による計算.\,$|z|^2=z\overline{z}$が出発点になる. \booknavref{節：共役複素数と絶対値}{説明へ.}
     \item[道具①] 積による回転と拡大. \booknavref{節：積と商の図形的意味}{説明へ.}
+    \item[道具②] 共役と絶対値による計算.\,$|z|^2=z\overline{z}$が出発点になる. \booknavref{節：共役複素数と絶対値}{説明へ.}
   \end{description}
   \paragraphbf{複素数を平面に表す}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
@@ -21,7 +20,7 @@
     \item[共役複素数] $z=x+iy$に対する$\overline{z}=x-iy$.\,$z$と実軸について対称な点である. \booknavref{節：共役複素数と絶対値}{説明へ.}
     \item[絶対値] 原点から点$z$までの距離$|z|=\sqrt{x^2+y^2}$. \booknavref{節：共役複素数と絶対値}{説明へ.}
     \item[実部・虚部] $z=x+iy$の$x$と$y$.\,$\mathrm{Re}\,z$,\,$\mathrm{Im}\,z$と書く. \booknavref{節：実数と純虚数の条件}{説明へ.}
-    \item[純虚数] 実部が0で,虚部が0でない複素数.\,$z=-\overline{z}$かつ$z\ne0$と同じである. \booknavref{節：実数と純虚数の条件}{説明へ.}
+    \item[純虚数] 実部が0で,虚部が0でない複素数. \booknavref{節：実数と純虚数の条件}{説明へ.}
     \item[極形式] $z=\rho(\cos\theta+i\sin\theta)$($\rho=|z|$)の形の表し方. \booknavref{節：極形式と偏角}{説明へ.}
     \item[偏角] 極形式の$\theta$.\,$\arg z$と書く.\,$2\pi$の整数倍を除いて定まり,\,$z=0$では定まらない. \booknavref{節：極形式と偏角}{説明へ.}
   \end{description}
@@ -29,13 +28,13 @@
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
     \item[回転と拡大] 原点のまわりに回転し,原点からの距離を一定倍する変換.縮小も含める. \booknavref{節：積と商の図形的意味}{説明へ.}
     \item[ド・モアブルの定理] 整数$n$について$(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$が成り立つこと. \booknavref{節：ド・モアブルの定理}{説明へ.}
-    \item[$n$乗根] 方程式$z^n=w$の解.\,$w\ne0$なら異なる$n$個で,正$n$角形の頂点をなす. \booknavref{節：n乗根と1のn乗根}{説明へ.}
+    \item[$n$乗根] 方程式$z^n=w$の解.\,$w\ne0$なら異なる$n$個で,\,$n\ge3$なら正$n$角形の頂点をなす. \booknavref{節：n乗根と1のn乗根}{説明へ.}
     \item[1の$n$乗根] 方程式$z^n=1$の解.\,$\omega=\cos\frac{2\pi}{n}+i\sin\frac{2\pi}{n}$として,\,$1,\ \omega,\ \ldots,\ \omega^{n-1}$の$n$個である. \booknavref{節：n乗根と1のn乗根}{説明へ.}
   \end{description}
   \paragraphbf{回転で図形を読む}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
     \item[回転比] 3点A$(\alpha)$,B$(\beta)$,C$(\gamma)$について,\,$\frac{\gamma-\alpha}{\beta-\alpha}$のこと.絶対値が$\mathrm{AC}:\mathrm{AB}$,偏角が$\angle\mathrm{BAC}$を表す. \booknavref{節：角と回転}{説明へ.}
-    \item[外積] 2つのベクトル$(a,b)$,\,$(c,d)$について$ad-bc$のこと.平行四辺形の符号付きの面積である. \booknavref{節：内積・外積とベクトル}{説明へ.}
+    \item[外積] 2つのベクトル$(a,b)$,\,$(c,d)$について$ad-bc$のこと.平行四辺形の符号付きの面積である.高校の数学では扱わない言葉である.\booknavref{節：内積・外積とベクトル}{説明へ.}
   \end{description}
   \paragraphbf{共役と絶対値で式を読む}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
@@ -57,7 +56,6 @@
   \end{description}
 
   \section{公式のまとめ}\label{節：公式のまとめ}
-  公式を章ごとに並べる.
   導き方は参照先の節にある.
 
   \paragraphbf{複素数を平面に表す}
@@ -131,12 +129,6 @@
       \frac{z}{\alpha}&=\frac{\rho_2}{\rho_1}\{\cos(\theta-\varphi)+i\sin(\theta-\varphi)\}
     \end{align*}
     \booknavref{節：積と商の図形的意味}{本文へ.}
-    \item[回転の式] 点$\alpha$を中心とする回転と拡大.
-    \[
-      w=\beta(z-\alpha)+\alpha
-    \]
-    回転角は$\arg\beta$,拡大率は$|\beta|$である.
-    $z\ne\alpha$なら$\beta=\frac{w-\alpha}{z-\alpha}$である. \booknavref{節：点のまわりの回転}{本文へ.}
     \item[ド・モアブルの定理] $n$は整数とする.
     \[
       (\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta
@@ -168,6 +160,12 @@
     である.
     $z^2=p+qi$($p,q$は実数)は,\,$z=x+iy$とおいて$x^2-y^2=p$,\,$2xy=q$を解く.
     実数係数の方程式$f(z)=0$では,\,$\alpha$が解なら$\overline{\alpha}$も解である. \booknavref{節：複素数の方程式を解く}{本文へ.}
+    \item[回転の式] 点$\alpha$を中心とする回転と拡大.
+    \[
+      w=\beta(z-\alpha)+\alpha
+    \]
+    回転角は$\arg\beta$,拡大率は$|\beta|$である.
+    $z\ne\alpha$なら$\beta=\frac{w-\alpha}{z-\alpha}$である. \booknavref{節：点のまわりの回転}{本文へ.}
   \end{description}
   \paragraphbf{回転で図形を読む}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
@@ -295,7 +293,6 @@
 
   \paragraphbf{図形の条件を式にする}
   A$(\alpha)$,B$(\beta)$,C$(\gamma)$の回転比を$u=\frac{\gamma-\alpha}{\beta-\alpha}$とする.
-  右端の数は,条件を扱う節の番号である.
   \begin{center}
     \small
     \setlength{\tabcolsep}{3pt}
@@ -308,7 +305,7 @@
       AB$\perp$AC&$u$が純虚数&\ref{節：平行・垂直・一直線上}\\\hline
       AB$\parallel$CD&$\frac{\delta-\gamma}{\beta-\alpha}$が実数&\ref{節：平行・垂直・一直線上}\\\hline
       AB$\perp$CD&$\frac{\delta-\gamma}{\beta-\alpha}$が純虚数&\ref{節：平行・垂直・一直線上}\\\hline
-      二等辺三角形&$|u|=1$&\ref{節：三角形の形}\\\hline
+      二等辺三角形&$|u|=1$($u\ne\pm1$)&\ref{節：三角形の形}\\\hline
       直角二等辺三角形&$u=\pm i$&\ref{節：三角形の形}\\\hline
       正三角形&$u=\frac{1\pm\sqrt3\,i}{2}$&\ref{節：三角形の形}\\\hline
       単位円上の点&$\overline{z}=\frac{1}{z}$&\ref{節：単位円上の点}\\\hline
