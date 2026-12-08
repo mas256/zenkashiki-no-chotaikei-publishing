@@ -1,0 +1,53 @@
+% BOOK-FILE-ID: f-cfig4
+% 第4章の図(本文から移した定義。figures/ は句読点の空白処理の対象外)。
+\newcommand{\FigCIVratio}{\BookGraph{回転比は辺の比と角を表す}{
+  \coordinate(A)at(0,0);\coordinate(B)at(3.8,.75);\coordinate(C)at(2,2.8);
+  \draw(B)--(C);
+  \draw[very thick,->](A)--(B)node[pos=.6,below]{$\beta-\alpha$};
+  \draw[very thick,->](A)--(C)node[pos=.55,left]{$\gamma-\alpha$};
+  \draw(11.2:1.3)arc(11.2:54.5:1.3);
+  \node at(33:1.85){$\arg u$};
+  \fill(A)circle(1.2pt)node[below left]{A$(\alpha)$};
+  \fill(B)circle(1.2pt)node[right]{B$(\beta)$};
+  \fill(C)circle(1.2pt)node[above]{C$(\gamma)$};
+  \node[anchor=west]at(-.9,3.2){$u=\frac{\gamma-\alpha}{\beta-\alpha}$};
+}}
+\newcommand{\FigCIVtri}[3]{%
+  \coordinate(G)at($(#1)!.667!($(#2)!.5!(#3)$)$);
+  \draw(#1)--(#2)--(#3)--cycle;
+  \node[font=\footnotesize]at($(G)!1.35!(#1)$){A};
+  \node[font=\footnotesize]at($(G)!1.35!(#2)$){B};
+  \node[font=\footnotesize]at($(G)!1.35!(#3)$){C};
+}
+\newcommand{\FigCIVshapes}{\BookGraph{代表的な三角形(頂点 A を基準にする)}{
+  \begin{scope}
+    \FigCIVtri{0,0}{1.7,0}{0,1.1}
+    \draw(.2,0)--(.2,.2)--(0,.2);
+    \node at(.85,-.8){(a) 直角};
+  \end{scope}
+  \begin{scope}[shift={(3.2,0)}]
+    \FigCIVtri{.85,1.3}{0,0}{1.7,0}
+    \node at(.85,-.8){(b) 二等辺};
+  \end{scope}
+  \begin{scope}[shift={(0,-3.1)}]
+    \FigCIVtri{0,0}{1.4,0}{0,1.4}
+    \draw(.2,0)--(.2,.2)--(0,.2);
+    \node at(.7,-.8){(c) 直角二等辺};
+  \end{scope}
+  \begin{scope}[shift={(3.2,-3.1)}]
+    \FigCIVtri{0,0}{1.6,0}{.8,1.39}
+    \node at(.8,-.8){(d) 正三角形};
+  \end{scope}
+}}
+\newcommand{\FigCIVcross}{\BookGraph{外積は平行四辺形の符号付きの面積}{
+  \draw[->](-.3,0)--(4.3,0)node[right]{実軸};\draw[->](0,-.3)--(0,3.5)node[above]{虚軸};
+  \coordinate(O)at(0,0);\coordinate(a)at(3,.7);\coordinate(b)at(.8,2.3);\coordinate(ab)at(3.8,3);
+  \fill[black!10](O)--(a)--(ab)--(b)--cycle;
+  \draw(a)--(ab)--(b);
+  \draw[very thick,->](O)--(a)node[below right]{$\alpha$};
+  \draw[very thick,->](O)--(b)node[above left]{$\beta$};
+  \draw(13.1:1)arc(13.1:70.8:1);
+  \node at(40:1.45){$\theta$};
+  \node at(2,1.5){面積};
+}}
+% 生成物：複素平面/figures/ch4.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

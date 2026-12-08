@@ -1,0 +1,23 @@
+% BOOK-FILE-ID: f-cfig1
+% 第1章の図(本文から移した定義。figures/ は句読点の空白処理の対象外)。
+\newcommand{\FigCIroad}{\BookDiagram{本書全体の読み方}{
+    \tikzset{rb/.style={box,text width=2.7cm,minimum height=1.5cm}}
+    \node[rb](c2) at (0,0){第\ref*{章：複素数を平面に表す}章\\\nameref*{章：複素数を平面に表す}};
+    \node[rb](c3) at (3.7,0){第\ref*{章：積は回転と拡大}章\\\nameref*{章：積は回転と拡大}};
+    \node[rb](c4) at (7.4,0){第\ref*{章：回転で図形を読む}章\\\nameref*{章：回転で図形を読む}};
+    \node[rb](c7) at (0,-2.4){第\ref*{章：解法の選択と演習}章\\\nameref*{章：解法の選択と演習}};
+    \node[rb](c6) at (3.7,-2.4){第\ref*{章：平面の変換}章\\\nameref*{章：平面の変換}};
+    \node[rb](c5) at (7.4,-2.4){第\ref*{章：共役と絶対値で式を読む}章\\\nameref*{章：共役と絶対値で式を読む}};
+    \node[rb](c8) at (0,-5){第\ref*{章：背景と広がり}章\\\nameref*{章：背景と広がり}};
+    \node[rb](c9) at (7.4,-5){第\ref*{章：用語と公式}章\\\nameref*{章：用語と公式}};
+    \draw[->,thick](c2)--(c3);
+    \draw[->,thick](c3)--(c4);
+    \draw[->,thick](c4)--(c5);
+    \draw[->,thick](c5)--(c6);
+    \draw[->,thick](c6)--(c7);
+    \coordinate(fa) at ($(c2.north west)+(-.2,.25)$);
+    \coordinate(fb) at ($(c5.south east)+(.2,-.25)$);
+    \draw[dashed,rounded corners=4pt](fa) rectangle (fb);
+    \draw[->,dashed](c5.south west)--(c8.north east);
+    \draw[<->,dashed](c9.north |- fb)--(c9.north);
+  }}

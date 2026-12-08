@@ -1,0 +1,30 @@
+% BOOK-FILE-ID: f-cfig7
+% 第7章の図(本文から移した定義。figures/ は句読点の空白処理の対象外)。
+\newcommand{\FigCVIIasquares}{\BookGraph{三角形と外側の2つの正方形}{
+  \coordinate(A)at(0,0);\coordinate(B)at(2.5,.4);\coordinate(C)at(.7,1.9);
+  \coordinate(E)at(.4,-2.5);\coordinate(D)at(2.9,-2.1);
+  \coordinate(G)at(-1.9,.7);\coordinate(F)at(-1.2,2.6);\coordinate(M)at(1.6,1.15);
+  \draw(A)--(B)--(C)--cycle;
+  \draw(A)--(B)--(D)--(E)--cycle;
+  \draw(A)--(C)--(F)--(G)--cycle;
+  \draw[dashed](E)--(G);
+  \draw[very thick](A)--(M);
+  \fill(M)circle(1.2pt);
+  \node[below left]at(A){A};\node[right]at(B){B};\node[above right]at(C){C};
+  \node[right]at(D){D};\node[below]at(E){E};\node[above]at(F){F};\node[left]at(G){G};
+  \node[above right]at(M){M};
+}}
+\newcommand{\FigCVIIaregion}{\BookGraph{標準問7の領域}{
+  \begin{scope}[scale=.65]
+    \fill[black!15](0,0)--(3,1.7321)arc(60:120:2)--cycle;
+    \draw[->](-.5,0)--(4.8,0)node[right]{実軸};
+    \draw[->](0,-.5)--(0,4.6)node[above]{虚軸};
+    \draw(0,0)--(3,1.7321)arc(60:120:2)--cycle;
+    \draw[dashed](0,4)--(1.1056,1.7889);
+    \draw[dashed](4,0)--(3,1.7321);
+    \fill(0,4)circle(1.5pt)(4,0)circle(1.5pt)(3,1.7321)circle(1.5pt)(1.1056,1.7889)circle(1.5pt);
+    \node[left]at(0,4){$4i$};\node[below]at(4,0){4};
+    \node[right]at(3,1.7321){$3+\sqrt3\,i$};
+    \node[above left]at(1.1056,1.7889){P};
+  \end{scope}
+}}

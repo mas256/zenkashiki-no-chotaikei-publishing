@@ -2,112 +2,22 @@
 % 第5章の図(TikZ)。名前は \FigCV で始める。
 
 % 5.1 平行四辺形と2本の対角線
-\newcommand{\FigCVpara}{\BookGraph{平行四辺形と2本の対角線}{
-  \coordinate(O)at(0,0);\coordinate(A)at(3,.5);\coordinate(B)at(1,2);\coordinate(S)at(4,2.5);
-  \draw(O)--(A)--(S)--(B)--cycle;
-  \draw[very thick,->](O)--(S)node[pos=.62,below right]{$|\alpha+\beta|$};
-  \draw[very thick,dashed,->](B)--(A)node[pos=.25,below left]{$|\alpha-\beta|$};
-  \fill(O)circle(1.2pt)(A)circle(1.2pt)(B)circle(1.2pt)(S)circle(1.2pt);
-  \node[below left]at(O){O};\node[below right]at(A){$\alpha$};
-  \node[above left]at(B){$\beta$};\node[above right]at(S){$\alpha+\beta$};
-}}
 
 % 5.2 単位円上の z と共役
-\newcommand{\FigCVunit}{\BookGraph{単位円上の$z$と$\overline{z}=\frac{1}{z}$}{
-  \draw[->](-2.4,0)--(2.6,0)node[right]{実軸};\draw[->](0,-2.3)--(0,2.6)node[above]{虚軸};
-  \draw(0,0)circle(2);
-  \coordinate(Z)at({2*cos(50)},{2*sin(50)});\coordinate(W)at({2*cos(50)},{-2*sin(50)});
-  \draw[very thick,->](0,0)--(Z)node[above right]{$z$};
-  \draw[very thick,->](0,0)--(W)node[below right]{$\overline{z}=\frac{1}{z}$};
-  \draw(.6,0)arc(0:50:.6);\draw(.8,0)arc(0:-50:.8);
-  \node at(.95,.33){$\theta$};\node at(1.1,-.33){$-\theta$};
-  \node[below right]at(2,0){1};
-}}
 
 % 5.3 円
-\newcommand{\FigCVcircle}{\BookGraph{中心$\alpha$,半径$r$の円}{
-  \draw[->](-.3,0)--(4.4,0)node[right]{実軸};\draw[->](0,-.3)--(0,3.2)node[above]{虚軸};
-  \coordinate(C)at(2.2,1.6);
-  \draw(C)circle(1.3);
-  \coordinate(Z)at({2.2+1.3*cos(35)},{1.6+1.3*sin(35)});
-  \fill(C)circle(1.2pt)(Z)circle(1.2pt);
-  \draw(C)--(Z)node[midway,below right]{$r$};
-  \node[left]at(C){$\alpha$};\node[above right]at(Z){$z$};
-}}
 
 % 5.3 垂直二等分線
-\newcommand{\FigCVbisector}{\BookGraph{2点A,Bから等距離にある点の全体}{
-  \coordinate(A)at(1,1.2);\coordinate(B)at(3.6,2.2);\coordinate(M)at(2.3,1.7);
-  \coordinate(P)at(2.874,.207);\coordinate(Q)at(1.726,3.193);\coordinate(Z)at(2.049,2.353);
-  \draw[thick](P)--(Q);
-  \draw[dashed](A)--(B);
-  \draw(Z)--(A);\draw(Z)--(B);
-  \fill(A)circle(1.2pt)(B)circle(1.2pt)(Z)circle(1.2pt)(M)circle(1.2pt);
-  \node[left]at(A){A$(\alpha)$};\node[right]at(B){B$(\beta)$};
-  \node[above right]at(Z){$z$};
-}}
 
 % 5.3 直径の円と円周角
-\newcommand{\FigCVthales}{\BookGraph{線分ABを直径とする円と円周角}{
-  \coordinate(A)at(1,1.5);\coordinate(B)at(4,1.5);
-  \coordinate(Z)at({2.5+1.5*cos(70)},{1.5+1.5*sin(70)});
-  \draw(2.5,1.5)circle(1.5);
-  \draw[thick](A)--(B);
-  \draw(Z)--(A);\draw(Z)--(B);
-  \draw(2.808,2.767)--(2.951,2.562)--(3.156,2.705);
-  \fill(A)circle(1.2pt)(B)circle(1.2pt)(Z)circle(1.2pt);
-  \node[left]at(A){A$(\alpha)$};\node[right]at(B){B$(\beta)$};
-  \node[above right]at(Z){$z$};
-}}
 
 % 5.4 アポロニウスの円(k=2)
-\newcommand{\FigCVapollo}{\BookGraph{アポロニウスの円($k=2$)}{
-  \draw[dashed](-.4,0)--(4.5,0);
-  \draw({8/3},0)circle({4/3});
-  \coordinate(Z)at({8/3+4/3*cos(110)},{4/3*sin(110)});
-  \draw(Z)--(0,0);\draw(Z)--(2,0);
-  \fill(0,0)circle(1.2pt)(2,0)circle(1.2pt)({4/3},0)circle(1.2pt)(4,0)circle(1.2pt)(Z)circle(1.2pt);
-  \node[below left]at(0,0){A$(\alpha)$};\node[below]at(2,0){B$(\beta)$};
-  \node[below left]at({4/3},0){P};\node[below right]at(4,0){Q};
-  \node[above]at(Z){$z$};
-}}
 
 % 5.5 円の内部と半平面の共通部分
-\newcommand{\FigCVregion}{\BookGraph{円の内部と半平面の共通部分}{
-  \begin{scope}
-    \clip(2,1.5)circle(1.5);
-    \fill[black!15](0,0)--(3,0)--(3,3.5)--(0,3.5)--cycle;
-  \end{scope}
-  \draw(2,1.5)circle(1.5);
-  \draw[thick](3,0)--(3,3.1);
-  \draw[dashed](2,1.5)--(4,1.5);
-  \fill(2,1.5)circle(1.2pt)(4,1.5)circle(1.2pt);
-  \node[above left]at(2,1.5){A$(\alpha)$};\node[above right]at(4,1.5){B$(\beta)$};
-  \node[right]at(3,3.1){垂直二等分線};
-}}
 
 % 5.6 三角不等式と等号
-\newcommand{\FigCVtriangle}{\BookGraph{三角不等式と等号が成り立つ場合}{
-  \draw[->,thick](0,2.4)--(2,3.4)node[midway,above left]{$\alpha$};
-  \draw[->,thick](2,3.4)--(3.6,2.6)node[midway,above right]{$\beta$};
-  \draw[->,thick](0,2.4)--(3.6,2.6)node[midway,below]{$\alpha+\beta$};
-  \node[left]at(0,2.4){O};
-  \draw[->,thick](0,0)--(2.236,0)node[midway,above]{$\alpha$};
-  \draw[->,thick](2.236,0)--(4.025,0)node[midway,above]{$\beta$};
-  \draw[decorate,decoration={brace,amplitude=4pt,mirror}](0,-.1)--(4.025,-.1)
-    node[midway,below=6pt]{$|\alpha+\beta|=|\alpha|+|\beta|$};
-  \node[left]at(0,0){O};
-}}
 
 % 5.6 円上の動点と定点の距離
-\newcommand{\FigCVmaxmin}{\BookGraph{円上の点と定点の距離の最大・最小}{
-  \draw(1.6,1.4)circle(1);
-  \draw[dashed](.4,.5)--(4,3.2);
-  \fill(1.6,1.4)circle(1.2pt)(.8,.8)circle(1.2pt)(2.4,2)circle(1.2pt)(4,3.2)circle(1.2pt);
-  \node[above left]at(1.6,1.4){$\alpha$};
-  \node[below right]at(.8,.8){最大};\node[below right]at(2.4,2){最小};
-  \node[above]at(4,3.2){$\beta$};
-}}
 
 \chapter{共役と絶対値で式を読む}\label{章：共役と絶対値で式を読む}
 \begin{bookcolumns}

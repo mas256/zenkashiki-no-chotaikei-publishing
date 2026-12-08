@@ -1,62 +1,8 @@
 % BOOK-FILE-ID: ch6-main
 % 第6章の図。名前は \FigCVI で始める。
-\newcommand{\FigCVIinv}{\BookGraph{点$z$,\,$\frac{1}{\overline{z}}$,\,$\frac{1}{z}$の位置}{
-  \draw[->](-1.8,\,0)--(2.7,\,0)node[right]{実軸};
-  \draw[->](0,-1.8)--(0,\,2.1)node[above]{虚軸};
-  \draw[dashed](0,\,0)circle(1.6);
-  \draw[thick](0,\,0)--(35:2.4);
-  \draw[dotted](35:1.0667)--(-35:1.0667);
-  \fill(35:2.4)circle(1.5pt)node[above right]{$z$};
-  \fill(35:1.0667)circle(1.5pt)node[above left]{$\frac{1}{\overline{z}}$};
-  \fill(-35:1.0667)circle(1.5pt)node[below right]{$\frac{1}{z}$};
-  \node[below left]at(0,\,0){O};
-  \node[below]at(1.6,\,0){$1$};
-}}
 
-\newcommand{\FigCVIcorr}{\BookGraph{$w=\frac{1}{z}$による直線と円の像($z$平面と$w$平面)}{
-  \draw[->](-.\,4,\,0)--(1.9,\,0);\draw[->](0,-1.25)--(0,\,1.25);
-  \node at(.\,8,\,1.55){$z$平面};
-  \draw[very thick](1,-1.15)--(1,\,1.15);
-  \draw[dashed](.\,5,\,0)circle(.\,5);
-  \draw(1,\,0)circle(.\,5);
-  \node[right]at(1,\,1.0){$\ell$};
-  \node[below]at(.\,5,-.\,5){$C_1$};
-  \node[below right]at(1.35,-.\,35){$C_2$};
-  \begin{scope}[shift={(2.8,0)}]
-    \draw[->](-.\,4,\,0)--(2.3,\,0);\draw[->](0,-1.25)--(0,\,1.25);
-    \node at(1,\,1.55){$w$平面};
-    \draw[dashed](1,-1.15)--(1,\,1.15);
-    \draw[very thick](.\,5,\,0)circle(.\,5);
-    \draw(1.3333,\,0)circle(.\,6667);
-    \node[right]at(1,\,1.0){$C_1'$};
-    \node[below]at(.\,5,-.\,5){$\ell'$};
-    \node[below right]at(1.8,-.\,47){$C_2'$};
-  \end{scope}
-}}
 
-\newcommand{\FigCVIellipse}{\BookGraph{$|z|=\frac{3}{2}$の像(楕円)と$|z|=1$の像(線分)}{
-  \draw[->](-2.4,\,0)--(2.4,\,0)node[right]{実軸};
-  \draw[->](0,-1.1)--(0,\,1.5)node[above]{虚軸};
-  \draw(0,\,0)ellipse(2.1667 and .\,8333);
-  \draw[very thick](-2,\,0)--(2,\,0);
-  \fill(2,\,0)circle(1.5pt)node[below]{$2$};
-  \fill(-2,\,0)circle(1.5pt)node[below]{$-2$};
-  \node[below right]at(.\,1,\,0){$|z|=1$};
-  \node[above right]at(.\,3,.\,9){$|z|=\frac{3}{2}$};
-}}
 
-\newcommand{\FigCVIspiral}{\BookGraph{$|\alpha|<1$のときの点列$z_n$}{
-  \draw[->](-.\,5,\,0)--(4.2,\,0)node[right]{実軸};
-  \draw[->](0,-.\,9)--(0,\,2.9)node[above]{虚軸};
-  \begin{scope}[shift={(1,.6)}]
-    \draw[thick](0:3)--(50:2.4)--(100:1.92)--(150:1.536)--(200:1.2288)--(250:.\,983)--(300:.\,7864)--(350:.\,6291);
-    \foreach \Ang/\Rad in {0/3,\,50/2.4,100/1.92,150/1.536,200/1.2288,250/.\,983,300/.\,7864,350/.\,6291}{\fill(\Ang:\Rad)circle(1.5pt);}
-    \node[right]at(0:3){$z_0$};
-    \node[above right]at(50:2.4){$z_1$};
-    \node[above]at(100:1.92){$z_2$};
-    \fill(0,\,0)circle(1.5pt)node[below left]{$\gamma$};
-  \end{scope}
-}}
 
 \chapter{平面の変換}\label{章：平面の変換}
 \begin{bookcolumns}
@@ -112,7 +58,7 @@ $w=(1+i)z+i$によって,次の図形はどんな図形に移るか.
     となる.\,$|1+i|=\sqrt2$なので,\,$|w-(1+2i)|=2\sqrt2$を得る.
     中心は$z=1$の像$(1+i)+i=1+2i$に一致している.
     半径は,\,$|1+i|=\sqrt2$倍の$2\sqrt2$である.
-  \item $\frac{1}{1+i}=\frac{1-i}{2}$より$z=\frac{(w-i)(1-i)}{2}=\frac{(u+(v-1)i)(1-i)}{2}$で,実部は$\frac{u+(v-1)}{2}=\frac{u+v-1}{2}$である.
+  \item $\frac{1}{1+i}=\frac{1-i}{2}$より$z=\frac{(w-i)(1-i)}{2}=\allowbreak\frac{(u+(v-1)i)(1-i)}{2}$で,実部は$\frac{u+(v-1)}{2}=\frac{u+v-1}{2}$である.
     これが1に等しいので,\,$u+v=3$を得る.
 \end{enumerate}
 

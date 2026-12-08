@@ -1,0 +1,50 @@
+% BOOK-FILE-ID: f-cfig2
+% 第2章の図(本文から移した定義。figures/ は句読点の空白処理の対象外)。
+\newcommand{\FigCIIpoints}{\BookGraph{複素平面上の点}{
+  \draw[->](-1.6,0)--(3.9,0)node[right]{実軸};
+  \draw[->](0,-1.6)--(0,2.8)node[above]{虚軸};
+  \node[below left]at(0,0){O};
+  \draw[dashed](3,0)--(3,2)--(0,2);
+  \draw[dashed](-1,0)--(-1,-1)--(0,-1);
+  \fill(3,2)circle(1.6pt)node[above right]{$3+2i$};
+  \fill(-1,-1)circle(1.6pt)node[below left]{$-1-i$};
+  \node[below]at(3,0){$3$};\node[left]at(0,2){$2$};
+  \node[above]at(-1,0){$-1$};\node[right]at(0,-1){$-1$};
+}}
+\newcommand{\FigCIIsum}{\BookGraph{和は平行四辺形の頂点になる}{
+  \draw[->](-.4,0)--(4.8,0)node[right]{実軸};
+  \draw[->](0,-.4)--(0,3.6)node[above]{虚軸};
+  \node[below left]at(0,0){O};
+  \draw[dashed](3,1)--(4,3)--(1,2);
+  \draw[very thick,->](0,0)--(3,1)node[below right]{$\alpha$};
+  \draw[very thick,->](0,0)--(1,2)node[above left]{$\beta$};
+  \draw[very thick,->](0,0)--(4,3)node[above right]{$\alpha+\beta$};
+}}
+\newcommand{\FigCIIconj}{\BookGraph{共役複素数と絶対値}{
+  \draw[->](-.4,0)--(4.0,0)node[right]{実軸};
+  \draw[->](0,-2.4)--(0,2.6)node[above]{虚軸};
+  \node[below left]at(0,0){O};
+  \draw[dashed](2.4,-1.8)--(2.4,1.8);
+  \draw[dashed](0,1.8)--(2.4,1.8);
+  \draw[dashed](0,-1.8)--(2.4,-1.8);
+  \draw[very thick,->](0,0)--(2.4,1.8)node[above right]{$z=x+iy$};
+  \draw[very thick,->](0,0)--(2.4,-1.8)node[below right]{$\overline z=x-iy$};
+  \node[above left]at(1.2,.9){$|z|$};
+  \node[below left]at(2.4,0){$x$};
+  \node[left]at(0,1.8){$y$};\node[left]at(0,-1.8){$-y$};
+}}
+\newcommand{\FigCIIpolar}{\BookGraph{極形式(距離$\rho$と偏角$\theta$)}{
+  \draw[->](-.3,0)--(4.6,0)node[right]{実軸};
+  \draw[->](0,-.25)--(0,3.4)node[above]{虚軸};
+  \node[below left]at(0,0){O};
+  \coordinate(P)at(3.4,2.3);
+  \draw[very thick,->](0,0)--(P)node[above]{$z=x+iy$};
+  \draw[dashed](P)--(3.4,0);
+  \draw[dashed](P)--(0,2.3);
+  \draw(.65,0)arc(0:34:.65);
+  \node at(1.1,.4){$\theta$};
+  \node[above left]at(1.7,1.15){$\rho$};
+  \node[below]at(3.4,0){$x$};
+  \node[left]at(0,2.3){$y$};
+}}
+% 生成物：複素平面/figures/ch2.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

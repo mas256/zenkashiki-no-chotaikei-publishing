@@ -2,19 +2,6 @@
 % chapter: 背景と広がり
 
 % 単位円上の点 e^{i\theta}. 8.1 の終わりで使う.
-\newcommand{\FigCVIIIunit}{\BookGraph{単位円上の点 $e^{i\theta}$}{
-    \draw[->](-2.1,\,0)--(2.3,\,0)node[right]{実軸};
-    \draw[->](0,-2.1)--(0,\,2.4)node[above]{虚軸};
-    \draw(0,\,0)circle(1.8);
-    \coordinate(P)at(50:1.8);
-    \draw[very thick,->](0,\,0)--(P)node[above right]{$e^{i\theta}$};
-    \draw(.\,6,\,0)arc(0:50:.\,6);
-    \node at(25:.\,95){$\theta$};
-    \fill(1.8,\,0)circle(1.3pt)node[below right]{$1$};
-    \fill(0,\,1.8)circle(1.3pt)node[above left,fill=white,inner sep=1pt]{$i=e^{i\frac{\pi}{2}}$};
-    \fill(-1.8,\,0)circle(1.3pt)node[below left,fill=white,inner sep=1pt]{$-1=e^{i\pi}$};
-    \fill(0,-1.8)circle(1.3pt)node[below right]{$-i$};
-  }}
 
 \chapter{背景と広がり}\label{章：背景と広がり}
 \begin{bookcolumns}
@@ -83,7 +70,7 @@
   それを保証するのが,次の定理である.
 
   \textbf{代数学の基本定理}\quad
-  $n$ を1以上の整数とし,\,$a_0,a_1,\ldots,a_n$ を複素数($a_n\ne0$)とする.
+  $n$ を1以上の整数とし,\,$a_0,\allowbreak a_1,\allowbreak\ldots,\allowbreak a_n$ を複素数($a_n\ne0$)とする.
   このとき,\,$n$ 次方程式
   \[
     a_nz^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0=0

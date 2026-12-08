@@ -1,0 +1,16 @@
+% BOOK-FILE-ID: f-cfig8
+% 第8章の図(本文から移した定義。figures/ は句読点の空白処理の対象外)。
+\newcommand{\FigCVIIIunit}{\BookGraph{単位円上の点 $e^{i\theta}$}{
+    \draw[->](-2.1,0)--(2.3,0)node[right]{実軸};
+    \draw[->](0,-2.1)--(0,2.4)node[above]{虚軸};
+    \draw(0,0)circle(1.8);
+    \coordinate(P)at(50:1.8);
+    \draw[very thick,->](0,0)--(P)node[above right]{$e^{i\theta}$};
+    \draw(.6,0)arc(0:50:.6);
+    \node at(25:.95){$\theta$};
+    \fill(1.8,0)circle(1.3pt)node[below right]{$1$};
+    \fill(0,1.8)circle(1.3pt)node[above left,fill=white,inner sep=1pt]{$i=e^{i\frac{\pi}{2}}$};
+    \fill(-1.8,0)circle(1.3pt)node[below left,fill=white,inner sep=1pt]{$-1=e^{i\pi}$};
+    \fill(0,-1.8)circle(1.3pt)node[below right]{$-i$};
+  }}
+% 生成物：複素平面/figures/ch8.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。
