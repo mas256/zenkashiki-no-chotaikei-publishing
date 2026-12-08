@@ -117,20 +117,21 @@ $|z-\alpha|$は点$z$と点$\alpha$の距離だから,円や垂直二等分線,�
 そこで第2章の$|z|^2=z\overline{z}$を使って根号を外す.共役と絶対値による計算,つまり道具②の出番である.
 
 \section{\texorpdfstring{$|z|^2=z\overline{z}$ で絶対値を外す}{絶対値を外す}}\label{節：絶対値を外す}
-絶対値の等式や不等式は,両辺が0以上なので,2乗しても同値のままである.
+両辺が0以上の等式や不等式は,2乗しても同値のままである.
+両辺が絶対値や正の数なら,これが使える.
 2乗した式に$|z|^2=z\overline{z}$を使えば,絶対値の記号が消えて,$z$と$\overline{z}$の式になる.
-例えば$|z-1|$は,
+例えば$|z-1|^2$は,
 \[
   |z-1|^2=(z-1)(\overline{z}-1)=z\overline{z}-z-\overline{z}+1
 \]
 となる.
-一般に,和と差の絶対値は,複号同順で次のように展開できる.
+一般に,和と差の絶対値の2乗は,複号同順で次のように展開できる.
 \begin{align*}
   |\alpha\pm\beta|^2&=(\alpha\pm\beta)(\overline{\alpha}\pm\overline{\beta})\\
   &=|\alpha|^2+|\beta|^2\pm\left(\alpha\overline{\beta}+\overline{\alpha}\beta\right)
 \end{align*}
-$z\overline{z}$が実数になるのは,\sectionref{節：積と商の図形的意味}で見たとおり,偏角が打ち消し合うからである.
 展開の中の$\alpha\overline{\beta}+\overline{\alpha}\beta$は,互いに共役な2数の和だから実数であり,$2\,\mathrm{Re}\left(\overline{\alpha}\beta\right)$に等しい.
+$\beta=\alpha$の場合の$z\overline{z}$が実数になるのも,\sectionref{節：積と商の図形的意味}で見たとおり,偏角が打ち消し合うからだった.
 \sectionref{節：内積・外積とベクトル}で見たように$\overline{\alpha}\beta$の実部は内積だから,この展開は,長さの2乗を内積で書いたベクトルの式と同じものである.
 
 上の展開から
@@ -142,7 +143,7 @@ $z\overline{z}$が実数になるのは,\sectionref{節：積と商の図形的�
 上の式は平行四辺形の法則で,2本の対角線の長さの2乗の和が,4辺の長さの2乗の和に等しいことを表す.
 下の式からは,2本の対角線の長さが等しいとき$\alpha\overline{\beta}+\overline{\alpha}\beta=0$となる.
 $\alpha\ne0$,$\beta\ne0$のとき,$\alpha\overline{\beta}$の実部が0であることと,$\frac{\alpha}{\beta}$が純虚数であることは同じである(\sectionref{節：平行・垂直・一直線上}).
-結論から言えば,$\alpha\ne0$,$\beta\ne0$のとき,$|\alpha+\beta|=|\alpha-\beta|$であることと,$\frac{\alpha}{\beta}$が純虚数であることは同値である.
+従って,$\alpha\ne0$,$\beta\ne0$のとき,$|\alpha+\beta|=|\alpha-\beta|$であることと,$\frac{\alpha}{\beta}$が純虚数であることは同値である.
 対角線の長さが等しい平行四辺形は長方形だから,隣り合う2辺が垂直ということである.
 \FigCVpara
 
@@ -150,9 +151,8 @@ $\alpha\ne0$,$\beta\ne0$のとき,$\alpha\overline{\beta}$の実部が0である
 複素数$\alpha,\beta$が$|\alpha|=|\beta|=|\alpha+\beta|=1$を満たすとき,$|\alpha-\beta|$の値を求めよ.
 
 \bookpart{ex-5-1-1}{hint}
+図形の言葉:原点,$\alpha$,$\alpha+\beta$を頂点とする三角形が,正三角形になることを図に描いて確かめます.\par
 式の言葉:$|\alpha+\beta|^2$を展開して,$\alpha\overline{\beta}+\overline{\alpha}\beta$の値を取り出します.
-
-図形の言葉:原点,$\alpha$,$\alpha+\beta$を頂点とする三角形が,正三角形になることを図で確かめます.
 
 \bookpart{ex-5-1-1}{answer}
 $\sqrt{3}$
@@ -170,7 +170,7 @@ $\sqrt{3}$
 \]
 であり,$|\alpha-\beta|>0$から$|\alpha-\beta|=\sqrt{3}$を得る.
 
-図では,原点,$\alpha$,$\alpha+\beta$が一辺1の正三角形をなし,$|\alpha-\beta|$はもう一方の対角線の長さである.
+図に描くと,原点,$\alpha$,$\alpha+\beta$が一辺1の正三角形をなし,$|\alpha-\beta|$はもう一方の対角線の長さである.
 
 \begin{bookpoint}
   \textbf{POINT}\par
@@ -190,7 +190,7 @@ $z\ne0$だから,両辺を$z$で割ると$\overline{z}=\frac{1}{z}$を得る.
 単位円上では,逆数をとることが,実軸について対称に移すことと同じになる.
 \FigCVunit
 
-この関係の使い道は,$\overline{z}$を$\frac{1}{z}$に置き換えて,式を$z$だけの有理式にすることである.
+この関係の使い道は,$\overline{z}$を$\frac{1}{z}$に置き換えて,式を$z$だけの分数式にすることである.
 例えば$|\alpha|=|\beta|=1$,$1+\alpha\beta\ne0$のとき,$w=\frac{\alpha+\beta}{1+\alpha\beta}$は実数になる.
 実数であることは$w=\overline{w}$と同じだから(\sectionref{節：実数と純虚数の条件}),共役をとって$\overline{\alpha}=\frac{1}{\alpha}$,$\overline{\beta}=\frac{1}{\beta}$を代入する.
 \begin{align*}
@@ -201,24 +201,24 @@ $z\ne0$だから,両辺を$z$で割ると$\overline{z}=\frac{1}{z}$を得る.
 最後の変形では,分子と分母に$\alpha\beta$を掛けた.
 
 次に,$z+\frac{1}{z}$が実数になる条件を調べる.ただし$z\ne0$とする.
-$w=z+\frac{1}{z}$とおくと,実数であることは$w=\overline{w}$と同じだから,
+$z+\frac{1}{z}$が実数であることは,共役が自分自身に等しいことと同じだから(\sectionref{節：実数と純虚数の条件}),
 \begin{align*}
   z+\frac{1}{z}&=\overline{z}+\frac{1}{\overline{z}}\\
   (z-\overline{z})-\frac{z-\overline{z}}{z\overline{z}}&=0\\
   (z-\overline{z})\left(1-\frac{1}{z\overline{z}}\right)&=0
 \end{align*}
 と変形できる.
-2行目では,$\frac{1}{z}-\frac{1}{\overline{z}}=-\frac{z-\overline{z}}{z\overline{z}}$を使った.
+2行目は,右辺を左辺に移し,$\frac{1}{z}-\frac{1}{\overline{z}}=-\frac{z-\overline{z}}{z\overline{z}}$を使ったものである.
+ここで両辺を$z-\overline{z}$で割ってはいけない.
+割ると,$z$が実数の場合が消える.
 従って$z=\overline{z}$または$z\overline{z}=1$であり,$z+\frac{1}{z}$が実数になるのは,$z$が0でない実数のとき,または$|z|=1$のときである.
-ここで両辺を$z-\overline{z}$で割ってしまうと,$z$が実数の場合が消える.
 
 \bookpart{ex-5-2-1}{problem}
 $|\alpha|=|\beta|=1$,$\alpha\ne\beta$,$\alpha\ne-\beta$のとき,$\frac{\alpha+\beta}{\alpha-\beta}$は純虚数であることを示せ.
 
 \bookpart{ex-5-2-1}{hint}
+図形の言葉:原点,$\alpha$,$\alpha+\beta$,$\beta$を頂点とする四角形は菱形で,対角線が垂直に交わります.\par
 式の言葉:共役をとり,$\overline{\alpha}=\frac{1}{\alpha}$,$\overline{\beta}=\frac{1}{\beta}$を代入して,$\overline{w}=-w$を導きます.
-
-図形の言葉:原点,$\alpha$,$\alpha+\beta$,$\beta$を頂点とする四角形は菱形で,対角線が垂直に交わります.
 
 \bookpart{ex-5-2-1}{answer}
 $w=\frac{\alpha+\beta}{\alpha-\beta}$とおくと,$\overline{w}=-w$かつ$w\ne0$である.
@@ -238,9 +238,8 @@ $\overline{w}=-w$かつ$w\ne0$だから,$w$は純虚数である.
 $z\ne0$とする.$z+\frac{4}{z}$が実数となる点$z$の全体を,複素平面に図示せよ.
 
 \bookpart{ex-5-2-2}{hint}
+図形の言葉:因数分解で得られる2つの式が表す図形を,実軸と原点を中心とする円として読みます.\par
 式の言葉:$w=\overline{w}$を整理して,因数分解します.
-
-図形の言葉:得られた2つの式が表す図形を,実軸と原点を中心とする円として読みます.
 
 \bookpart{ex-5-2-2}{answer}
 実軸から原点を除いたものと,原点を中心とする半径2の円.
@@ -269,11 +268,11 @@ $z+\frac{4}{z}=\overline{z}+\frac{4}{\overline{z}}$を整理すると
 \]
 となる.
 \FigCVcircle
-逆に,$k$を実数として
+逆に,$\beta$を複素数,$k$を実数として
 \[
   z\overline{z}+\overline{\beta}z+\beta\overline{z}+k=0
 \]
-を考える.
+を考える.ここの$\beta$は,点Bとは無関係である.
 $k$を右辺へ移し,両辺に$|\beta|^2$を加えると,左辺は$(z+\beta)(\overline{z}+\overline{\beta})$と因数分解できて
 \[
   |z+\beta|^2=|\beta|^2-k
@@ -283,31 +282,40 @@ $k$を右辺へ移し,両辺に$|\beta|^2$を加えると,左辺は$(z+\beta)(\o
 右辺が0なら1点だけで,負なら解はない.
 $z\overline{z}$の係数が1でないときは,その係数で割ってから読む.
 
-直線は,次の三通りに書ける.
+直線の表し方は,次の三つである.
 \begin{enumerate}[label=(\roman*),parsep=3pt]
-  \item 2点A$(\alpha)$,B$(\beta)$から等距離にある点の全体:$|z-\alpha|=|z-\beta|$
-  \item 2点A,Bを通る直線:$\frac{z-\alpha}{\beta-\alpha}$が実数
-  \item 一般形:$\overline{\gamma}z+\gamma\overline{z}=k$($\gamma\ne0$,$k$は実数)
+  \item 2点A$(\alpha)$,B$(\beta)$から等距離にある点の全体(線分ABの垂直二等分線):$|z-\alpha|=|z-\beta|$
+  \item 2点A,Bを通る直線((i)とは別の直線):$\frac{z-\alpha}{\beta-\alpha}$が実数
+  \item (i),(ii)のどちらも直せる一般形:$\overline{\gamma}z+\gamma\overline{z}=k$($\gamma\ne0$,$k$は実数)
 \end{enumerate}
-(ii)は,3点A,B,$z$が一直線上にある条件を,回転比が実数という形で書いたものである(\sectionref{節：平行・垂直・一直線上}).
 (i)の両辺を2乗して展開すると,$z\overline{z}$が両辺で打ち消し合う.
 $\gamma=\beta-\alpha$とおけば
 \[
   \overline{\gamma}z+\gamma\overline{z}=|\beta|^2-|\alpha|^2
 \]
 となり,(iii)の形になる.
-(ii)も,実数条件を共役で書いて整理すれば,同じ形に直せる.
 \FigCVbisector
+
+(ii)は,3点A,B,$z$が一直線上にある条件を,回転比が実数という形で書いたものである(\sectionref{節：平行・垂直・一直線上}).
+$d=\beta-\alpha$とおくと,$(z-\alpha)\overline{d}$が実数であることから,$(z-\alpha)\overline{d}=(\overline{z}-\overline{\alpha})d$と書ける.
+整理すると$\overline{d}z-d\overline{z}=\overline{d}\alpha-d\overline{\alpha}$であり,ここで$\gamma=id$と取り直すと,$\overline{\gamma}=-i\overline{d}$だから
+\[
+  \overline{\gamma}z+\gamma\overline{z}=\overline{\gamma}\alpha+\gamma\overline{\alpha}
+\]
+となる.
+右辺は互いに共役な2数の和だから実数で,これを$k$とおけば(iii)の形になる.
+
 (iii)が直線を表すことは,$\gamma=p+qi$,$z=x+yi$とおくと左辺が$2(px+qy)$になり,$px+qy=\frac{k}{2}$と読めることから分かる.
 $\gamma$は,この直線に垂直な向きを表す複素数である.
 
 線分ABを直径とする円は,直角を使って書ける.
 円周上の点$z$($z\ne\alpha,\beta$)では$\angle\mathrm{A}z\mathrm{B}=90^\circ$であり,逆に$z$がこの角を直角にする点なら,$z$は円周上にある.
-直角は回転比が純虚数であることだから,$\frac{z-\alpha}{z-\beta}$が純虚数になる点$z$($z\ne\alpha,\beta$)の全体が,線分ABを直径とする円からA,Bを除いたものである.
+直角は回転比が純虚数であることだから,$z$を基準とするAからBへの回転比$\frac{\beta-z}{\alpha-z}$,つまり$\frac{z-\beta}{z-\alpha}$が純虚数になる.
+この逆数も純虚数なので,$\frac{z-\alpha}{z-\beta}$が純虚数になる点$z$($z\ne\alpha,\beta$)の全体が,線分ABを直径とする円からA,Bを除いたものである.
 \FigCVthales
 
 方程式から図形を読むときは,$z$と$\overline{z}$の式に整理して,$z\overline{z}$の項があるかを見る.
-$a,k$を実数として,式が
+$\beta$を複素数,$a,k$を実数として,式が
 \[
   az\overline{z}+\overline{\beta}z+\beta\overline{z}+k=0
 \]
@@ -345,12 +353,11 @@ $a,k$を実数として,式が
 \end{enumerate}
 
 \bookpart{ex-5-3-2}{problem}
-2点A$(1+i)$,B$(5+3i)$について,$\frac{z-\alpha}{z-\beta}$が純虚数となる点$z$の全体を求めよ.ただし$\alpha=1+i$,$\beta=5+3i$とする.
+2点A$(1+i)$,B$(5+3i)$について,$\frac{z-\alpha}{z-\beta}$が純虚数となる点$z$の全体を求めよ.(Aを表す複素数を$\alpha$,Bを表す複素数を$\beta$とする.)
 
 \bookpart{ex-5-3-2}{hint}
+図形の言葉:ABを見込む角が直角になる点は,ABを直径とする円周上にあります.\par
 式の言葉:$u=\frac{z-\alpha}{z-\beta}$が純虚数であることを,$u+\overline{u}=0$と書いて展開します.
-
-図形の言葉:ABを見込む角が直角になる点は,ABを直径とする円周上にあります.
 
 \bookpart{ex-5-3-2}{answer}
 中心$3+2i$,半径$\sqrt{5}$の円からA,Bを除いたもの.
@@ -383,7 +390,9 @@ $\alpha+\beta=6+4i$,$\alpha\overline{\beta}+\overline{\alpha}\beta=16$を代入�
 
 \section{アポロニウスの円}\label{節：アポロニウスの円}
 面白い話をしよう.2点からの距離の比が1でない一定の値になる点を全て集めると,円ができる.
-$\alpha\ne\beta$,$k>0$,$k\ne1$として,方程式
+たとえば$|z-3|=2|z|$の両辺を2乗すると$(z-3)(\overline{z}-3)=4z\overline{z}$であり,整理すると$z\overline{z}+z+\overline{z}-3=0$,すなわち$|z+1|^2=4$となる.
+中心$-1$,半径2の円である.
+一般に,$\alpha\ne\beta$,$k>0$,$k\ne1$として,方程式
 \[
   |z-\alpha|=k|z-\beta|
 \]
@@ -395,7 +404,8 @@ $\alpha\ne\beta$,$k>0$,$k\ne1$として,方程式
 \end{align*}
 となる.
 $1-k^2\ne0$だから,$z\overline{z}$の係数が1になるように割れば,\sectionref{節：円と直線の方程式}の形になる.
-実際に円になり,これをアポロニウスの円という.
+円になるには半径の2乗が正であることが要るが,これは次の段落で半径を求めて確かめる.
+この円をアポロニウスの円という.
 
 中心と半径は,この式を読むより,直線ABとの交点から決めるほうが速い.
 条件$|z-\alpha|=k|z-\beta|$は,$z$を直線ABについて対称に移しても変わらない.
@@ -405,7 +415,8 @@ $1-k^2\ne0$だから,$z\overline{z}$の係数が1になるように割れば,\se
   \mathrm{P}\left(\frac{\alpha+k\beta}{1+k}\right),\quad
   \mathrm{Q}\left(\frac{\alpha-k\beta}{1-k}\right)
 \]
-線分PQが直径だから,中心はPQの中点$\frac{\alpha-k^2\beta}{1-k^2}$,半径は$\frac{k|\alpha-\beta|}{|1-k^2|}$である.
+線分PQが直径だから,中心はPQの中点$\frac{1}{2}(\mathrm{P}+\mathrm{Q})=\frac{\alpha-k^2\beta}{1-k^2}$,半径は$\frac{1}{2}|\mathrm{P}-\mathrm{Q}|=\frac{k|\alpha-\beta|}{|1-k^2|}$である(通分すればよい).
+$\alpha\ne\beta$だから半径は正で,確かに円になる.
 \FigCVapollo
 $k=1$のときは$1-k^2=0$となって$z\overline{z}$の項が消え,垂直二等分線になる(\sectionref{節：円と直線の方程式}).
 
@@ -413,9 +424,8 @@ $k=1$のときは$1-k^2=0$となって$z\overline{z}$の項が消え,垂直二�
 方程式$|z-3i|=2|z|$を満たす点$z$の全体は,どのような図形か.
 
 \bookpart{ex-5-4-1}{hint}
+図形の言葉:A$(3i)$,O$(0)$について,AOを$2:1$に内分する点と外分する点が,円の直径の両端になります.\par
 式の言葉:両辺を2乗して展開し,$z\overline{z}$を含む式にします.
-
-図形の言葉:A$(3i)$,O$(0)$について,AOを$2:1$に内分する点と外分する点が,円の直径の両端になります.
 
 \bookpart{ex-5-4-1}{answer}
 中心$-i$,半径2の円
@@ -452,14 +462,14 @@ $\theta_1\le\arg(z-\alpha)\le\theta_2$なら,$\alpha$を頂点とする角の領
 $0<\theta<\pi$として$\arg\frac{z-\alpha}{z-\beta}=\theta$のときは,点$z$から線分ABを見込む角が$\theta$で一定であり,$z$は直線ABの一方の側にある.
 円周角の定理の逆から,$z$は線分ABを弦とする円弧の上を動く.
 端点A,Bは含まれない.
+たとえばA$(1)$,B$(-1)$で$\theta=\frac{\pi}{2}$なら,$z$は線分ABを直径とする円の,実軸より上の半円である.
 
 \bookpart{ex-5-5-1}{problem}
 不等式$|z|\le2$と$|z-2|\le|z|$をともに満たす点$z$の全体を図示し,その面積を求めよ.
 
 \bookpart{ex-5-5-1}{hint}
+図形の言葉:原点と点2のどちらに近いかで半平面が決まり,円の内部との共通部分が弓形になります.\par
 式の言葉:$|z-2|\le|z|$を2乗して展開し,$z+\overline{z}$の不等式にします.
-
-図形の言葉:原点と点2のどちらに近いかで半平面が決まり,円の内部との共通部分が弓形になります.
 
 \bookpart{ex-5-5-1}{answer}
 $\frac{4}{3}\pi-\sqrt{3}$
@@ -479,9 +489,8 @@ $z+\overline{z}=2\,\mathrm{Re}\,z$だから,これは$\mathrm{Re}\,z\ge1$であ�
 複素平面上の2点A$(1)$,B$(-1)$と点$z$について,$\arg\frac{z-1}{z+1}=\frac{\pi}{3}$となる点$z$の軌跡を求めよ.
 
 \bookpart{ex-5-5-2}{hint}
+図形の言葉:A,Bを見込む角が$\frac{\pi}{3}$の点は,ABを弦とする円弧の上にあります.\par
 式の言葉:偏角が$\frac{\pi}{3}$なので,$\frac{z-1}{z+1}$の虚部は正です.それが,$z$が実軸のどちら側にあるかを決めます.
-
-図形の言葉:A,Bを見込む角が$\frac{\pi}{3}$の点は,ABを弦とする円弧の上にあります.
 
 \bookpart{ex-5-5-2}{answer}
 中心$\frac{i}{\sqrt{3}}$,半径$\frac{2}{\sqrt{3}}$の円のうち,実軸より上側の部分(A,Bを除く).
@@ -529,24 +538,23 @@ $z-\beta=(z-\alpha)+(\alpha-\beta)$と分けて三角不等式を使うと
   |\alpha-\beta|\le|\alpha-z|+|z-\beta|=r+|z-\beta|
 \]
 となり,$|z-\beta|\ge|\alpha-\beta|-r$を得る.
-最大値は$|\alpha-\beta|+r$である.
-最小値は,点$\beta$が円の外側または円周上にあれば$|\alpha-\beta|-r$である.
-内側にあれば,$r=|z-\alpha|\le|z-\beta|+|\beta-\alpha|$から$r-|\alpha-\beta|$になる.
+最大値の候補は$|\alpha-\beta|+r$である.
+最小値の候補は,点$\beta$が円の外側または円周上にあれば$|\alpha-\beta|-r$である.
+内側にあれば,$r=|z-\alpha|\le|z-\beta|+|\beta-\alpha|$から$r-|\alpha-\beta|$が候補になる.
 \FigCVmaxmin
 
-ただし,不等式で値を押さえただけでは,最大値・最小値とは言えない.
-等号が成り立つ点$z$が,円の上に実際にあることを確かめる必要がある.
+不等式で押さえた値が最大値・最小値になるには,等号が成り立つ点$z$が,円の上に実際にあることを確かめる必要がある.
 最大のときは$z-\alpha$が$\alpha-\beta$と同じ向きで,$z=\alpha+r\frac{\alpha-\beta}{|\alpha-\beta|}$とすればよい.
 最小のときは$z-\alpha$が$\beta-\alpha$と同じ向きで,$z=\alpha+r\frac{\beta-\alpha}{|\beta-\alpha|}$である.
 どちらも$|z-\alpha|=r$を満たすので,円の上にある.
+従って,最大値は$|\alpha-\beta|+r$であり,最小値は,点$\beta$が円の外側または円周上にあれば$|\alpha-\beta|-r$,内側にあれば$r-|\alpha-\beta|$である.
 
 \bookpart{ex-5-6-1}{problem}
 複素数$z$が$|z-1-i|=2$を満たして動くとき,$|z+2+3i|$の最大値と最小値,およびそのときの$z$を求めよ.
 
 \bookpart{ex-5-6-1}{hint}
+図形の言葉:円の中心と定点を通る直線が,円と交わる2点で,距離が最大・最小になります.\par
 式の言葉:三角不等式で値を押さえ,等号が成り立つ向きの$z$が円の上にあることを確かめます.
-
-図形の言葉:円の中心と定点を通る直線が,円と交わる2点で,距離が最大・最小になります.
 
 \bookpart{ex-5-6-1}{answer}
 最大値7($z=\frac{11+13i}{5}$),最小値3($z=\frac{-1-3i}{5}$)
@@ -573,7 +581,7 @@ $|z-\beta|=|(z-\alpha)+(\alpha-\beta)|\le2+5=7$であり,等号は$z-\alpha$が$
 例えば$\mathrm{Re}\,z^2=1$は,座標で書けば$x^2-y^2=1$であり,双曲線だとすぐに分かる.
 複素数のまま書くと$z^2+\overline{z}^2=2$となるが,円や直線の型に当てはまらず,この式から図形は読み取れない.
 
-また,距離の和が一定の楕円や,焦点までの距離と直線までの距離が等しい放物線は,複素数にしても手数が減らない.
+また,距離の和が一定の楕円や,焦点までの距離と直線までの距離が等しい放物線は,複素数にしても手数は減らず,かえって増えることが多い.
 楕円は絶対値が二つ足されていて,放物線は直線までの距離を含むので,どちらも2乗しても$z\overline{z}$の式一本にならないからである.
 空間の図形には,そもそも複素平面が使えない.
 どの方法を選ぶかの目安は,\sectionref{節：解法を選ぶ}で扱う.

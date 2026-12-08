@@ -51,8 +51,8 @@
 }}
 
 \newcommand{\FigCIIIspiral}{\BookGraph{$z,z^2,z^3,\ldots$の並び(左は$|z|>1$,右は$|z|=1$)}{
-  \draw[->](-2.1,\,0)--(1.7,\,0);
-  \draw[->](0,-2.2)--(0,\,1.8);
+  \draw[->](-2.1,\,0)--(1.7,\,0)node[right]{実軸};
+  \draw[->](0,-2.2)--(0,\,1.8)node[above]{虚軸};
   \node[below left]at(0,\,0){O};
   \draw[gray](0:1.1)--(40:1.232)--(80:1.38)--(120:1.545)--(160:1.731)--(200:1.939)--(240:2.172);
   \foreach \kk/\rr in {0/1.1,\,1/1.232,\,2/1.38,\,3/1.545,\,4/1.731,\,5/1.939,\,6/2.172}{
@@ -62,9 +62,10 @@
   \node[above right]at(40:1.232){$z$};
   \node[above]at(80:1.38){$z^2$};
   \node[above left]at(120:1.545){$z^3$};
+  \node[left]at(160:1.731){$\cdots$};
   \begin{scope}[shift={(4.2,0)}]
-    \draw[->](-1.7,\,0)--(1.8,\,0);
-    \draw[->](0,-1.6)--(0,\,1.7);
+    \draw[->](-1.7,\,0)--(1.8,\,0)node[right]{実軸};
+    \draw[->](0,-1.6)--(0,\,1.7)node[above]{虚軸};
     \node[below left]at(0,\,0){O};
     \draw[dashed](0,\,0)circle(1.3);
     \draw(0:1.3)--(60:1.3)--(120:1.3)--(180:1.3)--(240:1.3)--(300:1.3)--cycle;
@@ -170,9 +171,10 @@ $\alpha,z$を極形式で
   z=\rho_2(\cos\theta+i\sin\theta)
 \]
 と表す($\rho_1,\rho_2>0$).
-積を展開し,加法定理を使うと
+積を展開して$i^2=-1$を使い,加法定理でまとめると
 \begin{align*}
-  \alpha z&=\rho_1\rho_2\{(\cos\varphi\cos\theta-\sin\varphi\sin\theta)\\
+  \alpha z&=\rho_1\rho_2(\cos\varphi+i\sin\varphi)(\cos\theta+i\sin\theta)\\
+  &=\rho_1\rho_2\{(\cos\varphi\cos\theta-\sin\varphi\sin\theta)\\
   &\qquad+i(\sin\varphi\cos\theta+\cos\varphi\sin\theta)\}\\
   &=\rho_1\rho_2\{\cos(\varphi+\theta)+i\sin(\varphi+\theta)\}
 \end{align*}
@@ -182,6 +184,7 @@ $\alpha,z$を極形式で
   |\alpha z|=|\alpha||z|,\qquad
   \arg(\alpha z)=\arg\alpha+\arg z
 \]
+たとえば$(1+i)^2=2i$で,絶対値は$\sqrt2\cdot\sqrt2=2$,偏角は$\frac\pi4+\frac\pi4=\frac\pi2$である.
 $\alpha,z$の一方が$0$のときは積も$0$で,絶対値の式は成り立つ.
 \sectionref{節：共役複素数と絶対値}で保留した$|\alpha\beta|=|\alpha||\beta|$も,これで示せたことになる.
 
@@ -190,9 +193,10 @@ $\alpha,z$の一方が$0$のときは積も$0$で,絶対値の式は成り立つ
 積による回転と拡大が,本書の道具①である.
 
 \FigCIIIsim
-図で,原点O,点$1$,点$\alpha$を頂点とする三角形と,原点O,点$z$,点$\alpha z$を頂点とする三角形を見比べよう.
+図で,原点O,点$1$,点$\alpha$を頂点とする三角形(実線)と,原点O,点$z$,点$\alpha z$を頂点とする三角形(破線)を見比べよう.
 $z$を掛けることは,点$1$を点$z$に,点$\alpha$を点$\alpha z$に移し,原点を動かさない.
 これは原点のまわりの回転と拡大なので,\,2つの三角形は同じ向きに相似である.
+実線の三角形は,点$1$が$\alpha$倍で点$\alpha$に移る様子を表している.
 図形の言葉で言えば,\,$\alpha$を掛けるとは,点$1$を点$\alpha$に移す回転と拡大のことだ.
 この見方は\sectionref{節：角と回転}で使う.
 
@@ -299,7 +303,7 @@ $|z|=1$の場合を,式にしておこう.
 \]
 $n\ge1$のときは,数学的帰納法で示す.
 $n=1$のときは明らかである.
-$n=k$のとき成り立つと仮定すると,積の計算(加法定理)から
+$n=k$のとき成り立つと仮定すると,\,\sectionref{節：積と商の図形的意味}の積の定理から
 \begin{align*}
   &(\cos\theta+i\sin\theta)^{k+1}\\
   &=(\cos k\theta+i\sin k\theta)(\cos\theta+i\sin\theta)\\
@@ -323,6 +327,7 @@ $n=-m$($m\ge1$)のときは,\,$m$の場合と逆数の極形式から
 \begin{align*}
   (1+i)^{10}&=(\sqrt2)^{10}\left(\cos\frac{10\pi}4+i\sin\frac{10\pi}4\right)\\
   &=32\left(\cos\frac{5\pi}2+i\sin\frac{5\pi}2\right)\\
+  &=32\left(\cos\frac\pi2+i\sin\frac\pi2\right)\\
   &=32i
 \end{align*}
 である.
@@ -332,7 +337,7 @@ $z^n=1$になるのは$|z|=1$かつ$n\theta$が$2\pi$の整数倍のときであ
 
 ド・モアブルの定理の右辺は$\cos n\theta+i\sin n\theta$なので,左辺を二項定理で展開し,実部と虚部を比べれば,\,$\cos n\theta$と$\sin n\theta$が$\cos\theta,\sin\theta$の式で表せる.
 $\theta$は実数なので,\,$\cos\theta,\sin\theta$も実数である.
-$n=3$では
+$n=3$では,二項定理と$i^2=-1,\ i^3=-i$より
 \begin{align*}
   (\cos\theta+i\sin\theta)^3
   &=(\cos^3\theta-3\cos\theta\sin^2\theta)\\
@@ -341,8 +346,10 @@ $n=3$では
 なので,\,$\sin^2\theta=1-\cos^2\theta$,\,$\cos^2\theta=1-\sin^2\theta$を使うと
 \begin{align*}
   \cos3\theta&=\cos^3\theta-3\cos\theta\sin^2\theta\\
+  &=\cos^3\theta-3\cos\theta(1-\cos^2\theta)\\
   &=4\cos^3\theta-3\cos\theta,\\
   \sin3\theta&=3\cos^2\theta\sin\theta-\sin^3\theta\\
+  &=3(1-\sin^2\theta)\sin\theta-\sin^3\theta\\
   &=3\sin\theta-4\sin^3\theta
 \end{align*}
 を得る.
@@ -410,6 +417,21 @@ $\theta=0$で両辺が$1$,\,$\theta=\pi$で両辺が$-1$となり,値も合う.
 
 \section{\texorpdfstring{$n$乗根と1の$n$乗根}{n乗根と1のn乗根}}\label{節：n乗根と1のn乗根}
 $n$を2以上の整数,\,$w\ne0$として,方程式$z^n=w$を解こう.
+まず,\,$z^3=8$を解いてみる.
+$8=8(\cos0+i\sin0)$,\,$z=\rho(\cos\theta+i\sin\theta)$($\rho>0$)とおくと,ド・モアブルの定理より
+\[
+  \rho^3(\cos3\theta+i\sin3\theta)=8(\cos0+i\sin0)
+\]
+である.
+絶対値と偏角を比べると,\,$\rho^3=8$,\,$3\theta=2k\pi$($k$は整数)となる.
+よって$\rho=2$,\,$\theta=\frac{2k\pi}3$で,\,$k=0,1,2$を代入すると$\theta=0,\frac{2\pi}3,\frac{4\pi}3$,つまり
+\[
+  z=2,\quad-1+\sqrt3\,i,\quad-1-\sqrt3\,i
+\]
+である.
+$k=3$のときは$\theta$が$2\pi$増えるだけで$k=0$の点に戻る.
+
+一般の$z^n=w$も,同じ手順で解ける.
 $w=r(\cos\varphi+i\sin\varphi)$,\,$z=\rho(\cos\theta+i\sin\theta)$($r,\rho>0$)とおくと,ド・モアブルの定理より
 \[
   \rho^n(\cos n\theta+i\sin n\theta)=r(\cos\varphi+i\sin\varphi)
@@ -428,11 +450,7 @@ $k=n$のときは$\theta$が$2\pi$増えるだけで$k=0$の点に戻るので,�
   &\qquad(k=0,1,\ldots,n-1)
 \end{align*}
 となる.
-たとえば$z^3=8=8(\cos0+i\sin0)$なら$\rho=2$,\,$\theta=0,\frac{2\pi}3,\frac{4\pi}3$なので
-\[
-  z=2,\quad-1+\sqrt3\,i,\quad-1-\sqrt3\,i
-\]
-である.
+$n=3,\ r=8,\ \varphi=0$とすれば,上の$z^3=8$の解になる.
 
 解は絶対値が等しく,偏角が$\frac{2\pi}n$ずつ増えていく.
 したがって,解は原点を中心とする半径$\sqrt[n]{r}$の円周を$n$等分する点である.
@@ -450,7 +468,8 @@ $r=1$,\,$\varphi=0$なので,解は$\cos\frac{2k\pi}n+i\sin\frac{2k\pi}n$($k=0,1
 \]
 の$n$個である.
 $\omega$は$n$ごとに決まる数で,\,$n$が変われば別の数を表す.
-一般の$z^n=w$の解も,\,1つの解に$1,\omega,\ldots,\omega^{n-1}$を掛けたものである.
+一般の$z^n=w$の解も,\,1つの解$z_0$に$1,\omega,\ldots,\omega^{n-1}$を掛けたものである.
+実際$(z_0\omega^k)^n=z_0^n(\omega^n)^k=w$であり,解どうしは偏角が$\frac{2\pi}n$ずつ違う.
 $n=6$なら$\omega=\frac{1+\sqrt3\,i}2$で,\,6個の解は図の正六角形の頂点になる.
 \FigCIIIunit
 
@@ -464,22 +483,24 @@ $\omega\ne1$なので,等比数列の和の公式より
 \]
 である.
 特に$n=3$なら$1+\omega+\omega^2=0$となる.
-この和を$n$で割った値は$n$個の点の重心なので,重心が中心の原点にあることを表している.
+この和を$n$で割った値$\frac1n(1+\omega+\cdots+\omega^{n-1})$は,\,$n$個の点の位置の平均,つまり重心(三角形の重心$\frac{\alpha+\beta+\gamma}3$の$n$個版)である.
+それが$0$なので,重心が中心の原点にある.
 
 次に,点$1$から他の点までの距離の積を求めよう.
-$n$次式$z^n-1$は,相異なる$n$個の数$\omega^k$を解にもち,最高次の係数が$1$なので
+因数定理を,相異なる解$1,\omega,\ldots,\omega^{n-1}$について順に使うと,\,$n$次式$z^n-1$は$(z-1)(z-\omega)\cdots(z-\omega^{n-1})$で割り切れる.
+次数と最高次の係数を比べて
 \[
-  z^n-1=\prod_{k=0}^{n-1}(z-\omega^k)
+  z^n-1=(z-1)(z-\omega)(z-\omega^2)\cdots(z-\omega^{n-1})
 \]
-と因数分解できる.
+である.
 $z^n-1=(z-1)(1+z+\cdots+z^{n-1})$と見比べて$z-1$で割ると
 \[
-  1+z+\cdots+z^{n-1}=\prod_{k=1}^{n-1}(z-\omega^k)
+  1+z+\cdots+z^{n-1}=(z-\omega)(z-\omega^2)\cdots(z-\omega^{n-1})
 \]
 である.
 $z=1$を代入すれば
 \[
-  n=\prod_{k=1}^{n-1}(1-\omega^k)
+  n=(1-\omega)(1-\omega^2)\cdots(1-\omega^{n-1})
 \]
 を得る.
 $|1-\omega^k|$は点$1$と点$\omega^k$の距離なので(\sectionref{節：共役複素数と絶対値}),両辺の絶対値を取ると,点$1$から他の$n-1$個の点までの距離の積が$n$になる.
@@ -543,12 +564,13 @@ $\omega=\cos\frac{2\pi}3+i\sin\frac{2\pi}3$のとき,次の値を求めよ.
 \end{enumerate}
 
 \section{複素数の方程式を解く}\label{節：複素数の方程式を解く}
+この節の$\alpha,\beta,\gamma$は方程式の係数を表し,点ではない.
 係数が複素数の2次方程式$\alpha z^2+\beta z+\gamma=0$($\alpha\ne0$)も,実数係数の場合と同じ平方完成で
 \[
   z=\frac{-\beta\pm\sqrt{\beta^2-4\alpha\gamma}}{2\alpha}
 \]
 と解ける.
-ここで$\sqrt{\ }$は,\,2乗すると$\beta^2-4\alpha\gamma$になる複素数(2つある)のどちらかを表す.
+ここで$\sqrt{\beta^2-4\alpha\gamma}$は,\,2乗すると$\beta^2-4\alpha\gamma$になる複素数(2つある)のどちらかを表す.
 
 そこで,\,$z^2=\delta$($\delta=p+qi$,\,$p,q$は実数)の解を求めたい.
 $z=x+iy$($x,y$は実数)とおいて展開し,実部と虚部を比べる.
@@ -559,7 +581,7 @@ $z=x+iy$($x,y$は実数)とおいて展開し,実部と虚部を比べる.
 $y=\frac2x$を代入して整理すると$x^4-3x^2-4=0$,すなわち$(x^2-4)(x^2+1)=0$を得る.
 $x$は実数なので$x^2=4$,\,$x=\pm2$で,\,$y=\pm1$(複号同順)となり,\,$z=\pm(2+i)$が求まる.
 
-偏角がきれいな数は,\,\sectionref{節：n乗根と1のn乗根}で$n=2$とした場合として,極形式で解くほうが速い.
+$\delta$の偏角がきれいなとき(たとえば$\delta=-2+2\sqrt3\,i=4\left(\cos\frac{2\pi}3+i\sin\frac{2\pi}3\right)$)は,\,$z^2=\delta$が\sectionref{節：n乗根と1のn乗根}の$z^n=w$で$n=2$とした場合になるので,極形式で解くほうが速い.
 $3+4i$のように偏角がきれいでない数は,\,$x+iy$とおくほうが確実である.
 座標で解くほうが速い場面は,\,\sectionref{節：座標で解く場面}でも扱う.
 
@@ -691,5 +713,24 @@ Mを中心に$\alpha$を$\frac\pi2$,\,$\pi$,\,$\frac{3\pi}2$回した点が,そ�
 \end{align*}
 となる.
 ACの中点が$\frac{(4+3i)+(-2+i)}2=1+2i$でMと一致することも確かめられる.
+
+\bookpart{ex-3-6-3}{problem}
+点$1$を中心とする回転と拡大が,点$3$を点$2+\sqrt3\,i$に移す.この回転角と拡大率を求めよ.
+
+\bookpart{ex-3-6-3}{hint}
+図形の言葉:中心から見た,点$3$と移った点の距離の比が拡大率,偏角の差が回転角です.
+式の言葉:$w-\alpha=\beta(z-\alpha)$より$\beta=\frac{w-\alpha}{z-\alpha}$を求め,その絶対値と偏角を読みます.
+
+\bookpart{ex-3-6-3}{answer}
+回転角$\frac\pi3$,拡大率$1$
+
+\bookpart{ex-3-6-3}{solution}
+中心を$\alpha=1$,\,$z=3$,\,$w=2+\sqrt3\,i$とすると
+\[
+  \beta=\frac{w-\alpha}{z-\alpha}=\frac{1+\sqrt3\,i}2=\cos\frac\pi3+i\sin\frac\pi3
+\]
+である.
+よって$|\beta|=1$,\,$\arg\beta=\frac\pi3$なので,回転角は$\frac\pi3$,拡大率は$1$である.
+実際,\,$\beta(z-\alpha)+\alpha=\frac{1+\sqrt3\,i}2\cdot2+1=2+\sqrt3\,i$となって確かめられる.
 \end{bookcolumns}
 % 生成物：複素平面/第3章 積は回転と拡大/積は回転と拡大.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

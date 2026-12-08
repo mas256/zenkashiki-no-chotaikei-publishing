@@ -88,13 +88,13 @@ $m,n$を正の数とすると,線分ABを$m:n$に内分する点,外分する点
 \end{align*}
 である.
 特に,線分ABの中点は$\frac{\alpha+\beta}{2}$,三角形ABCの重心は$\frac{\alpha+\beta+\gamma}{3}$である.
-たとえばA$(1+2i)$,B$(4-i)$を$2:1$に内分する点は$\frac{(1+2i)+2(4-i)}{3}=3$,外分する点は$-(1+2i)+2(4-i)=7-4i$である.
+たとえばA$(1+2i)$,B$(4-i)$を$2:1$に内分する点は,$m=2,\ n=1$として$\frac{1\cdot(1+2i)+2(4-i)}{3}=3$,外分する点は$-(1+2i)+2(4-i)=7-4i$である.
 
 \bookpart{ex-2-1-1}{problem}
 複素平面上の3点A$(1+2i)$,B$(4+i)$,C$(5+4i)$について,この順に頂点が並ぶ平行四辺形ABCDの頂点Dを表す複素数を求めよ.
 
 \bookpart{ex-2-1-1}{hint}
-図形の言葉:向かい合う辺ABとDCが平行で長さが等しいので,$\overrightarrow{\mathrm{AB}}=\overrightarrow{\mathrm{DC}}$です.
+図形の言葉:ABCDは頂点がこの順に並ぶので,向かい合う辺ABとDCは平行で長さが等しく,向きも同じです.よって$\overrightarrow{\mathrm{AB}}=\overrightarrow{\mathrm{DC}}$です.
 式の言葉:A,B,C,Dを表す複素数を$\alpha,\beta,\gamma,\delta$として,$\beta-\alpha=\gamma-\delta$を解きます.
 
 \bookpart{ex-2-1-1}{answer}
@@ -182,11 +182,11 @@ $z$と$\overline z$を掛けてみよう.
 積は,$\alpha=a+bi$,$\beta=c+di$とおくと
 \begin{align*}
   \overline{\alpha\beta}&=\overline{(ac-bd)+(ad+bc)i}\\
-  &=(ac-bd)-(ad+bc)i\\
-  &=(a-bi)(c-di)=\overline\alpha\,\overline\beta
+  &=(ac-bd)-(ad+bc)i
 \end{align*}
 である.
-商は,$\gamma=\frac\alpha\beta$とおいて$\alpha=\gamma\beta$の両辺の共役を取れば,$\overline\alpha=\overline\gamma\,\overline\beta$から従う.
+一方,$(a-bi)(c-di)=(ac-bd)-(ad+bc)i$なので,$\overline{\alpha\beta}=\overline\alpha\,\overline\beta$が成り立つ.
+商は,$\gamma=\frac\alpha\beta$とおいて$\alpha=\gamma\beta$の両辺の共役を取れば,$\overline\alpha=\overline\gamma\,\overline\beta$から,$\overline\beta\ne0$より$\overline\gamma=\frac{\overline\alpha}{\overline\beta}$が従う.
 累乗は,積の式を繰り返せばよい.
 実数は共役を取っても変わらないので,係数が実数の式では,$z$を$\overline z$に変えると式全体が共役になる.
 たとえば$\overline{z^2+3z+5}=\overline z^{\,2}+3\overline z+5$である.
@@ -203,7 +203,7 @@ $|\alpha\beta|=|\alpha||\beta|$は,\sectionref{節：積と商の図形的意味
 複素数$z$が$z+\overline z=-2$,$z\overline z=10$を満たすとき,$z$を求めよ.
 
 \bookpart{ex-2-2-1}{hint}
-図形の言葉:実部が$-1$で,原点からの距離が$\sqrt{10}$の点です.
+図形の言葉:$z=x+iy$とおくと$z+\overline z=2x$,$z\overline z=x^2+y^2$なので,実部が$-1$で,原点からの距離が$\sqrt{10}$の点です.
 式の言葉:$z$と$\overline z$を2解とする2次方程式を作ります.
 
 \bookpart{ex-2-2-1}{answer}
@@ -220,7 +220,7 @@ $z=-1+3i$なら$\overline z=-1-3i$,$z=-1-3i$なら$\overline z=-1+3i$であり,�
 
 \section{実数と純虚数の条件}\label{節：実数と純虚数の条件}
 $z=x+iy$について,$z+\overline z=2x$,$z-\overline z=2iy$である.
-したがって,実部と虚部は$z$と$\overline z$だけで
+したがって,実部$\mathrm{Re}\,z$と虚部$\mathrm{Im}\,z$は,$z$と$\overline z$だけで
 \[
   \mathrm{Re}\,z=\frac{z+\overline z}{2},\qquad
   \mathrm{Im}\,z=\frac{z-\overline z}{2i}
@@ -231,8 +231,8 @@ $z=x+iy$について,$z+\overline z=2x$,$z-\overline z=2iy$である.
 $z$が実数であるとは$y=0$のことで,$z-\overline z=2iy$より$z=\overline z$と同じである.
 $z$が純虚数であるとは$x=0$かつ$y\ne0$のことで,$z+\overline z=2x$より$z=-\overline z$かつ$z\ne0$と同じである.
 \begin{align*}
-  z\text{が実数}&\iff z=\overline z,\\
-  z\text{が純虚数}&\iff z=-\overline z\ \text{かつ}\ z\ne0
+  z\text{が実数}&\Leftrightarrow z=\overline z,\\
+  z\text{が純虚数}&\Leftrightarrow z=-\overline z\ \text{かつ}\ z\ne0
 \end{align*}
 純虚数に$0$は含まれないので,$z\ne0$を書き忘れないようにしよう.
 
@@ -258,7 +258,7 @@ $z=x+iy$を代入すると,左辺は$(2x-y)+(x+2y)i$,右辺は$(2x-y)-(x+2y)i$�
 $z^2$が実数になる複素数$z$の全体は,複素平面上でどのような図形か.
 
 \bookpart{ex-2-3-1}{hint}
-図形の言葉:答えは実軸・虚軸の言葉で言える形を目指します.
+図形の言葉:$z^2$が実軸の上に来るような点$z$が,複素平面のどこに並ぶかを調べます.
 式の言葉:$z^2=\overline{z^2}=\overline z^{\,2}$と書いて,因数分解します.
 
 \bookpart{ex-2-3-1}{answer}
@@ -305,8 +305,8 @@ $\cos(-\theta)=\cos\theta$,$\sin(-\theta)=-\sin\theta$より
 
 前の節の条件を,偏角で読んでみよう.
 $z=\overline z$は,絶対値が等しいので偏角が等しい,すなわち$\theta=-\theta$を意味し,$2\theta$が$2\pi$の整数倍で$\theta=0,\pi$を得る.
-こうして,実数は偏角が$0$(正の実数)か$\pi$(負の実数)の複素数と分かる.
-$-\overline z$の偏角は$\pi-\theta$なので,$z=-\overline z$では$2\theta$が$\pi$に$2\pi$の整数倍を加えた値になり,$\theta=\frac\pi2,\frac{3\pi}2$,つまり$\pm\frac\pi2$を得る.
+こうして,$0$でない実数は偏角が$0$(正の実数)か$\pi$(負の実数)の複素数と分かる.
+$-\overline z$は$\overline z$(偏角$-\theta$)を$-1$倍した点なので偏角は$\pi-\theta$,したがって$z=-\overline z$では$2\theta$が$\pi$に$2\pi$の整数倍を加えた値になり,$\theta=\frac\pi2,\frac{3\pi}2$,つまり$\pm\frac\pi2$を得る.
 純虚数は偏角が$\pm\frac\pi2$の複素数である.
 
 極形式を求めるには,図に点を描いて象限と角を見るのが確実である.

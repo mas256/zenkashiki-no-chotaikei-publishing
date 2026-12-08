@@ -23,25 +23,25 @@
     (2)~$\cos\frac{2\pi}{5}$と$\cos\frac{\pi}{5}$の値を求めよ.
   \item $0<\theta<\pi$とし,正の整数$n$について
     \[
-      S=\sum_{k=0}^{n}\binom{n}{k}\cos k\theta,\qquad
-      T=\sum_{k=0}^{n}\binom{n}{k}\sin k\theta
+      S=\sum_{k=0}^{n}{}_{n}\mathrm{C}_{k}\cos k\theta,\qquad
+      T=\sum_{k=0}^{n}{}_{n}\mathrm{C}_{k}\sin k\theta
     \]
     とおく.
     \par\noindent
     (1)~$S,T$を$n,\theta$で表せ.
     \par\noindent
-    (2)~$\displaystyle\sum_{k=0}^{6}\binom{6}{k}\cos\frac{k\pi}{3}$の値を求めよ.
+    (2)~$\displaystyle\sum_{k=0}^{6}{}_{6}\mathrm{C}_{k}\cos\frac{k\pi}{3}$の値を求めよ.
   \item $w=\frac{1}{z}$とする.
     \par\noindent
     (1)~点$z$が円$|z-1|=2$上を動くとき,点$w$が描く図形を求めよ.
     \par\noindent
     (2)~点$z$が領域$D:\ |z-1|\le1,\ \mathrm{Re}\,z\ge\frac{1}{2}$を動くとき,点$w$が動く領域$D'$を求めよ.
   \item $w=z+\frac{1}{z}$とする.点$z$が領域$1\le|z|\le3,\ \mathrm{Im}\,z\ge0$を動くとき,点$w$が動く領域を求めよ.また,その面積を求めよ.
-  \item 複素数$\lambda$に対し,$z_0=0,\ z_{n+1}=\lambda z_n+1-\lambda$で数列$\{z_n\}$を定める.
+  \item 複素数$\alpha$に対し,$z_0=0,\ z_{n+1}=\alpha z_n+1-\alpha$で数列$\{z_n\}$を定める.
     \par\noindent
-    (1)~$\{z_n\}$が収束するような$\lambda$の範囲を求めよ.
+    (1)~$\{z_n\}$が収束するような$\alpha$の範囲を求めよ.
     \par\noindent
-    (2)~$\lambda=\frac{1+\sqrt3\,i}{4}$とし,$z_n$の表す点を$P_n$,$P_n$が近づく点を$Q$とする.三角形$P_nP_{n+1}Q$の面積を$S_n$とするとき,$\displaystyle\sum_{n=0}^{\infty}S_n$を求めよ.
+    (2)~$\alpha=\frac{1+\sqrt3\,i}{4}$とし,$z_n$の表す点を$P_n$,$P_n$が近づく点を$Q$とする.三角形$P_nP_{n+1}Q$の面積を$S_n$とするとき,$\displaystyle\sum_{n=0}^{\infty}S_n$を求めよ.
   \item 三角形$ABC$の頂点は反時計回りに並んでいる.各辺の外側に,辺$BC,CA,AB$を一辺とする正三角形$PBC,QCA,RAB$を作り,その重心をそれぞれ$L,M,N$とする.
     \par\noindent
     (1)~三角形$LMN$は正三角形であることを示せ.
@@ -66,7 +66,7 @@
   \item 図形の言葉:外心が原点なので,3点は単位円上にあります.垂直は,比が純虚数であることです.\par
     式の言葉:$\overline\alpha=\frac{1}{\alpha}$などで共役を消し,$\frac{\beta+\gamma}{\gamma-\beta}$が純虚数になることを確かめます.
   \item 図形の言葉:頂点間の距離の積です.\par
-    式の言葉:距離を$|1-\omega^k|$と書き,\sectionref{節：n乗根と1のn乗根}で求めた距離の積の結果を,$n=7$として使います.
+    式の言葉:(1)は距離を$|1-\omega^k|$と書き,\sectionref{節：n乗根と1のn乗根}で求めた距離の積の結果を,$n=7$として使います.(2)は,弦$A_0A_k$を$\sin$で書き直し,(1)の積に代入します.
   \item 図形の言葉:$\omega^4$は$\omega$の共役で,和は実軸への射影の2倍です.\par
     式の言葉:$a,b$の和と積から2次方程式を作ります.符号で2解を区別します.
   \item 図形の言葉:$1+\cos\theta+i\sin\theta$は,$1$と$\cos\theta+i\sin\theta$の和です.\par
@@ -75,19 +75,21 @@
     式の言葉:$z=\frac{1}{w}$を代入し,$w\overline w$を掛けて不等式にします.
   \item 図形の言葉:$|z|=r$の像は焦点$\pm2$の楕円で,$r$を動かすと楕円が外へ広がります.\par
     式の言葉:$w$の実部と虚部を$r,\theta$で表し,点を固定して$r$を動かします.
-  \item 図形の言葉:点列は点$1$のまわりを回転しながら,距離が$|\lambda|$倍になります.\par
-    式の言葉:$z_n-1$が等比数列になります.$|\lambda|=1$の場合も調べます.
+  \item 図形の言葉:点列は点$1$のまわりを回転しながら,距離が$|\alpha|$倍になります.\par
+    式の言葉:$z_n-1$が等比数列になります.$|\alpha|=1$の場合も調べます.
   \item 図形の言葉:外側の正三角形は,辺の端点を$-\frac{2\pi}{3}$回転して中心を決めます.\par
-    式の言葉:$1$の3乗根$\omega$を使い,$l,m,n$を$\alpha,\beta,\gamma$で表します.
-  \item 図形の言葉:点は$1,i,-1,-i$のどれかで,実軸上か虚軸上かが偏角の剰余に当たります.\par
+    式の言葉:$L,M,N$を表す複素数を$\xi,\eta,\zeta$とおき,$1$の3乗根$\omega$を使って$\xi,\eta,\zeta$を$\alpha,\beta,\gamma$で表します.
+    (1)は,$\frac{\xi-\zeta}{\eta-\zeta}$が回転比として$\cos\left(-\frac{\pi}{3}\right)+i\sin\left(-\frac{\pi}{3}\right)$になることを示します.分母が$0$にならないことも確かめます.
+  \item 図形の言葉:点は$1,i,-1,-i$のどれかで,偏角は$\frac{\pi}{2}$の整数倍です.実数かどうかは,偏角が$\pi$の整数倍かどうかです.\par
     式の言葉:(2)は$p_n-r_n$と$q_n-s_n$を実部と虚部にした複素数の漸化式を作ります.
-  \item (1)は図形の言葉で「$90^\circ$回転」,式の言葉で「$i$を掛ける」です.(2)は外心が垂直二等分線上にあることを,内積で書きます.複素数・座標・ベクトルのうち,手数が少ないものを選びましょう.
+  \item 図形の言葉:(1)は$90^\circ$の回転です.(2)は外心が垂直二等分線上にあることを使います.\par
+    式の言葉:(1)は$i$を掛けます.(2)は垂直二等分線の条件を内積で書きます.複素数・座標・ベクトルのうち,手数が少ないものを選びましょう.
 \end{enumerate}
 
 \subsubsection*{答え}
 \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{pr-app}{answer}]
   \item $0$でない任意の実数,または$z=\frac{1\pm\sqrt3\,i}{2}$
-  \item 証明問題である.(2)から,$O,G,H$は一直線上にある.
+  \item 証明問題である.(1)の鍵は,$\frac{h-\alpha}{\gamma-\beta}=\frac{\beta+\gamma}{\gamma-\beta}$が純虚数または$0$であること.(2)から,$O,G,H$は一直線上にある.
   \item (1)~$7$\quad(2)~$\frac{\sqrt7}{8}$
   \item (1)~$a+b=-1,\ ab=-1$\par
     (2)~$\cos\frac{2\pi}{5}=\frac{\sqrt5-1}{4},\ \cos\frac{\pi}{5}=\frac{\sqrt5+1}{4}$
@@ -96,9 +98,9 @@
   \item (1)~中心$-\frac{1}{3}$,半径$\frac{2}{3}$の円\par
     (2)~$D'=D$,すなわち$\mathrm{Re}\,w\ge\frac{1}{2}$かつ$|w-1|\le1$
   \item $w=u+iv$とおくと,$\frac{9u^2}{100}+\frac{9v^2}{64}\le1$かつ$v\ge0$.面積は$\frac{40\pi}{9}$.
-  \item (1)~$|\lambda|<1$または$\lambda=1$\par
+  \item (1)~$|\alpha|<1$または$\alpha=1$\par
     (2)~$\frac{\sqrt3}{6}$
-  \item 証明問題である.(2)は$l+m+n=\alpha+\beta+\gamma$を示せばよい.
+  \item 証明問題である.(1)は$\xi-\zeta=\left\{\cos\left(-\frac{\pi}{3}\right)+i\sin\left(-\frac{\pi}{3}\right)\right\}(\eta-\zeta)$を,(2)は$\xi+\eta+\zeta=\alpha+\beta+\gamma$を示せばよい.
   \item (1)~$x_n=\frac{1}{2}+\frac{1}{2}\left(\frac{1}{3}\right)^n$\par
     (2)~$p_n=\frac{1}{4}+\frac{1}{4}\left(\frac{1}{3}\right)^n+\frac{1}{2}\left(\frac{\sqrt2}{3}\right)^n\cos\frac{n\pi}{4}$
   \item (1)~$\angle ARB=\frac{\pi}{2}$,$AR=\frac{1}{\sqrt{1+t^2}}$\par
@@ -108,11 +110,11 @@
 \subsubsection*{解説}
 \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{pr-app}{solution}]
   \item $w$が実数であることは$w-\overline w=0$と同値である.
-    $z+\frac{1}{z}$が実数であることは
+    $\frac{1}{z}-\frac{1}{\overline z}=\frac{\overline z-z}{z\overline z}=-\frac{z-\overline z}{|z|^2}$を使うと,$z+\frac{1}{z}$が実数であることは
     \[
       (z-\overline z)\left(1-\frac{1}{|z|^2}\right)=0
     \]
-    と同値で,$z^2+\frac{1}{z}$が実数であることは
+    と同値で,$z^2+\frac{1}{z}$が実数であることは$z^2-\overline z^2=(z-\overline z)(z+\overline z)$より
     \[
       (z-\overline z)\left(z+\overline z-\frac{1}{|z|^2}\right)=0
     \]
@@ -165,7 +167,7 @@
     また$\cos\frac{\pi}{5}=-\cos\frac{4\pi}{5}=-\frac{b}{2}=\frac{\sqrt5+1}{4}$である.
   \item (1)~$(1+\cos\theta+i\sin\theta)^n$を二項定理で展開し,ド・モアブルの定理を使うと,
     \[
-      \sum_{k=0}^{n}\binom{n}{k}(\cos k\theta+i\sin k\theta)=S+iT
+      \sum_{k=0}^{n}{}_{n}\mathrm{C}_{k}(\cos k\theta+i\sin k\theta)=S+iT
     \]
     である.一方,
     \begin{align*}
@@ -220,47 +222,48 @@
     $v=0$のときは,$|u|\le2$なら$r=1$,$2<|u|\le\frac{10}{3}$なら$r+\frac{1}{r}=|u|$の解$1<r\le3$があり,やはり同じ不等式の範囲に一致する.
     したがって,答えは楕円の内部と周のうち$v\ge0$の部分である.
     面積は,長半径$\frac{10}{3}$,短半径$\frac{8}{3}$の楕円の面積$\frac{80\pi}{9}$の半分で,$\frac{40\pi}{9}$である.
-  \item $z_{n+1}-1=\lambda(z_n-1)$で$z_0-1=-1$なので,$z_n=1-\lambda^n$である.
+  \item $z_{n+1}-1=\alpha(z_n-1)$で$z_0-1=-1$なので,$z_n=1-\alpha^n$である.
     \par\noindent
-    (1)~$\{z_n\}$の収束は,$\{\lambda^n\}$の収束と同じである.
-    $|\lambda|<1$なら$\lambda^n\to0$で収束し,$\lambda=1$なら$\lambda^n=1$で収束する.
-    $|\lambda|>1$なら$|\lambda^n|\to\infty$で発散する.
-    $|\lambda|=1,\ \lambda\ne1$とする.$\lambda^n\to L$なら$\lambda^{n+1}\to\lambda L$でもあり,$(\lambda-1)L=0$から$L=0$となる.これは$|\lambda^n|=1$に反するので発散する.
-    よって$|\lambda|<1$または$\lambda=1$である.
+    (1)~$\{z_n\}$の収束は,$\{\alpha^n\}$の収束と同じである.
+    $|\alpha|<1$なら$\alpha^n\to0$で収束し,$\alpha=1$なら$\alpha^n=1$で収束する.
+    $|\alpha|>1$なら$|\alpha^n|\to\infty$で発散する.
+    $|\alpha|=1,\ \alpha\ne1$とする.$\alpha^n\to L$なら$\alpha^{n+1}\to\alpha L$でもあり,$(\alpha-1)L=0$から$L=0$となる.これは$|\alpha^n|=1$に反するので発散する.
+    よって$|\alpha|<1$または$\alpha=1$である.
     \par\noindent
-    (2)~$|\lambda|=\frac{1}{2}$,$\arg\lambda=\frac{\pi}{3}$で,$Q$は点$1$である.
-    $|QP_n|=|\lambda|^n=\frac{1}{2^n}$で,$\angle P_nQP_{n+1}=\frac{\pi}{3}$だから,
+    (2)~$|\alpha|=\frac{1}{2}$,$\arg\alpha=\frac{\pi}{3}$で,$Q$は点$1$である.
+    $|QP_n|=|\alpha|^n=\frac{1}{2^n}$で,$\angle P_nQP_{n+1}=\frac{\pi}{3}$だから,
     \begin{align*}
       S_n&=\frac{1}{2}\cdot\frac{1}{2^n}\cdot\frac{1}{2^{n+1}}\sin\frac{\pi}{3}\\
       &=\frac{\sqrt3}{8}\left(\frac{1}{4}\right)^n.
     \end{align*}
     初項$\frac{\sqrt3}{8}$,公比$\frac{1}{4}$の無限等比級数なので,和は$\frac{\sqrt3}{8}\cdot\frac{4}{3}=\frac{\sqrt3}{6}$である.
   \item $\omega=\cos\frac{2\pi}{3}+i\sin\frac{2\pi}{3}$とおく.$\omega^3=1,\ 1+\omega+\omega^2=0$である.
-    $L,M,N$を表す複素数を$l,m,n$とする.
+    $L,M,N$を表す複素数を$\xi,\eta,\zeta$とする.
     三角形$PBC$は$BC$の外側にあり,$B,C,P$は時計回りに並ぶ.
-    中心$L$のまわりに$B$を$-\frac{2\pi}{3}$回転すると$C$に移るので,$\gamma-l=\omega^2(\beta-l)$.これを解いて
+    中心$L$のまわりに$B$を$-\frac{2\pi}{3}$回転すると$C$に移るので,$\gamma-\xi=\omega^2(\beta-\xi)$.これを解いて
     \[
-      l=\frac{\gamma-\omega^2\beta}{1-\omega^2}
+      \xi=\frac{\gamma-\omega^2\beta}{1-\omega^2}
     \]
-    を得る.同様に$m=\frac{\alpha-\omega^2\gamma}{1-\omega^2}$,$n=\frac{\beta-\omega^2\alpha}{1-\omega^2}$である.
+    を得る.同様に$\eta=\frac{\alpha-\omega^2\gamma}{1-\omega^2}$,$\zeta=\frac{\beta-\omega^2\alpha}{1-\omega^2}$である.
     \par\noindent
-    (1)~$\omega^3=1,\ \omega^4=\omega$を使うと,
+    (1)~回転比$\frac{\xi-\zeta}{\eta-\zeta}$を直接作る代わりに,まず$\xi+\omega\eta+\omega^2\zeta=0$を作る.
+    $\omega^3=1,\ \omega^4=\omega$を使うと,
     \begin{align*}
-      &(1-\omega^2)(l+\omega m+\omega^2n)\\
+      &(1-\omega^2)(\xi+\omega\eta+\omega^2\zeta)\\
       &=(\gamma-\omega^2\beta)+\omega(\alpha-\omega^2\gamma)\\
       &\quad+\omega^2(\beta-\omega^2\alpha)=0.
     \end{align*}
-    よって$l+\omega m+\omega^2n=0$.$1+\omega+\omega^2=0$より$(1+\omega+\omega^2)n=0$を引くと,
+    よって$\xi+\omega\eta+\omega^2\zeta=0$.$1+\omega+\omega^2=0$より$(1+\omega+\omega^2)\zeta=0$を引くと,
     \[
-      (l-n)+\omega(m-n)=0.
+      (\xi-\zeta)+\omega(\eta-\zeta)=0.
     \]
-    ここで$-\omega=\cos\left(-\frac{\pi}{3}\right)+i\sin\left(-\frac{\pi}{3}\right)$だから,$l-n$は$m-n$を$-\frac{\pi}{3}$回転して得られる.
-    $m=n$とすると$\beta+\omega\alpha+\omega^2\gamma=0$で,$\omega$を掛けて$1+\omega+\omega^2=0$を使うと$\gamma-\alpha=-\omega(\beta-\alpha)$を得る.
-    これは三角形$ABC$が時計回りの正三角形の場合だから,反時計回りの仮定より$m\ne n$である.
+    ここで$-\omega=\cos\left(-\frac{\pi}{3}\right)+i\sin\left(-\frac{\pi}{3}\right)$だから,$\xi-\zeta$は$\eta-\zeta$を$-\frac{\pi}{3}$回転して得られる.
+    $\eta=\zeta$とすると$\beta+\omega\alpha+\omega^2\gamma=0$で,$\omega$を掛けて$1+\omega+\omega^2=0$を使うと$\gamma-\alpha=-\omega(\beta-\alpha)$を得る.
+    これは三角形$ABC$が時計回りの正三角形の場合だから,反時計回りの仮定より$\eta\ne\zeta$である.
     すなわち$NL=NM$かつ$\angle MNL=\frac{\pi}{3}$なので,三角形$LMN$は正三角形である.
     \par\noindent
     (2)~3つの式の分子を足すと$(1-\omega^2)(\alpha+\beta+\gamma)$となるので,
-    $l+m+n=\alpha+\beta+\gamma$である.両辺を$3$で割れば,重心が一致する.
+    $\xi+\eta+\zeta=\alpha+\beta+\gamma$である.両辺を$3$で割れば,重心が一致する.
   \item $z_n$は$1,i,-1,-i$のいずれかである.
     \par\noindent
     (1)~実数($\pm1$)から実数のままなのは,$-1$倍か動かさない場合で,確率は$\frac{1}{6}+\frac{1}{2}=\frac{2}{3}$.
@@ -280,7 +283,9 @@
       q_{n+1}&=\frac{1}{2}q_n+\frac{1}{6}s_n+\frac{1}{3}p_n,\\
       s_{n+1}&=\frac{1}{2}s_n+\frac{1}{6}q_n+\frac{1}{3}r_n.
     \end{align*}
-    $u_n=p_n-r_n,\ v_n=q_n-s_n$とおくと,
+    $z_n$の期待値は$\mathrm{E}[z_n]=(p_n-r_n)+i(q_n-s_n)$である.
+    1回投げると,期待値は$\frac{1}{2}\cdot1+\frac{1}{3}i+\frac{1}{6}(-1)=\frac{1+i}{3}$倍になる.
+    そこで$u_n=p_n-r_n,\ v_n=q_n-s_n$とおくと,
     \[
       u_{n+1}=\frac{u_n-v_n}{3},\qquad
       v_{n+1}=\frac{u_n+v_n}{3}
@@ -306,7 +311,7 @@
     $\frac{AR}{AB}=\frac{AB}{AP}$より$AR=\frac{1}{\sqrt{1+t^2}}$である.
     座標で解くと$BQ$の傾きを調べ,垂直を確かめ,さらに交点を連立して求める手間が要る.
     ベクトルでは,垂直は内積で確かめられるが,長さの等しさと回転を別に扱うことになる.
-    回転が$i$倍の一回で済む複素数が,手数がもっとも少ない.
+    垂直の確認は,複素数なら$i$倍の一回で済む.長さ$AR$は相似から求めた.垂直の確認の手数は,複素数がもっとも少ない.
     \par\noindent
     (2)~ベクトルで解く.$O$は各辺の垂直二等分線上にあるので,
     $\overrightarrow{AO}\cdot\overrightarrow{AB}=\frac{1}{2}AB^2=\frac{9}{2}$,$\overrightarrow{AO}\cdot\overrightarrow{AC}=\frac{1}{2}AC^2=2$である.
@@ -351,7 +356,7 @@
   \item 図形の言葉:$|z|=r$の像は楕円で,$r$を$1$から大きくしても線分$-2\le w\le2$は掃かれません.\par
     式の言葉:$w$を与えて$z^2-wz+1=0$を解き,2解の積が$1$であることを使います.
   \item 図形の言葉:外側の正方形の中心は,辺の中点から,辺の半分の長さだけ直角に離れた点です.\par
-    式の言葉:反時計回りでは外側は進行方向の右なので,$-i$を掛けて中心を$\alpha,\beta,\gamma,\delta$で表します.
+    式の言葉:反時計回りでは外側は進行方向の右なので,$-i$を掛けて中心を$\alpha,\beta,\gamma,\delta$で表します.(2)は,正方形の対角線$PR,QS$が中点を共有することを使います.
 \end{enumerate}
 
 \subsubsection*{答え}
@@ -376,9 +381,11 @@
     しかし$0$になるのは$(z+1)^2$が負の実数で$|z+1|=1$のとき,すなわち$z=-1\pm i$のときで,$|z|=\sqrt2$だから単位円上にない.
     不等式で得た下限$0$は,実現できないので答えにならない.
     \par
-    そこで$z=\cos\theta+i\sin\theta$とおく.$z+\frac{2}{z}=3\cos\theta-i\sin\theta$より,
+    そこで$z=\cos\theta+i\sin\theta$とおく.
+    $z^2+2z+2=z\left(z+2+\frac{2}{z}\right)$で,$|z|=1$より$\frac{2}{z}=2\overline z$であり,$z+2\overline z=3\cos\theta-i\sin\theta$である.
+    よって
     \begin{align*}
-      |z^2+2z+2|^2&=|z|^2\left|2+z+\frac{2}{z}\right|^2\\
+      |z^2+2z+2|^2&=|z|^2\left|2+z+2\overline z\right|^2\\
       &=(2+3\cos\theta)^2+\sin^2\theta\\
       &=8\left(\cos\theta+\frac{3}{4}\right)^2+\frac{1}{2}.
     \end{align*}
@@ -397,7 +404,8 @@
     \[
       \frac{|1+\cos\varphi+\sin\varphi|}{\sqrt2}
     \]
-    である.面積は$\frac{1}{2}|1+\cos\varphi+\sin\varphi|$で,$\cos\varphi+\sin\varphi=\sqrt2\cos\left(\varphi-\frac{\pi}{4}\right)\le\sqrt2$より,最大値は$\frac{1+\sqrt2}{2}$である.
+    である.面積は$\frac{1}{2}|1+\cos\varphi+\sin\varphi|$で,$\cos\varphi+\sin\varphi=\sqrt2\cos\left(\varphi-\frac{\pi}{4}\right)$なので,$1-\sqrt2\le1+\cos\varphi+\sin\varphi\le1+\sqrt2$である.
+    $|1-\sqrt2|<1+\sqrt2$だから,最大値は$\frac{1+\sqrt2}{2}$である.
     これは$\varphi=\frac{\pi}{4}$のときで,$C$は$A,B$と異なる.
   \item $w$を固定して,$z^2-wz+1=0$の2解を$z_1,z_2$とする.$z_1z_2=1$である.
     \par\noindent

@@ -67,6 +67,7 @@ $z$が図形$F$の上を動くときに$w$が描く図形も,\,$F$の像とい�
 
 \section{一次式による変換}\label{節：一次式による変換}
 $\alpha\ne0$と$\beta$を複素数の定数として,\,$w=\alpha z+\beta$による像を考える.
+この章では$\alpha$が掛ける数,\,$\beta$が足す数で,\,\sectionref{節：点のまわりの回転}とは役が違う.
 \sectionref{節：積と商の図形的意味}で見たとおり,\,$\alpha z$は$z$を原点のまわりに$\arg\alpha$だけ回転して$|\alpha|$倍した点である.
 $w$は,これを$\beta$だけ平行移動した点になる.
 回転・拡大・平行移動はどれも図形を相似な図形に移すので,直線は直線に,円は円(半径は$|\alpha|$倍)に移る.
@@ -111,7 +112,7 @@ $w=(1+i)z+i$によって,次の図形はどんな図形に移るか.
     となる.\,$|1+i|=\sqrt2$なので,\,$|w-(1+2i)|=2\sqrt2$を得る.
     中心は$z=1$の像$(1+i)+i=1+2i$に一致している.
     半径は,\,$|1+i|=\sqrt2$倍の$2\sqrt2$である.
-  \item $z=\frac{(w-i)(1-i)}{2}$の実部は$\frac{u+v-1}{2}$である.
+  \item $\frac{1}{1+i}=\frac{1-i}{2}$より$z=\frac{(w-i)(1-i)}{2}=\frac{(u+(v-1)i)(1-i)}{2}$で,実部は$\frac{u+(v-1)}{2}=\frac{u+v-1}{2}$である.
     これが1に等しいので,\,$u+v=3$を得る.
 \end{enumerate}
 
@@ -138,14 +139,15 @@ $z=\rho(\cos\theta+i\sin\theta)$とおくと,\,\sectionref{節：積と商の図
 $z\overline z=|z|^2$より$\frac{1}{z}=\frac{\overline z}{|z|^2}$と書ける.
 同様に,\,$\frac{1}{\overline z}=\frac{z}{|z|^2}$は,原点から$z$の向きに伸ばした半直線の上にあり,原点からの距離が$\frac{1}{|z|}$の点である.
 $\frac{1}{z}$は,この点を実軸について対称に移した点にほかならない.
-図の単位円の半径を1とすると,原点から$z$までの距離と,\,$\frac{1}{\overline z}$までの距離の積は1である.
+原点から$z$までの距離と,\,$\frac{1}{\overline z}$までの距離の積は,\,$|z|\cdot\frac{1}{|z|}=1$である.
+図の破線は単位円で,\,$|z|\ne1$なら,\,$z$と$\frac{1}{\overline z}$はこの円の外と内に1つずつある.
 \FigCVIinv
 
 $|z|=1$なら$\frac{1}{z}=\overline z$なので,単位円上の点は,実軸について対称な点に移る.
 $|z|>1$の点は$|w|<1$に,\,$|z|<1$の点は$|w|>1$に移る.
 実軸上の点$x$($x\ne0$)は実軸上の点$\frac{1}{x}$へ,虚軸上の点$iy$($y\ne0$)は虚軸上の点$-\frac{i}{y}$へ移る.
 
-次に,直線$x=1$の像を調べる.
+次に,直線$\mathrm{Re}\,z=1$(すなわち$x=1$)の像を調べる.
 $z=1+iy$($y$は実数)のとき,
 \[
   w=\frac{1}{1+iy}=\frac{1-iy}{1+y^2}
@@ -161,6 +163,7 @@ $z=1+iy$($y$は実数)のとき,
 \]
 を得る.
 $y$が実数全体を動くと,\,$w$は原点を除くこの円全体を描く.
+逆に,この円上の原点以外の点$w$に対して$z=\frac{1}{w}$を作ると$\mathrm{Re}\,z=1$になるので,円全体が出る.
 直線が,原点を通る円に移ったのだ.
 一般の場合は次節で示す.
 
@@ -205,34 +208,34 @@ $y$が実数全体を動くと,\,$w$は原点を除くこの円全体を描く.
 \end{bookpoint}
 
 \section{円・直線の像と反転}\label{節：円・直線の像と反転}
-円と直線は,\,\sectionref{節：円と直線の方程式}の形を使うと一つの式で書ける.
-$A,C$を実数,\,$\beta$を複素数として,
+円と直線は,\,\sectionref{節：円と直線の方程式}の末尾で見た式で一つに書ける.
+$\beta$を複素数,\,$a,k$を実数として,
 \[
-  Az\overline z+\overline{\beta}z+\beta\overline z+C=0
+  az\overline z+\overline{\beta}z+\beta\overline z+k=0
 \]
-とおく.ただし$|\beta|^2>AC$とする.
-$A\ne0$なら,中心$-\frac{\beta}{A}$,半径$\frac{\sqrt{|\beta|^2-AC}}{|A|}$の円を表す.
-$A=0$なら$\beta\ne0$で,\,$2\,\mathrm{Re}(\overline{\beta}z)=-C$の直線を表す.
-円$|z-\gamma|=r$は,\,$A=1,\ \beta=-\gamma,\ C=|\gamma|^2-r^2$の場合にあたる.
-直線$ax+by+c=0$は,\,$A=0,\ \beta=\frac{a+bi}{2},\ C=c$の場合にあたる.
-また,\,$z=0$を通るのは$C=0$のときである.
+とおく.ただし,点や空集合を除くため$|\beta|^2>ak$とする(\sectionref{節：円と直線の方程式}).
+$a\ne0$なら,中心$-\frac{\beta}{a}$,半径$\frac{\sqrt{|\beta|^2-ak}}{|a|}$の円を表す.
+$a=0$なら$\beta\ne0$で,\,$2\,\mathrm{Re}(\overline{\beta}z)=-k$の直線を表す.
+円$|z-\gamma|=r$は,\,$a=1,\ \beta=-\gamma,\ k=|\gamma|^2-r^2$の場合にあたる.
+直線$px+qy+s=0$は,\,$a=0,\ \beta=\frac{p+qi}{2},\ k=s$の場合にあたる.
+また,\,$z=0$を通るのは$k=0$のときである.
 
 この式に$z=\frac{1}{w}$を代入し,\,$w\overline w\ (\ne0)$を掛けると,
 \[
-  Cw\overline w+\beta w+\overline{\beta}\,\overline w+A=0
+  kw\overline w+\beta w+\overline{\beta}\,\overline w+a=0
 \]
 となる.
-$A'=C,\ \beta'=\overline{\beta},\ C'=A$とおけば,これは
+$a'=k,\ \beta'=\overline{\beta},\ k'=a$とおけば,これは
 \[
-  A'w\overline w+\overline{\beta'}w+\beta'\overline w+C'=0
+  a'w\overline w+\overline{\beta'}w+\beta'\overline w+k'=0
 \]
-であり,\,$|\beta'|^2-A'C'=|\beta|^2-AC>0$である.
+であり,\,$|\beta'|^2-a'k'=|\beta|^2-ak>0$である.
 $w\ne0$の範囲では,これらの変形はすべて同値である.
 つまり,\,$w=\frac{1}{z}$は円・直線を円・直線に移す.
-前節の直線$x=1$は,上の規則では$A=0,\ \beta=\frac{1}{2},\ C=-1$の場合である.
-ここでは全体を2倍して$\beta=1,\ C=-2$とおくと,像は
+前節の直線$x=1$は,上の規則では$a=0,\ \beta=\frac{1}{2},\ k=-1$の場合である.
+上の式に代入すると,像は
 \[
-  -2w\overline w+w+\overline w=0
+  -w\overline w+\frac{1}{2}w+\frac{1}{2}\overline w=0
 \]
 すなわち,原点を除いて$\left|w-\frac{1}{2}\right|=\frac{1}{2}$である.
 
@@ -247,9 +250,12 @@ $w\ne0$の範囲では,これらの変形はすべて同値である.
   \end{tabular}
 \end{center}
 左が$z$平面,右が$w$平面の図形である.
-円は$A\ne0$,原点を通らないのは$C\ne0$であり,\,$(A,C)$が$(C,A)$に変わるので,この対応になる.
+円は$a\ne0$,直線は$a=0$,原点を通るのは$k=0$である.
+$(a,k)$が$(k,a)$に変わるので,たとえば$a\ne0,\ k=0$(原点を通る円)は$a'=0,\ k'\ne0$(原点を通らない直線)に移り,\,$a=k=0$(原点を通る直線)は$a'=k'=0$のまま残る.
+逆向きも同様である.
 原点を通る図形は,\,$z=0$が対象外なので原点を除いて考える.
 原点を通る直線は,実軸について対称な直線に移る.
+図は,左の$z$平面の$\ell:\mathrm{Re}\,z=1$,\,$C_1:\left|z-\frac{1}{2}\right|=\frac{1}{2}$(原点を通る円),\,$C_2:|z-1|=\frac{1}{2}$(原点を通らない円)が,右の$w$平面の$\ell',C_1',C_2'$に移る様子である.
 \FigCVIcorr
 
 \paragraphbf{脇道:反転(高校の範囲外)}
@@ -309,7 +315,8 @@ $w=\frac{1}{z}$は,\,$z\ne0$の点と$w\ne0$の点を一対一に対応させる
 \end{bookpoint}
 
 \section{\texorpdfstring{$z+\frac{1}{z}$ の像}{z+1/z の像}}\label{節：z+1/zの像}
-$w=z+\frac{1}{z}$による円$|z|=r$($r>0$)の像を調べよう.
+\sectionref{節：単位円上の点}では,\,$z+\frac{1}{z}$が実数になる$z$を調べた.
+今度は,\,$w=z+\frac{1}{z}$による円$|z|=r$($r>0$)の像を調べよう.
 $z=r(\cos\theta+i\sin\theta)$とおくと$\frac{1}{z}=\frac{1}{r}(\cos\theta-i\sin\theta)$なので,
 \[
   w=\left(r+\frac{1}{r}\right)\cos\theta+i\left(r-\frac{1}{r}\right)\sin\theta
@@ -328,6 +335,7 @@ $r=1$のときは$w=2\cos\theta$なので,線分$-2\le w\le2$になる.
 $z$と$\frac{1}{z}$は同じ$w$に移るから,\,$r$と$\frac{1}{r}$の円は同じ楕円に移る.
 \FigCVIellipse
 
+この楕円の見え方を,もう一つ挙げておこう.
 $|z|=r$のとき$\frac{1}{z}=\frac{\overline z}{r^2}$なので,\,$z=x+iy$とおくと,
 \begin{align*}
   w&=z+\frac{\overline z}{r^2}\\
@@ -337,11 +345,13 @@ $|z|=r$のとき$\frac{1}{z}=\frac{\overline z}{r^2}$なので,\,$z=x+iy$とお�
 円を,実軸方向と虚軸方向に別々の倍率で伸ばした図形が,楕円なのだ.
 $r=1$では虚軸方向の倍率が0になり,線分につぶれる.
 
-逆に,\,$w$が与えられたとき,\,$z$は$z^2-wz+1=0$の解である.
+$w=z+\frac{1}{z}$の像を,\,$w$のほうから調べておこう.
+$w$が与えられたとき,\,$z$は$z^2-wz+1=0$の解である.
 解と係数の関係より2解の積は1で,一方が$z$なら他方は$\frac{1}{z}$である.
 $z+\frac{1}{z}$が実数になるのは,\,$z$が実数か$|z|=1$のときである(\sectionref{節：単位円上の点}).
-実数$z$の像は$|w|\ge2$,\,$|z|=1$の像は$-2\le w\le2$である.
-実数$w$について確かめると,判別式$w^2-4$が0以上なら$z$は実数で,負なら$z$は共役な虚数の2解となり,積が1より$|z|=1$である.
+$z$が実数のとき,\,$z>0$なら$z+\frac{1}{z}\ge2$,\,$z<0$なら$z+\frac{1}{z}\le-2$(相加・相乗平均)なので,像は$|w|\ge2$である.
+$|z|=1$の像は$-2\le w\le2$である.
+実数$w$について逆から確かめると,判別式$w^2-4$が0以上なら$z$は実数で,負なら$z$は共役な虚数の2解となり,積が1より$|z|=1$である.
 
 \bookpart{ex-6-4-1}{problem}
 $|z|=2$のとき,\,$w=z+\frac{1}{z}$が描く曲線の方程式を求め,その焦点を答えよ.
@@ -396,8 +406,9 @@ $|\alpha|>1$なら,回転しながら$\gamma$から遠ざかる.
 \FigCVIspiral
 
 $|\alpha|<1$のとき,\,$|z_n-\gamma|=|\alpha|^n|z_0-\gamma|\to0$なので,\,$z_n\to\gamma$である.
+隣り合う点の距離は,\,$z_{n+1}-z_n=(\alpha-1)(z_n-\gamma)$から$|\alpha-1||\alpha|^n|z_0-\gamma|$で,公比$|\alpha|$の等比数列になる.
 $|\alpha|>1$で$z_0\ne\gamma$なら,\,$|z_n-\gamma|\to\infty$となる.
-また,\,$\alpha=\cos\frac{2\pi}{m}+i\sin\frac{2\pi}{m}$のように$\alpha$が1の$m$乗根($\alpha\ne1$)なら,\,$\alpha^m=1$より$z_m=z_0$となり,点列は周期$m$で同じ$m$個の点を巡る.
+また,\,$\alpha=\cos\frac{2\pi}{m}+i\sin\frac{2\pi}{m}$($m\ge2$)なら,\,$\alpha^m=1$より$z_m=z_0$となり,\,$z_0\ne\gamma$のとき点列は周期$m$で同じ$m$個の点を巡る.
 $m\ge3$で$z_0\ne\gamma$なら,これらは$\gamma$を中心とする正$m$角形の頂点である.
 
 \bookpart{ex-6-5-1}{problem}

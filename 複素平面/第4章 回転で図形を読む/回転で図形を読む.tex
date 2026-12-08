@@ -61,7 +61,7 @@
 \sectionref{節：積と商の図形的意味}で見たとおり,複素数の積は回転と拡大を表す.この道具①を,図形の問題に向けよう.
 
 \section{角と回転}\label{節：角と回転}
-\sectionref{節：点のまわりの回転}では,点$z$を$\alpha$のまわりの回転と拡大で点$w$に移すとき,$\frac{w-\alpha}{z-\alpha}$の絶対値が拡大率,偏角が回転角を表すと見た.この商を3点A,B,Cの言葉で言い直したものが,回転比である.A$(\alpha)$,B$(\beta)$,C$(\gamma)$($\beta\ne\alpha$,$\gamma\ne\alpha$)について
+\sectionref{節：点のまわりの回転}では,点$z$を$\alpha$のまわりの回転と拡大で点$w$に移すとき,$\frac{w-\alpha}{z-\alpha}$の絶対値が拡大率,偏角が回転角を表すと見た.この商を3点A,B,Cの言葉で言い直したものが,回転比である.ここでは$\beta,\gamma$は掛ける数ではなく,点B,Cを表す複素数とする.A$(\alpha)$,B$(\beta)$,C$(\gamma)$($\beta\ne\alpha$,$\gamma\ne\alpha$)について
 \[
   u=\frac{\gamma-\alpha}{\beta-\alpha}
 \]
@@ -69,7 +69,7 @@
 \[
   |u|=\frac{\mathrm{AC}}{\mathrm{AB}}
 \]
-であり,$\arg u$は$\angle\mathrm{BAC}$を表す.辺の比と角が,$u$一つに入っているのである.
+であり,$\arg u$は,ABからACへ測った向きつきの角を表す.辺の比と角が,$u$一つに入っているのである.
 \FigCIVratio
 
 $\arg u$は符号のついた角である.$\arg u>0$なら,CはAから見てBの反時計回りの側にある.第2章では,値を一つに決めるとき偏角を$0\le\theta<2\pi$に取ったが,角の大きさを読むときは範囲を$-\pi<\arg u\le\pi$に取り直し,$\angle\mathrm{BAC}=|\arg u|$とする.基準の頂点を変えると回転比も変わる.例えばBを基準とするCからAへの回転比は$\frac{\alpha-\beta}{\gamma-\beta}$である.
@@ -78,9 +78,9 @@ $\arg u$は符号のついた角である.$\arg u>0$なら,CはAから見てBの
 \[
   z\longmapsto\frac{z-\alpha}{\beta-\alpha}
 \]
-は,平行移動に,$\frac{1}{\beta-\alpha}$を掛ける回転と拡大が続いたものだから,三角形ABCを,辺の比も角(向きも含めて)も変えずに,三角形$0,1,u$に移す.別の3点$\mathrm{A}'(\alpha')$,$\mathrm{B}'(\beta')$,$\mathrm{C}'(\gamma')$の回転比も同じ$u$なら,三角形$\mathrm{A}'\mathrm{B}'\mathrm{C}'$も同じ三角形に移る.つまり2つの三角形は,同じ向きに相似である.逆に,同じ向きに相似なら回転比は等しい.辺の比も,角の向きも変わらないからだ.
+は,平行移動に,$\frac{1}{\beta-\alpha}$を掛ける回転と拡大が続いたものだから,A,B,Cをそれぞれ$0,1,u$に移し,辺の比も角(向きも含めて)も変えない.別の3点$\mathrm{A}'(\alpha')$,$\mathrm{B}'(\beta')$,$\mathrm{C}'(\gamma')$の回転比も同じ$u$なら,三角形$\mathrm{A}'\mathrm{B}'\mathrm{C}'$も同じ三角形に移る.つまり2つの三角形は,同じ向きに相似である.逆に,同じ向きに相似なら回転比は等しい.辺の比も,角の向きも変わらないからだ.
 
-$\arg u=\pm\frac\pi2$ならAB$\perp$ACで,\sectionref{節：平行・垂直・一直線上}で使う.$u=\cos\frac\pi3\pm i\sin\frac\pi3$なら正三角形で,\sectionref{節：三角形の形}で調べる.
+回転比が特別な値のときの図形を,先に二つ挙げておく.$\arg u=\pm\frac\pi2$ならAB$\perp$ACで,\sectionref{節：平行・垂直・一直線上}で使う.$|u|=1$かつ$\arg u=\pm\frac\pi3$,つまり$u=\cos\frac\pi3\pm i\sin\frac\pi3$なら正三角形で,\sectionref{節：三角形の形}で調べる.
 
 \bookpart{ex-4-2-1}{problem}
 複素平面上にA$(1)$,B$(2+i)$がある.$\angle\mathrm{BAC}=\frac\pi3$かつ$\mathrm{AC}=2\mathrm{AB}$を満たす点Cを表す複素数$\gamma$を,すべて求めよ.
@@ -101,6 +101,7 @@ $\alpha=1$,$\beta=2+i$なので$\beta-\alpha=1+i$である.$\mathrm{AC}=2\mathrm
 である(複号同順).$\gamma=u(\beta-\alpha)+\alpha$より
 \begin{align*}
   \gamma&=(1\pm\sqrt3\,i)(1+i)+1\\
+  &=\{(1\mp\sqrt3)+(1\pm\sqrt3)i\}+1\\
   &=(2\mp\sqrt3)+(1\pm\sqrt3)i
 \end{align*}
 となる.$\arg u$の符号に応じて,CはABの両側に1つずつある.
@@ -130,7 +131,7 @@ $\beta-\alpha=2+i$,$\gamma-\alpha=1+3i$なので
 \end{bookpoint}
 
 \section{平行・垂直・一直線上}\label{節：平行・垂直・一直線上}
-回転比が0でない実数なら,偏角は$0$か$\pi$だから(\sectionref{節：極形式と偏角}),ACはABと同じ向きか逆向きで,3点A,B,Cは一直線上にある.回転比が0(CがAに一致する)ときは偏角が定まらないが,一直線上にあるとみなす.回転比が純虚数なら偏角は$\pm\frac\pi2$で,ABとACは垂直である.4点の場合も,$\beta-\alpha$と$\delta-\gamma$の比で同じことが読める.まとめると,次の表になる.
+回転比の偏角が$0,\pi,\pm\frac\pi2$のとき,3点の位置関係が決まる.回転比が0でない実数なら,偏角は$0$か$\pi$だから(\sectionref{節：極形式と偏角}),ACはABと同じ向きか逆向きで,3点A,B,Cは一直線上にある.回転比が0(CがAに一致する)ときは偏角が定まらないが,一直線上にあるとみなす.回転比が純虚数なら偏角は$\pm\frac\pi2$で,ABとACは垂直である.4点の場合も,$\beta-\alpha$と$\delta-\gamma$の比で同じことが読める.まとめると,次の表になる.
 \begin{center}
   \renewcommand{\arraystretch}{1.25}
   \begin{tabular}{|l|l|}\hline
@@ -162,7 +163,7 @@ $\beta-\alpha=2+i$,$\gamma-\alpha=1+3i$なので
 3点A$(1+i)$,B$(3+4i)$,C$(1+k+(2-k)i)$が一直線上にあるとき,実数$k$の値を求めよ.
 
 \bookpart{ex-4-3-1}{hint}
-図形の言葉:3点が一直線上にあります.\par
+図形の言葉:Aから見て,BとCが同じ向きか逆向きに並びます.\par
 式の言葉:回転比が実数であるという条件を,$k$の方程式にします.
 
 \bookpart{ex-4-3-1}{answer}
@@ -183,7 +184,7 @@ $\beta-\alpha=2+3i$,$\gamma-\alpha=k+(1-k)i$なので,回転比は
 3点A$(1)$,B$(3+i)$,C$(2i)$について,AB$\perp$ACであることを,共役を用いた等式で確かめよ.
 
 \bookpart{ex-4-3-2}{hint}
-図形の言葉:Aで直角に交わっています.\par
+図形の言葉:AからBへの向きと,AからCへの向きが$90^\circ$ずれます.\par
 式の言葉:$z=\gamma-\alpha$,$w=\beta-\alpha$とおき,$z\overline w=-\overline zw$かつ$z\ne0$が成り立つことを,計算で確かめます.
 
 \bookpart{ex-4-3-2}{answer}
@@ -223,12 +224,12 @@ $z=\gamma-\alpha=-1+2i$,$w=\beta-\alpha=2+i$とおく.
 \[
   \alpha^2+\beta^2+\gamma^2=\alpha\beta+\beta\gamma+\gamma\alpha
 \]
-と同値である.これを示そう.正三角形なら$u=\frac{1\pm\sqrt3\,i}{2}$で,これは$u^2-u+1=0$の解にほかならない.逆に,この方程式の解はこの2つだけである.$u=\frac{\gamma-\alpha}{\beta-\alpha}$を代入し,$(\beta-\alpha)^2$を掛けると
+と同値である.これを示そう.$u^2-u+1=0$を解の公式で解くと$u=\frac{1\pm\sqrt3\,i}{2}$なので,正三角形であることと$u^2-u+1=0$は同値である.$u=\frac{\gamma-\alpha}{\beta-\alpha}$を代入し,$(\beta-\alpha)^2$を掛けると
 \begin{align*}
   &(\gamma-\alpha)^2-(\gamma-\alpha)(\beta-\alpha)\\
   &\qquad+(\beta-\alpha)^2=0
 \end{align*}
-となる.展開して整理すると,これは$\alpha^2+\beta^2+\gamma^2-\alpha\beta-\beta\gamma-\gamma\alpha=0$である.相異なると断ったのは,$\alpha=\beta=\gamma$のときも等式が成り立つからである.
+となる.$(\gamma-\alpha)^2=\gamma^2-2\alpha\gamma+\alpha^2$,$(\gamma-\alpha)(\beta-\alpha)=\beta\gamma-\alpha\gamma-\alpha\beta+\alpha^2$,$(\beta-\alpha)^2=\beta^2-2\alpha\beta+\alpha^2$を代入して整理すると,これは$\alpha^2+\beta^2+\gamma^2-\alpha\beta-\beta\gamma-\gamma\alpha=0$である.相異なると断ったのは,$\alpha=\beta=\gamma$のときも等式が成り立つからである.
 
 条件から三角形の形を答えるには,まず条件式を回転比の等式に直す.次に$u$の値を求め,絶対値と偏角から辺の比と角を読む.基準にする頂点は,条件式に合わせて選んでよい.
 
@@ -236,7 +237,7 @@ $z=\gamma-\alpha=-1+2i$,$w=\beta-\alpha=2+i$とおく.
 相異なる3点A$(\alpha)$,B$(\beta)$,C$(\gamma)$について$\gamma=(1+i)\alpha-i\beta$が成り立つとき,三角形ABCはどのような三角形か.
 
 \bookpart{ex-4-4-1}{hint}
-図形の言葉:Cが,Bを回して拡大した点かどうかを,倍率から読みます.\par
+図形の言葉:Aから見て,CはBを何度回して何倍した点かを読みます.\par
 式の言葉:$\gamma-\alpha$を,$\beta-\alpha$の何倍かで表し,その絶対値と偏角を求めます.
 
 \bookpart{ex-4-4-1}{answer}
@@ -250,7 +251,7 @@ Aが直角の直角二等辺三角形($\mathrm{AB}=\mathrm{AC}$,$\angle\mathrm{A
 
 \bookpart{ex-4-4-2}{hint}
 図形の言葉:正三角形で,重心が原点です.\par
-式の言葉:$\alpha+\beta+\gamma=0$と正三角形の同値条件を組み合わせ,$\beta,\gamma$の和と積を作ります.
+式の言葉:$(\alpha+\beta+\gamma)^2$を展開して$S=\alpha^2+\beta^2+\gamma^2$と$T=\alpha\beta+\beta\gamma+\gamma\alpha$の関係を作り,同値条件$S=T$と合わせます.$\alpha=2$のときは,$\beta,\gamma$の和と積から2次方程式を作ります.
 
 \bookpart{ex-4-4-2}{answer}
 $\alpha^2+\beta^2+\gamma^2=0$.$\beta,\gamma$は$-1+\sqrt3\,i$と$-1-\sqrt3\,i$(順は問わない).
@@ -274,7 +275,7 @@ $\alpha=2$のとき,$\beta+\gamma=-2$,$\beta^2+\gamma^2=-4$となり
 \end{bookpoint}
 
 \section{内積・外積と,ベクトルで解く場面}\label{節：内積・外積とベクトル}
-2つの複素数$\alpha=a+bi$,$\beta=c+di$($a,b,c,d$は実数)について
+回転比の話では,垂直を内積が0と読んだ.この内積と面積を,積$\overline\alpha\beta$の実部と虚部として取り出そう.2つの複素数$\alpha=a+bi$,$\beta=c+di$($a,b,c,d$は実数)について
 \[
   \overline\alpha\beta=(ac+bd)+(ad-bc)i
 \]
@@ -291,9 +292,9 @@ $\alpha=2$のとき,$\beta+\gamma=-2$,$\beta^2+\gamma^2=-4$となり
 \[
   S=\frac12\left|\mathrm{Im}\,(\overline wz)\right|
 \]
-となる.$S=0$は,3点が一直線上にあることにあたる.これが,\sectionref{節：平行・垂直・一直線上}の(i),(ii)に続く3通り目の書き方である.
+となる.$S=0$は,3点が一直線上にあることにあたる.これが,\sectionref{節：平行・垂直・一直線上}の(i),(ii)に続く,一直線上にあることの3つ目の書き方である.
 
-垂直の条件も,内積が0という条件と同じ式になる.回転比が純虚数であることは,\sectionref{節：平行・垂直・一直線上}で見たとおり,$z\overline w$の実部が0で$z\ne0$であることと同じである.この実部は,$z$と$w$を表すベクトルの内積にほかならない.
+垂直の条件も,内積が0という条件と同じ式になる.回転比が純虚数であることは,\sectionref{節：平行・垂直・一直線上}で見たとおり,$z\overline w=-\overline zw$,つまり$z\overline w+\overline zw=2\,\mathrm{Re}(\overline wz)=0$で$z\ne0$であることと同じである.この実部は,$z$と$w$を表すベクトルの内積にほかならない.
 
 ベクトルのほうが速い場面もある.角の大きさを$\cos$で求める問題や,射影・垂線の足を求める問題では,内積の式をそのまま使うほうが短い.一方,点を別の点のまわりに回して頂点を作る問題では,回転が積1回で済む複素数が速い.道具の選び方は,\sectionref{節：解法を選ぶ}で同じ問題を4通りに解いて比べる.
 
@@ -302,7 +303,7 @@ $\alpha=2$のとき,$\beta+\gamma=-2$,$\beta^2+\gamma^2=-4$となり
 
 \bookpart{ex-4-5-1}{hint}
 図形の言葉:面積は平行四辺形の半分,角は2つのベクトルの間の角です.\par
-式の言葉:$\overline wz$の虚部が外積,実部が内積です.
+式の言葉:$w=\beta-\alpha$,$z=\gamma-\alpha$とおくと,$\overline wz$の虚部が外積,実部が内積です.
 
 \bookpart{ex-4-5-1}{answer}
 $S=\frac{11}{2}$,$\cos\angle\mathrm{BAC}=\frac{7}{\sqrt{170}}$

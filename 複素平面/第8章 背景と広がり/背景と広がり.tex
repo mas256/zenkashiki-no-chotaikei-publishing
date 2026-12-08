@@ -11,8 +11,8 @@
     \draw(.6,0)arc(0:50:.6);
     \node at(25:.95){$\theta$};
     \fill(1.8,0)circle(1.3pt)node[below right]{$1$};
-    \fill(0,1.8)circle(1.3pt)node[above left,fill=white,inner sep=1pt]{$i=e^{\frac{\pi}{2}i}$};
-    \fill(-1.8,0)circle(1.3pt)node[below left,fill=white,inner sep=1pt]{$-1=e^{\pi i}$};
+    \fill(0,1.8)circle(1.3pt)node[above left,fill=white,inner sep=1pt]{$i=e^{i\frac{\pi}{2}}$};
+    \fill(-1.8,0)circle(1.3pt)node[below left,fill=white,inner sep=1pt]{$-1=e^{i\pi}$};
     \fill(0,-1.8)circle(1.3pt)node[below right]{$-i$};
   }}
 
@@ -31,13 +31,14 @@
   で指数が足し合わされる形とそっくりである.
 
   この類似は偶然ではない.
-  大学では,指数関数 $e^x$ を複素数 $x$ にまで広げると,実数 $\theta$ に対して
+  大学では,指数関数 $e^x$ を級数で表し,その $x$ に複素数を入れて広げる.
+  すると,実数 $\theta$ に対して
   \[
     e^{i\theta}=\cos\theta+i\sin\theta
   \]
-  が成り立つことが示される.
+  が成り立つ.
   これをオイラーの公式という.
-  導出には級数展開を使い,ここでは書かない.
+  級数の計算はここでは書かない.
   ここでは,右辺の短い書き方として読んでよい.
   答案ではこれまでどおり $\cos\theta+i\sin\theta$ と書く.
 
@@ -58,9 +59,9 @@
     \[
       w=\rho e^{i\varphi}(z-\alpha)+\alpha
     \]
-    \item 1の $n$ 乗根(\sectionref*{節：n乗根と1のn乗根})は,$\omega=e^{\frac{2\pi}{n}i}$ とおくと,次の $n$ 個である.
+    \item 1の $n$ 乗根(\sectionref*{節：n乗根と1のn乗根})は,$\omega=e^{i\frac{2\pi}{n}}$ とおくと,次の $n$ 個である.
     \[
-      \omega^k=e^{\frac{2k\pi}{n}i}\quad(k=0,1,\ldots,n-1)
+      \omega^k=e^{i\frac{2k\pi}{n}}\quad(k=0,1,\ldots,n-1)
     \]
     \item $|z|=1$ のとき $\overline{z}=\frac{1}{z}$(\sectionref*{節：単位円上の点})は,$z=e^{i\theta}$ とおけば,$\overline{z}=e^{-i\theta}=\frac{1}{z}$ と読める.
   \end{itemize}
@@ -72,7 +73,7 @@
   となる.
   \sectionref*{節：iを掛ける}で,$-1$ を掛けることを原点のまわりの $180^\circ$ の回転と見た.
   それと同じことを言っている.
-  $\theta=\frac{\pi}{2}$ のときは $e^{\frac{\pi}{2}i}=i$ で,これを2回掛けると $\left(e^{\frac{\pi}{2}i}\right)^2=e^{i\pi}$ となり,$i^2=-1$ に戻る.
+  $\theta=\frac{\pi}{2}$ のときは $e^{i\frac{\pi}{2}}=i$ で,これを2回掛けると $\left(e^{i\frac{\pi}{2}}\right)^2=e^{i\pi}$ となり,$i^2=-1$ に戻る.
   $e^{i\pi}=-1$ を移項した $e^{i\pi}+1=0$ は,$e,\ i,\ \pi,\ 1,\ 0$ が並ぶ式として知られている.
   \FigCVIIIunit
 
@@ -101,17 +102,19 @@
 
   本編の結果は,この定理とつながっている.
   \sectionref*{節：n乗根と1のn乗根}では,$\omega=\cos\frac{2\pi}{n}+i\sin\frac{2\pi}{n}$ のべき $\omega^k$($k=0,1,\ldots,n-1$)が,$z^n=1$ のちょうど $n$ 個の異なる解になることを,極形式で確かめた.
-  解の個数は定理の主張と一致し,左辺は
+  解の個数は定理の主張と一致する.
+  この $n$ 個の解は直接求めたので,定理に頼らなくても,左辺は
   \[
     z^n-1=(z-1)(z-\omega)(z-\omega^2)\cdots(z-\omega^{n-1})
   \]
-  と因数分解できる.
+  と因数分解できると分かる.
 
   実数係数の方程式なら,もう一つのことが言える.
   \sectionref*{節：複素数の方程式を解く}で,虚数解は共役複素数とペアになることを見た.
   これと定理を合わせると,実数係数の多項式は,実数係数の1次式と2次式の積に因数分解できる.
   $\alpha$ と $\overline{\alpha}$ は,重複度も等しい.
-  因数分解の両辺の共役をとっても,係数は実数のまま変わらないからである.
+  実数係数の多項式を $f(z)$ とおくと,係数が実数なので $\overline{f(z)}=f(\overline{z})$ である.
+  $f(z)=(z-\alpha)^kg(z)$($g(\alpha)\ne0$)の $z$ に $\overline{z}$ を代入して共役をとると,$f(z)=(z-\overline{\alpha})^k\,\overline{g(\overline{z})}$ となり,$\overline{g(\overline{\alpha})}\ne0$ である.
   虚数解 $\alpha$ と $\overline{\alpha}$ の組は,実数係数の2次式
   \[
     (z-\alpha)(z-\overline{\alpha})=z^2-2(\mathrm{Re}\,\alpha)z+|\alpha|^2

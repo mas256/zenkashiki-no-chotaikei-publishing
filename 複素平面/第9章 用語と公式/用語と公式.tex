@@ -33,13 +33,14 @@
   \end{description}
   \paragraphbf{回転で図形を読む}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
-    \item[回転比] 3点A$(\alpha)$,B$(\beta)$,C$(\gamma)$について,$\frac{\gamma-\alpha}{\beta-\alpha}$のこと.絶対値が$\mathrm{AC}:\mathrm{AB}$,偏角が$\angle\mathrm{BAC}$を表す. \booknavref{節：角と回転}{説明へ.}
+    \item[回転比] 3点A$(\alpha)$,B$(\beta)$,C$(\gamma)$について,$\frac{\gamma-\alpha}{\beta-\alpha}$のこと.絶対値が$\mathrm{AC}:\mathrm{AB}$を,偏角がABからACへの向きつきの角(反時計回りが正)を表す. \booknavref{節：角と回転}{説明へ.}
     \item[外積] 2つのベクトル$(a,b)$,$(c,d)$について$ad-bc$のこと.平行四辺形の符号付きの面積である.高校の数学では扱わない言葉である.\booknavref{節：内積・外積とベクトル}{説明へ.}
   \end{description}
   \paragraphbf{共役と絶対値で式を読む}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
     \item[平行四辺形の法則] 平行四辺形の2本の対角線の長さの2乗の和が,4辺の長さの2乗の和に等しいこと. \booknavref{節：絶対値を外す}{説明へ.}
     \item[アポロニウスの円] $k>0$,$k\ne1$として,方程式$|z-\alpha|=k|z-\beta|$の表す円. \booknavref{節：アポロニウスの円}{説明へ.}
+    \item[軌跡・領域] 条件を満たす点の全体がつくる図形を軌跡,不等式を満たす点の全体を領域という. \booknavref{節：軌跡と領域}{説明へ.}
     \item[三角不等式] $|\alpha+\beta|\le|\alpha|+|\beta|$.等号が成り立つのは$\overline{\alpha}\beta$が0以上の実数のときで,$\alpha,\beta$が0でなければ,同じ向きに並ぶときである. \booknavref{節：絶対値の最大・最小}{説明へ.}
   \end{description}
   \paragraphbf{平面の変換}
@@ -60,7 +61,7 @@
 
   \paragraphbf{複素数を平面に表す}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
-    \item[内分点・外分点] $m,n$を正の数とする.線分ABを$m:n$に内分する点,外分する点は
+    \item[内分点・外分点] $m,n$を正の実数とする(整数とは限らない).線分ABを$m:n$に内分する点,外分する点は
     \begin{align*}
       &\frac{n\alpha+m\beta}{m+n},\\
       &\frac{-n\alpha+m\beta}{m-n}\quad(m\ne n)
@@ -78,12 +79,12 @@
       \mathrm{AB}=|\beta-\alpha|
     \]
     である. \booknavref{節：共役複素数と絶対値}{本文へ.}
-    \item[共役の演算] $\beta\ne0$,$n$は正の整数とする.
+    \item[共役の演算] 次が成り立つ.
     \begin{align*}
       \overline{\alpha+\beta}&=\overline{\alpha}+\overline{\beta},\\
       \overline{\alpha\beta}&=\overline{\alpha}\,\overline{\beta},\\
-      \overline{\left(\frac{\alpha}{\beta}\right)}&=\frac{\overline{\alpha}}{\overline{\beta}},\\
-      \overline{z^n}&=\overline{z}^{\,n}
+      \overline{\left(\frac{\alpha}{\beta}\right)}&=\frac{\overline{\alpha}}{\overline{\beta}}\quad(\beta\ne0),\\
+      \overline{z^n}&=\overline{z}^{\,n}\quad(n\text{は正の整数})
     \end{align*}
     \booknavref{節：共役複素数と絶対値}{本文へ.}
     \item[実部と虚部] 実部・虚部を$z,\overline{z}$で書く.
@@ -117,7 +118,7 @@
       iz=-y+ix
     \]
     \booknavref{節：iを掛ける}{本文へ.}
-    \item[積の定理] 積の絶対値と偏角は次のとおり.
+    \item[積の定理] $\alpha,z\ne0$のとき,積の絶対値と偏角は次のとおり(偏角は$2\pi$の整数倍を除く).
     \[
       |\alpha z|=|\alpha||z|,\qquad
       \arg(\alpha z)=\arg\alpha+\arg z
@@ -148,11 +149,13 @@
     和と積について次が成り立つ.
     \begin{align*}
       1+\omega+\omega^2+\cdots+\omega^{n-1}&=0,\\
-      z^n-1&=\prod_{k=0}^{n-1}(z-\omega^k),\\
-      n&=\prod_{k=1}^{n-1}(1-\omega^k)
+      z^n-1&=(z-1)(z-\omega)\\
+      &\qquad\cdots(z-\omega^{n-1}),\\
+      n&=(1-\omega)(1-\omega^2)\\
+      &\qquad\cdots(1-\omega^{n-1})
     \end{align*}
     \booknavref{節：n乗根と1のn乗根}{本文へ.}
-    \item[2次方程式] $\alpha z^2+\beta z+\gamma=0$($\alpha\ne0$)の解と,2解$z_1,z_2$の関係は
+    \item[2次方程式] 係数$\alpha,\beta,\gamma$は複素数とする.$\alpha z^2+\beta z+\gamma=0$($\alpha\ne0$)の解と,2解$z_1,z_2$の関係は
     \begin{align*}
       z&=\frac{-\beta\pm\sqrt{\beta^2-4\alpha\gamma}}{2\alpha},\\
       z_1+z_2&=-\frac{\beta}{\alpha},\qquad z_1z_2=\frac{\gamma}{\alpha}
@@ -165,7 +168,8 @@
       w=\beta(z-\alpha)+\alpha
     \]
     回転角は$\arg\beta$,拡大率は$|\beta|$である.
-    $z\ne\alpha$なら$\beta=\frac{w-\alpha}{z-\alpha}$である. \booknavref{節：点のまわりの回転}{本文へ.}
+    $z\ne\alpha$なら$\beta=\frac{w-\alpha}{z-\alpha}$である.
+    中心$\zeta$の回転と拡大$w=\kappa(z-\zeta)+\zeta$は,文字を変えて,この式($\kappa=\beta,\ \zeta=\alpha$),次の回転比の項($\kappa=u,\ \zeta=\alpha$),平面の変換の一次式の項($\kappa=\alpha,\ \zeta=\gamma$)に現れる. \booknavref{節：点のまわりの回転}{本文へ.}
   \end{description}
   \paragraphbf{回転で図形を読む}
   \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
@@ -174,14 +178,15 @@
       u=\frac{\gamma-\alpha}{\beta-\alpha},\qquad
       |u|=\frac{\mathrm{AC}}{\mathrm{AB}}
     \]
-    であり,$\arg u$は$\angle\mathrm{BAC}$を表す.
+    であり,$\arg u$はABからACへの向きつきの角(反時計回りが正)を表す.
+    角の大きさ$\angle\mathrm{BAC}$は,$-\pi<\arg u\le\pi$にとって$|\arg u|$で読む.
     $\gamma=u(\beta-\alpha)+\alpha$とも書ける. \booknavref{節：角と回転}{本文へ.}
     \item[実数かどうかの判定] $z,w$($w\ne0$)について
-    \[
-      \frac{z}{w}\text{が実数}\iff z\overline{w}=\overline{z}w
-    \]
-    である.
-    純虚数なら$z\overline{w}=-\overline{z}w$かつ$z\ne0$になる. \booknavref{節：平行・垂直・一直線上}{本文へ.}
+    \begin{align*}
+      \frac{z}{w}\text{が実数}&\iff z\overline{w}=\overline{z}w,\\
+      \frac{z}{w}\text{が純虚数}&\iff z\overline{w}=-\overline{z}w\ \text{かつ}\ z\ne0
+    \end{align*}
+    \booknavref{節：平行・垂直・一直線上}{本文へ.}
     \item[正三角形の同値条件] 相異なる3点について,三角形ABCが正三角形であることは
     \[
       \alpha^2+\beta^2+\gamma^2=\alpha\beta+\beta\gamma+\gamma\alpha
@@ -210,6 +215,7 @@
     \[
       |\alpha+\beta|^2+|\alpha-\beta|^2=2\left(|\alpha|^2+|\beta|^2\right)
     \]
+    また,$\alpha\ne0$,$\beta\ne0$のとき,$|\alpha+\beta|=|\alpha-\beta|\iff\frac{\alpha}{\beta}$が純虚数である.
     \booknavref{節：絶対値を外す}{本文へ.}
     \item[単位円上の点] $z\ne0$とする.
     \[
@@ -227,15 +233,16 @@
       z\overline{z}+\overline{\beta}z+\beta\overline{z}+k=0
     \]
     は$|z+\beta|^2=|\beta|^2-k$となる.
-    右辺が正なら中心$-\beta$,半径$\sqrt{|\beta|^2-k}$の円である. \booknavref{節：円と直線の方程式}{本文へ.}
-    \item[直線] 次の三通りに書ける.
-    \begin{align*}
-      |z-\alpha|&=|z-\beta|,\\
-      \frac{z-\alpha}{\beta-\alpha}&\text{が実数},\\
-      \overline{\gamma}z+\gamma\overline{z}&=k
-    \end{align*}
-    3つ目では$\gamma\ne0$,$k$は実数である.
+    右辺が正なら中心$-\beta$,半径$\sqrt{|\beta|^2-k}$の円である.
+    右辺が$0$なら1点,負なら図形はない.
     線分ABを直径とする円は,$\frac{z-\alpha}{z-\beta}$が純虚数($z\ne\alpha,\beta$)になる点の全体である. \booknavref{節：円と直線の方程式}{本文へ.}
+    \item[直線] 直線は,次の三通りで表せる.図形に応じて使い分ける.
+    \begin{enumerate}[label=(\roman*),parsep=3pt]
+      \item 2点A$(\alpha)$,B$(\beta)$の垂直二等分線:$|z-\alpha|=|z-\beta|$
+      \item 2点A,Bを通る直線:$\frac{z-\alpha}{\beta-\alpha}$が実数
+      \item 一般の直線:$\overline{\gamma}z+\gamma\overline{z}=k$($\gamma\ne0$,$k$は実数)
+    \end{enumerate}
+    (i)は$\gamma=\beta-\alpha$,(ii)は$\gamma=i(\beta-\alpha)$とした(iii)の形に書き直せる. \booknavref{節：円と直線の方程式}{本文へ.}
     \item[アポロニウスの円] $\alpha\ne\beta$,$k>0$,$k\ne1$のとき
     \[
       |z-\alpha|=k|z-\beta|
@@ -248,6 +255,7 @@
     \]
     である.
     中心は$\frac{\alpha-k^2\beta}{1-k^2}$,半径は$\frac{k|\alpha-\beta|}{|1-k^2|}$である. \booknavref{節：アポロニウスの円}{本文へ.}
+    \item[偏角の条件] $\alpha\ne\beta$,$0<\varphi<\pi$とする.$\arg\frac{z-\alpha}{z-\beta}=\varphi$を満たす点$z$は,線分ABを弦とする円弧(両端A,Bを除く)の上にある. \booknavref{節：軌跡と領域}{本文へ.}
     \item[三角不等式] 次が成り立つ.
     \[
       |\alpha+\beta|\le|\alpha|+|\beta|
@@ -277,7 +285,15 @@
       Cw\overline{w}+\beta w+\overline{\beta}\,\overline{w}+A=0
     \]
     となり,円・直線は円・直線に移る.
-    原点を通る円は原点を通らない直線に,原点を通らない円は原点を通らない円に移る. \booknavref{節：円・直線の像と反転}{本文へ.}
+    原点を通るのは$C=0$のとき,直線なのは$A=0$のときで,行き先は次の4通りである.
+    \begin{itemize}
+      \item 原点を通る円 $\to$ 原点を通らない直線
+      \item 原点を通る直線 $\to$ 原点を通る直線(原点を除く)
+      \item 原点を通らない直線 $\to$ 原点を通る円(原点を除く)
+      \item 原点を通らない円 $\to$ 原点を通らない円
+    \end{itemize}
+    $z=0$は変換できず,$w=0$は像にならない.
+    原点を通る図形は,原点を除いたものを移す. \booknavref{節：円・直線の像と反転}{本文へ.}
     \item[$z+\frac{1}{z}$の像] $|z|=r$($r>0$)のとき,$z=r(\cos\theta+i\sin\theta)$とおくと
     \[
       w=\left(r+\frac{1}{r}\right)\cos\theta+i\left(r-\frac{1}{r}\right)\sin\theta
@@ -305,8 +321,8 @@
       AB$\perp$AC&$u$が純虚数&\ref{節：平行・垂直・一直線上}\\\hline
       AB$\parallel$CD&$\frac{\delta-\gamma}{\beta-\alpha}$が実数&\ref{節：平行・垂直・一直線上}\\\hline
       AB$\perp$CD&$\frac{\delta-\gamma}{\beta-\alpha}$が純虚数&\ref{節：平行・垂直・一直線上}\\\hline
-      二等辺三角形&$|u|=1$($u\ne\pm1$)&\ref{節：三角形の形}\\\hline
-      直角二等辺三角形&$u=\pm i$&\ref{節：三角形の形}\\\hline
+      二等辺三角形(AB$=$AC)&$|u|=1$($u\ne\pm1$)&\ref{節：三角形の形}\\\hline
+      直角二等辺三角形(Aが直角)&$u=\pm i$&\ref{節：三角形の形}\\\hline
       正三角形&$u=\frac{1\pm\sqrt3\,i}{2}$&\ref{節：三角形の形}\\\hline
       単位円上の点&$\overline{z}=\frac{1}{z}$&\ref{節：単位円上の点}\\\hline
       2点から等距離&$|z-\alpha|=|z-\beta|$&\ref{節：円と直線の方程式}\\\hline
@@ -315,6 +331,5 @@
       アポロニウスの円&$|z-\alpha|=k|z-\beta|$&\ref{節：アポロニウスの円}\\\hline
     \end{tabular}
   \end{center}
-  二等辺三角形と直角二等辺三角形では,等しい2辺が交わる頂点をAにとる.
 
 \end{bookcolumns}

@@ -41,7 +41,7 @@
   ところが,入試の問題には「回転の問題」「軌跡の問題」といった札は付いていない.
   \sectionref{節：解法を選ぶ}で道具を選ぶ目安をつかみ,\,\sectionref{節：標準}から先の演習で,選んだ道具を使って最後まで解き切ろう.
 
-  演習は標準,応用,発展の3段で,各問は問題,方針,答え,解説の順に並ぶ.
+  演習は標準,応用,発展の3段で,各段は問題,方針,答え,解説の4つのまとまりに分かれ,同じ番号の問が対応する.
   まず問題だけを読み,手が止まったら方針だけを見よう.
   答えが合ったあとも,解説と自分の解き方を比べるとよい.
   方針・答え・解説の番号は問題の番号とつながっていて,押すと行き来できる.
@@ -56,8 +56,8 @@
     \setlength{\tabcolsep}{4pt}
     \begin{tabular}{p{8zw}|p{11zw}|c}
       条件&最初の一手&節\\ \hline
-      実数,\,3点が一直線上,平行&回転比が実数,または $w=\overline{w}$&\ref{節：平行・垂直・一直線上}\\
-      垂直,直径の円&回転比が純虚数,または $w=-\overline{w}$&\ref{節：平行・垂直・一直線上}\\
+      実数,\,3点が一直線上,平行&回転比 $u$(または調べたい量)が実数,すなわち $u=\overline{u}$&\ref{節：平行・垂直・一直線上}\\
+      垂直,直径の円&回転比 $u$(または調べたい量)が純虚数,すなわち $u=-\overline{u}$ かつ $u\ne0$&\ref{節：平行・垂直・一直線上}\\
       角,辺の比,三角形の形&回転比 $u$ を作り,\,$|u|$ と $\arg u$ を読む&\ref{節：三角形の形}\\
       回転して作る点,正多角形&回転の式 $\gamma=u(\beta-\alpha)+\alpha$ を立てる&\ref{節：点のまわりの回転}\\
       1の $n$ 乗根&$\omega^k$ と書く&\ref{節：n乗根と1のn乗根}\\
@@ -97,7 +97,8 @@
 
   \par\smallskip\noindent\textbf{座標で解く}\par
   A を原点とし,B$(b_1,b_2)$, C$(c_1,c_2)$ とおく.
-  点 $(x,y)$ を $90^\circ$ 回転すると $(-y,x)$ になるので,
+  点 $(x,y)$ を $+90^\circ$ 回転すると $(-y,x)$,\,$-90^\circ$ 回転すると $(y,-x)$ になる.
+  E は B を $-90^\circ$,G は C を $+90^\circ$ 回した点なので,
   \[
     \mathrm{E}(b_2,-b_1),\qquad \mathrm{G}(-c_2,c_1)
   \]
@@ -116,20 +117,29 @@
   \[
     \vec b\cdot\overrightarrow{\mathrm{AG}}=\vec c\cdot\overrightarrow{\mathrm{AE}}=|\vec b||\vec c|\cos(90^\circ+\theta)
   \]
-  である.これを使うと
+  である.\,$\vec b\cdot\overrightarrow{\mathrm{AE}}=\vec c\cdot\overrightarrow{\mathrm{AG}}=0$ にも注意すると
   \begin{align*}
     \overrightarrow{\mathrm{AM}}\cdot\overrightarrow{\mathrm{EG}}&=\frac12(\vec b+\vec c)\cdot(\overrightarrow{\mathrm{AG}}-\overrightarrow{\mathrm{AE}})\\
     &=\frac12\bigl(\vec b\cdot\overrightarrow{\mathrm{AG}}-\vec c\cdot\overrightarrow{\mathrm{AE}}\bigr)=0
   \end{align*}
-  となる.また $\angle\mathrm{EAG}=180^\circ-\theta$ より $\overrightarrow{\mathrm{AG}}\cdot\overrightarrow{\mathrm{AE}}=-\vec b\cdot\vec c$ なので,
+  となる.また $\angle\mathrm{EAG}=180^\circ-\theta$ より $\overrightarrow{\mathrm{AG}}\cdot\overrightarrow{\mathrm{AE}}=-\vec b\cdot\vec c$ である.
+  $\mathrm{EG}^2=|\overrightarrow{\mathrm{AG}}|^2+|\overrightarrow{\mathrm{AE}}|^2-2\,\overrightarrow{\mathrm{AG}}\cdot\overrightarrow{\mathrm{AE}}$ に代入して,
   \[
     \mathrm{EG}^2=|\vec c|^2+|\vec b|^2+2\,\vec b\cdot\vec c=|\vec b+\vec c|^2=4\,\mathrm{AM}^2
   \]
   である.
 
   \par\smallskip\noindent\textbf{三角関数で解く}\par
-  座標の解法で B$(b\cos s,\,b\sin s)$ のように極座標を使うと,回転は角に $\mp\frac{\pi}{2}$ を足す操作になる.
-  ただし長さの確認には加法定理が要る.
+  $\mathrm{AB}=p$, $\mathrm{AC}=q$, $\theta=\angle\mathrm{BAC}$ とおき,A を原点,AB を実軸の正の向きにとる.
+  回転は,偏角に $\mp\frac{\pi}{2}$ を足す操作になる.
+  B, C, E, G の偏角は $0,\ \theta,\ -\frac{\pi}{2},\ \theta+\frac{\pi}{2}$ で,加法定理より $\cos\left(\theta+\frac{\pi}{2}\right)=-\sin\theta$, $\sin\left(\theta+\frac{\pi}{2}\right)=\cos\theta$ である.
+  よって
+  \begin{align*}
+    \overrightarrow{\mathrm{EG}}&=\bigl(-q\sin\theta,\ p+q\cos\theta\bigr),\\
+    \overrightarrow{\mathrm{AM}}&=\frac12\bigl(p+q\cos\theta,\ q\sin\theta\bigr)
+  \end{align*}
+  となる.内積は $\frac12\{-q\sin\theta(p+q\cos\theta)+q\sin\theta(p+q\cos\theta)\}=0$ で,
+  $\mathrm{EG}^2=p^2+q^2+2pq\cos\theta=4\,\mathrm{AM}^2$ である.
   \sectionref{節：積と商の図形的意味}で見たとおり,複素数の積は,この加法定理を一つの積にまとめたものである.
 
   \paragraphbf{解き比べ}
@@ -157,6 +167,7 @@
   % ------------------------------------------------------------
   \section{標準}\label{節：標準}
   標準の7問は,第2章から第5章までの内容で解ける.
+  問7はやや重いので,後回しにしてよい.
 
   \subsubsection*{問題}
   \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{pr-std}{problem}]
@@ -169,7 +180,7 @@
     \item 複素数 $\alpha,\beta$ が $|\alpha|=2,\,|\beta|=3,\,|\alpha+\beta|=4$ を満たす.
       \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
         \item $|\alpha-\beta|$ の値を求めよ.
-        \item $\frac{\beta}{\alpha}$ を求めよ.
+        \item $\frac{\beta}{\alpha}$ のとりうる値をすべて求めよ.
       \end{enumerate}
     \item 複素平面上の2点 A$(-1+i)$, B$(3+3i)$ を2頂点とする正三角形 ABC について,次の問いに答えよ.
       \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
@@ -205,10 +216,10 @@
     \item 分子と分母をそれぞれ極形式にして商を作ります.\,$z^n$ は偏角を $n$ 倍して考え,実数になる条件を $n$ についての整数の条件に直します.
     \item $|\alpha+\beta|^2$ を $(\alpha+\beta)(\overline{\alpha}+\overline{\beta})$ で展開すると,\,$\overline{\alpha}\beta$ の実部が現れます.\,$\frac{\beta}{\alpha}$ は分母と分子に $\overline{\alpha}$ を掛けて見ます.
     \item 正三角形なら,AC は AB を A のまわりに $\pm60^\circ$ 回転した辺です.回転は $\cos(\pm60^\circ)+i\sin(\pm60^\circ)$ を掛けて表します.
-    \item $u=\frac{\gamma-\alpha}{\beta-\alpha}$ とおき,与えられた式を $u$ の2次方程式に直します.\,$|u|$ と $\arg u$ から,辺の比と角を読みます.
+    \item $\beta=\alpha+b,\ \gamma=\alpha+c$ とおいて与えられた式に代入すると,\,$\alpha$ を含む項が消えて $b,c$ の式になります.それを $b^2$ で割ると,\,$u=\frac{c}{b}=\frac{\gamma-\alpha}{\beta-\alpha}$ の2次方程式です.\,$|u|$ と $\arg u$ から,辺の比と角を読みます.
     \item 右辺を極形式で書き,\,$z$ も極形式でおきます.\,6つの点は同じ円周上に並ぶので,三角形に分けて面積を足します.
     \item 絶対値は2乗して,\,$z\overline{z}$ を使って展開します.(2)は $w=\frac{z-4}{z-1}$ とおいて $w+\overline{w}=0$ を使い,円周上の点のうち,\,$w$ が定まらない点と $w=0$ になる点を落とさないようにします.
-    \item 領域は,円板と,原点を頂点とする角の領域の共通部分です.図にかき,\,$z=r(\cos\theta+i\sin\theta)$ とおいて,円板の条件を $r$ と $\theta$ の不等式にします.(2)(3)は,定点から領域までの最短距離です.円周上の最も近い点が領域に入るかを確かめます.
+    \item 領域は,円板と,原点を頂点とする角の領域の共通部分です.図にかき,\,$z=r(\cos\theta+i\sin\theta)$ とおいて,円板の条件を $r$ と $\theta$ の不等式にします.(2)は,定点から円板までの最短距離です.円周上の最も近い点が領域に入るかを確かめます.(3)は,最も近い点(定点 $4$ 自身)が領域の外にあるので,境界の半直線までの距離を考えるか,\,$|z-4|^2$ を $r,\theta$ で表して調べます.
   \end{enumerate}
 
   \subsubsection*{答え}
@@ -292,13 +303,13 @@
       \par\smallskip\noindent\textbf{【別解】}\par
       $w=\frac{\beta}{\alpha}$ とおくと,\,$|w|=\frac32$ で,\,$|\alpha+\beta|=|\alpha||1+w|$ より $|1+w|=2$ である.
       $|1+w|^2=1+|w|^2+2\,\mathrm{Re}\,w$ に入れると $4=1+\frac94+2\,\mathrm{Re}\,w$ となり,\,$\mathrm{Re}\,w=\frac38$ を得る.
-      $\alpha$ で割ることは,平面全体を回転・拡大して $\alpha$ を $1$ に移すことにあたり,条件の形は変わらない.
     \item A, B を表す複素数を $\alpha=-1+i,\,\beta=3+3i$ とすると,\,$\beta-\alpha=4+2i$ である.
 
       (1) 正三角形なら AC=AB, $\angle\mathrm{BAC}=60^\circ$ なので,C は B を A のまわりに $\pm60^\circ$ 回転した点である.
       \begin{align*}
         \gamma-\alpha&=(\beta-\alpha)\left(\frac12\pm\frac{\sqrt3}{2}\,i\right)\\
         &=(4+2i)\left(\frac12\pm\frac{\sqrt3}{2}\,i\right)\\
+        &=\left(2\pm2\sqrt3\,i\right)+\left(i\mp\sqrt3\right)\\
         &=(2\mp\sqrt3)+(1\pm2\sqrt3)\,i
       \end{align*}
       $\alpha=-1+i$ を加えて,\,$\gamma=(1\mp\sqrt3)+(2\pm2\sqrt3)\,i$(複号同順)を得る.
@@ -314,13 +325,13 @@
       \]
       である.
     \item $\beta-\alpha\ne0$ である.三角形の形は回転比 $\frac{\gamma-\alpha}{\beta-\alpha}$ だけで決まるので,与えられた式をこの形に直す.
-      左辺から右辺を引くと,\,$\gamma-\alpha$ と $\beta-\alpha$ を使って次のように整理できる.
-      \begin{align*}
-        &3\alpha^2+4\beta^2+\gamma^2-6\alpha\beta-2\beta\gamma\\
-        &=(\gamma-\alpha)^2-2(\gamma-\alpha)(\beta-\alpha)\\
-        &\qquad+4(\beta-\alpha)^2
-      \end{align*}
-      これが $0$ なので,\,$(\beta-\alpha)^2$ で割り,\,$u=\frac{\gamma-\alpha}{\beta-\alpha}$ とおくと,
+      $\beta-\alpha=b,\ \gamma-\alpha=c$ とおき,\,$\beta=\alpha+b,\ \gamma=\alpha+c$ を左辺から右辺を引いた式に代入する.
+      $\alpha^2$ の係数は $3+4+1-6-2=0$ で,\,$\alpha$ の係数は $8b+2c-6b-2(b+c)=0$ となって消えるので,
+      \[
+        3\alpha^2+4\beta^2+\gamma^2-6\alpha\beta-2\beta\gamma=c^2-2bc+4b^2
+      \]
+      である.
+      これが $0$ なので,\,$b^2$ で割り,\,$u=\frac{c}{b}=\frac{\gamma-\alpha}{\beta-\alpha}$ とおくと,
       \[
         u^2-2u+4=0,\qquad u=1\pm\sqrt3\,i=2\left(\cos\frac{\pi}{3}\pm i\sin\frac{\pi}{3}\right)
       \]
@@ -401,6 +412,7 @@
       最小値は $|4i-2|-2=2\sqrt5-2$ である.
 
       (3) 点 $4$ は円周上にあるが,偏角が $0$ なので領域の外にある.
+      最も近い点が領域に入らないので,\,$r,\theta$ で調べる.
       $|z-4|^2=r^2-8r\cos\theta+16$ を平方完成すると
       \[
         |z-4|^2=(r-4\cos\theta)^2+16\sin^2\theta
