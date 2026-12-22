@@ -1,0 +1,28 @@
+\documentclass[10pt,uplatex,dvipdfmx,nomag]{jsbook}
+\usepackage{enumitem}
+\input{tex/book-links.tex}
+% tests/test-book-parts.py が %ROUTE% と %MUTATION% を置き換えて組む。
+%ROUTE%
+\begin{document}
+% 4つの部分がそろった群。番号付きの項目も持つ。
+\bookpart{full}{problem}
+\begin{enumerate}[format=\bookitems{full}{problem}]\item 一 \item 二\end{enumerate}
+\bookpart{full}{hint}
+\begin{enumerate}[format=\bookitems{full}{hint}]\item 一 \item 二\end{enumerate}
+\bookpart{full}{answer}
+\begin{enumerate}[format=\bookitems{full}{answer}]\item 一 \item 二\end{enumerate}
+\bookpart{full}{solution}
+\begin{enumerate}[format=\bookitems{full}{solution}]\item 一 \item 二\end{enumerate}
+
+% 方針と解法のない群。見出しの文字を指定し、段落の扱いを周りに任せる形も使う。
+\noindent\bookpart*[【問題】]{short}{problem}\par
+\bookpart{short}{answer}
+
+% 項目を2つのリストに分けた群（2つ目は start=2）。
+\begin{enumerate}[format=\bookitems{split}{problem}]\item 一\end{enumerate}
+\begin{enumerate}[start=2,format=\bookitems{split}{problem}]\item 二\end{enumerate}
+\begin{enumerate}[format=\bookitems{split}{answer}]\item 一 \item 二\end{enumerate}
+
+\bookproblemref{full}{2}{問2}へ戻る.
+%MUTATION%
+\end{document}

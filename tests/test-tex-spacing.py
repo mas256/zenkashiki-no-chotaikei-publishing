@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Regression checks for punctuation spacing, stable imports, and source navigation."""
-import gzip
 import importlib.util
-import os
 from pathlib import Path
-import re
+import subprocess
 import shutil
 import tempfile
 import unittest
@@ -55,30 +53,42 @@ class PunctuationSpacingTests(unittest.TestCase):
                   '\n% Comment,$x$\n' + r'\verb|Text,$x$| Text,\$2 Text,\reference{key}')
         self.assertEqual(spacing.rewrite(source), source.replace(r'{Text,$', r'{Text,\,$'))
 
+    def test_layout_switch_gets_the_gap_in_each_edition_that_needs_it(self):
+        cases = [
+            # A4 is empty, so the following math decides; mobile breaks the line.
+            ('Text,\\BookMathLayout{}{\\\\}%\n  $x$', 'Text,\\BookMathLayout{\\,}{\\\\}%\n  $x$'),
+            # Each edition starts with its own target.
+            ('Text,\\BookMathLayout{$a$}{\\\\$b$}', 'Text,\\BookMathLayout{\\,$a$}{\\\\$b$}'),
+            ('Text.\\BookMathLayout{2つ}{$x$}', 'Text.\\BookMathLayout{\\,2つ}{\\,$x$}'),
+            # Punctuation inside an argument still follows the normal rule.
+            ('式\\BookMathLayout{a,$x$}{b}', '式\\BookMathLayout{a,\\,$x$}{b}'),
+        ]
+        for source, expected in cases:
+            with self.subTest(source=source):
+                self.assertEqual(spacing.rewrite(source), expected)
+                self.assertEqual(spacing.rewrite(expected), expected)
+                self.assertEqual(spacing.rewrite(expected, insert=False, clean=True), source)
+        for unchanged in ('Text,\\BookMathLayout{}{\\\\}%\n\\[x\\]',
+                          'Text,\\BookMathLayout{}{\\\\} $x$',
+                          'Text,\\BookMathLayout{\\[x\\]}{\\[y\\]}',
+                          'Text,\\BookMathLayoutX{}{}$x$'):
+            with self.subTest(unchanged=unchanged):
+                self.assertEqual(spacing.rewrite(unchanged), unchanged)
+                self.assertEqual(spacing.rewrite(unchanged, insert=False, clean=True), unchanged)
+
     def test_display_math_does_not_get_inline_spacing(self):
         source = r'Text.$$x$$ Text.\[x\] Text.\,$$x$$'
         self.assertEqual(spacing.rewrite(source), source)
         self.assertEqual(spacing.rewrite(source, insert=False, clean=True), source)
 
-    def test_synctex_byte_anchors_and_mixed_windows_encodings(self):
-        data = b'SyncTeX Version:1\nInput:1:/long/path.tex\n!1\n{1\n!3\n}1\n!4\n'
-        restored = spacing.repair_anchors(data)
-        previous = 0
-        for match in re.finditer(rb'(?m)^!([0-9]+)\n', restored):
-            self.assertEqual(int(match[1]), match.start() - previous)
-            previous = match.start()
-        data = 'INPUT 日本語.tex\n'.encode('utf-8') + 'INPUT 原稿.tex\n'.encode('cp932')
-        self.assertEqual(spacing.decode_tex(data)[0], 'INPUT 日本語.tex\nINPUT 原稿.tex\n')
 
-
-class ImportPipelineTests(unittest.TestCase):
+class GeneratedTreeTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.repository = Path(self.temporary.name)
         self.book = self.repository / '日本語の原稿'
         self.book.mkdir()
-        self.cache = self.repository / 'out/tex-spacing/test'
         self.main = self.book / 'main.tex'
         self.main.write_text(
             r'\documentclass{article}\usepackage{import}\input{.book-import-map.tex}' '\n'
@@ -86,53 +96,96 @@ class ImportPipelineTests(unittest.TestCase):
         self.body = self.book / '章 本文/body.tex'
         self.body.parent.mkdir()
         self.body.write_text('% BOOK-FILE-ID: body\nText,$x$.2つ\n', encoding='utf-8')
+        self.target = self.repository / 'gen'
+
+    def generate(self, *, check=False):
+        files = spacing.generated_files(self.repository, books=(self.book.name,))
+        return spacing.sync(files, self.target, check=check)
 
     def generated(self, path):
-        return spacing.generated_path(path, self.book, self.cache)
+        return self.target / path.relative_to(self.repository)
 
-    def test_stable_ids_point_to_generated_inputs_and_keep_sources_unchanged(self):
+    def notice(self, path):
+        return spacing.NOTICE.format(source=path.relative_to(self.repository).as_posix())
+
+    def test_generated_tree_mirrors_sources_with_spacing_and_same_lines(self):
         original = self.body.read_bytes()
-        names = spacing.prepare(self.book, self.cache)
+        self.generate()
         self.assertEqual(self.body.read_bytes(), original)
-        self.assertEqual(self.generated(self.body).read_text(), '% BOOK-FILE-ID: body\nText,\\,$x$.\\,2つ\n')
+        text = self.generated(self.body).read_text()
+        self.assertEqual(text, '% BOOK-FILE-ID: body\nText,\\,$x$.\\,2つ\n' + self.notice(self.body))
+        self.assertEqual(text.splitlines()[:2], ['% BOOK-FILE-ID: body', 'Text,\\,$x$.\\,2つ'])
+        # Relative paths: the map and the main file need no rewriting.
         mapping = self.generated(self.book / '.book-import-map.tex').read_text()
-        self.assertIn(self.generated(self.body).parent.as_posix() + '/', mapping)
-        self.assertIn(r'\BookImport{body}', self.generated(self.main).read_text())
-        self.assertIn(self.generated(self.book / '.book-import-map.tex').as_posix(), self.generated(self.main).read_text())
-        self.assertEqual(names[self.generated(self.body).relative_to(self.cache).as_posix()], self.body.as_posix())
-        self.assertEqual(original.count(b'\n'), self.generated(self.body).read_bytes().count(b'\n'))
+        self.assertIn(r'\import{章 本文/}{body.tex}', mapping)
+        self.assertNotIn(self.repository.as_posix(), mapping)
+        self.assertTrue(self.generated(self.main).read_text().startswith(self.main.read_text()))
+        self.assertIn('uplatex', self.generated(self.book / '.latexmkrc').read_text())
+        self.assertNotIn('python', self.generated(self.book / '.latexmkrc').read_text())
+        # Read-only, so that editing gen/ by mistake fails in the editor.
+        self.assertFalse(self.generated(self.body).stat().st_mode & 0o222)
         timestamp = self.generated(self.body).stat().st_mtime_ns
-        spacing.prepare(self.book, self.cache)
+        self.assertEqual(self.generate(check=True), [])
+        self.generate()
         self.assertEqual(timestamp, self.generated(self.body).stat().st_mtime_ns)
 
+    def test_check_reports_outdated_missing_and_stale_files_without_writing(self):
+        self.generate()
+        self.body.write_text('% BOOK-FILE-ID: body\nChanged,$y$\n', encoding='utf-8')
+        stale = self.target / 'old.tex'
+        stale.write_text('stale')
+        differences = self.generate(check=True)
+        self.assertIn('outdated: gen/日本語の原稿/章 本文/body.tex', differences)
+        self.assertIn('stale: gen/old.tex', differences)
+        self.assertTrue(stale.exists())
+        self.generate()
+        self.assertFalse(stale.exists())
+        self.assertEqual(self.generate(check=True), [])
+
+    def test_build_outputs_left_in_gen_are_kept(self):
+        self.generate()
+        output = self.generated(self.main).with_suffix('.pdf')
+        output.write_bytes(b'%PDF')
+        self.generate()
+        self.assertTrue(output.exists())
+
     def test_id_survives_rename_and_stale_generated_file_is_removed(self):
-        spacing.prepare(self.book, self.cache)
+        self.generate()
         previous = self.generated(self.body)
         moved = self.book / '移動した章/改名.tex'
         moved.parent.mkdir()
         self.body.rename(moved)
-        spacing.prepare(self.book, self.cache)
+        self.generate()
         self.assertFalse(previous.exists())
+        self.assertFalse(previous.parent.exists())
         self.assertTrue(self.generated(moved).is_file())
-        self.assertIn(self.generated(moved).parent.as_posix(), self.generated(self.book / '.book-import-map.tex').read_text())
+        self.assertIn(r'\import{移動した章/}{改名.tex}',
+                      self.generated(self.book / '.book-import-map.tex').read_text())
 
-    def test_missing_and_duplicate_ids_stop_the_build(self):
+    def test_missing_and_duplicate_ids_stop_generation(self):
         self.main.write_text(self.main.read_text().replace('{body}', '{missing}'))
-        with self.assertRaisesRegex(ValueError, 'unknown or ambiguous'):
-            spacing.prepare(self.book, self.cache)
+        with self.assertRaisesRegex(ValueError, 'inconsistent|unknown or ambiguous'):
+            self.generate()
         self.main.write_text(self.main.read_text().replace('{missing}', '{body}'))
         (self.book / 'duplicate.tex').write_bytes(self.body.read_bytes())
-        with self.assertRaisesRegex(ValueError, 'unknown or ambiguous'):
-            spacing.prepare(self.book, self.cache)
+        with self.assertRaisesRegex(ValueError, 'inconsistent|unknown or ambiguous'):
+            self.generate()
 
     def test_legacy_inputs_and_preamble_entry_point_are_supported(self):
         self.main.write_text(r'\input{preamble.tex}\begin{document}\input{章 本文/body.tex}\end{document}')
         preamble = self.book / 'preamble.tex'
         preamble.write_text(r'\documentclass{article}\def\Example{Text,$x$}')
-        spacing.prepare(self.book, self.cache)
+        self.generate()
         self.assertEqual(spacing.main_tex(self.book), self.main)
-        self.assertEqual(self.generated(preamble).read_text(), preamble.read_text())
-        self.assertIn(self.generated(self.body).as_posix(), self.generated(self.main).read_text())
+        self.assertEqual(self.generated(preamble).read_text(), preamble.read_text() + '\n' + self.notice(preamble))
+        self.assertIn(r'\input{章 本文/body.tex}', self.generated(self.main).read_text())
+        self.assertFalse(self.generated(self.book / '.book-import-map.tex').exists())
+
+    def test_extra_entry_points_beside_the_main_file_are_copied(self):
+        wrapper = self.book / 'mobile.tex'
+        wrapper.write_text('\\def\\BookMobile{1}\n\\input{main.tex}\n')
+        self.generate()
+        self.assertEqual(self.generated(wrapper).read_text(), wrapper.read_text() + self.notice(wrapper))
 
     def test_cleanup_follows_current_imports_and_leaves_math_and_archives(self):
         self.body.write_text('% BOOK-FILE-ID: body\nText,\\,$x$ and $a,\\,b$\n')
@@ -144,70 +197,21 @@ class ImportPipelineTests(unittest.TestCase):
         self.assertFalse(spacing.clean_sources(self.book, check=True))
 
     @unittest.skipUnless(ENGINE, 'A LaTeX engine is needed for the compilation check')
-    def test_actual_compiler_uses_spacing_and_synctex_points_at_original_sources(self):
-        self.main.write_text(self.main.read_text().replace(
-            r'\begin{document}',
-            r'\AddToHook{file/before}{\typeout{BOOK-BEGIN:\CurrentFilePath\CurrentFile}}'
-            r'\begin{document}'))
+    def test_plain_engine_compiles_gen_and_reports_the_manuscript_line(self):
         self.body.write_text(
             '% BOOK-FILE-ID: body\n'
             r'\setbox0=\hbox{Text,\,$x$}\setbox1=\hbox{Text,$x$}' '\n'
             r'\ifdim\wd0=\wd1\typeout{SPACE-PASS}\else\errmessage{Spacing missing}\fi' '\n'
-            r'\box0\box1' '\n')
-        previous = Path.cwd()
-        os.chdir(self.book)
-        self.addCleanup(os.chdir, previous)
-        result = spacing.compile_tex(['-halt-on-error', '-interaction=batchmode', '-recorder',
-                                      '-synctex=1', str(self.main)], self.book, self.cache, engine=ENGINE)
-        log = (self.book / 'main.log').read_text(errors='replace')
-        self.assertEqual(result, 0, log[-3000:])
+            r'\errmessage{INTENTIONAL TEST ERROR}' '\n', encoding='utf-8')
+        self.generate()
+        book = self.generated(self.book)
+        run = subprocess.run([ENGINE, '-halt-on-error', '-interaction=batchmode', '-file-line-error',
+                              'main.tex'], cwd=book, capture_output=True)
+        log = (book / 'main.log').read_text(errors='replace')
+        self.assertNotEqual(run.returncode, 0)
         self.assertIn('SPACE-PASS', log)
-        self.assertIn(self.body.as_posix(), log)
-        self.assertIn('BOOK-BEGIN:' + self.body.as_posix(), log)
-        self.assertNotIn((self.cache / 'tree').as_posix(), log)
-        recorder = (self.book / 'main.fls').read_text()
-        self.assertIn('INPUT ' + self.body.as_posix(), recorder)
-        navigation = gzip.decompress((self.book / 'main.synctex.gz').read_bytes()).decode('utf-8')
-        self.assertIn(self.body.as_posix(), navigation)
-        self.assertNotIn((self.cache / 'tree').as_posix(), navigation)
-
-    @unittest.skipUnless(ENGINE, 'A LaTeX engine is needed for the error-location check')
-    def test_failed_compilation_reports_the_original_source(self):
-        self.body.write_text('% BOOK-FILE-ID: body\n' + r'\errmessage{INTENTIONAL TEST ERROR}')
-        previous = Path.cwd()
-        os.chdir(self.book)
-        self.addCleanup(os.chdir, previous)
-        result = spacing.compile_tex(['-halt-on-error', '-interaction=batchmode', '-file-line-error',
-                                      '-recorder', str(self.main)], self.book, self.cache, engine=ENGINE)
-        self.assertNotEqual(result, 0)
-        log = (self.book / 'main.log').read_text(errors='replace')
-        self.assertIn(self.body.as_posix() + ':2:', log)
-        self.assertNotIn((self.cache / 'tree').as_posix(), log)
-
-    @unittest.skipUnless(ENGINE, 'A LaTeX engine is needed for the mobile wrapper check')
-    def test_mobile_wrapper_outside_book_and_source_edits_are_picked_up(self):
-        self.body.write_text('% BOOK-FILE-ID: body\n\\typeout{OLD-CONTENT}Text,$x$\n')
-        spacing.prepare(self.book, self.cache)
-        self.body.write_text('% BOOK-FILE-ID: body\n\\typeout{NEW-CONTENT}Text,$x$\n')
-        output = self.repository / 'mobile output'
-        output.mkdir()
-        wrapper = output / 'mobile.tex'
-        wrapper.write_text(r'\def\BookMobile{1}\input{main.tex}')
-        previous = Path.cwd()
-        os.chdir(self.book)
-        self.addCleanup(os.chdir, previous)
-        result = spacing.compile_tex(['-halt-on-error', '-interaction=batchmode', '-recorder',
-                                      '-synctex=1', '-output-directory=' + str(output), str(wrapper)],
-                                     self.book, self.cache, engine=ENGINE)
-        log = (output / 'mobile.log').read_text(errors='replace')
-        self.assertEqual(result, 0, log[-3000:])
-        self.assertIn('NEW-CONTENT', log)
-        self.assertNotIn('OLD-CONTENT', log)
-        self.assertFalse((self.book / 'mobile.dvi').exists())
-        self.assertTrue((output / 'mobile.dvi').exists())
-        navigation = gzip.decompress((output / 'mobile.synctex.gz').read_bytes()).decode('utf-8')
-        self.assertIn(wrapper.as_posix(), navigation)
-        self.assertNotIn((self.cache / 'wrappers').as_posix(), navigation)
+        # The same line number as the manuscript, under gen/.
+        self.assertIn('章 本文/body.tex:4:', log)
 
 
 if __name__ == '__main__':

@@ -87,7 +87,7 @@ function bookFileIndex(root) {
   for (const entry of readdirSync(root,{recursive:true,withFileTypes:true})) {
     if (!entry.isFile() || !entry.name.endsWith(".tex")) continue;
     const full=join(entry.parentPath ?? entry.path,entry.name);
-    if (/(^|[\\/])(\.git|old|tmp|out|node_modules)([\\/]|$)/.test(full.slice(root.length))) continue;
+    if (/(^|[\\/])(\.git|gen|old|tmp|out|node_modules)([\\/]|$)/.test(full.slice(root.length))) continue;
     const id=readFileSync(full,"utf8").match(/^\uFEFF?%\s*BOOK-FILE-ID:\s*(f-[0-9a-f]+)/m)?.[1];
     if (id) index.set(id,full.slice(root.length).replace(/^[\\/]/,""));
   }
@@ -102,6 +102,8 @@ export function verifyTeX(readText, pdfDestinations = null) {
     for (const m of text.matchAll(/\\input\{([^}]+)\}|\\BookImport\{([^}]+)\}/g)) {
       if (m[2]) { assert(index.has(m[2]),"unknown BookImport "+m[2]); visit(index.get(m[2])); continue; }
       const ref=m[1];
+      // The import map is generated into gen/ only; BookImport IDs use the index.
+      if (/(^|\/)\.book-import-map\.tex$/.test(ref)) continue;
       visit(ref.startsWith("../") ? ref.slice(3) : "発展-new/"+ref);
     }
   }
@@ -133,10 +135,12 @@ export function verifyTeX(readText, pdfDestinations = null) {
     }
     for (const m of text.matchAll(/\\(?:sectionref|chapterref|headingref|booknavref|ref)\*?\{([^}#]+)\}|\\hyperref\[([^]#]+)\]/g))
       references.push(m[1]||m[2]);
+    // \bookproblemref targets, item numbering, and link targets are checked by
+    // tex/book-links.tex while typesetting; here only the counts are read.
     for (const m of text.matchAll(/\\bookproblemref\{([^}#]+)\}\{(\d+)\}\{[^}]+\}/g))
       problemRefs.push({id:m[1],number:Number(m[2])});
     for (const m of text.matchAll(/\\begin\{enumerate\}\[([^\n]*)\]/g)) {
-      const f=m[1].match(/\\bookitemlink\{([^}]+)\}\{([^}]+)\}\{([^}]+)\}/);
+      const f=m[1].match(/\\bookitems\{([^}]+)\}\{([^}]+)\}/);
       if (!f) continue;
       let depth=1,count=0,t;
       const tokens=/\\(begin|end)\{enumerate\}|\\item\b/g;
@@ -150,23 +154,10 @@ export function verifyTeX(readText, pdfDestinations = null) {
       const start=Number(m[1].match(/(?:^|,)\s*start\s*=\s*(\d+)/)?.[1] ?? 1);
       assert(start>0,"invalid first item number "+id+":"+role);
       groups[id][role]??=new Set();
-      for (let number=start;number<start+count;number++) {
-        assert(!groups[id][role].has(number),"duplicate item target "+id+":"+role+":"+number);
-        groups[id][role].add(number);
-      }
+      for (let number=start;number<start+count;number++) groups[id][role].add(number);
     }
   }
   for (const ref of references) assert(labels.has(ref),"missing heading reference "+ref);
-  for (const ref of problemRefs)
-    assert(groups[ref.id]?.problem?.has(ref.number),"missing problem reference "+ref.id+":"+ref.number);
-  for (const [id,roles] of Object.entries(groups)) {
-    assert(roles.problem,"missing problem list "+id);
-    for (let number=1;number<=roles.problem.size;number++)
-      assert(roles.problem.has(number),"non-contiguous problem numbers "+id);
-    for (const [role,numbers] of Object.entries(roles))
-      assert(numbers.size===roles.problem.size && [...numbers].every(number=>roles.problem.has(number)),
-        "item number mismatch "+id+":"+role);
-  }
   assert(groups["practice-basic"].problem.size===55,"standard exercise count changed");
   assert(groups["practice-advanced"].problem.size===10,"advanced exercise count changed");
   assert(groups["practice-bridge"].problem.size===10,"bridge exercise count changed");

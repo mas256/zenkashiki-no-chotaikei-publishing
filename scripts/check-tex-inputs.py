@@ -7,73 +7,16 @@ import re
 import sys
 
 
-COMMAND = re.compile(r'\\(?:[a-zA-Z@]+|.)', re.S)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import texlex  # noqa: E402  (shared rules for reading TeX)
+
 FILE_ID = re.compile(
     r'(?m)^\ufeff?[ \t]*%[ \t]*BOOK-FILE-ID:[ \t]*([A-Za-z0-9][A-Za-z0-9._-]*)[ \t]*\r?$'
 )
 GENERATED_MAP = '.book-import-map.tex'
-SKIP_DIRS = {'.git', 'out', 'site', 'dist', 'node_modules', '__pycache__'}
-LITERAL_ENVIRONMENTS = {
-    'verbatim', 'verbatim*', 'Verbatim', 'lstlisting', 'minted', 'comment',
-    'tikzpicture',
-}
-
-
-def skip_space_and_comments(text, position):
-    while position < len(text):
-        if text[position].isspace():
-            position += 1
-        elif text[position] == '%':
-            newline = text.find('\n', position)
-            position = len(text) if newline < 0 else newline + 1
-        else:
-            break
-    return position
-
-
-def read_group(text, position):
-    position = skip_space_and_comments(text, position)
-    if position >= len(text) or text[position] != '{':
-        return None
-    start = position + 1
-    depth = 1
-    position += 1
-    while position < len(text):
-        if text[position] == '\\':
-            match = COMMAND.match(text, position)
-            position = match.end() if match else position + 1
-            continue
-        if text[position] == '%':
-            newline = text.find('\n', position)
-            position = len(text) if newline < 0 else newline + 1
-            continue
-        if text[position] == '{':
-            depth += 1
-        elif text[position] == '}':
-            depth -= 1
-            if depth == 0:
-                return text[start:position], position + 1
-        position += 1
-    return None
-
-
-def skip_optional_groups(text, position):
-    position = skip_space_and_comments(text, position)
-    while position < len(text) and text[position] == '[':
-        depth = 1
-        position += 1
-        while position < len(text) and depth:
-            if text[position] == '\\':
-                match = COMMAND.match(text, position)
-                position = match.end() if match else position + 1
-                continue
-            if text[position] == '[':
-                depth += 1
-            elif text[position] == ']':
-                depth -= 1
-            position += 1
-        position = skip_space_and_comments(text, position)
-    return position
+SKIP_DIRS = {'.git', 'gen', 'out', 'site', 'dist', 'node_modules', '__pycache__'}
+skip_space_and_comments = texlex.skip_space_and_comments
+read_group = texlex.read_group
 
 
 def references(text):
@@ -81,14 +24,13 @@ def references(text):
     position = 0
     while position < len(text):
         if text[position] == '%':
-            newline = text.find('\n', position)
-            position = len(text) if newline < 0 else newline + 1
+            position = texlex.comment_end(text, position)
             continue
         if text[position] != '\\':
             position += 1
             continue
 
-        match = COMMAND.match(text, position)
+        match = texlex.COMMAND.match(text, position)
         if not match:
             position += 1
             continue
@@ -96,29 +38,21 @@ def references(text):
         after = match.end()
 
         if command == 'verb':
-            if after < len(text) and text[after] == '*':
-                after += 1
-            delimiter = text[after:after + 1]
-            end = text.find(delimiter, after + 1) if delimiter else -1
-            position = len(text) if end < 0 else end + 1
+            position = texlex.verb_end(text, after)
             continue
-
         if command in {'url', 'nolinkurl', 'path'}:
             group = read_group(text, after)
             position = group[1] if group else after
             continue
         if command == 'href':
-            first = read_group(text, skip_optional_groups(text, after))
+            first = read_group(text, texlex.skip_optional_groups(text, after))
             second = read_group(text, first[1]) if first else None
             position = second[1] if second else (first[1] if first else after)
             continue
-
         if command == 'begin':
             group = read_group(text, after)
-            if group and group[0] in LITERAL_ENVIRONMENTS:
-                closing = r'\end{' + group[0] + '}'
-                end = text.find(closing, group[1])
-                position = len(text) if end < 0 else end + len(closing)
+            if group and group[0] in texlex.LITERAL_ENVIRONMENTS:
+                position = texlex.environment_end(text, group[0], group[1])
                 continue
 
         if command == 'BookImport':
@@ -142,17 +76,6 @@ def references(text):
                 continue
 
         position = after
-
-
-def main_file(book):
-    masters = []
-    for candidate in book.glob('*.tex'):
-        source = candidate.read_text(encoding='utf-8')
-        if re.search(r'(?m)^\s*\\documentclass\b', source):
-            masters.append(candidate.resolve())
-    if len(masters) != 1:
-        raise RuntimeError(f'Expected one main TeX file in {book}, found {len(masters)}')
-    return masters[0]
 
 
 def file_id_index(repository):
@@ -201,7 +124,7 @@ def render_map(index, book):
 def validate(book, output):
     book = book.resolve()
     repository = book.parent.resolve()
-    root = main_file(book)
+    root = texlex.main_tex(book)
     index = file_id_index(repository)
     errors = []
     for identifier, paths in sorted(index.items()):
@@ -247,13 +170,13 @@ def validate(book, output):
                     f'\\{command}{{{directory}{value}}}'
                 )
 
-    if not errors:
+    if not errors and output is not None:
         output = output.resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         generated = render_map(index, book)
         if not output.exists() or output.read_text(encoding='utf-8') != generated:
             output.write_text(generated, encoding='utf-8', newline='')
-    else:
+    elif errors:
         for error in errors:
             print(error, file=sys.stderr)
         return 1

@@ -56,5 +56,6 @@ __pycache__/
 .vscode/
 .idea/
 
-# Generated stable TeX import map
+# Generated stable TeX import map (gen/ keeps its copy so plain upLaTeX works)
 .book-import-map.tex
+!/gen/**/.book-import-map.tex
