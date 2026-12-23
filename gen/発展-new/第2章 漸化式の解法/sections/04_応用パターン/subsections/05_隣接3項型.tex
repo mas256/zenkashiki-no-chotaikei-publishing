@@ -2,86 +2,177 @@
 % subsection: 隣接3項間漸化式型 \, $\displaystyle a_{n+2}+pa_{n+1}+qa_n=0$
 
 \subsection{\texorpdfstring{隣接3項間型  $a_{n+2}+pa_{n+1}+qa_n=0$}{隣接3項間型}}\label{節：隣接3項型}
-\subsubsection{\texorpdfstring{付加項がない場合  $a_{n+2}+pa_{n+1}+qa_n=0$}{付加項がない場合}}\label{節：付加項がない場合}
+\subsubsection{特性方程式の解が異なる実数の場合}\label{節：付加項がない場合}
 
-今までは隣接2項間の漸化式について考えてきたが,過去2項の影響を受けるような漸化式を考えてみよう.
-この漸化式の有名な例にフィボナッチ数列の漸化式などもある.
+\paragraphbf{階段とフィボナッチ数列}
+階段を上ろう.一歩で上れるのは1段か2段である.
+では,\,10段の階段の上り方は何通りあるだろうか.
 
-一般的な形は
+いきなり10段は大変なので,小さい段数で実験してみよう.
+1段なら1通り.\,2段なら「1段ずつ」と「一気に2段」の2通り.
+3段なら$1+1+1,\ 1+2,\ 2+1$の3通り.\,4段なら5通りになる.
+ここで数え方に目を向けてほしい.\,4段目に着く直前,自分はどこにいただろうか.
+3段目か,\,2段目のどちらかである.
+3段目までの上り方は3通り,\,2段目までの上り方は2通りだから,合わせて$3+2=5$通りなのだ.
+これは何段でも変わらない.
+\[
+  1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89
+\]
+前の2つを足していくだけで,\,10段の上り方は89通りと分かった.
+
+この並びの先頭に1をもう1つ付けたものが,フィボナッチ\bookterm{sequence}{数列}である.
+\[
+  F_1=F_2=1,\qquad F_{n+2}=F_{n+1}+F_n
+\]
+さて,\,100段ならどうだろうか.足し算を続ければいつかは着くが,\bookterm{general}{一般項}が欲しくなる.
+ところが,この式には今までと違うところがある.
+次の項を決めるのに,直前の1つではなく,\,2つが要るのだ.
+
+実は,この数列の一般項はもう手の届くところにある.
+一次分数型の\bookproblemref{example-mobius-1}{4}{例題(4)}で,隣り合う項の比$\frac{F_{n+1}}{F_n}$の一般項を求めたからだ.
+比が分かっているなら,\,\sectionref*{節：階比型}と同じく掛け合わせればよい.
+$\alpha=\frac{1+\sqrt5}{2},\ \beta=\frac{1-\sqrt5}{2}$とすると,
+\[
+  \begin{aligned}
+    F_n&=\frac{F_2}{F_1}\cdot\frac{F_3}{F_2}\cdots\frac{F_n}{F_{n-1}}\\
+    &=\frac{\alpha^2-\beta^2}{\alpha-\beta}\cdot\frac{\alpha^3-\beta^3}{\alpha^2-\beta^2}\\
+    &\qquad\cdots\frac{\alpha^n-\beta^n}{\alpha^{n-1}-\beta^{n-1}}
+  \end{aligned}
+\]
+となり,途中は次々に約分されて,両端だけが残る.
+\[
+  F_n=\frac{1}{\sqrt5}\left\{\left(\frac{1+\sqrt5}{2}\right)^n-\left(\frac{1-\sqrt5}{2}\right)^n\right\}
+\]
+奇妙な式である.階段の上り方を数えていたはずなのに,\,$\sqrt5$が出てきた.
+足し算しかしていない整数の列である.それでいて,\,$n$に何を入れても必ず整数になる.
+嘘だと思うなら,\,$n=3$を入れてみてほしい.
+
+この$\sqrt5$は,どこから来たのだろうか.
+
+比を取るのは遠回りだった.元の\bookterm{recurrence}{漸化式}から直接たどってみよう.
+困っているのは,\,2つ前の項まで要ることである.\,1つ前だけで次が決まる式なら,私たちはもう解ける.
+そこで,隣り合う2項をひとかたまりにして,\,2項間の式に見せられないか考える.
+\[
+  F_{n+2}-xF_{n+1}=y\,(F_{n+1}-xF_n)
+\]
+この形になれば,\,$F_{n+1}-xF_n$が公比$y$の等比型になる.
+展開して元の式と比べると,
+\[
+  x+y=1,\qquad xy=-1
+\]
+である.和と積が分かったので,\,$x,y$は二次方程式
+\[
+  t^2-t-1=0
+\]
+の2つの解,つまり$\frac{1\pm\sqrt5}{2}$である.\,$\sqrt5$はここにいたのだ.
+
+$x$に$\alpha$を選んでも$\beta$を選んでもよいので,等比型は2本できる.
+$1-\alpha=\beta,\ 1-\beta=\alpha$だから初項もきれいに揃って,
+\[
+  \begin{aligned}
+    F_{n+1}-\alpha F_n&=\beta^n,\\
+    F_{n+1}-\beta F_n&=\alpha^n
+  \end{aligned}
+\]
+となる.下から上を引く要領で$F_{n+1}$を消せば,
+\[
+  (\alpha-\beta)F_n=\alpha^n-\beta^n
+\]
+であり,\,$\alpha-\beta=\sqrt5$で割って,先ほどと同じ式に着く.
+
+答えから$\sqrt5$が消える理由も,これで見える.
+$\alpha^n$と$\beta^n$は$\sqrt5$の符号だけが違う数なので,引けば$\sqrt5$の付いた部分だけが残り,それを$\sqrt5$で割っているのだ.
+整数になること自体は,\,$1,1$から足し算だけで作られた列なのだから,初めから分かっていた.
+
+もう1つ,遊んでみよう.\,$\beta$はおよそ$-0.618$で,何乗もすれば$0$に近づく.
+ならば,\,$\beta^n$は捨ててしまってもたいして変わらないはずだ.
+実際,\,$\frac{\alpha^{10}}{\sqrt5}$を電卓で計算すると$55.0036\ldots$となり,\,$F_{10}=55$とほとんど同じである.
+階段の上り方は,「$1.618\ldots$を掛け続ける」という等比型に,ごくわずかな補正を足したものだったのである.
+
+\paragraphbf{先人の道}
+% 史実は要・原典確認（出どころは revision-2026-12/records/05-ch4-1.md の末尾）
+ここで少し,昔の話をしよう.
+
+階段の問いは,実はとても古い.
+フィボナッチが生まれるより前,インドの学者たちは詩の韻律を調べていた.
+短い音を1拍,長い音を2拍と数えるとき,\,$n$拍の詩行の作り方は何通りあるか.
+詩行の最後は,短い音か長い音のどちらかである.だから,前の2つを足せばよい.
+1段と2段の階段と,まったく同じ数え方だ.
+12世紀の学者ヘーマチャンドラが,この数え方を書き残している.
+フィボナッチが兎の問題としてこの数列を本に載せたのは,その約50年後,\,1202年のことである.
+
+一般項の式の方は,ビネの公式と呼ばれている.
+ビネが発表したのは1843年だが,その100年以上前の1730年に,ド・モアブルがすでにこの式を書いていた.
+しかも彼が見つけていたのは,フィボナッチ数列だけでなく,同じように作られる数列の一般項を求める方法だった.
+
+詩の拍を数えた人がいて,兎を数えた人がいて,式を見つけた人がいた.
+何もないところからこの式にたどり着けと言われたら,どんな天才でも途方に暮れるだろう.
+だが,先人が道をつけてくれた後なら,私たちは数ページで同じ場所に立てる.
+そして,そこから先へ歩き出せる.学問とは,そういうものである.
+
+では,ド・モアブルにならって,もう一歩先へ進もう.
+
+\paragraphbf{一般の形で解く}
+フィボナッチ数列でうまくいったのは,係数がたまたまよかったからだろうか.確かめるために,一般の形
 \[
   a_{n+2}+pa_{n+1}+qa_n=0
 \]
-で表される.
-2項間漸化式なら解くことができるので,今回は3項間をなんとかして2項間にできないか挑戦してみよう.
+で同じことをやってみよう.
+2項間漸化式なら解くことができるので,\,3項間をなんとかして2項間にするのである.
 
-過去の天才らのアイデアを自力で出すのは難しいので今回も結論から示す.
-その手法は
-\BookMathLayout{\[
-  \begin{aligned}
-    a_{n+2}+pa_{n+1}+qa_n&=0\\
-    \iff a_{n+2}-\alpha a_{n+1}&=\beta(a_{n+1}-\alpha a_n)
-  \end{aligned}
-\]}{\[
-  \begin{aligned}
-    a_{n+2}+pa_{n+1}+qa_n&=0\\
-    &\iff a_{n+2}-\alpha a_{n+1}\\
-    &\qquad=\beta(a_{n+1}-\alpha a_n)
-  \end{aligned}
-\]}
-となる定数$\alpha,\beta$を考えることで,\,$a_n$に関しての3項間の漸化式が隣接2項の組合せ$a_{n+1}-\alpha a_n$に関する2項間の漸化式になるのだ.
-この式を変形して係数比較すると,
-\begin{align*}
-  a_{n+2}-\alpha a_{n+1}&=\beta(a_{n+1}-\alpha a_{n})\\
-  a_{n+2}-(\alpha+\beta)a_{n+1}&=-\alpha\beta a_n
-\end{align*}
-より,
+隣り合う2項をひとかたまりにして,
+\[
+  a_{n+2}-\alpha a_{n+1}=\beta(a_{n+1}-\alpha a_n)
+\]
+となる定数$\alpha,\beta$を探す.展開して係数を比べると,
 \[
   \alpha+\beta=-p,\qquad\alpha\beta=q
 \]
-解と係数の関係より,\,$\alpha,\beta$は$x^2+px+q=0$の解である.\footnote{この方程式もまた\bookterm{characteristic}{特性方程式}である.}
-すなわち,形式的には$a_{n+2}$を$x^2$,\,$a_{n+1}$を$x$,\,$a_n$を1に置き換えた二次方程式を解くことで等比型に帰着させられるのである.
-
-なお$q=0$なら先に元の式を使う.\,$a_{n+2}=-pa_{n+1}$なので,\,$p\ne0$では
+である.解と係数の関係より,\,$\alpha,\beta$は
 \[
-  a_n=a_2(-p)^{n-2}\quad(n\ge2)
+  x^2+px+q=0
 \]
-となり,\,$a_1$は与えられた値を保つ.\,$p=0$でもあるなら$n\ge3$で$a_n=0$である.
-以下では$q\ne0$,すなわち解はともに0でないとする.
+の解である.フィボナッチ数列なら$p=q=-1$で,先ほどの$t^2-t-1=0$になる.
+この方程式もまた\bookterm{characteristic}{特性方程式}と呼ぶ.
+形式的には$a_{n+2}$を$x^2$,\,$a_{n+1}$を$x$,\,$a_n$を1に置き換えればよい.
 
-$\alpha\ne\beta$なら,
+名前は同じでも,\,2項間のときとは役目が違うことに注意しよう.
+\sectionref*{節：特性方程式型}の$\alpha$は,引いて付加項を消すための値だった.
+今の$\alpha,\beta$は,等比型の公比である.
+
+なお$q=0$なら,\,$a_{n+2}=-pa_{n+1}$となって第2項から先は等比型であり,そもそも3項間ではない.
+以下では$q\ne0$,すなわち解はともに0でないとする.\footnote{$q=0$のとき,\,$p\ne0$では$a_n=a_2(-p)^{n-2}\ (n\ge2)$となり,\,$a_1$は与えられた値を保つ.\,$p=0$でもあるなら$n\ge3$で$a_n=0$である.}
+
+$\alpha\ne\beta$なら,どちらを引くかで2本の等比型ができる.
 \[
   \begin{aligned}
     b_n&=a_{n+1}-\alpha a_n,\\
     c_n&=a_{n+1}-\beta a_n
   \end{aligned}
 \]
-はそれぞれ公比$\beta,\alpha$の\bookterm{geometric}{等比数列}になる.
+と置けば,
 \begin{align*}
   b_{n+1}&=\beta b_n,& b_1&=a_2-\alpha a_1,\\
-  c_{n+1}&=\alpha c_n,& c_1&=a_2-\beta a_1.
+  c_{n+1}&=\alpha c_n,& c_1&=a_2-\beta a_1
 \end{align*}
-求まったのは元の数列ではなく,\,2項をまとめた量である.図の上段は元の2項の組,下段は$b_n$だけの漸化式を表す.
+である.求まったのは元の数列ではなく,\,2項をまとめた量であることを忘れないようにしよう.
+図の上段は元の2項の組,下段は$b_n$だけの漸化式を表す.
 \BookFigThreeTerm
 
-$b_n-c_n=(\beta-\alpha)a_n$だから,
+元へ戻すには,\,2本を引けばよい.\,$b_n-c_n=(\beta-\alpha)a_n$だから,
 \BookMathLayout{\[
-    a_n=\frac{(a_2-\alpha a_1)\beta^{n-1}-(a_2-\beta a_1)\alpha^{n-1}}{\beta-\alpha}.
+    a_n=\frac{(a_2-\alpha a_1)\beta^{n-1}-(a_2-\beta a_1)\alpha^{n-1}}{\beta-\alpha}
   \]}{\[
     \begin{aligned}
       a_n&=\frac{a_2-\alpha a_1}{\beta-\alpha}\beta^{n-1}\\
-      &\quad-\frac{a_2-\beta a_1}{\beta-\alpha}\alpha^{n-1}.
+      &\quad-\frac{a_2-\beta a_1}{\beta-\alpha}\alpha^{n-1}
     \end{aligned}
   \]}
-係数は$n$によらないので,\,$a_n=A\alpha^{n-1}+B\beta^{n-1}$と書ける.
-
-$\alpha=\beta$(重解)の場合は,作れる等比数列は$b_n=a_{n+1}-\alpha a_n$の1本だけである.
-しかし,これで$a_{n+1}-\alpha a_n$の値は分かる.
-つまり,\,$a_n$についての2項間の漸化式$a_{n+1}=\alpha a_n+b_n$が得られるので,これを\sectionref*{節：階差等比複合型}として解けばよい.
-\bookproblemref{example-three-term-1}{2}{例題(2)}で確かめよう.
+を得る.係数は$n$によらないので,\,$a_n=A\alpha^{n-1}+B\beta^{n-1}$と書ける.
 
 \begin{bookpoint}
   \textbf{POINT}\par
-  $a_{n+2}$を$x^2$,\,$a_{n+1}$を$x$,\,$a_n$を1に置き換えた2次方程式を解き,得られた2解$\alpha,\beta$をもって立てられる2漸化式
+  $a_{n+2}$を$x^2$,\,$a_{n+1}$を$x$,\,$a_n$を1に置き換えた2次方程式を解き,得られた異なる2解$\alpha,\beta$をもって立てられる2漸化式
   \begin{align*}
     \begin{cases}
       a_{n+2}-\alpha a_{n+1}=\beta(a_{n+1}-\alpha a_n) &\\
@@ -93,22 +184,22 @@ $\alpha=\beta$(重解)の場合は,作れる等比数列は$b_n=a_{n+1}-\alpha a
 \bookpart{example-three-term-1}{problem}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-three-term-1}{problem}]
   \item $a_1=1,\,a_2=1,\, a_{n+2}=5a_{n+1}-6a_n$
-  \item $a_1=1,\,a_2=4,\, a_{n+2}=4a_{n+1}-4a_n$
   \item $a_1=2,\,a_2=1,\, a_{n+2}=a_{n+1}+6a_n$
+  \item $a_1=1,\,a_2=3,\, a_{n+2}=a_{n+1}+a_n$
 \end{enumerate}
 
 \bookpart{example-three-term-1}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-three-term-1}{hint}]
   \item \bookterm{characteristic}{特性方程式}$x^2-5x+6=0$の解は異なる2つの実数解です.それぞれの解で二項をまとめ,\,2本の\bookterm{geometric}{等比数列}を作りましょう.
-  \item \bookterm{characteristic}{特性方程式}$x^2-4x+4=0$を解くと重解になります.\bookterm{geometric}{等比数列}は1本しか作れないことに注意しましょう.
   \item \bookterm{characteristic}{特性方程式}の解の1つが負になるパターンです.符号に注意して計算しましょう.
+  \item 漸化式はフィボナッチ数列と同じで,違うのは第2項だけです.何が変わり,何が変わらないかに注目しましょう.
 \end{enumerate}
 
 \bookpart{example-three-term-1}{answer}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-three-term-1}{answer}]
   \item $a_n=2^n-3^{n-1}$
-  \item $a_n=n\cdot2^{n-1}$
   \item $a_n=(-2)^{n-1}+3^{n-1}$
+  \item $a_n=\left(\frac{1+\sqrt5}{2}\right)^n+\left(\frac{1-\sqrt5}{2}\right)^n$
 \end{enumerate}
 
 \bookpart{example-three-term-1}{solution}
@@ -126,20 +217,6 @@ $\alpha=\beta$(重解)の場合は,作れる等比数列は$b_n=a_{n+1}-\alpha a
       \end{aligned}
     \]
     $b_n-c_n=a_n$より,\,$a_n=2^n-3^{n-1}$を得る.
-  \item \bookterm{characteristic}{特性方程式}$x^2-4x+4=(x-2)^2=0$は重解$2$を持つ.
-    $b_n=a_{n+1}-2a_n$と置くと,
-    \[
-      \begin{aligned}
-        b_{n+1}&=2(a_{n+1}-2a_n)=2b_n,\\
-        b_1&=4-2=2.
-      \end{aligned}
-    \]
-    従って$b_n=2^n$であり,\,$a_{n+1}-2a_n=2^n$となる.
-    $2^{n+1}$で割り,\,$c_n=\frac{a_n}{2^n}$と置けば,
-    \[
-      c_{n+1}-c_n=\frac12,\qquad c_1=\frac12.
-    \]
-    差を足すと$c_n=\frac{n}{2}$なので,\,$a_n=2^nc_n=n2^{n-1}$となる.
   \item \bookterm{characteristic}{特性方程式}$x^2-x-6=(x-3)(x+2)=0$の解は$3,-2$である.
     \begin{align*}
       a_{n+2}-3a_{n+1}&=-2(a_{n+1}-3a_n),\\
@@ -153,40 +230,37 @@ $\alpha=\beta$(重解)の場合は,作れる等比数列は$b_n=a_{n+1}-\alpha a
       \end{aligned}
     \]
     $c_n-b_n=5a_n$より,\,$a_n=(-2)^{n-1}+3^{n-1}$を得る.
+  \item \bookterm{characteristic}{特性方程式}は$x^2-x-1=0$で,解$\alpha=\frac{1+\sqrt5}{2},\ \beta=\frac{1-\sqrt5}{2}$はフィボナッチ数列と変わらない.
+    $\alpha+\beta=1,\ \alpha-\beta=\sqrt5$と$\alpha^2=\alpha+1,\ \beta^2=\beta+1$を使うと,
+    \[
+      \begin{aligned}
+        a_2-\alpha a_1&=3-\alpha=\beta+2=-\sqrt5\,\beta,\\
+        a_2-\beta a_1&=3-\beta=\alpha+2=\sqrt5\,\alpha
+      \end{aligned}
+    \]
+    となる.\,$b_n=a_{n+1}-\alpha a_n,\ c_n=a_{n+1}-\beta a_n$と置けば,
+    \[
+      b_n=-\sqrt5\,\beta^n,\qquad c_n=\sqrt5\,\alpha^n
+    \]
+    である.\,$c_n-b_n=(\alpha-\beta)a_n=\sqrt5\,a_n$より,\,$a_n=\alpha^n+\beta^n$を得る.
+
+    並べてみると$1,3,4,7,11,18,\ldots$となる.
+    フィボナッチ数列は$\alpha^n$と$\beta^n$の差を$\sqrt5$で割ったものだったが,こちらは和そのものである.
+    この数列はリュカ数列と呼ばれている.
 \end{enumerate}
 
 \paragraphbf{2つの解の和で表せる理由}\label{解釈：2つの解の和で表せる理由}
+初めの2項をどう変えても,答えはいつも$\alpha^{n-1}$と$\beta^{n-1}$を組み合わせた形になった.偶然ではない.
+
 $a_n=\alpha^{n-1}$と$a_n=\beta^{n-1}$は,どちらも$a_{n+2}+pa_{n+1}+qa_n=0$を満たす.
 この漸化式は,解を定数倍して足しても右辺が0のまま変わらないので,\,$a_n=A\alpha^{n-1}+B\beta^{n-1}$も漸化式を満たす.
 さらに$\alpha\ne\beta$なら,初めの2項についての連立方程式$A+B=a_1,\ A\alpha+B\beta=a_2$から$A,B$がただ1組に定まる.
-したがって,どのような\bookterm{initial}{初期条件}を与えても,解はこの形で表せる.この背景は付録の\chapterref{章：解法の背景と広がり}で扱う.
+したがって,どのような\bookterm{initial}{初期条件}を与えても,解はこの形で表せる.
 
-\paragraphbf{重解で一次式が残る理由}
-\bookproblemref{example-three-term-1}{2}{例題(2)}で$n$が掛かった理由を,一般の0でない重解$\alpha$でも確かめよう.
-$b_n=a_{n+1}-\alpha a_n$は公比$\alpha$の等比型なので,
-\[
-  a_{n+1}-\alpha a_n=(a_2-\alpha a_1)\alpha^{n-1}
-\]
-である.ここで$c_n=\frac{a_n}{\alpha^{n-1}}$と置く.
-両辺を$\alpha^n$で割ると,
-\[
-  c_{n+1}-c_n=\frac{a_2-\alpha a_1}{\alpha}
-\]
-となる.つまり,\,$c_n$は公差$\frac{a_2-\alpha a_1}{\alpha}$の等差数列である.
-$c_1=a_1$から$c_n$を求め,\,$a_n=\alpha^{n-1}c_n$に戻すと,
-\BookMathLayout{\[
-    a_n=\left\{a_1+(n-1)\left(\frac{a_2}{\alpha}-a_1\right)\right\}\alpha^{n-1}
-  \]}{\[
-    \begin{aligned}
-      a_n&=\left\{a_1+(n-1)\left(\frac{a_2}{\alpha}-a_1\right)\right\}\\
-      &\qquad\cdot\alpha^{n-1}
-    \end{aligned}
-  \]}
-を得る.この一定の差を$n-1$回足したことが,一次式を作ったのである.\footnote{$\alpha^{n-1}$で割ってから階差を取るこの方法は,隣接多項間漸化式で特性方程式の解が3重,\,4重に重なる場合にも使える.付録の\sectionref*{節：差分で線形漸化式を解く}では,これを別解として一般の場合に広げている.}
-$\alpha^{n-1}$と$(n-1)\alpha^{n-1}$の初めの2項は$(1,\alpha)$と$(0,\alpha)$である.
-$\alpha\ne0$なので,どのような$a_1,a_2$に対しても係数が1組に定まり,重解の場合もすべての解をこの形で表せる.
+漸化式が公比を決め,初めの2項が混ぜ具合を決めているのだ.
 
 \paragraphbf{別解：隣り合う項の比を使う}
+最初にフィボナッチ数列の一般項を出したときは,比を通った.あの道も,一般の形で通れる.
 
 ここで扱う別解は,特に計算において有利になるようなものでも,汎用性があるようなものでもない.
 しかしながら他の解法とのつながりという観点で大きな意味を持つため,解説する.
@@ -211,10 +285,189 @@ $\alpha\ne0$なので,どのような$a_1,a_2$に対しても係数が1組に定
 で元の項に戻せる.\,$n=1$の空積は$1$とする.
 
 この一次分数型の不動点の方程式$x=-p-\frac{q}{x}$は,分母を払うと特性方程式$x^2+px+q=0$になる.
-特性方程式の解が虚数のときは,\,\sectionref*{節：複素平面で見る}と同じく,比$b_n$の2つの不動点からの差の比が複素平面上で回転する.
-\sectionref{節：特性方程式の解が虚数の場合}では,隣接3項間漸化式の特性方程式の解が虚数解になる場合を扱っている.
-複素平面を通じて漸化式が回転や拡大,縮小という図形的操作とつながっていることをここで紹介することとした.
-行列を用いた詳しい説明は付録の\sectionref*{節：1つの行列で見渡す}で扱う.
+一次分数型で\bookterm{fixed}{不動点}だった値が,\,3項間では公比になる.同じ二次方程式を,別々の顔から見ていたのである.
+
+\paragraphbf{2つの解が一致したら}
+ここまで,\,$\alpha\ne\beta$であることに2度助けられた.
+等比型が2本できたのも,\,$\beta-\alpha$で割れたのも,\,2つの解が違っていたからだ.
+
+では,\,2つの解が一致してしまったら,どうなるだろうか.
+
+\subsubsection{特性方程式の解が重解の場合}\label{節：重解}
+
+\paragraphbf{1本しか作れない}
+2つの解が一致する漸化式を,実際に相手にしてみよう.
+\[
+  \begin{aligned}
+    &a_1=1,\quad a_2=4,\\
+    &a_{n+2}=4a_{n+1}-4a_n
+  \end{aligned}
+\]
+\bookterm{characteristic}{特性方程式}は$x^2-4x+4=(x-2)^2=0$で,解は$2$だけである.
+先ほどと同じように2項をまとめると,
+\[
+  a_{n+2}-2a_{n+1}=2(a_{n+1}-2a_n)
+\]
+となり,等比型が1本できる.
+もう1本を作ろうにも,引く値がほかにない.どちらを引いても同じ式になってしまうのだ.
+解が異なるときは2本を引き算して$a_{n+1}$を消したが,その手が使えない.
+
+こういうときは実験である.数項を並べてみよう.
+\[
+  1,\ 4,\ 12,\ 32,\ 80,\ 192,\ \ldots
+\]
+解は$2$なのだから,\,$2$の累乗が隠れているはずだ.\,$2^{n-1}$で割ってみる.
+\begin{center}
+  \BookMathLayout{}{\footnotesize\setlength{\tabcolsep}{4pt}}%
+  \begin{tabular}{ccccccc}\Xhline{1.5pt}
+    $n$&1&2&3&4&5&6\\\hline
+    $a_n$&1&4&12&32&80&192\\
+    $2^{n-1}$&1&2&4&8&16&32\\
+    割った値&1&2&3&4&5&6\\\Xhline{1.5pt}
+  \end{tabular}
+\end{center}
+これは見事だ.\,$a_n=n\cdot2^{n-1}$と予想できる.
+
+しかし,この$n$は何者だろうか.
+解が異なるときの答えは$A\alpha^{n-1}+B\beta^{n-1}$で,\,$n$は指数にしかいなかった.
+それが今度は,掛け算の相手として表に出てきている.
+
+\paragraphbf{残った1本で解く}
+2本目は作れなかった.だが,\,1本目が役に立たないわけではない.
+$b_n=a_{n+1}-2a_n$と置くと,
+\[
+  b_{n+1}=2b_n,\qquad b_1=4-2=2
+\]
+だから$b_n=2^n$,つまり
+\[
+  a_{n+1}=2a_n+2^n
+\]
+である.よく見てほしい.
+これは$a_n$についての2項間漸化式で,付加項が$2^n$の\sectionref*{節：階差等比複合型}ではないか.
+3項間を2項間にするという目標は,\,1本でもう果たされていたのだ.
+
+あとは既知の形である.指数の付加項は,割って片付けるのだった.
+両辺を$2^{n+1}$で割り,\,$c_n=\frac{a_n}{2^n}$と置けば,
+\[
+  c_{n+1}-c_n=\frac12,\qquad c_1=\frac12
+\]
+となる.差を足すと$c_n=\frac{n}{2}$なので,\,$a_n=2^nc_n=n\cdot2^{n-1}$を得る.予想は正しかった.
+
+そして$n$の正体も分かった.
+階差等比複合型では,掛ける数と付加項の底が違えば特性方程式型に,同じなら等差型になる.
+重解では,その2つが必ず同じになる.等差型だから,\,$n$が一次式で出てくるのである.
+
+\paragraphbf{一般の重解で確かめる}
+0でない重解$\alpha$でも確かめよう.
+$b_n=a_{n+1}-\alpha a_n$は公比$\alpha$の等比型なので,
+\[
+  a_{n+1}-\alpha a_n=(a_2-\alpha a_1)\alpha^{n-1}
+\]
+である.ここで$c_n=\frac{a_n}{\alpha^{n-1}}$と置く.
+両辺を$\alpha^n$で割ると,
+\[
+  c_{n+1}-c_n=\frac{a_2-\alpha a_1}{\alpha}
+\]
+となる.つまり,\,$c_n$は公差$\frac{a_2-\alpha a_1}{\alpha}$の等差数列である.
+$c_1=a_1$から$c_n$を求め,\,$a_n=\alpha^{n-1}c_n$に戻すと,
+\BookMathLayout{\[
+    a_n=\left\{a_1+(n-1)\left(\frac{a_2}{\alpha}-a_1\right)\right\}\alpha^{n-1}
+  \]}{\[
+    \begin{aligned}
+      a_n&=\left\{a_1+(n-1)\left(\frac{a_2}{\alpha}-a_1\right)\right\}\\
+      &\qquad\cdot\alpha^{n-1}
+    \end{aligned}
+  \]}
+を得る.この一定の差を$n-1$回足したことが,一次式を作ったのである.\footnote{$\alpha^{n-1}$で割ってから階差を取るこの方法は,隣接多項間漸化式で特性方程式の解が3重,\,4重に重なる場合にも使える.付録の\sectionref*{節：差分で線形漸化式を解く}では,これを別解として一般の場合に広げている.}
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  特性方程式が重解$\alpha$を持つときは,\,$a_{n+1}-\alpha a_n$の等比型を1本だけ作る.
+  残る2項間漸化式を$\alpha$の累乗で割れば,等差型に帰着する.
+\end{bookpoint}
+
+$\alpha^{n-1}$と$(n-1)\alpha^{n-1}$の初めの2項は$(1,\alpha)$と$(0,\alpha)$である.
+$\alpha\ne0$なので,どのような$a_1,a_2$に対しても係数が1組に定まり,重解の場合もすべての解をこの形で表せる.
+
+\bookpart{example-double-root-1}{problem}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-double-root-1}{problem}]
+  \item $a_1=1,\,a_2=0,\, a_{n+2}=6a_{n+1}-9a_n$
+  \item $a_1=1,\,a_2=-3,\, a_{n+2}=-2a_{n+1}-a_n$
+\end{enumerate}
+
+\bookpart{example-double-root-1}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-double-root-1}{hint}]
+  \item 特性方程式は重解$3$を持ちます.等比型を1本作り,残った式を$3$の累乗で割りましょう.
+  \item 重解が負になるパターンです.まず数項を計算して,符号と大きさを別々に眺めてみましょう.
+\end{enumerate}
+
+\bookpart{example-double-root-1}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-double-root-1}{answer}]
+  \item $a_n=(2-n)\cdot3^{n-1}$
+  \item $a_n=(2n-1)(-1)^{n-1}$
+\end{enumerate}
+
+\bookpart{example-double-root-1}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-double-root-1}{solution}]
+  \item $x^2-6x+9=(x-3)^2=0$より重解は$3$である.
+    $b_n=a_{n+1}-3a_n$と置くと,\,$b_{n+1}=3b_n,\ b_1=-3$なので$b_n=-3^n$である.
+    $a_{n+1}-3a_n=-3^n$を$3^n$で割り,\,$c_n=\frac{a_n}{3^{n-1}}$と置けば,
+    \[
+      c_{n+1}-c_n=-1,\qquad c_1=1
+    \]
+    となる.\,$c_n=1-(n-1)=2-n$より,\,$a_n=(2-n)\cdot3^{n-1}$を得る.
+  \item $x^2+2x+1=(x+1)^2=0$より重解は$-1$である.
+    $b_n=a_{n+1}+a_n$と置くと,\,$b_{n+1}=-b_n,\ b_1=-2$なので$b_n=2(-1)^n$である.
+    $a_{n+1}+a_n=2(-1)^n$を$(-1)^n$で割り,\,$c_n=\frac{a_n}{(-1)^{n-1}}$と置けば,
+    \[
+      c_{n+1}-c_n=2,\qquad c_1=1
+    \]
+    となる.\,$c_n=2n-1$より,\,$a_n=(2n-1)(-1)^{n-1}$を得る.
+
+    並べると$1,-3,5,-7,\ldots$で,奇数が符号を変えながら進んでいる.
+\end{enumerate}
+
+\paragraphbf{一番古い知り合い}
+重解が$1$のときを見てみよう.
+特性方程式が$(x-1)^2=0$,つまり$x^2-2x+1=0$になる漸化式は,
+\[
+  a_{n+2}=2a_{n+1}-a_n
+\]
+である.移項すれば
+\[
+  a_{n+2}-a_{n+1}=a_{n+1}-a_n
+\]
+となる.隣り合う差がいつも同じ.なんのことはない,\,\sectionref*{節：等差型}である.
+
+この本で最初に解いた漸化式は,重解の3項間漸化式でもあったのだ.
+$\alpha=1$を先ほどの答えに入れれば,\,$a_n=a_1+(n-1)(a_2-a_1)$となり,\,$a_2-a_1$を公差とする見慣れた式が戻ってくる.
+
+\paragraphbf{2つの解が近づくと}
+最後に,解が異なる場合とのつながりを見ておこう.
+フィボナッチ数列の一般項は$\frac{\alpha^n-\beta^n}{\alpha-\beta}$という形をしていた.
+重解でこれが使えないのは,分母が0になるからだ.だが,割り算を先に済ませてしまったらどうだろう.
+\[
+  \begin{aligned}
+    \frac{\alpha^n-\beta^n}{\alpha-\beta}
+    &=\alpha^{n-1}+\alpha^{n-2}\beta\\
+    &\quad+\cdots+\alpha\beta^{n-2}+\beta^{n-1}
+  \end{aligned}
+\]
+右辺には分母がない.ここで$\beta$を$\alpha$にそろえてみると,どの項も$\alpha^{n-1}$になる.
+それが$n$個ある.
+\[
+  n\alpha^{n-1}
+\]
+$\alpha=2$なら,最初に解いた$n\cdot2^{n-1}$そのものである.
+重解は,まったく別の世界の話ではない.
+2つの解が違っていたときの式が,ぴたりと重なった姿なのだ.
+
+二次方程式の解は,異なる2つの実数か,重解か,それとも虚数かである.
+初めの2つは,これで解けるようになった.
+残るは虚数である.実数だけでできた数列の一般項に,虚数が出てきてもよいのだろうか.
+
+% 特性方程式の解が虚数の場合
+\BookImport{f-0497b0842775}
 
 \subsubsection{\texorpdfstring{定数の付加項がある場合  $a_{n+2}+pa_{n+1}+qa_n=r$}{定数の付加項がある場合}}\label{節：定数の付加項がある場合}
 定数の付加項$r$も,\bookterm{fixed}{不動点}となる定数解$\alpha$を引いて消す.
@@ -223,7 +476,7 @@ $b_n=a_n-\alpha$が$b_{n+2}+pb_{n+1}+qb_n=0$を満たす条件は,
   r=(1+p+q)\alpha.
 \]
 $1+p+q\ne0$なら$\alpha=\frac{r}{1+p+q}$である.
-$b_1=a_1-\alpha,\ b_2=a_2-\alpha$から\sectionref*{節：付加項がない場合}の隣接3項間型を解き,\,$a_n=b_n+\alpha$へ戻す.
+$b_1=a_1-\alpha,\ b_2=a_2-\alpha$から付加項のない隣接3項間型を解き,\,$a_n=b_n+\alpha$へ戻す.
 $1+p+q=0$の場合は,例題の後で階差を使って考える.
 
 \bookpart{example-three-term-2}{problem}
@@ -234,8 +487,8 @@ $1+p+q=0$の場合は,例題の後で階差を使って考える.
 
 \bookpart{example-three-term-2}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-three-term-2}{hint}]
-  \item まず\bookterm{fixed}{不動点}$\alpha$を求め,\,$b_n=a_n-\alpha$と置いて\sectionref*{節：付加項がない場合}の形に帰着させましょう.
-  \item こちらは重解のパターンです.同じ手順で$\alpha$を求めてから\sectionref*{節：付加項がない場合}の重解の場合の処理を行いましょう.
+  \item まず\bookterm{fixed}{不動点}$\alpha$を求め,\,$b_n=a_n-\alpha$と置いて付加項のない形に帰着させましょう.
+  \item こちらは重解のパターンです.同じ手順で$\alpha$を求めてから\sectionref*{節：重解}の処理を行いましょう.
 \end{enumerate}
 
 \bookpart{example-three-term-2}{answer}
