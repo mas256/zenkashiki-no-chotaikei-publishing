@@ -470,44 +470,160 @@ $\alpha=2$なら,最初に解いた$n\cdot2^{n-1}$そのものである.
 \BookImport{f-0497b0842775}
 
 \subsubsection{\texorpdfstring{定数の付加項がある場合  $a_{n+2}+pa_{n+1}+qa_n=r$}{定数の付加項がある場合}}\label{節：定数の付加項がある場合}
-定数の付加項$r$も,\bookterm{fixed}{不動点}となる定数解$\alpha$を引いて消す.
-$b_n=a_n-\alpha$が$b_{n+2}+pb_{n+1}+qb_n=0$を満たす条件は,
+
+\paragraphbf{計算する人を数える}
+もう一度,フィボナッチ数列に戻ろう.
+今度は,それを計算する側の話である.
+
+$F_{10}$を知りたい.ただし,できることは1つしかない.
+2人に「1つ前の項」と「2つ前の項」を尋ね,返ってきた2つの数を足すことである.
+尋ねられた人も,また新しい2人に尋ねる.
+$F_1$と$F_2$を尋ねられた人だけは,すぐに1と答えられる.
+では,$F_n$を求めるのに,最初の1人を含めて何人が必要だろうか.
+
+必要な人数を$a_n$と置く.
+$a_1=a_2=1$である.
+$F_{n+2}$を求める人は,$F_{n+1}$のための$a_{n+1}$人と,$F_n$のための$a_n$人を動かす.
+そこに自分自身の1人を加えて,
 \[
-  r=(1+p+q)\alpha.
+  a_{n+2}=a_{n+1}+a_n+1
 \]
-$1+p+q\ne0$なら$\alpha=\frac{r}{1+p+q}$である.
-$b_1=a_1-\alpha,\ b_2=a_2-\alpha$から付加項のない隣接3項間型を解き,$a_n=b_n+\alpha$へ戻す.
-$1+p+q=0$の場合は,例題の後で階差を使って考える.
+となる.フィボナッチ数列の式に,1が付いたのだ.
+数項を並べてみると,
+\[
+  1,\ 1,\ 3,\ 5,\ 9,\ 15,\ 25,\ 41,\ 67,\ 109
+\]
+である.$F_{10}=55$を求めるのに109人が要る.答えより人の方が多いのだ.
+
+この付け足された1には,見覚えがある.
+等比型$a_{n+1}=pa_n$に定数を付けたら,\sectionref*{節：特性方程式型}になった.
+同じことが,3項間でも起きているのである.
+
+\paragraphbf{付けたまま,2本にする}
+邪魔な1を,どうにかして消したくなる.だが,今回は放っておこう.
+消さずに,\sectionref*{節：付加項がない場合}と同じことをしてみるのだ.
+$\alpha=\frac{1+\sqrt5}{2},\ \beta=\frac{1-\sqrt5}{2}$として,隣り合う2項をまとめると,
+\BookMathLayout{\[
+  \begin{aligned}
+    a_{n+2}-\alpha a_{n+1}&=\beta(a_{n+1}-\alpha a_n)+1,\\
+    a_{n+2}-\beta a_{n+1}&=\alpha(a_{n+1}-\beta a_n)+1
+  \end{aligned}
+\]}{\[
+  \begin{aligned}
+    &a_{n+2}-\alpha a_{n+1}\\
+    &\qquad=\beta(a_{n+1}-\alpha a_n)+1,\\
+    &a_{n+2}-\beta a_{n+1}\\
+    &\qquad=\alpha(a_{n+1}-\beta a_n)+1
+  \end{aligned}
+\]}
+となる.1は右端に付いているだけで,変形の邪魔をしていない.
+$b_n=a_{n+1}-\alpha a_n,\ c_n=a_{n+1}-\beta a_n$と置けば,
+\[
+  b_{n+1}=\beta b_n+1,\qquad c_{n+1}=\alpha c_n+1
+\]
+である.どちらも,ただの特性方程式型ではないか.
+前は等比型が2本だった.それが特性方程式型の2本に変わっただけなのだ.
+
+$1-\beta=\alpha$と$\alpha\beta=-1$から,1本目の\bookterm{fixed}{不動点}は$\frac{1}{1-\beta}=\frac{1}{\alpha}=-\beta$である.
+同じように,2本目の不動点は$-\alpha$である.
+初項は$b_1=1-\alpha=\beta,\ c_1=1-\beta=\alpha$なので,
+\[
+  b_n=2\beta^n-\beta,\qquad c_n=2\alpha^n-\alpha
+\]
+となる.あとは前と同じく,引けばよい.$c_n-b_n=(\alpha-\beta)a_n$だから,
+\[
+  a_n=2\cdot\frac{\alpha^n-\beta^n}{\alpha-\beta}-1=2F_n-1
+\]
+を得る.確かに$2\cdot55-1=109$である.
+
+\paragraphbf{一般の定数で解く}
+定数$r$が付いた形
+\[
+  a_{n+2}+pa_{n+1}+qa_n=r
+\]
+でも,することは変わらない.
+特性方程式$x^2+px+q=0$の解を$\alpha,\beta$とすれば,
+\BookMathLayout{\[
+  a_{n+2}-\alpha a_{n+1}=\beta(a_{n+1}-\alpha a_n)+r
+\]}{\[
+  \begin{aligned}
+    &a_{n+2}-\alpha a_{n+1}\\
+    &\qquad=\beta(a_{n+1}-\alpha a_n)+r
+  \end{aligned}
+\]}
+となり,$b_n=a_{n+1}-\alpha a_n$は$b_{n+1}=\beta b_n+r$を満たす.
+$\alpha\ne\beta$なら,$\alpha$と$\beta$を入れ替えてもう1本作り,2本を引けばよい.
+$\alpha=\beta$なら作れるのは1本だが,$b_n$が求まれば$a_{n+1}=\alpha a_n+b_n$が残る.
+\sectionref*{節：重解}で見たとおり,これは階差等比複合型である.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  定数の付加項$r$は付けたまま,付加項がないときと同じように2項をまとめる.
+  等比型だったところが,特性方程式型
+  \[
+    b_{n+1}=\beta b_n+r
+  \]
+  に変わる.
+\end{bookpoint}
+
+\paragraphbf{別解：先に定数を引く}
+人数の答え$a_n=2F_n-1$を,もう一度眺めてみよう.
+$a_n+1=2F_n$である.初めから1を足しておけば,ただのフィボナッチ数列の2倍だったのだ.
+
+この1は,\sectionref*{節：特性方程式型}で不動点を引いたのと同じ方法で見つけられる.
+定数の付加項$r$も,不動点となる定数解$\gamma$を引いて消すのである.
+$d_n=a_n-\gamma$が$d_{n+2}+pd_{n+1}+qd_n=0$を満たす条件は,
+\[
+  r=(1+p+q)\gamma
+\]
+である.$1+p+q\ne0$なら$\gamma=\frac{r}{1+p+q}$となる.
+$d_1=a_1-\gamma,\ d_2=a_2-\gamma$から付加項のない隣接3項間型を解き,$a_n=d_n+\gamma$へ戻せばよい.
+人数の式なら$\gamma=\frac{1}{1-1-1}=-1$で,確かに1を足すことになる.
+
+2本にしてから定数を1つずつ消すか,先に1度で消しておくか.
+特性方程式が$1$を解に持たなければ,先に引いておく方が計算は軽いことが多い.
+特に重解や虚数解のときは,そうである.
 
 \bookpart{example-three-term-2}{problem}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-three-term-2}{problem}]
   \item $a_1=2,\,a_2=2,\, a_{n+2}=5a_{n+1}-6a_n+2$
   \item $a_1=1,\,a_2=2,\, a_{n+2}=4a_{n+1}-4a_n+3$
+  \item $a_1=1,\,a_2=2,\, a_{n+2}=3a_{n+1}-2a_n+1$
 \end{enumerate}
 
 \bookpart{example-three-term-2}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-three-term-2}{hint}]
-  \item まず\bookterm{fixed}{不動点}$\alpha$を求め,$b_n=a_n-\alpha$と置いて付加項のない形に帰着させましょう.
-  \item こちらは重解のパターンです.同じ手順で$\alpha$を求めてから\sectionref*{節：重解}の処理を行いましょう.
+  \item 特性方程式の解は$2,3$です.付加項の$2$を付けたまま,特性方程式型を2本作りましょう.
+  \item こちらは重解のパターンです.先に定数解を引いてから,\sectionref*{節：重解}の処理を行いましょう.
+  \item 特性方程式の解の1つが$1$です.2本作ったら,それぞれが何型になっているかをよく見てみましょう.
 \end{enumerate}
 
 \bookpart{example-three-term-2}{answer}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-three-term-2}{answer}]
   \item $a_n=1+2^n-3^{n-1}$
   \item $a_n=3+2^{n-2}(3n-7)$
+  \item $a_n=2^n-n$
 \end{enumerate}
 
 \bookpart{example-three-term-2}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-three-term-2}{solution}]
-  \item $r=2,\ p=-5,\ q=6$より\BookMathLayout{}{\\}%
-    $\alpha=\frac{2}{1-5+6}=1$である.
-    $b_n=a_n-1$と置くと,
+  \item \bookterm{characteristic}{特性方程式}$x^2-5x+6=(x-2)(x-3)=0$の解は$2,3$である.
+    $b_n=a_{n+1}-2a_n,\ c_n=a_{n+1}-3a_n$と置くと,
     \[
-      b_{n+2}=5b_{n+1}-6b_n,\qquad b_1=b_2=1.
+      \begin{aligned}
+        b_{n+1}&=3b_n+2,& b_1&=-2,\\
+        c_{n+1}&=2c_n+2,& c_1&=-4.
+      \end{aligned}
     \]
-    \bookproblemref{example-three-term-1}{1}{前の例題(1)}と同じ漸化式・初期条件だから,$b_n=2^n-3^{n-1}$となる.
-    従って$a_n=1+2^n-3^{n-1}$である.
-  \item $r=3,\ p=-4,\ q=4$より$\alpha=3$である.$b_n=a_n-3$と置くと,
+    不動点はそれぞれ$-1,-2$なので,
+    \[
+      b_n=-3^{n-1}-1,\qquad c_n=-2^n-2
+    \]
+    である.$b_n-c_n=a_n$より,$a_n=1+2^n-3^{n-1}$を得る.
+
+    先に定数を引くなら,$\frac{2}{1-5+6}=1$を引いた$d_n=a_n-1$が$d_{n+2}=5d_{n+1}-6d_n,\ d_1=d_2=1$を満たす.
+    これは\bookproblemref{example-three-term-1}{1}{付加項がない場合の例題(1)}そのものである.
+  \item $r=3,\ p=-4,\ q=4$より,定数解は$\frac{3}{1-4+4}=3$である.$b_n=a_n-3$と置くと,
     \[
       b_{n+2}=4b_{n+1}-4b_n,\qquad b_1=-2,\quad b_2=-1.
     \]
@@ -520,16 +636,30 @@ $1+p+q=0$の場合は,例題の後で階差を使って考える.
     \[
       a_n=3+b_n=3+2^{n-2}(3n-7).
     \]
+  \item 特性方程式$x^2-3x+2=(x-1)(x-2)=0$の解は$1,2$である.
+    $b_n=a_{n+1}-a_n,\ c_n=a_{n+1}-2a_n$と置くと,
+    \[
+      \begin{aligned}
+        b_{n+1}&=2b_n+1,& b_1&=1,\\
+        c_{n+1}&=c_n+1,& c_1&=0.
+      \end{aligned}
+    \]
+    1本目は特性方程式型で$b_n=2^n-1$,2本目は等差型で$c_n=n-1$となる.
+    $b_n-c_n=a_n$より,$a_n=2^n-n$を得る.
 \end{enumerate}
 
-
 \paragraphbf{定数でずれを戻せないとき}
+\bookproblemref{example-three-term-2}{3}{例題(3)}で,先に定数を引こうとするとどうなるだろうか.
+$1+p+q=1-3+2=0$なので,$\gamma$を求める式の分母が0になってしまう.
 
-$p+q+1=0$かつ$r\ne0$のときは,$r=(p+q+1)\alpha$を満たす定数$\alpha$が存在しない.
+一般に,$p+q+1=0$かつ$r\ne0$のときは,$r=(p+q+1)\gamma$を満たす定数$\gamma$が存在しない.
 一方,$r=0$なら任意の定数が条件を満たし,元の式はすでに付加項のない形である.
 
-定数解が存在しない場合は,隣り合う項の差を$d_n=a_{n+1}-a_n$と置く.
-$-(p+1)=q$を使うと,
+$1+p+q$は,特性方程式の左辺$x^2+px+q$に$x=1$を入れた値である.
+つまり,定数で戻せないのは,特性方程式が$1$を解に持つときなのだ.
+2本にする方法は,このときも止まらない.
+$1$を引く側に使えば,$d_n=a_{n+1}-a_n$である.隣り合う項の差を取っているのだ.
+実際,$-(p+1)=q$を使うと,
 \[
   \begin{aligned}
     d_{n+1}&=a_{n+2}-a_{n+1}\\
@@ -537,5 +667,38 @@ $-(p+1)=q$を使うと,
     &=q(a_{n+1}-a_n)+r=qd_n+r
   \end{aligned}
 \]
-となり,特性方程式型または\bookterm{difference}{階差}型に帰着できる.
-$d_1=a_2-a_1$から解き,$a_n=a_1+\sum_{k=1}^{n-1}d_k$として求める.
+となり,もう1つの解$q$を公比に持つ特性方程式型に帰着する.
+$d_1=a_2-a_1$から解き,$a_n=a_1+\sum_{k=1}^{n-1}d_k$として求めてもよい.
+
+$1$が重解なら,$q=1$なので$d_n$まで等差型になる.
+例えば
+\[
+  a_1=1,\quad a_2=4,\quad a_{n+2}=2a_{n+1}-a_n+2
+\]
+では,$d_n$は$3,5,7,\ldots$と2ずつ増えていく.
+並べてみれば$1,4,9,16,\ldots$で,$a_n=n^2$である.
+平方数も,定数の付いた3項間漸化式の仲間だったのだ.
+
+\paragraphbf{付加項が関数でも}
+付いているのが定数ではなく,$n$の式$f(n)$だったらどうだろうか.
+2本にする方法なら,何も変わらない.付けたまま進むだけである.
+\[
+  a_1=a_2=1,\qquad a_{n+2}=5a_{n+1}-6a_n+2^n
+\]
+で試してみよう.特性方程式の解は$2,3$なので,$b_n=a_{n+1}-2a_n,\ c_n=a_{n+1}-3a_n$と置くと,
+\[
+  \begin{aligned}
+    b_{n+1}&=3b_n+2^n,& b_1&=-1,\\
+    c_{n+1}&=2c_n+2^n,& c_1&=-2
+  \end{aligned}
+\]
+となる.待っていたのは\sectionref*{節：階差等比複合型}である.それぞれ解けば,
+\[
+  b_n=3^{n-1}-2^n,\qquad c_n=(n-3)\cdot2^{n-1}
+\]
+であり,引いて
+\[
+  a_n=3^{n-1}-(n-1)\cdot2^{n-1}
+\]
+を得る.
+2項間で解けるようになったものは,こうして3項間でもそのまま働いてくれるのである.
