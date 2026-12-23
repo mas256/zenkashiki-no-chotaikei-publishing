@@ -35,17 +35,17 @@ $\Delta^3a_n=0$なら,$\Delta^2a_n$が一定,$\Delta a_n$が1次以下,$a_n$が2
 が分かる.
 和を取るたびに初項が1つずつ必要になるので,$a_1,\ldots,a_r$の$r$個の初期値で数列が決まる.
 
-ここで\sectionref*{節：二項係数で多項式を表す}の$\Delta\binom nk=\binom n{k-1}$が役に立つ.
-部品$\binom{n-1}{k}$は,差分を取るたびに$\binom{n-1}{k-1}$へと1つずつ前の部品に移るので,
+ここで\sectionref*{節：二項係数で多項式を表す}の$\Delta\,{}_n\mathrm{C}_k={}_n\mathrm{C}_{k-1}$が役に立つ.
+部品${}_{n-1}\mathrm{C}_k$は,差分を取るたびに${}_{n-1}\mathrm{C}_{k-1}$へと1つずつ前の部品に移るので,
 \BookMathLayout{\[
-  a_n=a_1+\Delta a_1\binom{n-1}1+\Delta^2a_1\binom{n-1}2+\cdots
+  a_n=a_1+\Delta a_1\,{}_{n-1}\mathrm{C}_1+\Delta^2a_1\,{}_{n-1}\mathrm{C}_2+\cdots
 \]}{\[
   \begin{aligned}
-    a_n&=a_1+\Delta a_1\binom{n-1}1\\
-    &\quad+\Delta^2a_1\binom{n-1}2+\cdots
+    a_n&=a_1+\Delta a_1\,{}_{n-1}\mathrm{C}_1\\
+    &\quad+\Delta^2a_1\,{}_{n-1}\mathrm{C}_2+\cdots
   \end{aligned}
 \]}
-と,初期値から作る差分をそのまま係数にして一般項が書けるのだ.\footnote{右辺は$\Delta^{r-1}a_1\binom{n-1}{r-1}$までで終わる.
+と,初期値から作る差分をそのまま係数にして一般項が書けるのだ.\footnote{右辺は$\Delta^{r-1}a_1\,{}_{n-1}\mathrm{C}_{r-1}$までで終わる.
   両辺の差分をそれぞれ取ると同じ形が現れることから確かめられる.}
 例えば\sectionref*{節：隣接多項型}の\bookproblemref{example-four-term-1}{1}{例題(1)}の$1,2,4$では,$\Delta a_1=1,\ \Delta^2a_1=1$なので
 \[

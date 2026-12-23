@@ -1,0 +1,138 @@
+% BOOK-FILE-ID: f-b90e4d2c7a15
+% 解法一覧表。A4版は1段の表,スマホ版は型ごとの一覧にする。
+% \BookMethod{型}{参照先}{漸化式}{変形}{一般項}{注意}
+
+\section{解法一覧表}\label{節：解法一覧表}
+本書で扱った型を1つの表にまとめた.
+型の名前から,それぞれの解説へ移動できる.
+同じ漸化式でも,複数の解き方ができることがある.表は手掛かりとして使い,使える条件を必ず確かめよう.
+
+\ifdefined\BookMobile
+  \newcommand{\BookMethod}[6]{%
+    \par\medskip\noindent\textbf{\booknavref{#2}{#1}}\par\nobreak
+    \noindent #3\par\nobreak
+    {\small\noindent 変形：#4\par
+      \noindent 結果：#5\par
+      \noindent 注意：#6\par}}
+  \newenvironment{BookMethodTable}{\par}{\par}
+\else
+  \newcommand{\BookMethod}[6]{%
+    \rule{0pt}{5.4ex}\booknavref{#2}{#1}&#3&#4&#5&#6\rule[-2.8ex]{0pt}{0pt}\\ \hline}
+  \newenvironment{BookMethodTable}{%
+    \begingroup\footnotesize\setlength{\tabcolsep}{4pt}\raggedright
+    \begin{longtable}{|p{0.13\linewidth}|p{0.20\linewidth}|p{0.22\linewidth}|p{0.23\linewidth}|p{0.13\linewidth}|}
+      \hline
+      \textbf{型}&\textbf{漸化式}&\textbf{変形}&\textbf{結果}&\textbf{注意}\\ \hline
+      \endhead
+  }{\end{longtable}\endgroup}
+\fi
+
+\begin{BookMethodTable}
+  \BookMethod{等差型}{節：等差型}
+    {$a_{n+1}=a_n+d$}
+    {足した回数を数える}
+    {$a_n=a_1+(n-1)d$}
+    {—}
+  \BookMethod{等比型}{節：等比型}
+    {$a_{n+1}=ra_n$}
+    {掛けた回数を数える}
+    {$a_n=a_1r^{n-1}$}
+    {$r=0$なら$n\ge2$で$a_n=0$}
+  \BookMethod{階差型}{節：階差型}
+    {$a_{n+1}=a_n+f(n)$}
+    {差を足し合わせる}
+    {$a_n=a_1+\sum_{k=1}^{n-1}f(k)$}
+    {和の上端は$n-1$}
+  \BookMethod{階比型}{節：階比型}
+    {$a_{n+1}=f(n)a_n$}
+    {比を掛け合わせる}
+    {$a_n=a_1\prod_{k=1}^{n-1}f(k)$}
+    {$f(n)=0$となる$n$の先はすべて0}
+  \BookMethod{特性方程式型}{節：特性方程式型}
+    {$a_{n+1}=pa_n+q$}
+    {$a_{n+1}-\alpha=p(a_n-\alpha),$\par $\alpha=p\alpha+q$}
+    {$a_n=(a_1-\alpha)p^{n-1}+\alpha$}
+    {$p=1$は等差型}
+  \BookMethod{階差等比複合型}{節：階差等比複合型}
+    {$a_{n+1}=pa_n+f(n)$}
+    {$f(n)=g(n+1)-pg(n)$となる$g(n)$を引く}
+    {$a_n=\{a_1-g(1)\}p^{n-1}+g(n)$}
+    {$f(n)$が$p^n$を含むときは$n$を掛けた形を探す}
+  \BookMethod{変数係数の一次型}{節：変数係数の一次型}
+    {$a_{n+1}=p_na_n+q_n$}
+    {$h_{n+1}=p_nh_n$となる$h_n$で割る}
+    {$a_n=h_n\left(\frac{a_1}{h_1}+\sum_{k=1}^{n-1}\frac{q_k}{h_{k+1}}\right)$}
+    {$p_n\ne0$}
+  \BookMethod{対数型}{節：対数型}
+    {$a_{n+1}=pa_n^q$}
+    {$b_n=\log a_n$}
+    {$b_{n+1}=qb_n+\log p$を解いて戻す}
+    {$p>0,\ a_1>0$}
+  \BookMethod{逆数型}{節：逆数型}
+    {$a_{n+1}=\frac{pa_n}{qa_n+r}$}
+    {$b_n=\frac{1}{a_n}$}
+    {$b_{n+1}=\frac{r}{p}b_n+\frac{q}{p}$を解いて戻す}
+    {$p\ne0,\ a_1\ne0$.分母が0にならないこと}
+  \BookMethod{一次分数型}{節：一次分数型}
+    {$a_{n+1}=\frac{pa_n+q}{ra_n+s}$}
+    {不動点$\alpha,\beta$について$b_n=\frac{a_n-\alpha}{a_n-\beta}$}
+    {$b_{n+1}=\frac{p-r\alpha}{p-r\beta}b_n$を解いて戻す}
+    {重解なら$b_n=\frac{1}{a_n-\alpha}$.初項が不動点なら定数数列}
+  \BookMethod{対称式を使う型}{節：対称式を使う}
+    {$a_{n+1}=a_n^2-2$}
+    {$a_1=u+\frac1u$と置く}
+    {$a_n=u^{2^{n-1}}+u^{-2^{n-1}}$}
+    {$|a_1|<2$なら$u$は虚数}
+  \BookMethod{三角関数型}{節：三角関数型}
+    {$a_{n+1}=2a_n^2-1$など}
+    {$a_n=\cos\theta_n$と置く}
+    {$a_n=\cos(2^{n-1}\theta_1)$}
+    {$|a_1|\le1$}
+  \BookMethod{ニュートン法}{節：ニュートン法}
+    {$a_{n+1}=\frac12\left(a_n+\frac{c}{a_n}\right)$}
+    {$b_n=\frac{a_n-\sqrt c}{a_n+\sqrt c}$}
+    {$b_n=b_1^{2^{n-1}}$を解いて戻す}
+    {$c>0,\ a_1>0$}
+  \BookMethod{隣接3項間型(異なる2解)}{節：隣接3項型}
+    {$a_{n+2}+pa_{n+1}+qa_n=0$}
+    {$a_{n+1}-\alpha a_n$と$a_{n+1}-\beta a_n$を等比型にする}
+    {$a_n=A\alpha^{n-1}+B\beta^{n-1}$}
+    {$\alpha,\beta\ne0$}
+  \BookMethod{隣接3項間型(重解)}{節：重解}
+    {同上}
+    {$a_{n+1}-\alpha a_n$を求め,$\alpha^{n+1}$で割る}
+    {$a_n=(A+Bn)\alpha^{n-1}$}
+    {$\alpha\ne0$}
+  \BookMethod{隣接3項間型(虚数解)}{節：特性方程式の解が虚数の場合}
+    {同上}
+    {$\alpha=\rho(\cos\theta+i\sin\theta)$と表す}
+    {$a_n=\rho^{n-1}(Ac_n+Bs_n)$\par ただし$c_n=\cos(n-1)\theta$,\par $s_n=\sin(n-1)\theta$}
+    {係数と初めの2項が実数}
+  \BookMethod{定数の付加項}{節：定数の付加項がある場合}
+    {$a_{n+2}+pa_{n+1}+qa_n=r$}
+    {付加項を付けたまま2本作るか,\par 定数$\gamma=\frac{r}{1+p+q}$を引く}
+    {付加項のない場合の一般項に$\gamma$を足す}
+    {1が特性方程式の解なら定数は引けない}
+  \BookMethod{隣接多項間型}{節：隣接多項型}
+    {$a_{n+3}+pa_{n+2}+qa_{n+1}+ra_n=0$など}
+    {$a_{n+1}-\alpha a_n$を置いて項数を1つ減らす}
+    {$a_n=A\alpha^{n-1}+B\beta^{n-1}+C\gamma^{n-1}$}
+    {解がすべて異なり,0でないとき}
+  \BookMethod{非隣接2項間型}{節：非隣接2項型}
+    {$a_{n+2}=pa_n+q$など}
+    {番号の余りで分け,それぞれを隣接2項間型にする}
+    {余りごとに求める}
+    {初めの2項が必要}
+  \BookMethod{連立型}{節：連立型}
+    {$\left\{\begin{aligned}a_{n+1}&=pa_n+qb_n\\b_{n+1}&=ra_n+sb_n\end{aligned}\right.$}
+    {$ua_n+vb_n$が等比型になる重みを2組選ぶ}
+    {2つの等比数列から戻す}
+    {重解で重みが1組しかないときは一方を先に求める}
+  \BookMethod{総和型}{節：総和型}
+    {$S_n=f(n,a_n)$}
+    {$a_{n+1}=S_{n+1}-S_n$}
+    {出てきた漸化式を解く}
+    {$a_1=S_1$を別に確かめる}
+\end{BookMethodTable}
+
+表にない処理として,ガウス記号を含む式では,整数$k$について$\lfloor x\rfloor=k\iff k\le x<k+1$を使って記号を外す(\sectionref{節：ガウス記号を含む式}).

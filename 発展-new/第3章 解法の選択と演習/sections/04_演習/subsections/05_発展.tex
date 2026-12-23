@@ -75,8 +75,8 @@
     \smallskip
     \noindent (3)~正整数$n$に対し,
     \[
-      \sum_{k=0}^{n}\binom{2k}{k}
-      \binom{2n-2k}{n-k}=4^n
+      \sum_{k=0}^{n}\,{}_{2k}\mathrm{C}_k
+      {}_{2n-2k}\mathrm{C}_{n-k}=4^n
     \]
     が成り立つことを示せ.
     \par\smallskip{\small\textit{\href{https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/9o1vy3/@@download/file}{大阪大学2025年文系第2問の和の構造を参考に再構成}}}
@@ -325,7 +325,7 @@
   \item (1)~
     \[
       c_n=\frac{(2n)!}{4^n(n!)^2}
-      =\frac1{4^n}\binom{2n}{n}.
+      =\frac1{4^n}\,{}_{2n}\mathrm{C}_n.
     \]
     (2)~設問の等式から$T_n=T_{n-1}$が得られ,$T_0=1$より
     \[
@@ -428,7 +428,7 @@
     \]
     (4) 組合せの数は
     \[
-      \binom{n}{r}S(n-r).
+      {}_n\mathrm{C}_rS(n-r).
     \]
     元のペアが残る組数の平均値は$1$である.
     \par\noindent
@@ -530,8 +530,8 @@
     \smallskip\textbf{(3)~二項係数の恒等式.}
     (1)から,
     \[
-      c_kc_{n-k}=\frac1{4^n}\binom{2k}{k}
-      \binom{2n-2k}{n-k}.
+      c_kc_{n-k}=\frac1{4^n}\,{}_{2k}\mathrm{C}_k
+      {}_{2n-2k}\mathrm{C}_{n-k}.
     \]
     $T_n=1$を$4^n$倍すれば設問の恒等式となる.
     例えば$n=2$では$1\cdot6+2\cdot2+6\cdot1=16$である.
@@ -1038,7 +1038,7 @@
     $S(4)=9,S(5)=44$となる.
     等比型,\bookterm{ratio}{階比}型の解で両辺を割る変形,\bookterm{difference}{階差}型を順に使った.
     \par\smallskip\textbf{(4) 残る組数で数える.}
-    残す$r$組を選び,残りを完全に組み替えれば$\binom nrS(n-r)$通りである.
+    残す$r$組を選び,残りを完全に組み替えれば${}_n\mathrm{C}_rS(n-r)$通りである.
     残るペアは完成形から一意に決まり,$r=n$も$S(0)=1$によって含む.
     平均には,固定した元のペアが残る$(n-1)!$通りを$n$組分数える.
     $r$組残る配置は$r$回数えられるので,残る組数の合計は$n(n-1)!$であり,平均は$\frac{n(n-1)!}{n!}=1$となる.
@@ -1101,7 +1101,7 @@
     \]
     である.
     一方,左辺は\bookterm{binomial}{二項定理}で有限の和に展開できる.
-    $b_{M,k}=\frac{\binom Mk}{M^k}$とおくと,
+    $b_{M,k}=\frac{{}_M\mathrm{C}_k}{M^k}$とおくと,
     \[
       \left(1-\frac1M\right)^M=\sum_{k=0}^{M}(-1)^kb_{M,k}
     \]

@@ -19,7 +19,7 @@
     初めの二項を正の値$x,y$に変えると,\bookterm{invariant}{不変量}の値はどう変わるか.
   \item $n,m\ge0$とする.\,$A_{n,0}=A_{0,m}=1$,
     $A_{n,m}=A_{n-1,m}+A_{n,m-1}$ $(n,m\ge1)$から,
-    $A_{n,m}=\binom{n+m}{m}$を$n+m$に関する帰納法で証明せよ.
+    $A_{n,m}={}_{n+m}\mathrm{C}_m$を$n+m$に関する帰納法で証明せよ.
     また右と上に進む格子経路の数として説明せよ.
   \item $a_1=2$とし,
     \[
@@ -39,7 +39,7 @@
     $x_k^2-2y_k^2=1$を証明せよ.
     $r_k=\frac{x_k}{y_k}$について,\,$r_k-\sqrt2$を$y_k,r_k$で表して\bookterm{limit}{極限}を求め,
     $\frac12\left(r_k+\frac{2}{r_k}\right)=r_{2k}$も示せ.
-  \item $j^3=6\binom j3+6\binom j2+\binom j1$を確かめよ.
+  \item $j^3=6\,{}_j\mathrm{C}_3+6\,{}_j\mathrm{C}_2+{}_j\mathrm{C}_1$を確かめよ.
     二項係数の\bookterm{difference}{階差}を使って,\,$\sum_{j=0}^{N-1}j^3$ $(N\ge0)$を求めよ.
     単項式の係数比較で求める方法と,何が違うか述べよ.
 \end{enumerate}
@@ -76,7 +76,7 @@
       a_n=\frac{(3-\beta)\alpha^{n-1}+(\alpha-3)\beta^{n-1}}{\alpha-\beta}.
     \]
     正の初期値$x,y$では$I_n=\frac{x^2+y^2+1}{xy}$となる.
-  \item 境界と加法公式により$A_{n,m}=\binom{n+m}{m}$である.
+  \item 境界と加法公式により$A_{n,m}={}_{n+m}\mathrm{C}_m$である.
     $n+m$歩から上への$m$歩を選ぶ数でもある.
   \item $k\ge1$について,
     \BookMathLayout{\[
@@ -102,11 +102,11 @@
   \item
     \BookMathLayout{\[
         \sum_{j=0}^{N-1}j^3
-        =6\binom N4+6\binom N3+\binom N2
+        =6\,{}_N\mathrm{C}_4+6\,{}_N\mathrm{C}_3+{}_N\mathrm{C}_2
         =\frac{N^2(N-1)^2}{4}.
       \]}{\[
         \begin{aligned}
-          \sum_{j=0}^{N-1}j^3&=6\binom N4+6\binom N3+\binom N2\\
+          \sum_{j=0}^{N-1}j^3&=6\,{}_N\mathrm{C}_4+6\,{}_N\mathrm{C}_3+{}_N\mathrm{C}_2\\
           &=\frac{N^2(N-1)^2}{4}.
         \end{aligned}
       \]}
@@ -150,12 +150,12 @@
     $n=0$または$m=0$では式は$1$になる.
     $n,m\ge1$の場合,\,$n+m$より小さい添字の和で式が成立すると仮定し,
     \BookMathLayout{\[
-        A_{n,m}=\binom{n+m-1}{m}+\binom{n+m-1}{m-1}
-        =\binom{n+m}{m}
+        A_{n,m}={}_{n+m-1}\mathrm{C}_m+{}_{n+m-1}\mathrm{C}_{m-1}
+        ={}_{n+m}\mathrm{C}_m
       \]}{\[
         \begin{aligned}
-          A_{n,m}&=\binom{n+m-1}{m}+\binom{n+m-1}{m-1}\\
-          &=\binom{n+m}{m}
+          A_{n,m}&={}_{n+m-1}\mathrm{C}_m+{}_{n+m-1}\mathrm{C}_{m-1}\\
+          &={}_{n+m}\mathrm{C}_m
         \end{aligned}
       \]}
     を得る.格子経路では最後の一歩が右か上かで分けた和であり,
@@ -189,7 +189,7 @@
   \item \textbf{操作に合う表示.}
     $j(j-1)(j-2)+3j(j-1)+j=j^3$だから,提示された恒等式が成り立つ.
     階差の和の公式をそれぞれに使うと,
-    $6\binom N4+6\binom N3+\binom N2$となる.
+    $6\,{}_N\mathrm{C}_4+6\,{}_N\mathrm{C}_3+{}_N\mathrm{C}_2$となる.
     $N\ge4$では階乗表示を整理して解答の式を得る.
     $N=0,1,2,3$でも,範囲外の二項係数を0とする規約で直接確かめられる.
     係数比較で差を逆に戻す方法に対し,ここでは階差を取ると添字が1つ下がる部品を使った.

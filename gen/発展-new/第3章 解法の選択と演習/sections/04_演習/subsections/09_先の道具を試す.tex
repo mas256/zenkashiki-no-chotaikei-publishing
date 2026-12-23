@@ -1,0 +1,168 @@
+% BOOK-FILE-ID: f-8e3f7b2a5c61
+\subsection{先の道具を試す}\label{節：先の道具を試す}
+\chapterref*{章：解法の背景と広がり}と\chapterref*{章：漸化式と世界}で使う道具を,高校数学の範囲で先に体験する4題である.
+問1は行列,問2は母関数,問3は差分,問4は力学系へつながっている.
+フィボナッチ数列は$F_1=F_2=1,\ F_{n+2}=F_{n+1}+F_n$とし,\,$F_0=0$とする.
+
+\subsubsection{問題}
+\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitems{practice-inquiry}{problem}]
+  \item 1つずつ進まずに,まとめて進む.
+    \par\smallskip\noindent
+    (1) $m\ge1$を固定し,すべての$n\ge0$について
+    \[
+      F_{m+n}=F_mF_{n+1}+F_{m-1}F_n
+    \]
+    を示せ.
+    \par\smallskip\noindent
+    (2) $F_{2n}=F_n(F_{n+1}+F_{n-1})$と$F_{2n+1}=F_{n+1}^2+F_n^2$を示せ.ただし$n\ge1$とする.
+    \par\smallskip\noindent
+    (3) $F_7=13,\ F_8=21,\ F_9=34$から出発し,\,$F_{32}$を求めよ.
+    1つずつ足していく場合と比べて,何が得になったか.
+  \item 数列を1つの式に詰め込む.
+    \[
+      f_n(x)=F_1x+F_2x^2+\cdots+F_nx^n
+    \]
+    とする.
+    \par\smallskip\noindent
+    (1) $(1-x-x^2)f_n(x)=x-F_{n+1}x^{n+1}-F_nx^{n+2}$を示せ.
+    \par\smallskip\noindent
+    (2) $\sum_{k=1}^{n}\frac{F_k}{2^k}$を$F_n,F_{n+1}$を使って表せ.
+    \par\smallskip\noindent
+    (3) $\sum_{k=1}^{\infty}\frac{F_k}{10^k}$を求めよ.
+    さらに,\,$\frac{1}{89}$を小数で表すと$0.01123\ldots$と始まる理由を説明せよ.
+    ただし,\,$F_n\le2^n$を使ってよい.
+  \item 足し算を,引き算の逆として解く.
+    \par\smallskip\noindent
+    (1) $g(n)=(n-2)2^n$について$g(n+1)-g(n)$を計算し,\,$\sum_{k=0}^{n-1}k2^k$を求めよ.
+    \par\smallskip\noindent
+    (2) $h(n+1)-h(n)=n^22^n$を満たす$h(n)$を,\,$h(n)=(An^2+Bn+C)2^n$の形で求めよ.
+    \par\smallskip\noindent
+    (3) $\sum_{k=0}^{n-1}k^22^k$を求めよ.
+  \item うわさは,どこまで広まるか.\\
+    ある学校で,\,$n$日目にうわさを知っている人の割合を$x_n$とする.
+    知っている人が知らない人に出会うと伝わると考え,\,$0<r\le1$として
+    \[
+      x_{n+1}=x_n+rx_n(1-x_n),\qquad 0<x_1<1
+    \]
+    で表す.
+    \par\smallskip\noindent
+    (1) すべての$n$で$0<x_n<x_{n+1}<1$となることを示せ.
+    \par\smallskip\noindent
+    (2) $y_n=1-x_n$とする.\,$y_{n+1}\le(1-rx_1)y_n$を示し,\,$x_n$の極限を求めよ.
+    \par\smallskip\noindent
+    (3) $r=1$のとき,\,$x_n$を$x_1,n$で表せ.
+\end{enumerate}
+
+\subsubsection{方針}
+\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitems{practice-inquiry}{hint}]
+  \item (1)は$n$についての帰納法で示します.\,$n=0,1$を確かめ,\,$n,n+1$から$n+2$を導きましょう.
+    (2)は(1)の$m$に$n,\ n+1$を入れるだけです.
+  \item (1)は$f_n(x),\ xf_n(x),\ x^2f_n(x)$を縦に並べて引きます.等比数列の和を求めたときと同じ並べ方です.
+    (3)では,\,$n$を大きくしたときに余りの項が消えることを確かめます.
+  \item $g(n+1)-g(n)$を$n=0$から足し合わせると,途中がすべて消えます.
+    (2)は両辺を$2^n$で割ってから係数を比べましょう.
+  \item (1)は帰納法を使います.\,$1-x_{n+1}$を$1-x_n$でくくってみましょう.
+    (3)も同じ因数分解から始めます.
+\end{enumerate}
+
+\subsubsection{答え}
+\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitems{practice-inquiry}{answer}]
+  \item (3) $F_{32}=2178309$
+  \item (2) $\displaystyle 2-\frac{2F_{n+1}+F_n}{2^n}$\qquad (3) $\displaystyle\frac{10}{89}$
+  \item (1) $(n-2)2^n+2$\par
+    (2) $h(n)=(n^2-4n+6)2^n$\par
+    (3) $(n^2-4n+6)2^n-6$
+  \item (2) $1$\qquad (3) $x_n=1-(1-x_1)^{2^{n-1}}$
+\end{enumerate}
+
+\subsubsection{解説}
+\begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitems{practice-inquiry}{solution}]
+  \item (1) $n=0$では右辺は$F_mF_1+F_{m-1}F_0=F_m$,
+    $n=1$では$F_mF_2+F_{m-1}F_1=F_m+F_{m-1}=F_{m+1}$なので成り立つ.
+    $n,n+1$で成り立つとし,\,2つの式を足すと,
+    \begin{align*}
+      &F_{m+n+2}=F_{m+n+1}+F_{m+n}\\
+      &=F_m(F_{n+2}+F_{n+1})\\
+      &\qquad+F_{m-1}(F_{n+1}+F_n)\\
+      &=F_mF_{n+3}+F_{m-1}F_{n+2}
+    \end{align*}
+    となり,\,$n+2$でも成り立つ.
+
+    (2) $m=n$とすれば$F_{2n}=F_nF_{n+1}+F_{n-1}F_n$である.
+    $m=n+1$とすれば$F_{2n+1}=F_{n+1}^2+F_n^2$である.
+
+    (3) $F_{16}=21(34+13)=987,\ F_{17}=34^2+21^2=1597$となる.
+    $F_{15}=F_{17}-F_{16}=610$なので,
+    \[
+      F_{32}=987(1597+610)=2178309
+    \]
+    である.\,8番目から32番目まで,番号を2回,\,2倍にしただけで着いてしまった.
+    隣り合う項の組を持っていれば,番号を2倍にできる.
+    これは行列を2乗することにあたり,\,\sectionref*{節：行列累乗と繰り返し二乗法}で計算機に大きな番号の項を求めさせるときに使う.
+  \item (1) 縦に並べて引くと,
+    \[
+      f_n(x)-xf_n(x)-x^2f_n(x)
+    \]
+    の$x^k$の係数は,\,$3\le k\le n$では$F_k-F_{k-1}-F_{k-2}=0$となる.
+    残るのは両端だけである.\,$x$の係数は$F_1=1$,\,$x^2$の係数は$F_2-F_1=0$,
+    $x^{n+1}$の係数は$-F_n-F_{n-1}=-F_{n+1}$,\,$x^{n+2}$の係数は$-F_n$となる.
+
+    (2) $x=\frac12$を入れると$1-x-x^2=\frac14$なので,
+    \begin{align*}
+      \sum_{k=1}^{n}\frac{F_k}{2^k}
+      &=4\left(\frac12-\frac{F_{n+1}}{2^{n+1}}-\frac{F_n}{2^{n+2}}\right)\\
+      &=2-\frac{2F_{n+1}+F_n}{2^n}
+    \end{align*}
+    である.
+
+    (3) $x=\frac{1}{10}$では$1-x-x^2=\frac{89}{100}$である.
+    $F_n\le2^n$なので,\,$\frac{F_{n+1}}{10^{n+1}}$と$\frac{F_n}{10^{n+2}}$は$0$に近づく.従って,
+    \[
+      \sum_{k=1}^{\infty}\frac{F_k}{10^k}=\frac{100}{89}\cdot\frac{1}{10}=\frac{10}{89}
+    \]
+    となる.両辺を10で割れば,
+    \begin{align*}
+      \frac{1}{89}&=0.01+0.001+0.0002\\
+      &\quad+0.00003+0.000005+\cdots
+    \end{align*}
+    である.\,$\frac{1}{89}$の小数の中に,フィボナッチ数列が1桁ずつずれて並んでいるのだ.\footnote{2桁になる項からは繰り上がりが起こるので,そのまま並んで見えるのは初めの方だけである.}
+    このように,数列全体を1つの関数に詰め込む道具を\bookterm{generating}{母関数}という.\,\sectionref*{節：数列をまとめて見る}で本格的に扱う.
+  \item (1) $g(n+1)-g(n)=(n-1)2^{n+1}-(n-2)2^n=n2^n$である.\,$k=0$から$n-1$まで足すと途中が消えて,
+    \[
+      \sum_{k=0}^{n-1}k2^k=g(n)-g(0)=(n-2)2^n+2
+    \]
+    となる.
+
+    (2) $h(n+1)-h(n)$を$2^n$で割ると,
+    \[
+      2\{A(n+1)^2+B(n+1)+C\}-(An^2+Bn+C)
+    \]
+    \[
+      =An^2+(4A+B)n+(2A+2B+C)
+    \]
+    である.これが$n^2$に等しいので,\,$A=1,\ B=-4,\ C=6$となる.
+
+    (3) $h(n)-h(0)=(n^2-4n+6)2^n-6$である.
+
+    微分して$xe^x$になる関数を探して積分を求めるのと,まったく同じ考え方である.
+    差を取る操作と和を取る操作の関係は,\,\sectionref*{節：和と差から微積分へ}で扱う.
+  \item (1) $1-x_{n+1}=1-x_n-rx_n(1-x_n)=(1-x_n)(1-rx_n)$である.
+    $0<x_n<1$なら$0<rx_n<1$なので$0<1-x_{n+1}$であり,\,$rx_n(1-x_n)>0$なので$x_{n+1}>x_n$となる.
+    $0<x_1<1$から帰納的に,すべての$n$で成り立つ.
+
+    (2) (1)より$x_n\ge x_1$なので,
+    \[
+      y_{n+1}=(1-rx_n)y_n\le(1-rx_1)y_n
+    \]
+    である.\,$0<1-rx_1<1$だから$y_n$は$0$に近づき,\,$x_n$は$1$に近づく.
+    このモデルでは,最初に知っている人がどれほど少なくても,うわさは全員に広まってしまう.
+
+    (3) $r=1$なら$y_{n+1}=y_n^2$なので$y_n=y_1^{2^{n-1}}$である.
+
+    $r=1$のときだけ,\booknavref{節：対数型}{対数型}としてきれいに解けた.
+    $r$がほかの値のときには,このような解き方はできない.
+    それでも(2)のように,行き先は突き止められた.
+    では,\,$r$を1よりもっと大きくしたら何が起こるだろうか.
+    その答えは\sectionref*{節：ロジスティック写像とカオス}で待っている.
+\end{enumerate}
+% 生成物：発展-new/第3章 解法の選択と演習/sections/04_演習/subsections/09_先の道具を試す.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

@@ -42,14 +42,14 @@
     \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-summation-1}{problem}]
       \item $S_n=2a_n-n$
       \item $S_n=\frac12a_n+n$
-      \item $S_n=a_n+\binom n2$
+      \item $S_n=a_n+{}_n\mathrm{C}_2$
     \end{enumerate}
     
     \bookpart{example-summation-1}{hint}
     \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-summation-1}{hint}]
       \item まず$n=1$を代入して$a_1$を求めてから,本文の変形をなぞって$a_{n+1}$と$a_n$だけの\bookterm{recurrence}{漸化式}を作りましょう.
       \item 同様です.できた\bookterm{recurrence}{漸化式}では,不動点を引いて定数項を消します.
-      \item $a_n$の係数が1の場合です.\,$S_n-S_{n-1}=a_n$と比較して,\,$a_{n-1}$を直接求めましょう.\booknavref{節：二項定理}{二項係数}の差$\binom n2-\binom{n-1}2$は簡単な式になります.
+      \item $a_n$の係数が1の場合です.\,$S_n-S_{n-1}=a_n$と比較して,\,$a_{n-1}$を直接求めましょう.\booknavref{節：二項定理}{二項係数}の差${}_n\mathrm{C}_2-{}_{n-1}\mathrm{C}_2$は簡単な式になります.
     \end{enumerate}
     
     \bookpart{example-summation-1}{answer}
@@ -86,12 +86,12 @@
           b_{n+1}=-b_n,\quad b_1=1
         \]
         なので,\,$b_n=(-1)^{n-1}$,従って$a_n=1+(-1)^{n-1}$を得る.
-      \item $S_n=a_n+\binom n2$\\
+      \item $S_n=a_n+{}_n\mathrm{C}_2$\\
         $n=1$では$a_1=a_1+0$となり,この式だけでは$a_1$は定まらない.
         $n\ge2$で差を取ると,
         \begin{align*}
           a_n&=S_n-S_{n-1}\\
-          &=a_n-a_{n-1}+\binom n2-\binom{n-1}2\\
+          &=a_n-a_{n-1}+{}_n\mathrm{C}_2-{}_{n-1}\mathrm{C}_2\\
           &=a_n-a_{n-1}+n-1
         \end{align*}
         より,\,$a_{n-1}=n-1$を得る.\,$n-1$を$n$と読み替えれば,\,$a_n=n$は$n\ge1$で成り立つ.
