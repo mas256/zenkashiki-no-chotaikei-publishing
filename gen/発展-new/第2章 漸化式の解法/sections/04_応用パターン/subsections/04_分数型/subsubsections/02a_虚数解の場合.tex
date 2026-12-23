@@ -1,0 +1,103 @@
+% BOOK-FILE-ID: f-7e2c5d9a04b6
+% 一次分数型：特性方程式の解が虚数の場合
+
+\paragraphbf{特性方程式の解が虚数の時}
+  残るのは,特性方程式の解が虚数になる場合である.
+  まずは実験してみよう.
+  \[
+    a_1=\frac12,\quad a_{n+1}=\frac{a_n+1}{1-a_n}
+  \]
+  順に計算していくと,
+  \[
+    \frac12,\ 3,\ -2,\ -\frac13,\ \frac12,\ 3,\ \ldots
+  \]
+  となり,\,4つ進むと元に戻った.
+  どこかの値に近づくわけでも,増え続けるわけでもない.同じところをぐるぐると回っているのである.
+
+  では,いつも通り特性方程式を立ててみよう.
+  \[
+    x=\frac{x+1}{1-x}
+    \iff x^2+1=0
+  \]
+  解は$\pm i$である.実数の\bookterm{fixed}{不動点}はどこにもない.
+  それなら諦めるしかないのだろうか.いや,差の比を作る計算で使ったのは,\,2つの解が異なることだけだった.
+  実数であることは一度も使っていない.
+  そこで,恐れずに
+  \[
+    b_n=\frac{a_n-i}{a_n+i}
+  \]
+  と置いてみる.\,$a_n$は実数なので,分母は0にならない.すると,
+  \begin{align*}
+    b_{n+1}
+    &=\cfrac{\cfrac{a_n+1}{1-a_n}-i}{\cfrac{a_n+1}{1-a_n}+i}
+    =\frac{(1+i)a_n+(1-i)}{(1-i)a_n+(1+i)}\\
+    &=\frac{(1+i)(a_n-i)}{(1-i)(a_n+i)}
+    =\frac{1+i}{1-i}\,b_n=ib_n
+  \end{align*}
+  となり,公比$i$の等比型が現れた.
+  $i$は4回掛けると1に戻る.だから数列も,\,4つ進むと元に戻ったのである.
+
+  係数$p,q,r,s$がすべて実数なら,いつでも同じことが起こる.
+  2つの虚数解は互いに\bookterm{conjugate}{共役}なので,\,$\alpha,\overline\alpha$と書ける.
+  このとき公比
+  \[
+    \frac{p-r\alpha}{p-r\overline\alpha}
+  \]
+  の分母と分子も互いに共役であり,絶対値が等しい.よって公比の絶対値は必ず1になり,
+  \[
+    \frac{p-r\alpha}{p-r\overline\alpha}=\cos\theta+i\sin\theta
+  \]
+  と表せる.\footnote{複素数の絶対値と極形式は\sectionref{節：複素平面と極形式}で確認できる.}
+  $\cos\theta+i\sin\theta$を掛けることは,角度を$\theta$だけ足すことにあたる.
+  \textbf{虚数解の一次分数型は,角度を足していく漸化式なのだ.}
+  途中で分母が0にならない限り,\,$\theta$が$\pi$の有理数倍なら数列は周期的になり,そうでなければ同じ値には戻らない.
+
+  この回転の様子は\sectionref*{節：複素平面で見る}で詳しく眺める.
+  また,今の$\frac{a_n+1}{1-a_n}$という形は,別の公式としても読める.次の節の\booknavref{節：正接と傾き}{「正接と傾き」}まで読んだら,もう一度この式を見てほしい.
+
+\bookpart{example-mobius-3}{problem}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-mobius-3}{problem}]
+  \item $a_1=2,\, a_{n+1}=\frac{1}{1-a_n}$
+  \item $a_1=2,\, a_{n+1}=\frac{a_n-3}{a_n+1}$の$a_{100}$
+\end{enumerate}
+
+\bookpart{example-mobius-3}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-mobius-3}{hint}]
+  \item まず数項を計算してみましょう.周期が見えたら,差の比の公比を求めて,なぜその周期になるのかも確かめます.
+  \item $a_{100}$まで順に計算する必要はありません.公比の偏角から周期を求めましょう.
+\end{enumerate}
+
+\bookpart{example-mobius-3}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-mobius-3}{answer}]
+  \item $2,-1,\frac12$の繰り返し(周期3)
+  \item $a_{100}=2$
+\end{enumerate}
+
+\bookpart{example-mobius-3}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-mobius-3}{solution}]
+  \item $a_1=2,\, a_{n+1}=\frac{1}{1-a_n}$\\
+    $a_2=-1,\ a_3=\frac12,\ a_4=2$となり,初項に戻る.
+    次の項は直前の項だけで決まるので,以後も$2,-1,\frac12$を繰り返す.
+
+    差の比からも確かめよう.特性方程式は$x^2-x+1=0$で,解は
+    \[
+      \alpha=\frac{1+\sqrt3\,i}{2}=\cos\frac\pi3+i\sin\frac\pi3
+    \]
+    と$\overline\alpha$である.\,$p=0,\ r=-1$なので,公比は
+    \[
+      \frac{\alpha}{\overline\alpha}=\alpha^2=\cos\frac{2\pi}{3}+i\sin\frac{2\pi}{3}
+    \]
+    となる.角度が$\frac{2\pi}{3}$ずつ進むので,\,3回で1周する.
+  \item $a_1=2,\, a_{n+1}=\frac{a_n-3}{a_n+1}$\\
+    特性方程式は$x^2+3=0$で,解は$\pm\sqrt3\,i$である.\,$\alpha=\sqrt3\,i$とすると,公比は
+    \[
+      \frac{1-\sqrt3\,i}{1+\sqrt3\,i}
+      =\frac{(1-\sqrt3\,i)^2}{4}
+      =\frac{-1-\sqrt3\,i}{2}
+    \]
+    となる.偏角は$-\frac{2\pi}{3}$なので,この数列も周期3である.
+    実際,\,$a_2=-\frac13,\ a_3=-5,\ a_4=2$と初項に戻り,途中で分母も0にならない.
+    $100=3\times33+1$なので,\,$a_{100}=a_1=2$である.
+    周期は公比だけで決まるが,途中で分母が0になるかどうかは初項による.例えば$a_1=1$なら$a_2=-1$となり,次の項が作れない.
+\end{enumerate}
+% 生成物：発展-new/第2章 漸化式の解法/sections/04_応用パターン/subsections/04_分数型/subsubsections/02a_虚数解の場合.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。
