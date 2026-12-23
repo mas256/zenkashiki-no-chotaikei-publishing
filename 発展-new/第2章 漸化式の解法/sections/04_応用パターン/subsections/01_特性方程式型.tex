@@ -1,7 +1,8 @@
 % BOOK-FILE-ID: f-e539f54ffe42
 % subsection: 特性方程式型 \, $a_{n+1}=pa_n+q$
 
-\subsection{\texorpdfstring{特性方程式型  $a_{n+1}=pa_n+q$}{特性方程式型}}\label{節：特性方程式型}
+\BookSectionMark{特性方程式型}
+\section{\texorpdfstring{特性方程式型  $a_{n+1}=pa_n+q$}{特性方程式型}}\label{節：特性方程式型}
   本節の流れだが,まずはメジャーな解法を解説する.
   解説の後に例題とその解説等があり,その後で,解法の詳細な発想や原理,別解などを扱う.
   
@@ -91,7 +92,7 @@
       等差型として$a_n=1+2(n-1)$を得る.
   \end{enumerate}
 
-  \subsubsection{式変形の発想}
+  \subsection{式変形の発想}
   まずは漸化式を眺めてみよう.
   \[
    a_{n+1}=pa_n+q
@@ -188,7 +189,7 @@
   \begin{enumerate}
     \item 同じ値を引く
     \item 別の等式を用意して代入\footnote{\sectionref{節：総和型}ではこの発想が用いられている}
-    \item 約分できるような数で割る\footnote{\sectionref{節：分数型}ではある意味でこの亜種のような計算をする}
+    \item 約分できるような数で割る\footnote{\sectionref{節：対数型・逆数型}ではある意味でこの亜種のような計算をする}
     \item 平方完成や部分分数分解のようなテクニックでうまく消えるような項を作る
   \end{enumerate}
   平方完成や部分分数分解ができるような複雑な見た目をしていないし,約分しようにも$q$を消す約分をしたところで,問題の本質はそこまで変わらないだろう.\footnote{$\frac{a_{n+1}}{q}=\frac{p}{q}a_{n}+1$となるが,$a_n$が定数倍されたものに定数を足したものが次の項という構造に変化はない.}
@@ -312,7 +313,7 @@
   \[
     f(u)-f(v)=(pu+q)-(pv+q)=p(u-v)
   \]
-  となる.$u=a_{n+1},\ v=a_n$としたものが\bookeqref{affine-difference-2}{(♢)}から\bookeqref{affine-difference-1}{(♡)}を引いた式である.\footnote{添字を1つずらして引く操作は,付録\sectionref{節：和と差から微積分へ}で詳しく扱う.}
+  となる.$u=a_{n+1},\ v=a_n$としたものが\bookeqref{affine-difference-2}{(♢)}から\bookeqref{affine-difference-1}{(♡)}を引いた式である.\footnote{添字を1つずらして引く操作は,\sectionref{節：和と差から微積分へ}で詳しく扱う.}
   共通の$q$が消えた.次の図では,$p=2,\ q=1,\ a_n=0$として,入力と出力の差を比べる.
   
   \begin{tikzpicture}[scale=0.9]
@@ -336,7 +337,7 @@
 
   不動点からのずれを取る方法と隣り合う項の差を取る方法は,どちらも定数項を消すための式変形である.
   この先では引く量が一次式などへ広がり,2項をまとめる際には公比を求める\mbox{\bookterm{characteristic}{特性方程式}}が現れる.
-  今の$\alpha$は変わらない値であり,後で現れる特性方程式の解は公比である.この関係は付録の\bookterm{matrix}{行列}で改めて扱う.
+  今の$\alpha$は変わらない値であり,後で現れる特性方程式の解は公比である.この関係は\sectionref*{節：漸化式と行列}で改めて扱う.
 
   \paragraphbf{$p$へのアプローチ}
   

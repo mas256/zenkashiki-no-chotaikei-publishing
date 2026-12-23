@@ -1,0 +1,34 @@
+% BOOK-FILE-ID: f-a84e1f6c2d07
+\subsection{一定になる畳み込み和}\label{節：一定になる畳み込み和}
+発展問3の$c_0=1$, $c_{n+1}=\frac{2n+1}{2n+2}c_n$から,
+\[
+  c_n=\frac1{4^n}\binom{2n}{n}
+\]
+を得た.その\bookterm{generating}{母関数}を$C(x)=\sum_{n\ge0}c_nx^n$とする.
+$C(x)^2$の$x^n$の係数が,求める和$\sum_{k=0}^n c_kc_{n-k}$である.
+ここでは積の微分法則と,高校範囲を超える形式的な母関数の微分を使う.初めて読むときは飛ばしてもよい.
+形式的な微分は$x^n\mapsto nx^{n-1}$と定め,関数としての収束は仮定しない.
+元の\bookterm{recurrence}{漸化式}を$(n+1)c_{n+1}=(n+\frac12)c_n$と書けば,
+\[
+  (1-x)C'(x)=\frac12C(x)
+\]
+を得る.積の係数は有限和なので,係数を比較することで通常の積の微分法則も使える.
+$D(x)=C(x)^2=\sum_{n\ge0}d_nx^n$と置くと,
+\[
+  (1-x)D'(x)=2C(x)(1-x)C'(x)=D(x).
+\]
+$x^n$の係数を比較すれば$(n+1)d_{n+1}-nd_n=d_n$,すなわち$d_{n+1}=d_n$である.
+$d_0=c_0^2=1$なので,
+\[
+  C(x)^2=\frac1{1-x}=\sum_{n\ge0}x^n
+\]
+の$x^n$の係数から
+\[
+  \sum_{k=0}^n c_kc_{n-k}=1
+\]
+を得る.有限和の変形と母関数の積は,同じ\bookterm{convolution}{畳み込み}の二つの扱い方である.
+
+\begin{bookpoint}
+  \textbf{POINT}\quad 別解の使い分け\par
+  別の表現は,和・面積・不変量の意味を見せる.元の条件と答えへ戻って対応を確かめる.
+\end{bookpoint}

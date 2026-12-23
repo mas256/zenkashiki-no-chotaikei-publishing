@@ -1,0 +1,108 @@
+% BOOK-FILE-ID: f-d27f4a5b8c13
+\section{差分と微分の対応}\label{節：差分と微分の対応}
+
+\subsection{差分商と微分}
+ここから節末までは,微分や指数・対数の計算など数学IIIの内容を使う.初めて読むときは飛ばしてもよい.
+間隔$h>0$で平方を記録すると,\,$y(t)=t^2$について
+\[
+  \frac{y(t+h)-y(t)}h
+  =\frac{(t+h)^2-t^2}h=2t+h.
+\]
+となり,\,$h\to0$で傾き$2t=y'(t)$に近づく.一般に$t_n=nh$での値を$a_n$とすると,単位時間あたりの変化は
+\[
+  \frac{a_{n+1}-a_n}{h}
+\]
+である.
+微分可能な関数$y$について,\textbf{時刻$t$を固定}して$h$を小さくすると,
+\[
+  \frac{y(t+h)-y(t)}h\longrightarrow y'(t)
+\]
+となる.格子点$t_n$での傾きも,この比で近似できる.
+
+逆に,微分方程式$y'=F(t,y)$を数値で解くには,今の点での傾きから
+\[
+  a_{n+1}=a_n+hF(t_n,a_n)
+\]
+と次の値を予測できる.
+これをオイラー法という.接線の方向へ一歩ずつ進む\bookterm{recurrence}{漸化式}で曲線を近似する.
+
+例えば$y'=-y$, $y(0)=1$の解は$e^{-t}$で,\,$0$に近づく.
+オイラー法では
+\[
+  a_{n+1}=(1-h)a_n,\qquad a_0=1
+\]
+だから$a_n=(1-h)^n$である.
+\sectionref*{節：数列の極限}で見たように,\,$0$への収束条件は$|1-h|<1$, すなわち$0<h<2$になる.
+$0<h<1$では正のまま減少し,\,$h=1$なら一回で$0$になる($a_0=1$とする).
+$1<h<2$では符号を交互に変えながら近づくが,\,$h=2$では$1,-1,1,-1,\ldots$と繰り返して収束しない.
+さらに$h>2$では絶対値が増大する.
+本当の解が減衰しても,刻み幅次第で近似の列は増大する.等比型の公比は,数値計算の安定性も教える.
+
+また,正の時刻$t$を$N$等分して$h=\frac{t}{N}$とすれば,時刻$t$における近似値は
+\[
+  a_N=\left(1-\frac{t}{N}\right)^N
+  \longrightarrow e^{-t}.
+\]
+この例では,刻みを細かくした近似の収束を指数関数の\bookterm{limit}{極限}で確かめられる.一般の保証には関数や刻み幅の条件が要る.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  差分を時間の間隔で割ると,単位時間あたりの変化を表す.
+  微分を使って作った近似の漸化式も,刻み幅によって振る舞いが変わるので,元の方程式とは別に安定性や収束を確かめる.
+\end{bookpoint}
+
+\subsection{不動点付近の線形化}\label{節：不動点付近の線形化}
+
+\sectionref*{節：特性方程式型}では,不動点からのずれが$p$倍され,\,$|p|<1$なら近づいた.
+\bookterm{nonlinear}{非線形}の漸化式でも,微分係数と一次近似を使えば,不動点付近でずれが何倍になるかが分かる.
+一項前から次が決まる\bookterm{recurrence}{漸化式}
+\[
+  a_{n+1}=f(a_n)
+\]
+を考え,\,$\,\alpha$ を\bookterm{fixed}{不動点} $f(\alpha)=\alpha$ とする.
+そこからのずれを $e_n=a_n-\alpha$ と置くと
+\[
+  e_{n+1}=f(\alpha+e_n)-f(\alpha)
+\]
+である.
+$f$ が $\alpha$ で微分可能なら,微分係数の定義から
+\[
+  \frac{f(\alpha+e)-f(\alpha)}{e}\longrightarrow f'(\alpha)
+  \qquad(e\longrightarrow0)
+\]
+である.
+つまり,ずれ $e$ が十分小さい範囲では
+\[
+  f(\alpha+e)-f(\alpha)\approx f'(\alpha)e
+\]
+となる.
+不動点の近くで曲線を接線に置き換えたのである.収束も調べられる.
+もし $|f'(\alpha)|<1$ なら,\,$\,|f'(\alpha)|$ より大きく $1$ より小さい数 $c$ を選べる.
+微分係数の定義により,\,$\,a_n$ が $\alpha$ に十分近ければ
+\[
+  |e_{n+1}|
+  =|f(\alpha+e_n)-f(\alpha)|
+  \le c|e_n|
+\]
+となる.
+誤差が毎回$c$倍以下に縮むので,十分近い初期値は近くにとどまり,\,$\alpha$へ収束する.
+行列の\bookterm{eigenvalue}{固有値}と同じく,\,$f'(\alpha)$が不動点の近くでずれが何倍になるかを表す.
+\sectionref*{節：一次分数型：二成分の比を読む}の一次分数型で,\,2つの異なる\bookterm{fixed}{不動点}がある場合には
+\[
+  \begin{aligned}
+    f'(\alpha)
+    &=\frac{ps-qr}{(r\alpha+s)^2}\\
+    &=\frac{\lambda_\alpha\lambda_\beta}{\lambda_\alpha^2}
+    =\frac{\lambda_\beta}{\lambda_\alpha}.
+  \end{aligned}
+\]
+行列の固有値の方程式から$ps-qr=\lambda_\alpha\lambda_\beta$である.
+比の置き換えで得た\textbf{正確な公比}と,微分による\textbf{不動点の近くでの倍数}が一致した.
+\bookterm{linear}{線形}代数と微分は,\,1回の変化で何倍になるかを測るという点で共通している.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  $f$が不動点$\alpha$で微分可能なら,\,$f'(\alpha)$が小さなずれの倍率を近似する.
+  $|f'(\alpha)|<1$なら,十分近い初期値からは$\alpha$へ収束する.初期値が遠い場合まで同じ結論にはできない.
+\end{bookpoint}
+% 生成物：発展-new/第4章 解法の背景と広がり/sections/03_和と差から微積分へ/03b_差分と微分の対応.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。
