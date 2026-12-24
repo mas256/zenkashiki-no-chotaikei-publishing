@@ -9,7 +9,7 @@
 
   結論から述べれば,この変形によって漸化式を「回転」と「拡大・縮小」として解釈することができる.
  
-  なお,この項では記号を一次分数型に合わせて使い直す.$\alpha,\beta$は一次分数型の不動点,$\theta$は公比$\lambda$の偏角,$\rho_n$は$b_n$の絶対値であり,節の冒頭の$\alpha,\theta,\rho$とは別のものである.
+  なお,この項では記号を一次分数型に合わせて使い直す.$\alpha,\beta$は一次分数型の不動点,$\theta$は公比$\lambda$の偏角,$r$は一次分数型の係数であり,節の冒頭の$\alpha,\theta,r$とは別のものである.
 
   $p,q,r,s$が実数であるとき,
   \[
@@ -59,7 +59,7 @@
   
   一方,$b_n$も極形式を用いて
   \[
-    b_n=\rho_n(\cos\varphi_n+i\sin\varphi_n)
+    b_n=|b_n|(\cos\varphi_n+i\sin\varphi_n)
   \]
   と表すことができる.
   このとき,
@@ -67,15 +67,15 @@
     b_{n+1}
     &=
     (\cos\theta+i\sin\theta)
-    \rho_n(\cos\varphi_n+i\sin\varphi_n)\\
+    |b_n|(\cos\varphi_n+i\sin\varphi_n)\\
     &=
-    \rho_n
+    |b_n|
     \{\cos(\varphi_n+\theta)
     +i\sin(\varphi_n+\theta)\}
   \end{align*}
   であるから,
   \[
-    \rho_{n+1}=\rho_n,
+    |b_{n+1}|=|b_n|,
     \qquad
     \varphi_{n+1}=\varphi_n+\theta
   \]

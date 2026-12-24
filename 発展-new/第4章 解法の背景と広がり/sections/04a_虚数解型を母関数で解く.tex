@@ -34,7 +34,7 @@
 
 \subsubsection{付加項がある場合：各回の作用を足す}
 次に,$a_{n+2}+pa_{n+1}+qa_n=f_n$を考えよう.
-ここでは$p=-2\rho\cos\theta$, $q=\rho^2$, $0<\theta<\pi$とし,$a_1=a_2=0$の場合から始める.
+ここでは$p=-2r\cos\theta$, $q=r^2$, $0<\theta<\pi$とし,$a_1=a_2=0$の場合から始める.
 $H(x)=\sum_{n=1}^\infty f_nx^{n-1}$とすれば,
 \[
   F(x)=\frac{x^2H(x)}{1+px+qx^2}
@@ -44,15 +44,15 @@ $H(x)=\sum_{n=1}^\infty f_nx^{n-1}$とすれば,
   \begin{aligned}
     \frac{1}{1+px+qx^2}
       &=\sum_{j=0}^\infty g_jx^j,\\
-    g_j&=\rho^j\frac{\sin((j+1)\theta)}{\sin\theta}
+    g_j&=r^j\frac{\sin((j+1)\theta)}{\sin\theta}
   \end{aligned}
 \]
-となる.実際,$g_0=1$, $g_1=2\rho\cos\theta=-p$であり,それ以降の係数は付加項のない漸化式を満たす.
+となる.実際,$g_0=1$, $g_1=2r\cos\theta=-p$であり,それ以降の係数は付加項のない漸化式を満たす.
 積の係数を比べると,
 \[
   \begin{aligned}
     a_n&=\sum_{k=1}^{n-2}f_kg_{n-k-2}\\
-       &=\sum_{k=1}^{n-2}f_k\rho^{n-k-2}
+       &=\sum_{k=1}^{n-2}f_kr^{n-k-2}
          \frac{\sin((n-k-1)\theta)}{\sin\theta}
          \quad(n\ge3)
   \end{aligned}
@@ -61,7 +61,7 @@ $H(x)=\sum_{n=1}^\infty f_nx^{n-1}$とすれば,
 初期値が0でない場合は,同じ初期値を持つ付加項のない解を加えればよい.
 このように,母関数の積は外から加わる作用の重ね合わせにも使える.
 
-例えば$\rho=1$, $\theta=\frac{\pi}{2}$で,
+例えば$r=1$, $\theta=\frac{\pi}{2}$で,
 \[
   a_1=a_2=0,\qquad
   a_{n+2}+a_n=\cos\frac{(n-1)\pi}{2}
