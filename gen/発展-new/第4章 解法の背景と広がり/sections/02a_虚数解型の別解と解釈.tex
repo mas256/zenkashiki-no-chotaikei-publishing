@@ -106,11 +106,11 @@ $C_0=1$, $2=\frac{\sqrt2(C_0+D_0)}{\sqrt2}=1+D_0$より$D_0=1$なので,
 となる.
 
 \subsection{連立型から複素数の等比型へ}\label{節：連立型から複素数の等比型へ}
-隣接する二項を$x_n=a_{n+1}$, $y_n=a_n$とすれば,
+隣接する二項を$a_n$, $b_n=a_{n+1}$とすれば,
 \[
   \begin{cases}
-    x_{n+1}=-px_n-qy_n,\\
-    y_{n+1}=x_n
+    a_{n+1}=b_n,\\
+    b_{n+1}=-qa_n-pb_n
   \end{cases}
 \]
 という連立型になる.本編の\sectionref{節：連立型}では,重みを付けて足し,等比型を作った.
@@ -130,21 +130,21 @@ $C_0=1$, $2=\frac{\sqrt2(C_0+D_0)}{\sqrt2}=1+D_0$より$D_0=1$なので,
 \[
   z_n=\alpha^{n-1}(a_2-\overline\alpha a_1).
 \]
-$\alpha=u+iv$と書けば$v>0$であり,
+$\alpha=u+vi$と書けば$v>0$であり,
 \[
-  z_n=(a_{n+1}-ua_n)+iv a_n
+  z_n=(a_{n+1}-ua_n)+va_n i
 \]
-だから,
+である.\,$z_n=x_n+y_n i$と書けば,
 \[
-  a_n=\frac{\operatorname{Im}z_n}{v},\qquad
-  a_{n+1}=\operatorname{Re}z_n+ua_n
+  a_n=\frac{y_n}{v},\qquad
+  a_{n+1}=x_n+ua_n
 \]
 と元に戻せる.二つの実数を一つの複素数にまとめても,情報は失われていない.
 一般項の形を先に仮定しなくても,複素数の等比型を解けばよいのである.
 
 例えば$a_1=0,a_2=1$, $a_{n+2}=2a_{n+1}-2a_n$なら$\alpha=1+i$である.
 \[
-  z_n=(a_{n+1}-a_n)+ia_n,\qquad z_1=1
+  z_n=(a_{n+1}-a_n)+a_n i,\qquad z_1=1
 \]
 なので,\,$z_n=(1+i)^{n-1}$の虚部を取るだけで本編の一般項を得る.
 $z_n$の点は,毎回$\theta$回転しながら距離が$r$倍になる.

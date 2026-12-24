@@ -7,9 +7,9 @@
 \bookterm{polar}{極形式}には\bookterm{trigonometric}{三角関数},\bookterm{euler}{オイラーの公式}の導出には\bookterm{limit}{極限}を使う.
 
 \subsection{複素数を平面に表す}\label{節：複素数を平面に表す}
-$i^2=-1$を満たす虚数単位$i$を用い,複素数$z=x+iy$を点$(x,y)$に対応させたものを\bookterm{complex-plane}{複素平面}という.
+$i^2=-1$を満たす虚数単位$i$を用い,複素数$z=x+yi$を点$(x,y)$に対応させたものを\bookterm{complex-plane}{複素平面}という.
 横軸が実軸,縦軸が虚軸である.
-$z=x+iy$に対して,$\overline z=x-iy$を$z$の共役複素数という.
+$z=x+yi$に対して,$\overline z=x-yi$を$z$の共役複素数という.
 複素平面上では,$\overline z$は$z$と実軸について対称な点である.
 また,$\overline{z+w}=\overline z+\overline w$,$\overline{zw}=\overline z\,\overline w$が成り立つ.
 したがって,係数が実数の式では,$z$を$\overline z$に変えると式の値も共役になる.
@@ -28,23 +28,23 @@ $z=x+iy$に対して,$\overline z=x-iy$を$z$の共役複素数という.
 
 例えば$r=2$, $\theta=\frac{\pi}{3}$なら
 \[
-  z=2\left(\cos\frac\pi3+i\sin\frac\pi3\right)=1+i\sqrt3
+  z=2\left(\cos\frac\pi3+i\sin\frac\pi3\right)=1+\sqrt3\,i
 \]
 であり,点$(1,\sqrt3)$を表す.
 
 \subsection{複素数と平面の変換}\label{節：複素数と平面の変換}
-$b=u+iv$を加えると,$z+b=(x+u)+i(y+v)$となる.
+$b=u+vi$を加えると,$z+b=(x+u)+(y+v)i$となる.
 これはベクトル$(u,v)$だけの平行移動である.
-次に,$c=s(\cos\phi+i\sin\phi)$, $s>0$を掛ける.
+次に,$c=s(\cos\varphi+i\sin\varphi)$, $s>0$を掛ける.
 $z=r(\cos\theta+i\sin\theta)$に掛けて展開すると
 \begin{align*}
-  cz&=sr(\cos\theta+i\sin\theta)(\cos\phi+i\sin\phi)\\
-  &=sr\{(\cos\theta\cos\phi-\sin\theta\sin\phi)\\
-  &\qquad+i(\sin\theta\cos\phi+\cos\theta\sin\phi)\}\\
-  &=sr\{\cos(\theta+\phi)+i\sin(\theta+\phi)\}.
+  cz&=sr(\cos\theta+i\sin\theta)(\cos\varphi+i\sin\varphi)\\
+  &=sr\{(\cos\theta\cos\varphi-\sin\theta\sin\varphi)\\
+  &\qquad+i(\sin\theta\cos\varphi+\cos\theta\sin\varphi)\}\\
+  &=sr\{\cos(\theta+\varphi)+i\sin(\theta+\varphi)\}.
 \end{align*}
 最後の等号で,実部と虚部に\bookterm{addition}{加法定理}を使った.
-絶対値は$s$倍になり,$z\ne0$のとき偏角は$\phi$だけ増える.原点を中心に回転し,$s>1$なら拡大,$0<s<1$なら縮小,$s=1$なら回転だけになる.
+絶対値は$s$倍になり,$z\ne0$のとき偏角は$\varphi$だけ増える.原点を中心に回転し,$s>1$なら拡大,$0<s<1$なら縮小,$s=1$なら回転だけになる.
 特に$|cz|=|c||z|$であり,$w\ne0$なら$\left|\frac zw\right|=\frac{|z|}{|w|}$である.
 \BookFigComplexRotation
 
@@ -77,23 +77,23 @@ $n=0$では両辺とも$1$である.
   e^{i\theta}=\lim_{n\to\infty}\left(1+\frac{i\theta}{n}\right)^n
 \]
 と定め,\sectionref{節：極限}の基本極限から値を求める.
-$\theta\ne0$とし,$-\frac{\pi}{2}<\phi_n<\frac{\pi}{2}$, $\tan\phi_n=\frac{\theta}{n}$とおく.
+$\theta\ne0$とし,$-\frac{\pi}{2}<\varphi_n<\frac{\pi}{2}$, $\tan\varphi_n=\frac{\theta}{n}$とおく.
 $r_n=\sqrt{1+\frac{\theta^2}{n^2}}$なら
 \[
-  1+\frac{i\theta}{n}=r_n(\cos\phi_n+i\sin\phi_n).
+  1+\frac{i\theta}{n}=r_n(\cos\varphi_n+i\sin\varphi_n).
 \]
 長さと角度の極限を別々に求める.
 \begin{align*}
   \log(r_n^n)
   &=\frac{\theta^2}{2n}\,
   \cfrac{\log\left(1+\cfrac{\theta^2}{n^2}\right)}{\cfrac{\theta^2}{n^2}}\longrightarrow0,\\
-  n\phi_n&=\theta\frac{\phi_n}{\tan\phi_n}\longrightarrow\theta.
+  n\varphi_n&=\theta\frac{\varphi_n}{\tan\varphi_n}\longrightarrow\theta.
 \end{align*}
-最初の式では$\frac{\log(1+x)}{x}\to1$,後では$\phi_n\to0$と$\frac{x}{\tan x}\to1$を使った.
+最初の式では$\frac{\log(1+x)}{x}\to1$,後では$\varphi_n\to0$と$\frac{x}{\tan x}\to1$を使った.
 ド・モアブルの定理から
 \[
   \left(1+\frac{i\theta}{n}\right)^n
-  =r_n^n\{\cos(n\phi_n)+i\sin(n\phi_n)\}.
+  =r_n^n\{\cos(n\varphi_n)+i\sin(n\varphi_n)\}.
 \]
 $r_n^n\to1$と三角関数の連続性により
 \[
