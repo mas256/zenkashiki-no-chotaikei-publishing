@@ -21,12 +21,12 @@
 \]
 符号が行ったり来たりしている.この動き方には見覚えがある.\sectionref*{節：特性方程式の解が虚数の場合}で見た振動である.
 
-ならば,重みに虚数を使ってみよう.$a_n+ib_n$を考えると,
+ならば,重みに虚数を使ってみよう.$a_n+b_n i$を考えると,
 \begin{align*}
-  a_{n+1}+ib_{n+1}
-  &=(a_n-b_n)+i(a_n+b_n)\\
+  a_{n+1}+b_{n+1}i
+  &=(a_n-b_n)+(a_n+b_n)i\\
   &=(1+i)a_n+(i-1)b_n\\
-  &=(1+i)(a_n+ib_n)
+  &=(1+i)(a_n+b_n i)
 \end{align*}
 となり,公比$1+i$の等比型になった.
 最後の変形では$i-1=i(1+i)$を使っている.
@@ -40,15 +40,15 @@
 \]
 では,
 \[
-  a_{n+1}+ib_{n+1}=(p+qi)(a_n+ib_n)
+  a_{n+1}+b_{n+1}i=(p+qi)(a_n+b_n i)
 \]
 が成り立つ.
 $a_n,b_n$が実数なら,この1つの式だけで両方が求まる.実部が$a_n$,虚部が$b_n$だからである.
-重みを2組用意しなくても,虚数の重みなら1組で足りるのだ.\footnote{もう1組の重みは$(1,-i)$であり,$a_n-ib_n$は公比$p-qi$の等比型になる.実数の場合,これは上の式の共役にすぎない.}
+重みを2組用意しなくても,虚数の重みなら1組で足りるのだ.\footnote{もう1組の重みは$(1,-i)$であり,$a_n-b_n i$は公比$p-qi$の等比型になる.実数の場合,これは上の式の共役にすぎない.}
 
 \begin{bookpoint}
   \textbf{POINT}\par
-  係数の入れ替わりが対称なら$a_n+b_n$と$a_n-b_n$,片方の符号だけが変わるなら$a_n+ib_n$を作る.
+  係数の入れ替わりが対称なら$a_n+b_n$と$a_n-b_n$,片方の符号だけが変わるなら$a_n+b_n i$を作る.
 \end{bookpoint}
 
 \subsection{数列が3つ以上ある場合}\label{節：数列が3つ以上ある場合}
@@ -112,7 +112,7 @@ $b_n,c_n$も同じ式を満たすので,初項を変えるだけで求まる.
 
 \bookpart{example-system-2}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-system-2}{hint}]
-  \item $a_n+ib_n$が公比$1+\sqrt3\,i$の等比型になります.極形式に直してから累乗し,実部と虚部を読み取りましょう.
+  \item $a_n+b_n i$が公比$1+\sqrt3\,i$の等比型になります.極形式に直してから累乗し,実部と虚部を読み取りましょう.
   \item 3つの和$T_n$を先に求め,$a_{n+1}=T_n-a_n$と直します.
   \item 和が変わらないことを使って$b_n$を消去しましょう.
 \end{enumerate}
@@ -126,7 +126,7 @@ $b_n,c_n$も同じ式を満たすので,初項を変えるだけで求まる.
 
 \bookpart{example-system-2}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-system-2}{solution}]
-  \item $z_n=a_n+ib_n$と置くと,
+  \item $z_n=a_n+b_n i$と置くと,
     \[
       z_{n+1}=(1+\sqrt3\,i)z_n,\qquad z_1=1
     \]
