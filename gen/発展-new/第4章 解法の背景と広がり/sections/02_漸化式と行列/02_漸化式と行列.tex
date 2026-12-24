@@ -131,28 +131,27 @@ $A$は,\,$(1,1)$の向きを3倍に引き伸ばし,\,$(1,-1)$の向きはその�
 
 \sectionref{節：隣接3項型}も同じである.
 \[
-  a_{n+2}=sa_{n+1}+ta_n
+  a_{n+2}+pa_{n+1}+qa_n=0
 \]
 に対して
 \[
   \boldsymbol{v}_n=
   \begin{pmatrix}a_{n+1}\\a_n\end{pmatrix},
   \qquad
-  B=\begin{pmatrix}s&t\\1&0\end{pmatrix}
+  B=\begin{pmatrix}-p&-q\\1&0\end{pmatrix}
 \]
 とすると,
 \[
   B\boldsymbol{v}_n
-  =\begin{pmatrix}sa_{n+1}+ta_n\\a_{n+1}\end{pmatrix}
+  =\begin{pmatrix}-pa_{n+1}-qa_n\\a_{n+1}\end{pmatrix}
   =\boldsymbol{v}_{n+1}
 \]
 となる.二行目が直前の項を残すので,ベクトルについての隣接2項間の漸化式$\boldsymbol{v}_{n+1}=B\boldsymbol{v}_n$になった.
-本編の形$a_{n+2}+pa_{n+1}+qa_n=0$なら,\,$s=-p,\ t=-q$である.
 
 $B$の固有ベクトルを$(x,y)$とすると,二行目から$x=\lambda y$となる.
 $y=1$とすると固有ベクトルは$\begin{pmatrix}\lambda\\1\end{pmatrix}$であり,一行目から
 \[
-  \lambda^2-s\lambda-t=0
+  \lambda^2+p\lambda+q=0
 \]
 を得る.これが$B$の固有値の方程式であり,\,$\lambda$を$x$と書けば本編の特性方程式$x^2+px+q=0$と同じである.
 隣接3項間型の「特性方程式」は,固有値の方程式である.
@@ -161,24 +160,24 @@ $y=1$とすると固有ベクトルは$\begin{pmatrix}\lambda\\1\end{pmatrix}$�
 こうして一般項に特性方程式の解の累乗が現れる.
 フィボナッチ数列では$x^2-x-1=0$より
 \[
-  \varphi=\frac{1+\sqrt5}{2},
+  \alpha=\frac{1+\sqrt5}{2},
   \qquad
-  \psi=\frac{1-\sqrt5}{2}
+  \beta=\frac{1-\sqrt5}{2}
 \]
 であり,初期値$F_0=0,\ F_1=1$に合わせて2つの向きの割合を決めると
 \[
-  F_n=\frac{\varphi^n-\psi^n}{\sqrt5}
+  F_n=\frac{\alpha^n-\beta^n}{\sqrt5}
 \]
-を得る.\,$|\psi|<1<\varphi$だから,\,$\psi^n$は符号を交互に変えながら減衰し,\,$\varphi^n$が増大を支配する.
+を得る.\,$|\beta|<1<\alpha$だから,\,$\beta^n$は符号を交互に変えながら減衰し,\,$\alpha^n$が増大を支配する.
 特性方程式の解は,数列の長期的な動きも表しているのである.
 
 \subsubsection{量を取り出すか,状態を分けるか}
 本編で作った$a_{n+1}-\lambda_1a_n$という量も,同じ行列の中に見つかる.
-解と係数の関係$\lambda_1+\lambda_2=s$,\,$\lambda_1\lambda_2=-t$を使うと
+解と係数の関係$\lambda_1+\lambda_2=-p$,\,$\lambda_1\lambda_2=q$を使うと
 \[
   \begin{aligned}
     (1,-\lambda_1)B
-    &=(s-\lambda_1,t)\\
+    &=(-p-\lambda_1,-q)\\
     &=(\lambda_2,-\lambda_1\lambda_2)
     =\lambda_2(1,-\lambda_1)
   \end{aligned}
@@ -208,9 +207,9 @@ $a_{n+1}-\alpha a_n$を作る操作は,\bookterm{left-eigen}{左固有ベクト�
 と,周期6で同じ値を繰り返す.
 特性方程式$x^2-x+1=0$の解は
 \[
-  \omega=\frac{1+\sqrt3\,i}{2}=\cos\frac{\pi}{3}+i\sin\frac{\pi}{3}
+  \alpha=\frac{1+\sqrt3\,i}{2}=\cos\frac{\pi}{3}+i\sin\frac{\pi}{3}
 \]
-とその共役$\overline\omega$である.\,$\frac{\pi}{3}$を6回足すと$2\pi$で1周するので,周期6はこの回転から来ていそうである.
+とその共役$\overline\alpha$である.\,$\frac{\pi}{3}$を6回足すと$2\pi$で1周するので,周期6はこの回転から来ていそうである.
 
 ところが,状態$(a_{n+1},a_n)$を座標平面に描くと
 \[
@@ -220,23 +219,23 @@ $a_{n+1}-\alpha a_n$を作る操作は,\bookterm{left-eigen}{左固有ベクト�
 \[
   a_{n+1}^2-a_{n+1}a_n+a_n^2=1
 \]
-の上を回っているのだ.\footnote{6点すべてで左辺が1になることを確かめよう.この値が$n$によらず変わらないことは,次の$u_n^2+w_n^2$から分かる.}
+の上を回っているのだ.\footnote{6点すべてで左辺が1になることを確かめよう.この値が$n$によらず変わらないことは,次の$u_n^2+v_n^2$から分かる.}
 元の座標のままでは,回転はゆがんで見えるのである.
 
 そこで,前項の「量を取り出す」方法を複素数の解で使ってみよう.
-$z_n=a_{n+1}-\overline\omega a_n$と置くと,前項と同じ計算で$z_{n+1}=\omega z_n$となる.
-$\overline\omega=\frac12-\frac{\sqrt3}{2}i$なので,\,$z_n$の実部と虚部は
+$z_n=a_{n+1}-\overline\alpha a_n$と置くと,前項と同じ計算で$z_{n+1}=\alpha z_n$となる.
+$\overline\alpha=\frac12-\frac{\sqrt3}{2}i$なので,\,$z_n$の実部と虚部は
 \[
-  u_n=a_{n+1}-\frac12a_n,\qquad w_n=\frac{\sqrt3}{2}a_n
+  u_n=a_{n+1}-\frac12a_n,\qquad v_n=\frac{\sqrt3}{2}a_n
 \]
-である.\,$\omega$を掛けることは,\,\sectionref*{節：回転と複素数の掛け算}で見たように角$\frac{\pi}{3}$の回転なので,
+である.\,$\alpha$を掛けることは,\,\sectionref*{節：回転と複素数の掛け算}で見たように角$\frac{\pi}{3}$の回転なので,
 \[
-  \begin{pmatrix}u_{n+1}\\w_{n+1}\end{pmatrix}
-  =R\left(\frac{\pi}{3}\right)\begin{pmatrix}u_n\\w_n\end{pmatrix}
+  \begin{pmatrix}u_{n+1}\\v_{n+1}\end{pmatrix}
+  =R\left(\frac{\pi}{3}\right)\begin{pmatrix}u_n\\v_n\end{pmatrix}
 \]
-となる.実際,\,$u_{n+1}=\frac12u_n-\frac{\sqrt3}{2}w_n$,\,$w_{n+1}=\frac{\sqrt3}{2}u_n+\frac12w_n$を直接確かめられる.
-座標を$(u_n,w_n)$に選び直せば,点はちょうど円の上を$\frac{\pi}{3}$ずつ回るのだ.
-$u_n^2+w_n^2=a_{n+1}^2-a_{n+1}a_n+a_n^2$なので,この円を元の座標に戻したものが先ほどの楕円である.
+となる.実際,\,$u_{n+1}=\frac12u_n-\frac{\sqrt3}{2}v_n$,\,$v_{n+1}=\frac{\sqrt3}{2}u_n+\frac12v_n$を直接確かめられる.
+座標を$(u_n,v_n)$に選び直せば,点はちょうど円の上を$\frac{\pi}{3}$ずつ回るのだ.
+$u_n^2+v_n^2=a_{n+1}^2-a_{n+1}a_n+a_n^2$なので,この円を元の座標に戻したものが先ほどの楕円である.
 
 一般に,特性方程式の解が$r(\cos\theta\pm i\sin\theta)$なら,同じように実数の座標を選ぶと,行列を1回掛ける操作は角$\theta$の回転と$r$倍の拡大・縮小になる.
 $r=1$なら点は楕円の上を回り,\,$r\ne1$なら渦を巻いて外へ広がるか中心へ縮む.

@@ -123,45 +123,45 @@ $\bookeqbackref{sim-general-sum}{(1)}+\bookeqbackref{sim-general-difference}{(2)
     &\quad+(qu+sv)b_n
   \end{aligned}
 \]
-これを$\gamma(u a_n+v b_n)$の形にするには,係数を比較して
+これを$x(u a_n+v b_n)$の形にするには,係数を比較して
 \[
   \begin{cases}
-    (p-\gamma)u+rv=0\\
-    qu+(s-\gamma)v=0
+    (p-x)u+rv=0\\
+    qu+(s-x)v=0
   \end{cases}
 \]
 を満たす重みを選べばよい.\,$u=v=0$では何も分からないので,少なくとも一方が0でない組を探す.
 
-まず$\gamma$を決めよう.第1式を$s-\gamma$倍し,第2式の$r$倍を引けば$v$が消える.
+まず$x$を決めよう.第1式を$s-x$倍し,第2式の$r$倍を引けば$v$が消える.
 同様に$u$を消去すると,
 \begin{align*}
-  \{(p-\gamma)(s-\gamma)-qr\}u&=0,\\
-  \{(p-\gamma)(s-\gamma)-qr\}v&=0
+  \{(p-x)(s-x)-qr\}u&=0,\\
+  \{(p-x)(s-x)-qr\}v&=0
 \end{align*}
 を得る.重みは同時に0ではないので,共通の係数が0,すなわち
 \[
-  \gamma^2-(p+s)\gamma+(ps-qr)=0
+  x^2-(p+s)x+(ps-qr)=0
 \]
 が必要になる.これを連立漸化式の\bookterm{characteristic}{特性方程式}と呼ぶ.
 形式的には,係数を並べた$\begin{pmatrix}p&q\\r&s\end{pmatrix}$から作られる方程式である.\footnote{\chapterref{章：解法の背景と広がり}で扱う行列の固有値を求める方程式そのものである.}
 この方程式の解が虚数の場合は,重みも複素数の範囲で選ぶ.\footnote{解が虚数の場合は\booknavref{節：特性方程式の解が虚数の場合}{特性方程式の解が虚数の場合}を参照.}
 
-逆に,この方程式の解$\gamma$に対しては,\,0でない重みを選べる.
-まず$(p-\gamma,r)\ne(0,0)$なら,\,$(u,v)=(r,\gamma-p)$とすれば第1式を満たし,
-第2式の左辺も$qr-(s-\gamma)(p-\gamma)=0$となる.
-第1式の係数が両方0で,第2式の係数が$(q,s-\gamma)\ne(0,0)$なら,
-$(u,v)=(\gamma-s,q)$と選べる.両式の係数がすべて0なら,\,$(1,0)$を選べばよい.
+逆に,この方程式の解$\alpha$に対しては,\,0でない重みを選べる.
+まず$(p-\alpha,r)\ne(0,0)$なら,\,$(u,v)=(r,\alpha-p)$とすれば第1式を満たし,
+第2式の左辺も$qr-(s-\alpha)(p-\alpha)=0$となる.
+第1式の係数が両方0で,第2式の係数が$(q,s-\alpha)\ne(0,0)$なら,
+$(u,v)=(\alpha-s,q)$と選べる.両式の係数がすべて0なら,\,$(1,0)$を選べばよい.
 したがって,いずれの場合にも0でない重みが存在する.
 
-2つの解$\gamma_1,\gamma_2$を順に重みの条件へ入れ,\,0でない組$(u,v),(u',v')$を選ぶ.
+2つの解$\alpha,\beta$を順に重みの条件へ入れ,\,0でない組$(u,v),(u',v')$を選ぶ.
 \begin{align*}
   c_n&=u a_n+v b_n,\\
   d_n&=u'a_n+v'b_n
 \end{align*}
-と置けば,\,$c_{n+1}=\gamma_1c_n,\ d_{n+1}=\gamma_2d_n$なので,公比が0でなければ,
+と置けば,\,$c_{n+1}=\alpha c_n,\ d_{n+1}=\beta d_n$なので,公比が0でなければ,
 \[
-  c_n=c_1\gamma_1^{n-1},\qquad
-  d_n=d_1\gamma_2^{n-1}
+  c_n=c_1\alpha^{n-1},\qquad
+  d_n=d_1\beta^{n-1}
 \]
 となる.初項は元の$a_1,b_1$から求める.\footnote{公比が0の場合は,その量の初項を別に扱い,\,$n\ge2$で0とする.}
 
@@ -176,9 +176,9 @@ $(u,v)=(\gamma-s,q)$と選べる.両式の係数がすべて0なら,\,$(1,0)$を
 \textbf{異なる2解なら,重みは比例しない.}
 もし比例すれば,同じ0でない重みが両方の係数条件を満たす.条件を引くと
 \[
-  (\gamma_1-\gamma_2)u=(\gamma_1-\gamma_2)v=0
+  (\alpha-\beta)u=(\alpha-\beta)v=0
 \]
-となり,\,$\gamma_1\ne\gamma_2$より$u=v=0$である.これは0でない重みを選んだことに矛盾する.
+となり,\,$\alpha\ne\beta$より$u=v=0$である.これは0でない重みを選んだことに矛盾する.
 
 解が異なることは十分条件であり,必要条件ではない.
 重解では比例しない二組を取れるかで分かれる.\footnote{例えば$a_{n+1}=2a_n,\ b_{n+1}=2b_n$では$(1,0),(0,1)$を選べる.
@@ -190,7 +190,7 @@ $(u,v)=(\gamma-s,q)$と選べる.両式の係数がすべて0なら,\,$(1,0)$を
 \BookMathLayout{}{\pagebreak}
 \begin{bookpoint}
   \textbf{POINT}\par
-  $u a_n+v b_n$が等比型になるように係数比較し,特性方程式$\gamma^2-(p+s)\gamma+(ps-qr)=0$の2解ごとに重みを決める.
+  $u a_n+v b_n$が等比型になるように係数比較し,特性方程式$x^2-(p+s)x+(ps-qr)=0$の2解ごとに重みを決める.
 \end{bookpoint}
 
 \noindent \hyperlink{book:example-system-1:hint:2}{\textbf{【例題】}}\par\nobreak
@@ -200,7 +200,7 @@ $(u,v)=(\gamma-s,q)$と選べる.両式の係数がすべて0なら,\,$(1,0)$を
 
 \noindent \hyperlink{book:example-system-1:answer:2}{\textbf{【方針】}}\par\nobreak
 \begin{enumerate}[start=2,label=(\arabic*),parsep=3pt,format=\bookitems{example-system-1}{hint}]
-  \item $\gamma$を求めてから重みを選ぶと,\,$a_n-b_n$と$2a_n+b_n$がそれぞれ等比型になります.
+  \item 特性方程式の解を求めてから重みを選ぶと,\,$a_n-b_n$と$2a_n+b_n$がそれぞれ等比型になります.
 \end{enumerate}
 
 \noindent \hyperlink{book:example-system-1:solution:2}{\textbf{【解答】}}\par\nobreak
@@ -214,24 +214,24 @@ $(u,v)=(\gamma-s,q)$と選べる.両式の係数がすべて0なら,\,$(1,0)$を
     重みの条件は,
     \[
       \begin{cases}
-        (3-\gamma)u+2v=0\\
-        u+(2-\gamma)v=0
+        (3-x)u+2v=0\\
+        u+(2-x)v=0
       \end{cases}
     \]
     となる.\,0でない重みを取るための特性方程式は,
     \begin{align*}
-      0&=(3-\gamma)(2-\gamma)-2\\
-      &=\gamma^2-5\gamma+4=(\gamma-1)(\gamma-4)
+      0&=(3-x)(2-x)-2\\
+      &=x^2-5x+4=(x-1)(x-4)
     \end{align*}
-    なので,\,$\gamma_1=1,\ \gamma_2=4$である.
+    なので,\,$\alpha=1,\ \beta=4$である.
 
-    $\gamma=1$では$u+v=0$となり,\,$(u,v)=(1,-1)$を選べる.
+    $x=1$では$u+v=0$となり,\,$(u,v)=(1,-1)$を選べる.
     $c_n=a_n-b_n$と置くと,
     \[
       c_{n+1}=c_n,\quad c_1=1
       \quad\Longrightarrow\quad c_n=1
     \]
-    である.\,$\gamma=4$では$u=2v$となり,\,$(2,1)$を選べる.
+    である.\,$x=4$では$u=2v$となり,\,$(2,1)$を選べる.
     $d_n=2a_n+b_n$と置くと,
     \[
       \begin{aligned}
@@ -251,10 +251,10 @@ $(u,v)=(\gamma-s,q)$と選べる.両式の係数がすべて0なら,\,$(1,0)$を
 \bookproblemref{example-system-1}{1}{最初の例題}へ戻ろう.
 $p=s=3,\ q=r=1$を特性方程式へ入れると,
 \[
-  \gamma^2-6\gamma+8=(\gamma-2)(\gamma-4)=0
+  x^2-6x+8=(x-2)(x-4)=0
 \]
-となる.\,$\gamma=2$なら$u+v=0$より重み$(1,-1)$,
-$\gamma=4$なら$u=v$より$(1,1)$を選べる.
+となる.\,$x=2$なら$u+v=0$より重み$(1,-1)$,
+$x=4$なら$u=v$より$(1,1)$を選べる.
 従って取り出す量は,
 \[
   c_n=a_n-b_n,\qquad d_n=a_n+b_n

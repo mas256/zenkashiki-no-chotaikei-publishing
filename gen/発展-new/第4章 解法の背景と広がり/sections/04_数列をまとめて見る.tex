@@ -80,7 +80,7 @@ $F(x)$から初めの2項$F_0+F_1x=x$を取り除くと,
 を得る.
 \bookterm{recurrence}{漸化式}が\bookterm{generating}{母関数}の分母になった.
 
-分母の方程式$1-x-x^2=0$に$r=\frac{1}{x}$を入れると,\,$r^2-r-1=0$になる.
+分母の方程式$1-x-x^2=0$に$t=\frac{1}{x}$を入れると,\,$t^2-t-1=0$になる.
 分母が0になる点は特性方程式の解の逆数だった.行列の\bookterm{eigenvalue}{固有値}が1回の変化で何倍になるかを表すのに対し,母関数の分母は全項の係数関係を表す.
 
 本編の符号に合わせ,\,$a_{n+2}+pa_{n+1}+qa_n=0$ $(n\ge0)$を考えても同じである.
@@ -89,28 +89,28 @@ $A(x)$の係数を比べると
   (1+px+qx^2)A(x)=a_0+(a_1+pa_0)x.
 \]
 次数$2$以上の係数が\bookterm{recurrence}{漸化式}によってすべて0になるので,初期値の部分だけが右辺に残る.
-\bookterm{characteristic}{特性方程式}$\lambda^2+p\lambda+q=0$の解を$\lambda_1,\lambda_2$とすると
+\bookterm{characteristic}{特性方程式}$t^2+pt+q=0$の解を$\alpha,\beta$とすると
 \[
-  1+px+qx^2=(1-\lambda_1x)(1-\lambda_2x).
+  1+px+qx^2=(1-\alpha x)(1-\beta x).
 \]
 異なる0でない解の場合,\bookterm{partial}{部分分数分解}して
 \[
-  A(x)=\frac{C}{1-\lambda_1x}
-  +\frac{D}{1-\lambda_2x}
+  A(x)=\frac{C}{1-\alpha x}
+  +\frac{D}{1-\beta x}
 \]
 と書ける.
-$\frac{1}{1-\lambda x}=\sum_{n=0}^\infty\lambda^n x^n$の係数を比べれば,\,$a_n=C\lambda_1^n+D\lambda_2^n$となり,本編の\bookterm{general}{一般項}と同じ形が得られる.
+$\frac{1}{1-\alpha x}=\sum_{n=0}^\infty\alpha^n x^n$の係数を比べれば,\,$a_n=C\alpha^n+D\beta^n$となり,本編の\bookterm{general}{一般項}と同じ形が得られる.
 解の一つが0の場合も扱えるが,そのときは多項式の部分を分けて係数を読めばよい.
 
-重解$r\ne0$の場合には分母が$(1-rx)^2$になる.
+重解$\alpha\ne0$の場合には分母が$(1-\alpha x)^2$になる.
 二つの等比級数を掛けると,\,$x^n$の係数は
 \[
-  \sum_{k=0}^n r^k r^{n-k}=(n+1)r^n
+  \sum_{k=0}^n \alpha^k\alpha^{n-k}=(n+1)\alpha^n
 \]
 だから
 \[
-  \frac1{(1-rx)^2}
-  =\sum_{n=0}^\infty(n+1)r^n x^n.
+  \frac1{(1-\alpha x)^2}
+  =\sum_{n=0}^\infty(n+1)\alpha^n x^n.
 \]
 重解で$n$が現れた理由は,同じ因子の二乗からも読める.
 
@@ -123,9 +123,9 @@ $\frac{1}{1-\lambda x}=\sum_{n=0}^\infty\lambda^n x^n$の係数を比べれば,\
 \BookImport{f-73b81d4e9a02}
 
 \subsection{長期的な増え方}
-\sectionref*{節：隣接3項間の漸化式を解く}のフィボナッチ数列の式$F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$では,\,$|\psi|<1<\varphi$なので
+\sectionref*{節：隣接3項間の漸化式を解く}のフィボナッチ数列の式$F_n=\frac{\alpha^n-\beta^n}{\sqrt5}$では,\,$|\beta|<1<\alpha$なので
 \[
-  F_n\sim\frac{\varphi^n}{\sqrt5}
+  F_n\sim\frac{\alpha^n}{\sqrt5}
 \]
 となる.
 ここで $\sim$ は,二つの量の比が $1$ に近づくという意味である.
