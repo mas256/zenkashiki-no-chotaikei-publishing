@@ -180,7 +180,7 @@ $T_m(\cos\theta)=\cos(m\theta)$だったのだから,$\cos$の列がこの漸化
 $x=n\theta$を代入すれば,$\cos((n-1)\theta)$も$\sin((n-1)\theta)$もこの漸化式を満たす.
 したがって,
 \[
-  h_n=C\cos((n-1)\theta)+D\sin((n-1)\theta)
+  c_n=C\cos((n-1)\theta)+D\sin((n-1)\theta)
 \]
 も解になる.初めの2項を$b_n$と合わせると,
 \[
@@ -188,9 +188,9 @@ $x=n\theta$を代入すれば,$\cos((n-1)\theta)$も$\sin((n-1)\theta)$もこの
   D=\cfrac{\cfrac{a_2}{r}-a_1\cos\theta}{\sin\theta}
 \]
 と決まる.$0<\theta<\pi$より$\sin\theta\ne0$なので割ってよい.
-$b_1=h_1,b_2=h_2$であり,$b_n=h_n,b_{n+1}=h_{n+1}$なら,
+$b_1=c_1,b_2=c_2$であり,$b_n=c_n,b_{n+1}=c_{n+1}$なら,
 \[
-  b_{n+2}=2\cos\theta\,h_{n+1}-h_n=h_{n+2}
+  b_{n+2}=2\cos\theta\,c_{n+1}-c_n=c_{n+2}
 \]
 となる.帰納法により全項が一致し,$a_n=r^{n-1}b_n$に戻せば先ほどと同じ一般項を得る.
 $A,B$を先に決める方法と,三角関数の形にしてから$C,D$を決める方法がある.
