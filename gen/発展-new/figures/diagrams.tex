@@ -102,14 +102,20 @@
     \draw[dashed,->](1.1,.25)arc(13:50:1.15);\node at(1.5,.95){回転};
   }}
 
-\newcommand{\BookFigClassification}{\BookDiagram{解法の系統と,それぞれの入口}{
-
-    \node[box](a)at(0,0){漸化式}; \node[box](b)at(-2.7,-1.15){基本パターンへ帰着};\node[box](c)at(2.7,-1.15){式固有の構造};
-    \draw[->](a)--(b);\draw[->](a)--(c);
-    \node[box](d)at(-4.6,-2.6){基本パターン\\（4つ）};\node[box](e)at(-2.25,-2.6){応用パターン\\（7つ）};\node[box](f)at(.1,-2.6){発展的な\\解法};\node[box](g)at(2.8,-2.6){式の構造を使う解法};
-    \draw[->](b)--(d);\draw[->](b)--(e);\draw[->](b)--(f);\draw[->](c)--(g);
-    \draw[<->,dashed](f.east)--(g.west);
-    \node[font=\scriptsize]at(0,-3.5){入口は重なり合う};
+\newcommand{\BookFigClassification}{\BookDiagram{第一部の漸化式と,基本パターンへ戻す操作}{
+    \node[box](c)at(-2.7,0){\textbf{第\ref*{章：非線形2項間漸化式}章\ 非線形2項間}\\対数型・逆数型・一次分数型};
+    \node[box](d)at(2.7,0){\textbf{第\ref*{章：多項間・連立・特殊な漸化式}章\ 多項間・連立など}\\隣接3項間型・連立型・総和型ほか};
+    \node[box](b)at(0,-2.5){\textbf{第\ref*{章：線形2項間漸化式}章\ 線形2項間}\\特性方程式型・階差等比複合型ほか};
+    \node[box](a)at(0,-4.7){\textbf{第\ref*{章：基本型}章\ 基本パターン}\\等差型・等比型・階差型・階比型};
+    \draw[->](c)--(b);\draw[->](d)--(b);
+    \node[anchor=east,align=right]at(-1.75,-1.15){対数・逆数\\をとる};
+    \node[align=left,anchor=west]at(1.95,-1.15){2項をまとめる,\\差をとる};
+    \draw[->](b)--node[right,align=left]{不動点を引く,\\累乗で割る}(a);
+    \draw[->](c.south-|-4.3,0)--(-4.3,-4.7)--(a.west);
+    \draw[->](d.south-|4.6,0)--(4.6,-4.7)--(a.east);
+    \node[anchor=west]at(-4.25,-3.6){差の比をとる};
+    \node[anchor=east,align=right]at(4.5,-3.6){重みを\\付けて足す};
+    \node[box,dashed]at(0,-6.2){\textbf{式の構造を使う解法}\\対称式・三角関数の公式・変わらない量};
   }}
 
 \newcommand{\BookFigApproach}{\BookDiagram{『きれいな形』へ帰着させるための一連の操作}{
@@ -225,8 +231,8 @@
     \draw[->](d)--(e);
     \draw[->](e)--(f);
     \draw[->](f)--(g);
-    \draw[->,dashed](f.east)--node[above,align=center,font=\scriptsize]{簡単に\\ならなければ}(4.2,-4.5)
-      --(4.2,0)--(a.east);
+    \draw[->,dashed](f.east)--node[above,align=center,font=\scriptsize]{簡単に\\ならなければ}(4.9,-4.5)
+      --(4.9,0)--(a.east);
   }}
 
 \newcommand{\BookFigFallback}{\BookDiagram{行き詰まりの理由を次の方針の手掛かりにする}{
