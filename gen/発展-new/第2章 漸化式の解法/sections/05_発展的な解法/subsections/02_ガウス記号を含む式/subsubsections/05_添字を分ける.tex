@@ -38,8 +38,8 @@
 
 \bookpart{example-gauss-role-7}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-7}{hint}]
-  \item 偶奇で式を分け,\,$b_n=a_{n+1}-a_n$を考えます.
-    $b_{2k}$と$b_{2k+1}$が$b_k+1$になることを示し,群ごとに足しましょう.
+  \item 偶奇で式を分け,\,$d_n=a_{n+1}-a_n$を考えます.
+    $d_{2k}$と$d_{2k+1}$が$d_k+1$になることを示し,群ごとに足しましょう.
 \end{enumerate}
 
 \bookpart{example-gauss-role-7}{answer}
@@ -60,15 +60,15 @@
         a_{2k+1}&=a_{k+1}+a_k+2k
       \end{aligned}
     \]
-    $b_n=a_{n+1}-a_n$と置くと,両式の差から$b_{2k}=b_k+1$.
-    また,\,$a_{2k+2}=2a_{k+1}+2k+1$を使うと$b_{2k+1}=b_k+1$である.
-    $a_2=5$より$b_1=3$なので,
+    $d_n=a_{n+1}-a_n$と置くと,両式の差から$d_{2k}=d_k+1$.
+    また,\,$a_{2k+2}=2a_{k+1}+2k+1$を使うと$d_{2k+1}=d_k+1$である.
+    $a_2=5$より$d_1=3$なので,
     \[
-      b_{2k}=b_{2k+1}=b_k+1,\qquad b_1=3
+      d_{2k}=d_{2k+1}=d_k+1,\qquad d_1=3
     \]
 
-    $m=0$では$b_1=3$.次の群の添字を半分にすると前の群へ入り,値が1増える.
-    群番号$m$について帰納的に,\,$2^m\le n<2^{m+1}$で$b_n=m+3$となる.
+    $m=0$では$d_1=3$.次の群の添字を半分にすると前の群へ入り,値が1増える.
+    群番号$m$について帰納的に,\,$2^m\le n<2^{m+1}$で$d_n=m+3$となる.
 
     したがって,完全な群と最後の群を分けて足すと,
     \begin{align*}

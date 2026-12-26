@@ -287,7 +287,7 @@ $\alpha=1,\ p'=-2,\ q'=1$を得る.
 
 \bookpart{example-four-term-1}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-four-term-1}{hint}]
-  \item $d_n=a_{n+2}-2a_{n+1}+a_n$と置き,\bookterm{difference}{階差}をさらにとると一定になることを利用します.
+  \item $\Delta^2a_n=a_{n+2}-2a_{n+1}+a_n$の\bookterm{difference}{階差}をさらにとると0になることを利用します.
   \item $d_n=a_{n+2}-a_{n+1}-2a_n$と置くと$d_{n+1}=d_n$となります.\bookterm{initial}{初期条件}から$d_n=0$を導き,3項間\bookterm{recurrence}{漸化式}として解きます.
   \item $d_n=a_{n+2}-2a_{n+1}+a_n$と置くと$d_{n+1}=3d_n$となります.得られた右辺を満たす\bookterm{sequence}{数列}を引き,\bookterm{difference}{階差}が一定の形に帰着させます.
 \end{enumerate}
@@ -301,14 +301,14 @@ $\alpha=1,\ p'=-2,\ q'=1$を得る.
 
 \bookpart{example-four-term-1}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-four-term-1}{solution}]
-  \item $d_n=a_{n+2}-2a_{n+1}+a_n$と置くと,
+  \item $\Delta^2a_n=a_{n+2}-2a_{n+1}+a_n$の差を取ると,
     \[
-      d_{n+1}-d_n=a_{n+3}-3a_{n+2}+3a_{n+1}-a_n=0
+      \Delta^3a_n=a_{n+3}-3a_{n+2}+3a_{n+1}-a_n=0
     \]
-    より$d_n=d_1=1$である.
-    $e_n=a_{n+1}-a_n$と置けば,$e_{n+1}-e_n=1,e_1=1$より$e_n=n$.したがって,
+    より$\Delta^2a_n=\Delta^2a_1=1$である.
+    つまり$\Delta a_{n+1}-\Delta a_n=1$であり,$\Delta a_1=1$より$\Delta a_n=n$.したがって,
     \[
-      a_n=a_1+\sum_{k=1}^{n-1}e_k
+      a_n=a_1+\sum_{k=1}^{n-1}\Delta a_k
       =1+\sum_{k=1}^{n-1}k
       =\frac{n^2-n+2}{2}
     \]
