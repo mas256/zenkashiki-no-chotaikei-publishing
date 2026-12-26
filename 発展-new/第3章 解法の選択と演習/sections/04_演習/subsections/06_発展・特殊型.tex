@@ -68,7 +68,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     \]
     によって定める.
     \par\smallskip\noindent
-    (1) $d_n=a_{n+2}-2a_{n+1}+a_n$と置き,$d_n$を求めよ.
+    (1) $\Delta^2a_n=a_{n+2}-2a_{n+1}+a_n$とする.$\Delta^2a_n$を求めよ.
     \par\smallskip\noindent
     (2) \bookterm{general}{一般項}を求めよ.
     % E5: 隣接4項間・異なる三つの特性根
@@ -231,7 +231,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
   \item $x-5\lfloor\frac{x}{5}\rfloor$は整数$x$を$5$で割った余りです.
     項の値が5つに絞れたら,それぞれが次にどの値へ移るかを表にします.
     % E4
-  \item $d_{n+1}-d_n$を作ると元の\bookterm{recurrence}{漸化式}を移項した式の左辺が現れます.
+  \item $\Delta^3a_n=\Delta^2a_{n+1}-\Delta^2a_n$を作ると元の\bookterm{recurrence}{漸化式}を移項した式の左辺が現れます.
     その後,$\Delta a_n=a_{n+1}-a_n$を求め,もう一度足して$a_n$へ戻します.
     % E5
   \item $d_{n+1}-3d_n$を展開すると$0$になります.
@@ -306,7 +306,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     \]
     周期の最小値は$4$である.
     % E4
-  \item (1) $d_n=6n+6$.
+  \item (1) $\Delta^2a_n=6n+6$.
     \par\smallskip\noindent
     (2) $a_n=n^3+1$.
     % E5
@@ -516,23 +516,23 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     % E4
   \item \textbf{(1)~4項型から\bookterm{difference}{階差}へ.}
     \sectionref{節：隣接多項型}と同じく,\bookterm{difference}{階差}の組合せを見る.
-    設問の$d_n$について,
+    設問の$\Delta^2a_n$について,
     \begin{align*}
-      d_{n+1}-d_n
+      \Delta^3a_n
       &=a_{n+3}-3a_{n+2}\\
       &\quad+3a_{n+1}-a_n\\
       &=6
     \end{align*}
-    $d_1=28-2\cdot9+2=12$だから,
+    $\Delta^2a_1=28-2\cdot9+2=12$だから,
     \[
-      d_n=12+6(n-1)=6n+6
+      \Delta^2a_n=12+6(n-1)=6n+6
     \]
 
     \smallskip
     \textbf{(2)~\bookterm{difference}{階差}を足して戻す.}
     $\Delta a_n=a_{n+1}-a_n$について,
     \[
-      \Delta a_{n+1}-\Delta a_n=d_n=6n+6
+      \Delta a_{n+1}-\Delta a_n=\Delta^2a_n=6n+6
     \]
     かつ$\Delta a_1=9-2=7$である.したがって,
     \begin{align*}
@@ -545,7 +545,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
       &=n^3+1
     \end{align*}
     ここでは$n=1$の空の和を$0$とする.
-    初期値を$d_1,\Delta a_1,a_1$の順に使った.
+    初期値を$\Delta^2a_1,\Delta a_1,a_1$の順に使った.
     \bookterm{difference}{階差}で次数を下げ,和で元へ戻す.
     % E5
   \item \textbf{(1)~3項をまとめて等比型へ.}

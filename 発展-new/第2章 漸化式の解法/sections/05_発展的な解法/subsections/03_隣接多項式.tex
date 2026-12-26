@@ -289,7 +289,7 @@ $\alpha=1,\ p'=-2,\ q'=1$を得る.
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-four-term-1}{hint}]
   \item $\Delta^2a_n=a_{n+2}-2a_{n+1}+a_n$の\bookterm{difference}{階差}をさらにとると0になることを利用します.
   \item $d_n=a_{n+2}-a_{n+1}-2a_n$と置くと$d_{n+1}=d_n$となります.\bookterm{initial}{初期条件}から$d_n=0$を導き,3項間\bookterm{recurrence}{漸化式}として解きます.
-  \item $d_n=a_{n+2}-2a_{n+1}+a_n$と置くと$d_{n+1}=3d_n$となります.得られた右辺を満たす\bookterm{sequence}{数列}を引き,\bookterm{difference}{階差}が一定の形に帰着させます.
+  \item $\Delta^2a_n=a_{n+2}-2a_{n+1}+a_n$について$\Delta^2a_{n+1}=3\Delta^2a_n$となります.得られた右辺を満たす\bookterm{sequence}{数列}を引き,\bookterm{difference}{階差}が一定の形に帰着させます.
 \end{enumerate}
 
 \bookpart{example-four-term-1}{answer}
@@ -332,15 +332,15 @@ $\alpha=1,\ p'=-2,\ q'=1$を得る.
     と置ける.\bookterm{initial}{初期条件}より$A+B=2,\,2A-B=1$であるから$A=B=1$を得る.
   \item
     \[
-      d_n=a_{n+2}-2a_{n+1}+a_n
+      \Delta^2a_n=a_{n+2}-2a_{n+1}+a_n
     \]
-    と置くと,与えられた\bookterm{recurrence}{漸化式}から$d_{n+1}=3d_n$である.\bookterm{initial}{初期条件}より$d_1=11-2\cdot4+1=4$なので,
+    について,与えられた\bookterm{recurrence}{漸化式}から$\Delta^2a_{n+1}=3\Delta^2a_n$である.\bookterm{initial}{初期条件}より$\Delta^2a_1=11-2\cdot4+1=4$なので,
     \[
-      a_{n+2}-2a_{n+1}+a_n=4\cdot3^{n-1}
+      \Delta^2a_n=4\cdot3^{n-1}
     \]
     となる.一方,$3^{n-1}$の2\bookterm{difference}{階差}も$4\cdot3^{n-1}$である.そこで$b_n=a_n-3^{n-1}$と置くと,
     \[
-      b_{n+2}-2b_{n+1}+b_n=0
+      \Delta^2b_n=b_{n+2}-2b_{n+1}+b_n=0
     \]
     となる.$b_1=0,\,b_2=1$より$b_n=n-1$であるから,
     \[

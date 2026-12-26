@@ -102,7 +102,7 @@
     % A5: 和と差で異なる構造が現れる連立
   \item 2式に共通する部分と,符号だけが違う部分を分けます.和は係数が$n$に依存する\bookterm{ratio}{階比}型で,差は逆数を取ると\bookterm{difference}{階差}型になります.
     % A6: 積の3項間関係と二重の階差
-  \item \bookterm{logarithm}{対数}を取った後, $x_{n+1}-x_n$を新しい\bookterm{sequence}{数列}として扱います.また,\bookterm{logarithm}{対数}を取る前に$\frac{a_{n+1}}{a_n}$を作るルートもあります.
+  \item \bookterm{logarithm}{対数}を取った後, $\Delta x_n=x_{n+1}-x_n$を新しい\bookterm{sequence}{数列}として扱います.また,\bookterm{logarithm}{対数}を取る前に$\frac{a_{n+1}}{a_n}$を作るルートもあります.
     % A7: 添字とともに動く基準点
   \item $a_n=n$を代入すると次項は$n+1$になります.
     添字とともに動く数列を基準にし,\,$c_n=\frac{a_n}{n}$と置けば,その基準は一定の値$1$になります.
@@ -215,9 +215,9 @@
     \]
     と置くと,
     \[
-      c_{n+2}-2c_{n+1}+c_n=0
+      \Delta^2c_n=c_{n+2}-2c_{n+1}+c_n=0
     \]
-    したがって$c_{n+1}-c_n$は一定である.初めの2項は$c_1=1$, $c_2=\frac{3}{2}$だから,
+    したがって$\Delta c_n=c_{n+1}-c_n$は一定である.初めの2項は$c_1=1$, $c_2=\frac{3}{2}$だから,
     \[
       c_n=1+\frac{n-1}{2}=\frac{n+1}{2}
     \]
@@ -308,7 +308,7 @@
     \end{align*}
     $n=1$でも$x_2-x_1=1+x_1$が成り立つので,この関係はすべての$n\ge1$で使える.さらに隣接する式の差を取ると,
     \[
-      x_{n+2}-2x_{n+1}+x_n=x_{n+1}
+      \Delta^2x_n=x_{n+2}-2x_{n+1}+x_n=x_{n+1}
     \]
     したがって,
     \[
@@ -460,15 +460,15 @@
     }
     左辺は二重の\bookterm{difference}{階差}なので,
     \[
-      d_n=x_{n+1}-x_n
+      \Delta x_n=x_{n+1}-x_n
     \]
-    と置けば,
+    と書けば,
     \[
-      d_{n+1}-d_n=2n+1,\qquad d_1=3
+      \Delta^2x_n=2n+1,\qquad \Delta x_1=3
     \]
     $2n+1=(n+1)^2-n^2$なので,
     \[
-      d_n=3+(n^2-1)=n^2+2
+      \Delta x_n=3+(n^2-1)=n^2+2
     \]
     さらにもう一度\bookterm{difference}{階差}を加えて,
     \BookMathLayout{\begin{align*}
