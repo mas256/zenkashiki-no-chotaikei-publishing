@@ -611,7 +611,7 @@
       b_{n+1}=b_n+\frac23,\qquad b_1=\frac13
     \]
     よって$b_n=\frac{2n-1}{3}$, $a_n=\frac{3}{2n-1}$となる.復元の分母も正である.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     最初の3項$\frac{3}{1},\frac{3}{3},\frac{3}{5}$から同じ式を予想する.
     初項と一致し,\,$a_k=\frac{3}{2k-1}$を漸化式へ入れると$a_{k+1}=\frac{3}{2k+1}$となるので,
     \bookterm{induction}{数学的帰納法}で確かめられる.
@@ -638,7 +638,7 @@
     \]
     したがって$a_n=3\cdot2^{n-1}n!$である.
     係数$n+1$を約分するため,\,$(n-1)!$ではなく$n!$で割った.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     係数を順に掛けても,
     \[
       a_n=3\prod_{k=1}^{n-1}2(k+1)=3\cdot2^{n-1}n!
@@ -656,7 +656,7 @@
     \[
       b_{n+1}=2b_n,\quad b_1=3,\quad a_n=3\cdot2^{n-1}-n
     \]
-    \par\smallskip\noindent\textbf{【別解：\bookterm{difference}{階差}を先に求める】}\par
+    \par\smallskip\noindent\textbf{【別解：\bookterm{difference}{階差}を先に求める】}\par\nopagebreak[4]
     隣り合う2つの漸化式を引くと,\,$d_n=a_{n+1}-a_n$は
     \[
       d_{n+1}=2d_n+1,\quad d_1=2
@@ -707,7 +707,7 @@
     \[
       b_n=\frac{s_n-d_n}{2}=2-3^{n-1}
     \]
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     和が一定なので$b_n=4-a_n$を代入すると,\,$a_{n+1}=3a_n-4$となる.
     $a_{n+1}-2=3(a_n-2)$と$a_1-2=1$から$a_n$を求め,\,$b_n=4-a_n$で戻す.
 
@@ -722,7 +722,7 @@
     \[
       b_n=1+3^{n-1},\quad a_n=2^{\,1+3^{n-1}}
     \]
-    \par\smallskip\noindent\textbf{【別解：定数倍して置き換える】}\par
+    \par\smallskip\noindent\textbf{【別解：定数倍して置き換える】}\par\nopagebreak[4]
     $a_n=Kc_n$なら$c_{n+1}=\left(\frac{K^2}{4}\right)c_n^3$である.
     $c_{n+1}=c_n^3$の形にしたいので,残る係数が$1$になるように$K$を選ぶ.
     $K=2$で係数を消すと$c_{n+1}=c_n^3$, $c_1=2$となるので,
@@ -730,7 +730,7 @@
       c_n=2^{3^{n-1}},\qquad a_n=2c_n
     \]
     この式は初項に合い,\,3乗すると次項の式になる.
-    \par\smallskip\noindent\textbf{【別解：\bookterm{ratio}{階比}を置く】}\par
+    \par\smallskip\noindent\textbf{【別解：\bookterm{ratio}{階比}を置く】}\par\nopagebreak[4]
     全項が正なので$r_n=\frac{a_{n+1}}{a_n}=\frac{a_n^2}{4}$と置くと,
     \[
       r_{n+1}=r_n^3,\quad r_1=4,\quad r_n=4^{3^{n-1}}
@@ -754,7 +754,7 @@
     \[
       b_{n+1}=3b_n,\quad b_1=3,\quad a_n=2+3^n
     \]
-    \par\smallskip\noindent\textbf{【別解：\bookterm{difference}{階差}を使う】}\par
+    \par\smallskip\noindent\textbf{【別解：\bookterm{difference}{階差}を使う】}\par\nopagebreak[4]
     添字を1つずらした式と引くと,\,$d_n=a_{n+1}-a_n$は$d_{n+1}=3d_n$, $d_1=6$を満たす.
     よって,
     \[
@@ -811,11 +811,11 @@
       a_n=1+\sum_{k=1}^{n-1}\{(k+1)^3-k^3\}=n^3
     \]
     途中の立方数が相殺するため,平方和の計算を省ける.空の和なら初項も含む.
-    \par\smallskip\noindent\textbf{【別解1】}\par
+    \par\smallskip\noindent\textbf{【別解1】}\par\nopagebreak[4]
     最初の3項$1,8,27$から$a_n=n^3$を予想する.
     初項に合い,\,$a_{n+1}=n^3+3n^2+3n+1=(n+1)^3$となるので,
     \bookterm{induction}{数学的帰納法}で示せる.
-    \par\smallskip\noindent\textbf{【別解2】}\par
+    \par\smallskip\noindent\textbf{【別解2】}\par\nopagebreak[4]
     $a_{n+1}-(n+1)^3=a_n-n^3$と書けば,\,$a_n-n^3$は初項での値$0$に等しい.
 
     % Q2
@@ -832,7 +832,7 @@
       a_n=\frac4{5(-1)^{n-1}-3}
     \]
     復元の分母は奇数番目で$2$,偶数番目で$-8$となる.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     2値の往復だけで,
     \[
       a_n=\begin{cases}
@@ -869,7 +869,7 @@
         b_n&=2\cdot3^{n-1}-2^{n-1}
       \end{aligned}
     \]
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     $2b_n=4a_n-a_{n+1}$を使って消去すると,
     \[
       a_{n+2}=4a_{n+1}-2(a_n+b_n)=5a_{n+1}-6a_n
@@ -899,7 +899,7 @@
       \end{aligned}
     \]
     中間の因子が相殺し,両端だけが残る.\,$n=1$でも初項に合う.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     相殺後の因子を組み込み,\,$b_n=\frac{na_n}{n+2}$と置くと,
     \[
       b_{n+1}=\frac{n+1}{n+3}
@@ -943,7 +943,7 @@
     \[
       b_n=2^{n-1},\qquad a_n=2+3^{\,2^{n-1}}
     \]
-    \par\smallskip\noindent\textbf{【別解：2乗を繰り返す】}\par
+    \par\smallskip\noindent\textbf{【別解：2乗を繰り返す】}\par\nopagebreak[4]
     $c_n=a_n-2$なら$c_{n+1}=c_n^2$, $c_1=3$である.
     指数が毎回2倍になるため$c_n=3^{2^{n-1}}$となる.
     初項に合い,\,2乗して次項になるので\bookterm{induction}{数学的帰納法}でも確かめられる.
@@ -961,7 +961,7 @@
     \]
     より$c_n=2-n$, $a_n=(2-n)2^{n-1}$を得る.
     項$a_2=0$で割っておらず,分母$2^n$は常に0でない.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     初めから同じ$c_n$を使って元の式を$2^{n+1}$で割ると,
     \[
       c_{n+2}-2c_{n+1}+c_n=0
@@ -977,7 +977,7 @@
     \[
       a_n=2^n-3^{n-1}
     \]
-    \par\smallskip\noindent\textbf{【別解：指数部分で割る】}\par
+    \par\smallskip\noindent\textbf{【別解：指数部分で割る】}\par\nopagebreak[4]
     $c_n=\frac{a_n}{2^{n-1}}$と置けば$c_{n+1}=\frac{3c_n}{2}-1$, $c_1=1$となる.
     \bookterm{fixed}{不動点}$2$を引くと$c_n-2=-\left(\frac{3}{2}\right)^{n-1}$であり,
     \[
@@ -995,7 +995,7 @@
       c_{n+1}=c_n+1,\quad c_1=1
     \]
     よって$c_n=n$, $a_n=n2^{n-1}$である.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     $b_n=a_{n+1}-2a_n$を$b_{n+1}=2b_n$へ代入すると,
     \[
       a_{n+2}=4a_{n+1}-4a_n
@@ -1021,7 +1021,7 @@
       a_n=\frac{2+b_n}{1-b_n}
       =\frac{10\cdot4^{n-1}+2}{5\cdot4^{n-1}-2}
     \]
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     $a_n>2$なので差の逆数$c_n=\frac{1}{a_n-2}$も使える.
     \[
       c_{n+1}=1+4c_n,\quad c_1=\frac12
@@ -1054,7 +1054,7 @@
       \qquad a_n=2^{\frac{n(n+1)}2}
     \]
     空積を$1$とすれば初項も含む.
-    \par\smallskip\noindent\textbf{【別解：累乗して定数にする】}\par
+    \par\smallskip\noindent\textbf{【別解：累乗して定数にする】}\par\nopagebreak[4]
     得られた因子を使って$c_n=a_n^{\frac{2}{n(n+1)}}$と置くと,
     \[
       c_{n+1}
@@ -1073,7 +1073,7 @@
       a_n=S_n-S_{n-1}=4\cdot3^{n-2}
     \]
     初項は$a_1=S_1=1$であり,上の式を$n=1$まで延長できない.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     $n\ge2$で,総和についての隣り合う2つの式を引けば,
     \[
       a_{n+1}=(3S_n+2)-(3S_{n-1}+2)=3a_n
@@ -1088,17 +1088,17 @@
       a_n=3+2\sum_{k=1}^{n-1}3^k=3^n
     \]
     空の和を$0$とすれば初項も含む.
-    \par\smallskip\noindent\textbf{【別解1】}\par
+    \par\smallskip\noindent\textbf{【別解1】}\par\nopagebreak[4]
     $2\cdot3^n=3^{n+1}-3^n$から,\,$a_{n+1}-3^{n+1}=a_n-3^n$となる.
     この差は初項で$0$なので$a_n=3^n$である.
-    \par\smallskip\noindent\textbf{【別解2】}\par
+    \par\smallskip\noindent\textbf{【別解2】}\par\nopagebreak[4]
     同じ式を予想しても,初項に合い,\,$a_{n+1}=3^n+2\cdot3^n=3^{n+1}$となるので帰納法で示せる.
 
     % R3
   \item \booknavref{節：階比型}{〔復習：階比型〕}\BookMathLayout{}{\\}
     両辺が「添字の平方×その項」になっているので,\,$b_n=n^2a_n$と置く.
     $b_{n+1}=b_n$, $b_1=4$より$a_n=\frac{4}{n^2}$となる.\,$n\ge1$なので割る因子は0でない.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     最初の項$4,1,\frac{4}{9},\frac{1}{4}$から同じ式を予想する.
     初項と一致し,\,$a_{n+1}=\frac{n^2a_n}{(n+1)^2}=\frac{4}{(n+1)^2}$となるので,
     \bookterm{induction}{数学的帰納法}で確かめられる.
@@ -1111,7 +1111,7 @@
       a_{n+1}-6=\frac23(a_n-6)
     \]
     $a_1-6=-6$から$a_n=6-6\left(\frac{2}{3}\right)^{n-1}$となる.
-    \par\smallskip\noindent\textbf{【別解：増加量を求める】}\par
+    \par\smallskip\noindent\textbf{【別解：増加量を求める】}\par\nopagebreak[4]
     添字を1つずらした式と引くと,\,$d_n=a_{n+1}-a_n$は$d_{n+1}=\frac{2d_n}{3}$, $d_1=2$を満たす.
     よって,
     \[
@@ -1129,7 +1129,7 @@
       \quad(n\ge2)
     \]
     最終式は$n=1$でも$a_1=1$に合う.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     $n\ge2$で与式を1つずらして引くと,
     \[
       a_{n+1}-a_n=2(S_n-S_{n-1})+2^{n-1}
@@ -1153,7 +1153,7 @@
       =\frac{3^n+(-1)^n}{3^{n-1}-(-1)^n}
     \]
     最後の分母は奇数番目では$3^{n-1}+1$,偶数番目では$n\ge2$より$3^{n-1}-1>0$となる.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     分数型は,隣り合う項の比として表すと隣接3項間型になる.
     そこで,\,$u_1=u_2=1$, $u_{n+2}=2u_{n+1}+3u_n$とすると全項が正であり,
     \[
@@ -1204,7 +1204,7 @@
     \]
     よって$c_n=0$から$b_{n+1}=3b_n$となり,\,$a_n=2+3^{n-1}$を得る.
     一方の\bookterm{auxiliary}{補助数列}が0になるので,\,2本目を解く前に復元できる.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     主解で得た$b_{n+1}=3b_n$,すなわち2項間の漸化式$a_{n+1}=3a_n-4$が初めから成り立つことを,帰納法で直接示す.
     $a_2=3a_1-4$であり,この関係が$k$で成り立つなら,
     \[
@@ -1240,7 +1240,7 @@
       b_n-2=-2\left(\frac12\right)^{n-1},
       \qquad a_n=2^{\,2-2^{2-n}}
     \]
-    \par\smallskip\noindent\textbf{【別解：\bookterm{fixed}{不動点}で割る】}\par
+    \par\smallskip\noindent\textbf{【別解：\bookterm{fixed}{不動点}で割る】}\par\nopagebreak[4]
     正の\bookterm{fixed}{不動点}$4$で割り,\,$c_n=\frac{a_n}{4}$と置くと$c_{n+1}=\sqrt{c_n}$, $c_1=\frac{1}{4}$である.
     指数が毎回半分になるので,
     \[
@@ -1265,13 +1265,13 @@
       \end{aligned}
     \]
     積を指数の和へ直した.空積なら初項も含む.
-    \par\smallskip\noindent\textbf{【別解1】}\par
+    \par\smallskip\noindent\textbf{【別解1】}\par\nopagebreak[4]
     $b_n=\log_2a_n$なら$b_{n+1}=b_n+2n+1$, $b_1=1$である.
     \[
       b_n=1+\sum_{k=1}^{n-1}(2k+1)=n^2
     \]
     と求め,\,$a_n=2^{b_n}$で戻す.
-    \par\smallskip\noindent\textbf{【別解2】}\par
+    \par\smallskip\noindent\textbf{【別解2】}\par\nopagebreak[4]
     $2n+1=(n+1)^2-n^2$に合わせれば,
     \[
       \frac{a_{n+1}}{2^{(n+1)^2}}=\frac{a_n}{2^{n^2}}=1
@@ -1294,7 +1294,7 @@
       a_n=(3n-1)2^{n-1}
     \]
     底が等しいため,割った残りは\bookterm{fixed}{不動点}を使わずに等差型で解ける.
-    \par\smallskip\noindent\textbf{【別解：形を置く】}\par
+    \par\smallskip\noindent\textbf{【別解：形を置く】}\par\nopagebreak[4]
     付加項$3\cdot2^n$と同じ形$A\cdot2^{n-1}$は付加項のない式の解なので,\,$n$を掛けて$g(n)=An\cdot2^{n-1}$と置く.
     $g(n+1)=2g(n)+3\cdot2^n$に代入すると$A=3$であり,
     $a_n=C\cdot2^{n-1}+3n\cdot2^{n-1}$に初項を入れれば$C=-1$となる.
@@ -1315,7 +1315,7 @@
       b_n=\frac{2^{n-1}-(-1)^{n-1}}3
     \]
     この最終式は$n=1$でも$b_1=0$に合う.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     $c_n=a_n+b_n$, $d_n=a_n-2b_n$と置くと,
     \[
       c_{n+1}=2c_n,\quad d_{n+1}=-d_n,
@@ -1336,7 +1336,7 @@
     \]
     $0!=1$より$b_1=1$なので,\BookMathLayout{\,}{\\}%
     $a_n=\frac{(n-1)!n!}{2^{n-1}}$を得る.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     係数を分けて掛ければ,
     \[
       \begin{aligned}
@@ -1361,7 +1361,7 @@
       \quad a_n=1+\frac1n=\frac{n+1}n
     \]
     重なる\bookterm{fixed}{不動点}からの差の逆数が等差型になった.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     最初の3項$\frac{2}{1},\frac{3}{2},\frac{4}{3}$から同じ式を予想する.
     初項に合い,\,$a_k=\frac{k+1}{k}$なら$a_{k+1}=2-\frac{k}{k+1}=\frac{k+2}{k+1}$となるので,
     \bookterm{induction}{数学的帰納法}で示せる.
@@ -1388,7 +1388,7 @@
     \[
       b_n=n+2^{n-1},\qquad a_n=2^{\,n+2^{n-1}}
     \]
-    \par\smallskip\noindent\textbf{【別解：$2^n$で割る】}\par
+    \par\smallskip\noindent\textbf{【別解：$2^n$で割る】}\par\nopagebreak[4]
     \bookterm{logarithm}{対数}で$n$を引く操作は,元の項を$2^n$で割ることに対応する.
     $d_n=\frac{a_n}{2^n}$と置けば,
     \[
@@ -1404,7 +1404,7 @@
       =\frac{1+(-1)^{n-1}}2
     \]
     空の和なら初項も含み,奇数番目は$1$,偶数番目は$0$となる.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     2回分をまとめると$a_{n+2}=a_n+(-1)^n+(-1)^{n+1}=a_n$である.
     $a_1=1,a_2=0$なので$1,0$を繰り返し,同じ式で表せる.
 
@@ -1417,7 +1417,7 @@
       a_{n+1}-2=\frac12(a_n-2),\quad a_1-2=6
     \]
     より$a_n=2+6\left(\frac{1}{2}\right)^{n-1}$となる.
-    \par\smallskip\noindent\textbf{【別解：\bookterm{difference}{階差}から\bookterm{general}{一般項}へ】}\par
+    \par\smallskip\noindent\textbf{【別解：\bookterm{difference}{階差}から\bookterm{general}{一般項}へ】}\par\nopagebreak[4]
     添字を1つずらした式と引くと,\,$d_n=a_{n+1}-a_n$は$d_{n+1}=\frac{d_n}{2}$, $d_1=-3$を満たす.
     よって,
     \[
@@ -1438,7 +1438,7 @@
       a_n=1+\sum_{k=1}^{n-1}(2^k-1)=2^n-n
     \]
     空の和なら初項も含む.\bookterm{difference}{階差}を取り,さらに$1$を加えて等比型にした.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     $-n$は$-(n+2)-3\{-(n+1)\}+2(-n)=1$を満たす.
     そこで$b_n=a_n+n$と置くと,
     \[
@@ -1464,7 +1464,7 @@
     \[
       a_n=(-1)^{n-1}-2^{n-1}
     \]
-    \par\smallskip\noindent\textbf{【別解：交代する項を引く】}\par
+    \par\smallskip\noindent\textbf{【別解：交代する項を引く】}\par\nopagebreak[4]
     $g_n=(-1)^{n-1}$も$g_{n+1}=2g_n+3(-1)^n$を満たす.
     与式から引くと$a_{n+1}-g_{n+1}=2(a_n-g_n)$であり,
     $a_1-g_1=-1$より$a_n-g_n=-2^{n-1}$を得る.
@@ -1480,7 +1480,7 @@
       a_n=2\prod_{k=1}^{n-1}\frac{k+2}{k}=n(n+1)
     \]
     $n=1$の空積は$1$とする.
-    \par\smallskip\noindent\textbf{【別解】}\par
+    \par\smallskip\noindent\textbf{【別解】}\par\nopagebreak[4]
     同じ漸化式を
     \[
       \frac{a_{n+1}}{(n+1)(n+2)}=\frac{a_n}{n(n+1)}
