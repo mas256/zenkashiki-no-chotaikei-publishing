@@ -36,7 +36,15 @@ $a_{n+1}$を求めるには$b_n$が,\,$b_{n+1}$を求めるには$a_n$が必要�
   a_{n+1}-b_{n+1}=2a_n-2b_n=2(a_n-b_n)
 \]
 となり,差$a_n-b_n$も公比$2$の等比型になる.
-和と差が分かれば,あとは$a_n$と$b_n$についての連立方程式を解くだけである.\footnote{以下の累乗の式は$p+q,\,p-q$が0でない場合に使う.\,0になる方は,初項を別に扱い,\,$n\ge2$で0とする.}
+和と差が分かれば,あとは$a_n$と$b_n$についての連立方程式を解くだけである.
+一般に,
+\[
+  \begin{cases}
+    a_{n+1}=pa_n+qb_n\\
+    b_{n+1}=qa_n+pb_n
+  \end{cases}
+\]
+なら,次のようになる.\footnote{以下の累乗の式は$p+q,\,p-q$が0でない場合に使う.\,0になる方は,初項を別に扱い,\,$n\ge2$で0とする.}
 \begin{align*}
   &a_{n+1}+b_{n+1}=(p+q)(a_n+b_n),\\
   &a_n+b_n=(a_1+b_1)(p+q)^{n-1}
@@ -71,7 +79,7 @@ $\bookeqbackref{sim-general-sum}{(1)}+\bookeqbackref{sim-general-difference}{(2)
 
 \bookpart{example-system-1}{problem}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-system-1}{problem}]
-  \item $a_1=1,\,b_1=1.\ \begin{cases}a_{n+1}=3a_n+b_n\\ b_{n+1}=a_n+3b_n\end{cases}$
+  \item $a_1=2,\,b_1=0,\ \begin{cases}a_{n+1}=3a_n+b_n\\ b_{n+1}=a_n+3b_n\end{cases}$
 \end{enumerate}
 
 \bookpart{example-system-1}{hint}
@@ -81,7 +89,7 @@ $\bookeqbackref{sim-general-sum}{(1)}+\bookeqbackref{sim-general-difference}{(2)
 
 \bookpart{example-system-1}{answer}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-system-1}{answer}]
-  \item $a_n=4^{n-1},\qquad b_n=a_n=4^{n-1}$
+  \item $a_n=4^{n-1}+2^{n-1},\qquad b_n=4^{n-1}-2^{n-1}$
 \end{enumerate}
 
 \bookpart{example-system-1}{solution}
@@ -93,12 +101,12 @@ $\bookeqbackref{sim-general-sum}{(1)}+\bookeqbackref{sim-general-difference}{(2)
     \]
     引くと$a_{n+1}-b_{n+1}=2(a_n-b_n)$なので,
     \[
-      a_n-b_n=(a_1-b_1)2^{n-1}=0.
+      a_n-b_n=(a_1-b_1)2^{n-1}=2\cdot2^{n-1}.
       \booktag{sim-example-difference}{2}
     \]
-    $\bookeqbackref{sim-example-sum}{(1)}+\bookeqbackref{sim-example-difference}{(2)}$から$2a_n=2\cdot4^{n-1}$,
-    $\bookeqref{sim-example-sum}{(1)}-\bookeqref{sim-example-difference}{(2)}$から$2b_n=2\cdot4^{n-1}$を得る.
-    従って,\,$a_n=b_n=4^{n-1}$である.
+    $\bookeqbackref{sim-example-sum}{(1)}+\bookeqbackref{sim-example-difference}{(2)}$から$2a_n=2\cdot4^{n-1}+2\cdot2^{n-1}$,
+    $\bookeqref{sim-example-sum}{(1)}-\bookeqref{sim-example-difference}{(2)}$から$2b_n=2\cdot4^{n-1}-2\cdot2^{n-1}$を得る.
+    従って,\,$a_n=4^{n-1}+2^{n-1},\ b_n=4^{n-1}-2^{n-1}$である.
 \end{enumerate}
 
 \subsection{重みを付けて分ける}
@@ -260,7 +268,7 @@ $x=4$なら$u=v$より$(1,1)$を選べる.
   c_n=a_n-b_n,\qquad d_n=a_n+b_n
 \]
 であり,漸化式は$c_{n+1}=2c_n,\ d_{n+1}=4d_n$となる.
-初項$c_1=0,\ d_1=2$も最初の解法と一致する.
+初項$c_1=2,\ d_1=2$も最初の解法と一致する.
 対称な係数なら足し引きが早いが,それは重み$(1,1),(1,-1)$がたまたますぐに分かったからである.
 和と差も,重みを付ける方法の一例なのである.
 

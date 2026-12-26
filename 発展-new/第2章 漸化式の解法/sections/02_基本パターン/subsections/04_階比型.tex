@@ -76,16 +76,16 @@
     となる.\footnote{この式で一定になった量$\frac{a_n}{n!}$を新しい数列と見る考え方は\sectionref{節：定数型}で扱う.}
     また,このことについてより一般に書けば,$a_{n+1}=f(n)a_n$について,
     \[
-      \frac{g(n+1)}{g(n)}=\frac{1}{f(n)}
+      \frac{g(n+1)}{g(n)}=f(n)
     \]
-    と表せる時,漸化式の両辺に$g(n+1)$を掛けると
+    と表せる時,漸化式の両辺を$g(n+1)$で割ると
     \begin{align*}
-      g(n+1)a_{n+1}&=g(n)a_n\\
-      &=g(n-1)a_{n-1}\\
-      &=g(n-2)a_{n-2}\\
+      \frac{a_{n+1}}{g(n+1)}&=\frac{a_n}{g(n)}\\
+      &=\frac{a_{n-1}}{g(n-1)}\\
+      &=\frac{a_{n-2}}{g(n-2)}\\
       &\qquad \vdots\\
-      &=g(1)a_1\\
-      &\therefore \quad a_n=\frac{g(1)a_1}{g(n)}
+      &=\frac{a_1}{g(1)}\\
+      &\therefore \quad a_n=\frac{a_1}{g(1)}g(n)
     \end{align*}
     となる.
     

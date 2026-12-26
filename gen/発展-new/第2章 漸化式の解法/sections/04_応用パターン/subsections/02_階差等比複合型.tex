@@ -41,7 +41,7 @@
   f(n)=g(n+1)-pg(n)
 \]
 となるような$g(n)$を考えれば良い.
-このとき,\,$f(n),g(n)$が有限個の項からなる$m$次の多項式であれば,
+このとき,\,$p\ne1$で,\footnote{$p=1$なら$a_{n+1}=a_n+f(n)$となり,\,\sectionref*{節：階差型}で扱った形である.}$f(n),g(n)$が有限個の項からなる$m$次の多項式であれば,
 \[
   f(n)=\sum_{k=0}^{m} x_kn^k
 \]
@@ -60,6 +60,39 @@
   \textbf{POINT}
   左辺を$n+1$に関する式,右辺を$n$に関する式に変形し,等比型に帰着させる.
 \end{bookpoint}
+
+\bookpart{example-function-addend-1}{problem}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-function-addend-1}{problem}]
+  \item $a_1=1,\, a_{n+1}=3a_n+4n$
+\end{enumerate}
+
+\bookpart{example-function-addend-1}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-function-addend-1}{hint}]
+  \item 付加項$4n$が1次式なので,引く式も1次式$g(n)=y_1n+y_0$と置き,係数を比べて$y_1,y_0$を決めましょう.
+\end{enumerate}
+
+\bookpart{example-function-addend-1}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-function-addend-1}{answer}]
+  \item $a_n=4\cdot3^{n-1}-2n-1$
+\end{enumerate}
+
+\bookpart{example-function-addend-1}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-function-addend-1}{solution}]
+  \item $a_1=1,\, a_{n+1}=3a_n+4n$\\
+    $g(n)=y_1n+y_0$と置くと,
+    \begin{align*}
+      g(n+1)-3g(n)&=\{y_1(n+1)+y_0\}\\
+      &\quad-3(y_1n+y_0)\\
+      &=-2y_1n+(y_1-2y_0)
+    \end{align*}
+    である.これが$4n$に等しいので,\,$-2y_1=4,\ y_1-2y_0=0$より$y_1=-2,\ y_0=-1$となる.
+    $g(n)=-2n-1$を引くと,
+    \[
+      a_{n+1}+2(n+1)+1=3(a_n+2n+1)
+    \]
+    となり,\,$b_n=a_n+2n+1$は公比$3$の等比型である.
+    $b_1=4$なので$b_n=4\cdot3^{n-1}$,従って$a_n=4\cdot3^{n-1}-2n-1$を得る.
+\end{enumerate}
 
 \paragraphbf{階差を取る}
 

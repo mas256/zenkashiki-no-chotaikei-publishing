@@ -4,15 +4,15 @@
 \section{定数型}\label{節：定数型}
   \booknavref{解法：階比型：f(n)が1次式の積の場合}{1次式の積の場合}の中で,
   \begin{align*}
-    g(n+1)a_{n+1}&=g(n)a_n\\
-    &=g(n-1)a_{n-1}\\
-    &=g(n-2)a_{n-2}\\
+    \frac{a_{n+1}}{g(n+1)}&=\frac{a_n}{g(n)}\\
+    &=\frac{a_{n-1}}{g(n-1)}\\
+    &=\frac{a_{n-2}}{g(n-2)}\\
     &\qquad \vdots\\
-    &=g(1)a_1\\
-    &\therefore \quad a_n=\frac{g(1)a_1}{g(n)}
+    &=\frac{a_1}{g(1)}\\
+    &\therefore \quad a_n=\frac{a_1}{g(1)}g(n)
   \end{align*}
   のような式変形を扱った.
-  ここで,$b_n=g(n)a_n$と置くと,
+  ここで,$b_n=\frac{a_n}{g(n)}$と置くと,
   \[
     b_n=b_{n-1}=b_{n-2}=\cdots=b_1
   \]
@@ -24,6 +24,6 @@
   \begin{bookpoint}
     \textbf{POINT}\par
     $b_{n+1}=b_n$となる新しい数列$b_n$を作れば,すべての項は$b_1$に等しい.
-    初項でその値を決め,元の数列へ戻す.割り算で戻すときは,分母が0でないことを確かめる.
+    初項でその値を決め,元の数列へ戻す.割り算をするときは,分母が0でないことを確かめる.
   \end{bookpoint}
   
