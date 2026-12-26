@@ -17,7 +17,7 @@
     \noindent (1)~$p_{n+1},q_{n+1}$を$p_n,q_n,r_n$で表せ.
 
     \smallskip
-    \noindent (2)~$u_n=p_n+q_n$,$v_n=p_n-q_n$とおく.$u_n,v_n$の\bookterm{general}{一般項}を求め,各頂点にいる確率を求めよ.
+    \noindent (2)~$u_n=p_n+q_n$,$v_n=p_n-q_n$と置く.$u_n,v_n$の\bookterm{general}{一般項}を求め,各頂点にいる確率を求めよ.
 
     \smallskip
     \noindent (3)~各頂点にいる確率の$n\to\infty$における\bookterm{limit}{極限}を求めよ.
@@ -241,7 +241,7 @@
     % F4: 内分を繰り返す平行四辺形
   \item 隣接する辺を$\boldsymbol p_n=\overrightarrow{A_nB_n}$,
     $\boldsymbol q_n=\overrightarrow{A_nD_n}$とします.
-    面積は,内側の四角形の周囲に残る四つの三角形を引いて求めます.
+    面積は,内側の四角形の周囲に残る4つの三角形を引いて求めます.
     収束を示すときは,$|\boldsymbol p_n|^2+|\boldsymbol q_n|^2$の\bookterm{recurrence}{漸化式}を作ります.
     正方形の場合は,辺を表す複素数への掛け算で回転を読み取ります.
     複素数による回転は\sectionref*{節：複素数と平面の変換}を参照してください.
@@ -261,7 +261,7 @@
     $1$を取り除く場合と$2$を取り除く場合は, 小さい配置との対応が異なることに注意します.
     % F8: 巨大な項の整除と, 添字の互除法
   \item (1)では項そのものを計算する代わりに,$5$で割った余りに\bookterm{recurrence}{漸化式}を適用します.
-    (2)では法を$a_m$へ変えます. $a_0=0$とおけば,$a_m$から先の余りは$a_0$からの余りを繰り返します.
+    (2)では法を$a_m$へ変えます. $a_0=0$と置けば,$a_m$から先の余りは$a_0$からの余りを繰り返します.
     (3)では$n$を$m$で割った余りへ置き換える操作が, 項の最大公約数を変えないことを示します.
     % F9: 整数方程式の解を生み出す漸化式
   \item (1)では$9+z^2+(3z-y)^2-3z(3z-y)$を整理します.
@@ -284,13 +284,13 @@
   \item (1)~
     \[
       p_{n+1}=\frac{p_n+r_n}{3},\qquad
-      q_{n+1}=\frac{q_n+r_n}{3}.
+      q_{n+1}=\frac{q_n+r_n}{3}
     \]
     (2)~
     \[
       \begin{aligned}
         u_n&=\frac12+\frac12\left(-\frac13\right)^n,\\
-        v_n&=\left(\frac13\right)^n.
+        v_n&=\left(\frac13\right)^n
       \end{aligned}
     \]
     したがって
@@ -299,7 +299,7 @@
         p_n&=\frac14+\frac12\left(\frac13\right)^n
         +\frac14\left(-\frac13\right)^n,\\
         q_n&=\frac14-\frac12\left(\frac13\right)^n
-        +\frac14\left(-\frac13\right)^n.
+        +\frac14\left(-\frac13\right)^n
       \end{aligned}
     \]
     $B,D$にいる確率はそれぞれ
@@ -311,7 +311,7 @@
   \item (1)~
     \[
       a_j+1=\frac{3^j}{2^j}(a_0+1)
-      \quad(0\le j\le m).
+      \quad(0\le j\le m)
     \]
     (2)~求める初期値は
     \[
@@ -325,11 +325,11 @@
   \item (1)~
     \[
       c_n=\frac{(2n)!}{4^n(n!)^2}
-      =\frac1{4^n}\,{}_{2n}\mathrm{C}_n.
+      =\frac1{4^n}\,{}_{2n}\mathrm{C}_n
     \]
     (2)~設問の等式から$T_n=T_{n-1}$が得られ,$T_0=1$より
     \[
-      T_n=1\quad(n=0,1,2,\ldots).
+      T_n=1\quad(n=0,1,2,\ldots)
     \]
     (3)~$c_kc_{n-k}$を(1)の式で表し,$T_n=1$の両辺を$4^n$倍すれば示される.
     % F4: 内分を繰り返す平行四辺形
@@ -337,35 +337,35 @@
     \par\noindent
     (2) $\rho=(1-t)^2+t^2$と置くと,
     \[
-      S_n=S_0\rho^n.
+      S_n=S_0\rho^n
     \]
-    (3) 四つの頂点はすべて$O$に近づく.
+    (3) 4つの頂点はすべて$O$に近づく.
     \par\noindent
     (4) 辺長は$\ell\,2^{-\frac{n}{2}}$であり,有向線分の向きは反時計回りに$\frac{n\pi}{4}$だけ回転する.
     向きの角は$2\pi$の整数倍の違いを同一視する.
     % F5: 積分を数列にして円錐を切る
   \item (1)
     \[
-      I_1=\log(2+\sqrt3),\qquad I_2=\sqrt3.
+      I_1=\log(2+\sqrt3),\qquad I_2=\sqrt3
     \]
     (2)
     \[
       (n-1)I_n=(n-2)I_{n-2}+2^{n-2}\sqrt3,
     \]
     \[
-      I_3=\sqrt3+\frac12\log(2+\sqrt3).
+      I_3=\sqrt3+\frac12\log(2+\sqrt3)
     \]
     (3) 求める体積は
     \[
       \frac{8\pi}{9}-\frac{4\sqrt3}{3}
-      +\frac13\log(2+\sqrt3).
+      +\frac13\log(2+\sqrt3)
     \]
     ここで$\log$は自然\bookterm{logarithm}{対数}である.
     % F6: 一般項を求めずに減衰の速さを決める
   \item (1) すべての項は正であり,
     \[
       b_n=4n-3+4\sum_{k=1}^{n-1}a_k>4n-3
-      \qquad(n\geq2).
+      \qquad(n\geq2)
     \]
     (2) \bookterm{limit}{極限}は$0$である.
     \par\noindent
@@ -375,13 +375,13 @@
 
     (2)~$n\ge3$に対して
     \[
-      c_n=4c_{n-1}-2c_{n-2}.
+      c_n=4c_{n-1}-2c_{n-2}
     \]
     (3)~したがって,
     \[
       \boxed{\displaystyle
         c_n=\frac{(2+\sqrt2)^{n-1}+(2-\sqrt2)^{n-1}}2}
-      \quad(n\ge1).
+      \quad(n\ge1)
     \]
     % F8: 巨大な項の整除と, 添字の互除法
   \item (1)~$n=3,6,9,\ldots$, すなわち$3$の正の倍数である.
@@ -390,51 +390,51 @@
 
     (3)~$\gcd(a_m,a_n)=a_{\gcd(m,n)}$であり,
     \[
-      \boxed{\gcd(a_{2026},a_{3040})=a_2=2}.
+      \boxed{\gcd(a_{2026},a_{3040})=a_2=2}
     \]
     % F9: 整数方程式の解を生み出す漸化式
   \item $\alpha=\frac{3+\sqrt5}2,\quad
-      \beta=\frac{3-\sqrt5}2$とおくと,
+      \beta=\frac{3-\sqrt5}2$と置くと,
     \[
       \boxed{\displaystyle
         u_n=\frac32\left\{
         \alpha^n+\beta^n-
         \frac{\alpha^n-\beta^n}{\sqrt5}
-        \right\}}.
+        \right\}}
     \]
     $(3,u_n,u_{n+1})$は正の整数解であり,$n\ge1$で$u_{n+1}>u_n$だから異なる解が無限個得られる.
     また,
     \[
       \boxed{\displaystyle
         \lim_{n\to\infty}\frac{u_{n+1}}{u_n}
-        =\frac{3+\sqrt5}2}.
+        =\frac{3+\sqrt5}2}
     \]
     % F10: 元のペアをすべて解消する組み替え
   \item (1)
     \[
-      S(1)=0,\quad S(2)=1,\quad S(3)=2.
+      S(1)=0,\quad S(2)=1,\quad S(3)=2
     \]
     (2)
     \[
       S(n)=(n-1)\{S(n-1)+S(n-2)\}
-      \quad(n\ge2).
+      \quad(n\ge2)
     \]
     (3)
     \[
       S(n)-nS(n-1)=(-1)^n,
     \]
     \[
-      \boxed{S(n)=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}}.
+      \boxed{S(n)=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}}
     \]
     (4) 組合せの数は
     \[
-      {}_n\mathrm{C}_rS(n-r).
+      {}_n\mathrm{C}_rS(n-r)
     \]
     元のペアが残る組数の平均値は$1$である.
     \par\noindent
     (5)
     \[
-      \lim_{n\to\infty}\frac{S(n)}{n!}=\frac1e.
+      \lim_{n\to\infty}\frac{S(n)}{n!}=\frac1e
     \]
 \end{enumerate}
 
@@ -446,7 +446,7 @@
     どちらの頂点からも$A$への移動確率は$\frac{1}{3}$なので,確率$r_n$にまとめてよい.
     $C$についても同様であり,
     \[
-      p_{n+1}=\frac{p_n+r_n}3,\quad q_{n+1}=\frac{q_n+r_n}3.
+      p_{n+1}=\frac{p_n+r_n}3,\quad q_{n+1}=\frac{q_n+r_n}3
     \]
     \smallskip\textbf{(2)~和と差で解く.}
     $p_0=1,q_0=r_0=0$と$p_n+q_n+r_n=1$から,和と差は
@@ -459,20 +459,20 @@
     を満たす.和では\bookterm{fixed}{不動点}$\frac{1}{2}$を引くと,
     \[
       u_n=\frac12+\frac12\left(-\frac13\right)^n,\quad
-      v_n=\left(\frac13\right)^n.
+      v_n=\left(\frac13\right)^n
     \]
     $p_n=\frac{u_n+v_n}{2}$, $q_n=\frac{u_n-v_n}{2}$で戻す.
     時計回りと反時計回りを交換する経路の一対一対応は,$A,C$を固定して$B,D$を入れ替え,確率を保つ.
     よって$B,D$にいる確率はそれぞれ$\frac{r_n}{2}=\frac{1-u_n}{2}$である.
     \smallskip\textbf{(3)~出発点の影響が消える.}
-    二つの公比の絶対値は$\frac{1}{3}<1$なので,各頂点の確率は$\frac{1}{4}$へ近づく.
+    2つの公比の絶対値は$\frac{1}{3}<1$なので,各頂点の確率は$\frac{1}{4}$へ近づく.
     初めの$A$への偏りが消え,対頂点の組$\{A,C\}$にいる確率$u_n$は$\frac{1}{2}$の上下を交互に行き来する.
     % F2: 奇数が続く条件と2の因子
   \item \textbf{(1)~分岐を固定する.}
     奇数が続く区間に限れば$a_{j+1}=\frac{3a_j}{2}+\frac{1}{2}$である.
     \bookterm{fixed}{不動点}$-1$を引くと$a_{j+1}+1=\frac{3(a_j+1)}{2}$だから,
     \[
-      a_j+1=\frac{3^j}{2^j}(a_0+1)\quad(0\le j\le m).
+      a_j+1=\frac{3^j}{2^j}(a_0+1)\quad(0\le j\le m)
     \]
     この式を使えるのは,奇数の分岐が続く範囲である.
     \smallskip\textbf{(2)~必要条件と十分性.}
@@ -486,7 +486,7 @@
     \[
       b_j=3^j2^{m+1-j}\ell-1\quad(0\le j\le m)
     \]
-    とおくと,すべて正の奇数で,$b_0=a_0$かつ$\frac{3b_j+1}{2}=b_{j+1}$（$0\le j<m$）である.
+    と置くと,すべて正の奇数で,$b_0=a_0$かつ$\frac{3b_j+1}{2}=b_{j+1}$（$0\le j<m$）である.
     実際に奇数の分岐で進むため$a_j=b_j$となり,十分性も示せた.
     最小値は$\ell=1$の$2^{m+1}-1$である.
     \smallskip\textbf{(3)~奇数区間の長さ.}
@@ -503,7 +503,7 @@
     偶数の積は$2^nn!$,奇数の積は$\frac{(2n)!}{2^nn!}$なので,
     \[
       c_n=\prod_{j=0}^{n-1}\frac{2j+1}{2j+2}
-      =\frac{(2n)!}{4^n(n!)^2}.
+      =\frac{(2n)!}{4^n(n!)^2}
     \]
     $n=0$では空積を$1$とする.
     \smallskip\textbf{(2)~和そのものを数列として扱う.}
@@ -513,32 +513,32 @@
       \begin{aligned}
         nT_n&=\sum_{k=0}^n kc_kc_{n-k}
         +\sum_{k=0}^n(n-k)c_kc_{n-k}\\
-        &=2\sum_{k=1}^n kc_kc_{n-k}.
+        &=2\sum_{k=1}^n kc_kc_{n-k}
       \end{aligned}
     \]
     $k=0$の項は0である.$2kc_k=(2k-1)c_{k-1}$と$j=k-1$から,
     \[
-      nT_n=\sum_{j=0}^{n-1}(2j+1)c_jc_{n-1-j}=U_n.
+      nT_n=\sum_{j=0}^{n-1}(2j+1)c_jc_{n-1-j}=U_n
     \]
     今度は$j$を$n-1-j$に入れ替えると,
     \[
-      U_n=\sum_{j=0}^{n-1}(2n-2j-1)c_jc_{n-1-j}.
+      U_n=\sum_{j=0}^{n-1}(2n-2j-1)c_jc_{n-1-j}
     \]
-    二式を加えると係数が$2n$で一致するため,$2U_n=2nT_{n-1}$となる.
+    2式を加えると係数が$2n$で一致するため,$2U_n=2nT_{n-1}$となる.
     $n\ge1$で割れば$T_n=T_{n-1}$であり,$T_0=1$から$T_n=1$を得る.
-    添字の和が一定で,二つの添字を交換しても積が変わらないことが決め手だった.
+    添字の和が一定で,2つの添字を交換しても積が変わらないことが決め手だった.
     \smallskip\textbf{(3)~二項係数の恒等式.}
     (1)から,
     \[
       c_kc_{n-k}=\frac1{4^n}\,{}_{2k}\mathrm{C}_k
-      {}_{2n-2k}\mathrm{C}_{n-k}.
+      {}_{2n-2k}\mathrm{C}_{n-k}
     \]
     $T_n=1$を$4^n$倍すれば設問の恒等式となる.
     例えば$n=2$では$1\cdot6+2\cdot2+6\cdot1=16$である.
-    複雑な各項でも,和を一つの\bookterm{sequence}{数列}として扱うと簡単な性質が現れる.
+    複雑な各項でも,和を1つの\bookterm{sequence}{数列}として扱うと簡単な性質が現れる.
     % F4: 内分を繰り返す平行四辺形
   \item 図形が変わるたびに4つの頂点を別々に計算すると,計算量が増える.
-    平行四辺形を決める二本の辺と,図形の中心に注目する.
+    平行四辺形を決める2本の辺と,図形の中心に注目する.
     \par\noindent
     \textbf{(1) 内分をベクトルで表す.}
     位置ベクトルを$\boldsymbol a_n,\boldsymbol b_n,
@@ -549,49 +549,49 @@
         \boldsymbol a_{n+1}&=(1-t)\boldsymbol a_n+t\boldsymbol b_n,\\
         \boldsymbol b_{n+1}&=(1-t)\boldsymbol b_n+t\boldsymbol c_n,\\
         \boldsymbol c_{n+1}&=(1-t)\boldsymbol c_n+t\boldsymbol d_n,\\
-        \boldsymbol d_{n+1}&=(1-t)\boldsymbol d_n+t\boldsymbol a_n.
+        \boldsymbol d_{n+1}&=(1-t)\boldsymbol d_n+t\boldsymbol a_n
       \end{aligned}
     \]
     いま,$A_nB_nC_nD_n$が平行四辺形で,中心の位置ベクトルが$\boldsymbol o$なら,
     \[
       \boldsymbol a_n+\boldsymbol c_n
-      =\boldsymbol b_n+\boldsymbol d_n=2\boldsymbol o.
+      =\boldsymbol b_n+\boldsymbol d_n=2\boldsymbol o
     \]
     したがって,
     \[
       \begin{aligned}
         \boldsymbol a_{n+1}+\boldsymbol c_{n+1}
         &=(1-t)\,2\boldsymbol o+t\,2\boldsymbol o\\
-        &=2\boldsymbol o,
+        &=2\boldsymbol o
       \end{aligned}
     \]
     同様に$\boldsymbol b_{n+1}+\boldsymbol d_{n+1}=2\boldsymbol o$である.
-    二本の対角線は同じ点$O$で二等分されるので,次の図形も平行四辺形で,中心は変わらない.
+    2本の対角線は同じ点$O$で二等分されるので,次の図形も平行四辺形で,中心は変わらない.
     初めの図形は平行四辺形だから,この性質は\bookterm{induction}{数学的帰納法}ですべての$n$について成り立つ.
     \par\noindent
     \textbf{(2) 面積を\bookterm{sequence}{数列}にする.}
-    内側の四角形の周囲には四つの三角形が残る.
+    内側の四角形の周囲には4つの三角形が残る.
     たとえば頂点$A_n$にある三角形$A_nA_{n+1}D_{n+1}$では,
-    二辺がそれぞれ$|A_nB_n|$の$t$倍と$|A_nD_n|$の$1-t$倍である.
+    2辺がそれぞれ$|A_nB_n|$の$t$倍と$|A_nD_n|$の$1-t$倍である.
     よって面積は$\frac12t(1-t)S_n$になる.
-    ほかの三つも同じ面積なので,
+    ほかの3つも同じ面積なので,
     \[
       \begin{aligned}
         S_{n+1}
         &=S_n-4\cdot\frac12t(1-t)S_n\\
-        &=\{(1-t)^2+t^2\}S_n.
+        &=\{(1-t)^2+t^2\}S_n
       \end{aligned}
     \]
     ここで初めて,図形の問いが\booknavref{節：等比型}{等比型}になった.
     $\rho=(1-t)^2+t^2$と置けば,
     \[
-      S_n=S_0\rho^n.
+      S_n=S_0\rho^n
     \]
     $\rho>0$なので面積は常に正であり,各平行四辺形は退化しない.
     \par\noindent
     \textbf{(3) 頂点の収束を調べる.}
     面積が$0$に近づくだけでは,細長い図形になる可能性を除けない.
-    そこで,二本の辺の長さも調べる.
+    そこで,2本の辺の長さも調べる.
     \[
       \boldsymbol p_n=\boldsymbol b_n-\boldsymbol a_n,
       \qquad
@@ -601,10 +601,10 @@
     \[
       \begin{cases}
         \boldsymbol p_{n+1}=(1-t)\boldsymbol p_n+t\boldsymbol q_n,\\
-        \boldsymbol q_{n+1}=-t\boldsymbol p_n+(1-t)\boldsymbol q_n.
+        \boldsymbol q_{n+1}=-t\boldsymbol p_n+(1-t)\boldsymbol q_n
       \end{cases}
     \]
-    連立式から一つの\bookterm{sequence}{数列}を取り出すため,長さの二乗を足した
+    連立式から1つの\bookterm{sequence}{数列}を取り出すため,長さの2乗を足した
     \[
       E_n=|\boldsymbol p_n|^2+|\boldsymbol q_n|^2
     \]
@@ -614,20 +614,20 @@
         E_{n+1}
         &=|(1-t)\boldsymbol p_n+t\boldsymbol q_n|^2\\
         &\quad+|-t\boldsymbol p_n+(1-t)\boldsymbol q_n|^2\\
-        &=\rho E_n.
+        &=\rho E_n
       \end{aligned}
     \]
     よって$E_n=\rho^nE_0$である.
     $0<t<1$より$0<\rho=1-2t(1-t)<1$である.
-    二乗は非負だから,両方の辺の長さは$0$へ近づく.
+    2乗は非負だから,両方の辺の長さは$0$へ近づく.
     また,$O$は対角線の中点なので,
     \[
       \overrightarrow{OA_n}=-\frac{\boldsymbol p_n+\boldsymbol q_n}{2},
       \qquad
-      |OA_n|\leq\frac{|\boldsymbol p_n|+|\boldsymbol q_n|}{2}.
+      |OA_n|\leq\frac{|\boldsymbol p_n|+|\boldsymbol q_n|}{2}
     \]
     右辺は$0$に近づく.ほかの頂点についても$\boldsymbol p_n,\boldsymbol q_n$の符号が変わるだけだから,
-    同じ評価ができる.したがって四つの頂点はすべて$O$に近づく.
+    同じ評価ができる.したがって4つの頂点はすべて$O$に近づく.
     \par\noindent
     \textbf{(4) 正方形と複素数の積.}
     複素数による回転は\sectionref*{節：複素数と平面の変換}を参照する.
@@ -637,26 +637,26 @@
     \[
       z_{n+1}=\frac{1+i}{2}z_n,
       \qquad
-      w_{n+1}=iz_{n+1}.
+      w_{n+1}=iz_{n+1}
     \]
     したがって次も正方形であり,
     \[
-      z_n=\left(\frac{1+i}{2}\right)^n z_0.
+      z_n=\left(\frac{1+i}{2}\right)^n z_0
     \]
     ここで,
     \[
       \frac{1+i}{2}
-      =\frac1{\sqrt2}\left(\cos\frac\pi4+i\sin\frac\pi4\right).
+      =\frac1{\sqrt2}\left(\cos\frac\pi4+i\sin\frac\pi4\right)
     \]
     \bookterm{de-moivre}{ド・モアブルの定理}より,
     \[
       z_n=2^{-\frac{n}{2}}
-      \left(\cos\frac{n\pi}{4}+i\sin\frac{n\pi}{4}\right)z_0.
+      \left(\cos\frac{n\pi}{4}+i\sin\frac{n\pi}{4}\right)z_0
     \]
     よって辺長は$\ell\,2^{-\frac{n}{2}}$,有向線分の回転角は反時計回りに$\frac{n\pi}{4}$である.
     \par
     正方形では内分という操作が,中心を固定した回転と縮小そのものになる.
-    一般の平行四辺形については,二本の辺を混ぜる連立式と面積の等比性が成り立つが,
+    一般の平行四辺形については,2本の辺を混ぜる連立式と面積の等比性が成り立つが,
     図形全体が毎回同じ平面回転と一様な縮小を受けるとは限らない.
     % F5: 積分を数列にして円錐を切る
   \item ここでは\bookterm{sequence}{数列}の項が積分で定義されている.
@@ -672,16 +672,16 @@
         \left(\frac1{1+u}+\frac1{1-u}\right)du\\
         &=\frac12\left[\log\frac{1+u}{1-u}\right]_0^{\frac{\sqrt3}{2}}\\
         &=\frac12\log\frac{2+\sqrt3}{2-\sqrt3}
-        =\log(2+\sqrt3).
+        =\log(2+\sqrt3)
       \end{aligned}
     \]
     最後には$(2+\sqrt3)(2-\sqrt3)=1$を用いた.
     また,
     \[
-      I_2=[\tan\theta]_0^{\frac{\pi}{3}}=\sqrt3.
+      I_2=[\tan\theta]_0^{\frac{\pi}{3}}=\sqrt3
     \]
     \par\noindent
-    \textbf{(2) 二つ前の積分へ.}
+    \textbf{(2) 2つ前の積分へ.}
     $(\tan\theta)'=\frac{1}{\cos^2\theta}$を利用して,
     \[
       I_n=\int_0^{\frac{\pi}{3}}
@@ -695,12 +695,12 @@
         &=\left[\frac{\sin\theta}{\cos^{n-1}\theta}\right]_0^{\frac{\pi}{3}}\\
         &\quad -(n-2)\int_0^{\frac{\pi}{3}}
         \frac{\sin^2\theta}{\cos^n\theta}\,d\theta\\
-        &=2^{n-2}\sqrt3-(n-2)(I_n-I_{n-2}).
+        &=2^{n-2}\sqrt3-(n-2)(I_n-I_{n-2})
       \end{aligned}
     \]
     したがって,
     \[
-      (n-1)I_n=(n-2)I_{n-2}+2^{n-2}\sqrt3.
+      (n-1)I_n=(n-2)I_{n-2}+2^{n-2}\sqrt3
     \]
     偶数番目は$I_2$,奇数番目は$I_1$へ順に帰着できる.
     \bookterm{general}{一般項}を求めなくても,必要な積分を\bookterm{recurrence}{漸化式}で計算できる点が重要である.
@@ -708,7 +708,7 @@
     \[
       2I_3=I_1+2\sqrt3,
       \qquad
-      I_3=\sqrt3+\frac12\log(2+\sqrt3).
+      I_3=\sqrt3+\frac12\log(2+\sqrt3)
     \]
     \par\noindent
     \textbf{(3) 空間図形から積分へ.}
@@ -716,7 +716,7 @@
     $z<1$のとき$x\geq1$の部分はなく,$1\leq z\leq2$のときだけ弓形が現れる.
     弓形の円弧の中点の方向を$x$軸の正方向とし,弓形の半分の中心角を$\theta$とする.
     \[
-      z\cos\theta=1,\qquad 0\leq\theta\leq\frac\pi3.
+      z\cos\theta=1,\qquad 0\leq\theta\leq\frac\pi3
     \]
     次の図は水平断面で,網掛け部分が求める立体の断面である.
     $O$はこの断面の円の中心を表す.
@@ -744,37 +744,37 @@
       \begin{aligned}
         A(z)&=\frac12z^2\cdot2\theta
         -\frac12\cdot2\sqrt{z^2-1}\cdot1\\
-        &=z^2\theta-\sqrt{z^2-1}.
+        &=z^2\theta-\sqrt{z^2-1}
       \end{aligned}
     \]
     よって体積は$V=\int_1^2 A(z)\,dz$である.
     $z=\frac{1}{\cos\theta}$と置けば,
     \[
       \sqrt{z^2-1}=\tan\theta,
-      \qquad dz=\frac{\sin\theta}{\cos^2\theta}\,d\theta.
+      \qquad dz=\frac{\sin\theta}{\cos^2\theta}\,d\theta
     \]
     したがって,
     \[
       \begin{aligned}
         V&=\int_0^{\frac{\pi}{3}}\frac{\theta\sin\theta}{\cos^4\theta}\,d\theta\\
-        &\quad-\int_0^{\frac{\pi}{3}}\frac{\sin^2\theta}{\cos^3\theta}\,d\theta.
+        &\quad-\int_0^{\frac{\pi}{3}}\frac{\sin^2\theta}{\cos^3\theta}\,d\theta
       \end{aligned}
     \]
-    第一項では$(\cos^{-3}\theta)'=\frac{3\sin\theta}{\cos^4\theta}$を使って部分積分する.
-    第二項では$\sin^2\theta=1-\cos^2\theta$を使うと,
+    第1項では$(\cos^{-3}\theta)'=\frac{3\sin\theta}{\cos^4\theta}$を使って部分積分する.
+    第2項では$\sin^2\theta=1-\cos^2\theta$を使うと,
     \[
       \begin{aligned}
         V&=\left[\frac{\theta}{3\cos^3\theta}\right]_0^{\frac{\pi}{3}}
         -\frac13I_3-(I_3-I_1)\\
         &=\frac{8\pi}{9}-\frac43I_3+I_1\\
         &=\frac{8\pi}{9}-\frac{4\sqrt3}{3}
-        +\frac13\log(2+\sqrt3).
+        +\frac13\log(2+\sqrt3)
       \end{aligned}
     \]
     断面の半径と切断位置の関係を角度で表すと,最初に調べた$I_3$が自然に現れた.
     積分の\bookterm{recurrence}{漸化式}は\bookterm{sequence}{数列}だけの技法ではなく,図形から生まれる積分を計算するためにも使える.
     % F6: 一般項を求めずに減衰の速さを決める
-  \item 分母に$a_n$があるが,\sectionref*{節：対数型・逆数型}の逆数型と違って分母が二乗になっている.
+  \item 分母に$a_n$があるが,\sectionref*{節：対数型・逆数型}の逆数型と違って分母が2乗になっている.
     まず逆数を取って,\bookterm{general}{一般項}が求められるかだけでなく,増え方を評価できるかを調べる.
     \par\noindent
     \textbf{(1) 逆数の\bookterm{difference}{階差}を足す.}
@@ -784,17 +784,17 @@
     \[
       \begin{aligned}
         b_{n+1}&=\frac{(1+2a_n)^2}{a_n}\\
-        &=b_n+4+4a_n.
+        &=b_n+4+4a_n
       \end{aligned}
     \]
     したがって$b_{n+1}-b_n=4+4a_n>4$である.
     $k=1,\ldots,n-1$について足すと,
     \[
-      b_n-b_1=4(n-1)+4\sum_{k=1}^{n-1}a_k.
+      b_n-b_1=4(n-1)+4\sum_{k=1}^{n-1}a_k
     \]
     $b_1=1$より,
     \[
-      b_n=4n-3+4\sum_{k=1}^{n-1}a_k.
+      b_n=4n-3+4\sum_{k=1}^{n-1}a_k
     \]
     $n\geq2$なら右辺の総和は正だから,$b_n>4n-3$となる.
     ここまでの変形は,逆数化したあとに\bookterm{difference}{階差}を総和する\booknavref{節：階差型}{階差型}の技法である.
@@ -803,7 +803,7 @@
     \textbf{(2) 項の収束と平均.}
     正の数の逆数を取ると不等号が逆向きになるので,
     \[
-      0<a_n<\frac1{4n-3}\qquad(n\geq2).
+      0<a_n<\frac1{4n-3}\qquad(n\geq2)
     \]
     挟み撃ちの原理より$a_n\to0$である.
     しかし平均にも$n$が入っているので,項の\bookterm{limit}{極限}だけで終えず,平均を直接評価する.
@@ -814,12 +814,12 @@
       \begin{aligned}
         0<\frac1n\sum_{k=1}^{n}a_k
         &\le\frac mn+\frac{n-m}{n(4m+1)}\\
-        &<\frac1{\sqrt n}+\frac1{4\sqrt n-3}.
+        &<\frac1{\sqrt n}+\frac1{4\sqrt n-3}
       \end{aligned}
     \]
     最後の不等式には$m\le\sqrt n<m+1$を使った.右辺は0に近づくから,
     \[
-      \lim_{n\to\infty}\frac1n\sum_{k=1}^{n}a_k=0.
+      \lim_{n\to\infty}\frac1n\sum_{k=1}^{n}a_k=0
     \]
     最初の$m$項と残りを別々に評価し,どちらの影響も0になることを使った.
     \par\noindent
@@ -827,16 +827,16 @@
     (1)の等式を$n$で割ると,
     \[
       \frac{b_n}{n}=4-\frac3n+
-      \frac4n\sum_{k=1}^{n-1}a_k.
+      \frac4n\sum_{k=1}^{n-1}a_k
     \]
     (2)より,
     \[
       0\leq\frac1n\sum_{k=1}^{n-1}a_k
-      \leq\frac1n\sum_{k=1}^{n}a_k\longrightarrow0.
+      \leq\frac1n\sum_{k=1}^{n}a_k\longrightarrow0
     \]
     したがって$\frac{b_n}{n}\to4$であり,
     \[
-      na_n=\cfrac{1}{\cfrac{b_n}{n}}\longrightarrow\frac14.
+      na_n=\cfrac{1}{\cfrac{b_n}{n}}\longrightarrow\frac14
     \]
     \par
     最初に求めた上界は,$a_n\to0$を示すための中間結果である.
@@ -845,26 +845,26 @@
     このように,\bookterm{general}{一般項}を求めなくても,\bookterm{recurrence}{漸化式}から\bookterm{sequence}{数列}の主要な性質を決められる.
     % F7: 1往復で整列できる札の配置
   \item \textbf{(1)~小さい例と左端の札.}
-    二枚ならすべて成功して$c_2=2$となる.
-    三枚では往路で$3$が右端へ移り,復路の最後に残り二枚が昇順になるので$c_3=6$である.
+    2枚ならすべて成功して$c_2=2$となる.
+    3枚では往路で$3$が右端へ移り,復路の最後に残り2枚が昇順になるので$c_3=6$である.
     一般に最初の比較後,左端には$b=\min(A_1,A_2)$が残る.
-    その後でこの札に触れるのは復路の最後だけだから,最終位置は左から一番目か二番目である.
+    その後でこの札に触れるのは復路の最後だけだから,最終位置は左から1番目か2番目である.
     成功配置では$b\le2$が必要だが,これだけでは十分でない.
     \smallskip\textbf{(2)~札を戻せる対応.}
     数字を小さい順に読み替えても,比較・交換の動きは変わらない.
-    (1)により成功配置を次の四種類に分ける.
+    (1)により成功配置を次の4種類に分ける.
     \[
       \begin{array}{ll}
         \text{\textcircled{1}}&A_1=1,\\
         \text{\textcircled{2}}&A_2=1,\\
         \text{\textcircled{3}}&A_1=2,\ A_2\ge3,\\
-        \text{\textcircled{4}}&A_2=2,\ A_1\ge3.
+        \text{\textcircled{4}}&A_2=2,\ A_1\ge3
       \end{array}
     \]
     \textbf{\textcircled{1},\textcircled{2}の数え方.}
     最初の比較後に左端にある$1$を除くと,残る$n-1$枚への操作は小さい問題と同じになる.
     復路の最後の$1$との比較は交換を起こさないので,成否も一致する.
-    逆に数字をすべて$1$増やし,$1$を先頭または二番目へ挿入すれば一意に戻せる.
+    逆に数字をすべて$1$増やし,$1$を先頭または2番目へ挿入すれば一意に戻せる.
     よって各種類は$c_{n-1}$通りである.
     \par\textbf{\textcircled{3}の数え方.}
     先頭の$2$を除き,$1$はそのまま,$3,\ldots,n$を$2,\ldots,n-1$に読み替える.
@@ -887,11 +887,11 @@
     先頭が$1$の成功配置は\textcircled{1}の対応から$c_{n-2}$通りなので,
     \textcircled{3}は$c_{n-1}-c_{n-2}$通りとなる.
     \par\textbf{\textcircled{4}の数え方.}
-    最初の二枚を交換すれば\textcircled{3}に一対一で対応し,最初の比較後は同じ配列になる.
+    最初の2枚を交換すれば\textcircled{3}に一対一で対応し,最初の比較後は同じ配列になる.
     よってこちらも$c_{n-1}-c_{n-2}$通りであり,
     \[
       c_n=2c_{n-1}+2(c_{n-1}-c_{n-2})
-      =4c_{n-1}-2c_{n-2}.
+      =4c_{n-1}-2c_{n-2}
     \]
     引いた$c_{n-2}$は,\textcircled{3}の縮約先から除く「先頭が$1$の配置」の数である.
     \smallskip\textbf{(3)~個数から隣接3項間型へ.}
@@ -900,7 +900,7 @@
       c_n=P(2+\sqrt2)^{n-1}+Q(2-\sqrt2)^{n-1}
     \]
     に$c_1=1,c_2=2$を入れると$P=Q=\frac{1}{2}$であり,解答の式を得る.
-    $c_4=20,c_5=68$となる.二つのべきで$\sqrt2$の奇数次の項が相殺され,個数は整数になる.
+    $c_4=20,c_5=68$となる.2つのべきで$\sqrt2$の奇数次の項が相殺され,個数は整数になる.
     この問の中心は,解く前の「何を取り除き,どう戻すか」という設計にある.
     % F8: 巨大な項の整除と, 添字の互除法
   \item \textbf{(1)~余りの\bookterm{recurrence}{漸化式}.}\par\nobreak
@@ -924,41 +924,41 @@
     \[
       \begin{aligned}
         a_m\mid a_n&\ \Longleftrightarrow\ a_r=0\\
-        &\ \Longleftrightarrow\ r=0\ \Longleftrightarrow\ m\mid n.
+        &\ \Longleftrightarrow\ r=0\ \Longleftrightarrow\ m\mid n
       \end{aligned}
     \]
     $m=1$でも$r=0$なので成り立つ.(1)は$a_3=5$を用いた$m=3$の場合に当たる.
     \smallskip\textbf{(3)~項から添字の互除法へ.}
     $a_n-a_r$は$a_m$の倍数なので,共通の約数は変わらず,
     \[
-      \gcd(a_m,a_n)=\gcd(a_m,a_r).
+      \gcd(a_m,a_n)=\gcd(a_m,a_r)
     \]
     \BookMathLayout{添字の互除法に沿って進むと,$d=\gcd(m,n)$と$0$で終わるため,}{添字の互除法に沿って進むと,\newline
       $d=\gcd(m,n)$と$0$で終わるため,}
     \[
-      \gcd(a_m,a_n)=\gcd(a_d,a_0)=a_d.
+      \gcd(a_m,a_n)=\gcd(a_d,a_0)=a_d
     \]
     最後は$a_0=0$と$\gcd(x,0)=x$を使った.
     例では$3040=2026+1014$, $2026=1014+1012$, $1014=1012+2$, $1012=506\cdot2$より$d=2$である.
     したがって$\gcd(a_{2026},a_{3040})=a_2=2$となる.
     巨大な項どうしの整除関係を,小さな添字の計算へ移せた.
     % F9: 整数方程式の解を生み出す漸化式
-  \item \textbf{(1)~一つの解から次の解へ.}
-    $9+y^2+z^2=3yz$を$y$の二次方程式と見ると,もう一つの解は$3z-y$である.
+  \item \textbf{(1)~1つの解から次の解へ.}
+    $9+y^2+z^2=3yz$を$y$の二次方程式と見ると,もう1つの解は$3z-y$である.
     実際,
     \[
       \begin{aligned}
         &9+z^2+(3z-y)^2-3z(3z-y)\\
-        &\qquad=9+y^2+z^2-3yz=0.
+        &\qquad=9+y^2+z^2-3yz=0
       \end{aligned}
     \]
     $3z-y$は整数で,$0<y\le z$より$3z-y\ge2z>z>0$となる.
-    新しい二項も大小関係を満たすため,操作を繰り返せる.
+    新しい2項も大小関係を満たすため,操作を繰り返せる.
     \smallskip\textbf{(2)~整数解を\bookterm{sequence}{数列}にする.}
     $(3,3,3)$からの操作で,$y,z$は$(3,3),(3,6),(6,15),(15,39),\ldots$と変わる.
     隣接する値を$u_n,u_{n+1}$とすれば$u_{n+2}=3u_{n+1}-u_n$となる.
     \bookterm{characteristic}{特性方程式}$t^2-3t+1=0$の解を$\alpha,\beta$とし,
-    $u_n=P\alpha^n+Q\beta^n$とおく.
+    $u_n=P\alpha^n+Q\beta^n$と置く.
     $u_0=u_1=3$から,
     \[
       P=\frac{3(\sqrt5-1)}{2\sqrt5},\quad
@@ -969,7 +969,7 @@
     初期値と漸化式の係数から全項が整数である.
     $u_2=6>u_1=3$であり,$u_{n+1}>u_n>0$なら$u_{n+2}>2u_{n+1}>u_{n+1}$となるため,
     $n\ge1$で正値と厳密な増加が続く.
-    隣接する二項から作る
+    隣接する2項から作る
     \[
       K_n=u_n^2+u_{n+1}^2-3u_nu_{n+1}
     \]
@@ -977,7 +977,7 @@
     \[
       \begin{aligned}
         K_{n+1}&=u_{n+1}^2+(3u_{n+1}-u_n)^2\\
-        &\quad-3u_{n+1}(3u_{n+1}-u_n)=K_n.
+        &\quad-3u_{n+1}(3u_{n+1}-u_n)=K_n
       \end{aligned}
     \]
     よって$K_n=K_0=-9$から$(3,u_n,u_{n+1})$は正の整数解となる.
@@ -987,29 +987,29 @@
       \frac{u_{n+1}}{u_n}
       =\alpha\,\cfrac{P+Q(\cfrac\beta\alpha)^{n+1}}
       {P+Q(\cfrac\beta\alpha)^n}
-      \longrightarrow\alpha.
+      \longrightarrow\alpha
     \]
     漸化式は整数性を保証し,\bookterm{general}{一般項}は整数の比が近づく無理数を示している.
     % F10: 元のペアをすべて解消する組み替え
   \item \textbf{(1) 小さい場合を数える.}
     $n=1$では相手がいないので$S(1)=0$である.
-    $n=2$では$(A_1,B_2),(A_2,B_1)$の一通り,
-    $n=3$では相手の添字が$(2,3,1),(3,1,2)$の二通りである.
-    $S(0)=1$は「何も作らない組合せ」を一通りと数える約束である.
+    $n=2$では$(A_1,B_2),(A_2,B_1)$の1通り,
+    $n=3$では相手の添字が$(2,3,1),(3,1,2)$の2通りである.
+    $S(0)=1$は「何も作らない組合せ」を1通りと数える約束である.
     \par\smallskip\textbf{(2) 相手を決めて分ける.}
     $A_1$の相手$B_j$を$j\ne1$の$n-1$通りから選び,固定する.
-    $A_j$の相手が$B_1$なら,この二組の四要素を除く.
+    $A_j$の相手が$B_1$なら,この2組の4要素を除く.
     残る添字は両側とも$1,j$以外であり,同じ添字のペアを禁止する条件も変わらない.
     したがって,残る$n-2$組の組み方は$S(n-2)$通りである.
     そうでない場合,$B_1$の相手を$A_k$（$k\ne1,j$）とする.
-    この場合に四要素をそのまま除くと,両側で消える添字が異なり,残る問題の条件が変わってしまう.
-    そこで,二組を一組につなぎ直す.
+    この場合に4要素をそのまま除くと,両側で消える添字が異なり,残る問題の条件が変わってしまう.
+    そこで,2組を1組につなぎ直す.
     \[
       (A_1,B_j),(A_k,B_1)\ \longmapsto\ (A_k,B_j)
     \]
     除くのは$A_1,B_1$だけで,$A_k,B_j$は残る.
     $k\ne j$なので新しいペアも元のペアではなく,ほかのペアは変わらない.
-    これで,添字$2,\ldots,n$の元のペアを一組も含まない組み替えが得られる.
+    これで,添字$2,\ldots,n$の元のペアを1組も含まない組み替えが得られる.
     \par
     逆に,この$n-1$組の組み替えを任意に取る.
     $B_j$の相手は一意に決まる$A_k$であり,元のペアがないので$k\ne j$である.
@@ -1018,22 +1018,22 @@
     ここで固定しているのは$j$であり,$k$の異なる場合はすべて$S(n-1)$に含まれている.
     $j$の選び方が$n-1$通りなので,
     \[
-      S(n)=(n-1)\{S(n-1)+S(n-2)\}.
+      S(n)=(n-1)\{S(n-1)+S(n-2)\}
     \]
     \par\smallskip\textbf{(3) 差と階乗で整理する.}
     係数が$n$で変わるため,\bookterm{constant}{定数係数}の特性方程式は使えない.
-    $T_n=S(n)-nS(n-1)$とおくと,$n\ge2$で,
+    $T_n=S(n)-nS(n-1)$と置くと,$n\ge2$で,
     \[
-      T_n=(n-1)S(n-2)-S(n-1)=-T_{n-1}.
+      T_n=(n-1)S(n-2)-S(n-1)=-T_{n-1}
     \]
     $T_1=-1$から$T_n=(-1)^n$となる.
-    $S(n)=nS(n-1)+(-1)^n$の両辺を$n!$で割り,$P_n=\frac{S(n)}{n!}$とおけば,
+    $S(n)=nS(n-1)+(-1)^n$の両辺を$n!$で割り,$P_n=\frac{S(n)}{n!}$と置けば,
     \[
-      P_n-P_{n-1}=\frac{(-1)^n}{n!},\quad P_0=1.
+      P_n-P_{n-1}=\frac{(-1)^n}{n!},\quad P_0=1
     \]
     \bookterm{difference}{階差}を足すと,
     \[
-      S(n)=n!\sum_{k=0}^n\frac{(-1)^k}{k!}.
+      S(n)=n!\sum_{k=0}^n\frac{(-1)^k}{k!}
     \]
     $S(4)=9,S(5)=44$となる.
     等比型,\bookterm{ratio}{階比}型の解で両辺を割る変形,\bookterm{difference}{階差}型を順に使った.
@@ -1044,13 +1044,13 @@
     $r$組残る配置は$r$回数えられるので,残る組数の合計は$n(n-1)!$であり,平均は$\frac{n(n-1)!}{n!}=1$となる.
     \par\smallskip\noindent\textbf{【確率として解釈する】}\par\nopagebreak[4]
     元の位置に戻る要素のない並べ替えを\textbf{\bookterm{derangement}{完全順列（錯置）}}という.
-    全$n!$通りが等確率なら,元のペアが一組も残らない確率は,
+    全$n!$通りが等確率なら,元のペアが1組も残らない確率は,
     \[
-      P_n=\frac{S(n)}{n!}=\sum_{k=0}^n\frac{(-1)^k}{k!}.
+      P_n=\frac{S(n)}{n!}=\sum_{k=0}^n\frac{(-1)^k}{k!}
     \]
     階乗で割る操作は,\textbf{個数を確率に直す操作}でもある.
     \par\smallskip\textbf{(5) 偶数番目と奇数番目で$\frac1e$を挟む.}
-    $P_n=\frac{S(n)}{n!}$とおく.
+    $P_n=\frac{S(n)}{n!}$と置く.
     (3)より
     \[
       P_n=\sum_{k=0}^{n}\frac{(-1)^k}{k!}
@@ -1069,7 +1069,7 @@
     \begin{align*}
       &P_{2m+2}-P_{2m}\\
       &\quad=-\frac1{(2m+1)!}+\frac1{(2m+2)!}\\
-      &\quad=-\frac{2m+1}{(2m+2)!}<0.
+      &\quad=-\frac{2m+1}{(2m+2)!}<0
     \end{align*}
     すなわち,偶数番目は減少する.
     同じように,奇数番目どうしの差は
@@ -1088,7 +1088,7 @@
     \par\smallskip\noindent\textbf{【第2段：$\frac1e$を二項定理で表す】}\par\nopagebreak[4]
     $\frac1e$を直接$P_n$と比べることはできない.
     そこで,$\frac1e$を有限の和で近似できる形に書き換える.
-    整数$M\ge2$について$t=M-1$とおくと,$1-\frac1M=\frac{t}{t+1}$なので,
+    整数$M\ge2$について$t=M-1$と置くと,$1-\frac1M=\frac{t}{t+1}$なので,
     \begin{align*}
       \left(1-\frac1M\right)^M
       &=\left(1+\frac1t\right)^{-(t+1)}\\
@@ -1101,7 +1101,7 @@
     \]
     である.
     一方,左辺は\bookterm{binomial}{二項定理}で有限の和に展開できる.
-    $b_{M,k}=\frac{{}_M\mathrm{C}_k}{M^k}$とおくと,
+    $b_{M,k}=\frac{{}_M\mathrm{C}_k}{M^k}$と置くと,
     \[
       \left(1-\frac1M\right)^M=\sum_{k=0}^{M}(-1)^kb_{M,k}
     \]
@@ -1121,7 +1121,7 @@
     \[
       R_L=\sum_{k=L+1}^{M}(-1)^kb_{M,k}
     \]
-    とおく.
+    と置く.
     $R_L$の項を先頭から2つずつ組にすると,$R_L=(-1)^{L+1}T$と書ける.ここで,
     \begin{align*}
       T&=(b_{M,L+1}-b_{M,L+2})\\
@@ -1170,7 +1170,7 @@
     から$P_{2\ell+1}\to\frac1e$となる.
     偶数番目も奇数番目も同じ値に近づくので,$P_n$全体が$\frac1e$に近づく.
     \[
-      \boxed{\lim_{n\to\infty}\frac{S(n)}{n!}=\frac1e\simeq0.368}.
+      \boxed{\lim_{n\to\infty}\frac{S(n)}{n!}=\frac1e\simeq0.368}
     \]
     なお,第1段で調べた偶数番目の減少と奇数番目の増加は,次の【個数はどこまで近いか】で,$\frac1e$が隣り合う$P_n,P_{n+1}$の間に厳密に入ることを示すのに使う.
     \par\smallskip\noindent\textbf{【個数はどこまで近いか】}\par\nopagebreak[4]
@@ -1179,7 +1179,7 @@
     \[
       \begin{aligned}
         \left|P_n-\frac1e\right|&<\frac1{(n+1)!},\\
-        \left|S(n)-\frac{n!}e\right|&<\frac1{n+1}\le\frac12.
+        \left|S(n)-\frac{n!}e\right|&<\frac1{n+1}\le\frac12
       \end{aligned}
     \]
     下段は上段を$n!$倍したものであり,$S(n)$は$\frac{n!}{e}$に最も近い整数となる.

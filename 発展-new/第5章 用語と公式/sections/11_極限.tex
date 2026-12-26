@@ -53,7 +53,7 @@ $x<a$から近づく\textbf{\bookterm{left-limit}{左側極限}}には
 \[
   \begin{aligned}
     \lim_{x\to a+}f(x)&=\lim_{x\to a^+}f(x)\\
-    &=\lim_{\substack{x\to a\\x>a}}f(x)=\lim_{x\downarrow a}f(x).
+    &=\lim_{\substack{x\to a\\x>a}}f(x)=\lim_{x\downarrow a}f(x)
   \end{aligned}
 \]
 $x\to0^+$を$x\to+0$,$x\to0^-$を$x\to-0$とも書く.$\pm0$は近づく側を表し,異なる数ではない.
@@ -65,7 +65,7 @@ $x\to0^+$を$x\to+0$,$x\to0^-$を$x\to-0$とも書く.$\pm0$は近づく側を�
 \subsection{\texorpdfstring{ネイピア数$e$}{ネイピア数e}}\label{節：ネイピア数e}
 ベルヌーイの定義では
 \[
-  e=\lim_{n\to\infty}\left(1+\frac1n\right)^n.
+  e=\lim_{n\to\infty}\left(1+\frac1n\right)^n
 \]
 \sectionref*{節：指数と対数}で用いた実数$x\to\infty$の表示でも同じ値になる.
 以下の基本極限を,\bookterm{euler}{オイラーの公式}の導出に使う.
@@ -73,7 +73,7 @@ $x\to0^+$を$x\to+0$,$x\to0^-$を$x\to-0$とも書く.$\pm0$は近づく側を�
 \subsection{三角関数の極限}\label{節：三角関数の極限}
 角度を弧度法で表す.$0<x<\frac{\pi}{2}$では,単位円の扇形と内接・外接三角形の面積を比べると
 \[
-  \frac12\sin x<\frac12x<\frac12\tan x.
+  \frac12\sin x<\frac12x<\frac12\tan x
 \]
 \begin{center}
   \BookMathLayout{\begin{tikzpicture}[
@@ -167,7 +167,7 @@ $x\to0^+$を$x\to+0$,$x\to0^-$を$x\to-0$とも書く.$\pm0$は近づく側を�
 $x\to+0$では$\cos x\to1$なので,はさみうちの原理から右側極限は$1$である.
 $\frac{\sin(-x)}{-x}=\frac{\sin x}{x}$なので左側も同じとなり,
 \[
-  \lim_{x\to0}\frac{\sin x}x=1.
+  \lim_{x\to0}\frac{\sin x}x=1
 \]
 ここでは,扇形の面積公式と図形の包含関係を前提にしている.
 $\frac{\tan x}{x}=\cfrac{\cfrac{\sin x}{x}}{\cos x}$より
@@ -181,27 +181,27 @@ $\log x$は自然\bookterm{logarithm}{対数}$\log_e x$を表す.
 まず$(1+x)^{\frac{1}{x}}$の極限を左右から求める.
 $x\to0^+$では$t=\frac{1}{x}\to\infty$と置くと
 \[
-  (1+x)^{\frac{1}{x}}=\left(1+\frac1t\right)^t\longrightarrow e.
+  (1+x)^{\frac{1}{x}}=\left(1+\frac1t\right)^t\longrightarrow e
 \]
 $x\to0^-$では$t=-\frac{1}{x}\to\infty$,$u=t-1$と置き,
 \begin{align*}
   (1+x)^{\frac{1}{x}}&=\left(1-\frac1t\right)^{-t}\\
   &=\left(1+\frac1u\right)^u
-  \left(1+\frac1u\right)\longrightarrow e.
+  \left(1+\frac1u\right)\longrightarrow e
 \end{align*}
 対数の連続性と$\log e=1$から
 \[
   \lim_{x\to0}\frac{\log(1+x)}x
-  =\log e=1.
+  =\log e=1
 \]
 また,実数$a\ne0$に対して,$n$が十分大きければ$1+\frac{a}{n}>0$であり,
 \[
   n\log\left(1+\frac an\right)
-  =a\cfrac{\log\left(1+\cfrac{a}{n}\right)}{\cfrac{a}{n}}\longrightarrow a.
+  =a\cfrac{\log\left(1+\cfrac{a}{n}\right)}{\cfrac{a}{n}}\longrightarrow a
 \]
 指数関数の連続性より
 \[
-  \lim_{n\to\infty}\left(1+\frac an\right)^n=e^a.
+  \lim_{n\to\infty}\left(1+\frac an\right)^n=e^a
 \]
 $a=0$でも両辺は$1$である.
 

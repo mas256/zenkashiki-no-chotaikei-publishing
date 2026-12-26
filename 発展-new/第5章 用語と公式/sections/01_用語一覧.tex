@@ -29,7 +29,7 @@
   \item[\hypertarget{term:constant-sequence}{定数数列}] すべての項が同じ値をとる数列. \booknavref{節：定数型}{説明へ.}
   \item[\hypertarget{term:normalize}{正規化}] 本書では,階比型の解$h_n$で両辺を割り,$a_n$の係数を1にする操作をこう呼ぶ. \booknavref{節：正規化}{説明へ.}
   \item[\hypertarget{term:partial}{部分分数分解}] 1つの分数を,分母がより簡単な分数の和へ直す操作. \booknavref{節：部分分数分解}{説明へ.}
-  \item[\hypertarget{term:square}{平方完成}] 二次式を,$a(x-p)^2+q$のように一次式の二乗を用いて表す操作. \booknavref{節：同じ数を足して引く}{説明へ.}
+  \item[\hypertarget{term:square}{平方完成}] 二次式を,$a(x-p)^2+q$のように一次式の2乗を用いて表す操作. \booknavref{節：同じ数を足して引く}{説明へ.}
   \item[\hypertarget{term:fixed}{不動点}] $a_{n+1}=f(a_n)$で,$f(\alpha)=\alpha$を満たす値$\alpha$.その値から始めると数列は変化しない. \booknavref{節：特性方程式型}{説明へ.}
   \item[\hypertarget{term:fixed-function}{不動関数}] 本書独自の用語.階差等比複合型などで,元の漸化式を満たすように選んで引く関数.一般には特殊解と呼ばれる. \booknavref{節：階差等比複合型}{説明へ.}
   \item[\hypertarget{term:undetermined}{未定係数法}] 式の形を先に選び,係数を比較して未知の係数を決める方法. \booknavref{節：階差等比複合型}{説明へ.}
@@ -43,10 +43,10 @@
 \paragraphbf{解の構造}
 \begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt,itemsep=5pt]
   \item[\hypertarget{term:linear}{線形}] 和と定数倍を保つ性質.線形漸化式とは,未知の項が係数を掛けて足す形だけで現れる漸化式である.未知の項を含まない付加項があってもよい. \booknavref{節：線形・非線形}{説明へ.}
-  \item[\hypertarget{term:nonlinear}{非線形}] 線形の条件を満たさないもの.項の二乗や逆数を含む例を扱う. \booknavref{節：線形・非線形}{説明へ.}
+  \item[\hypertarget{term:nonlinear}{非線形}] 線形の条件を満たさないもの.項の2乗や逆数を含む例を扱う. \booknavref{節：線形・非線形}{説明へ.}
   \item[\hypertarget{term:homogeneous}{同次}] 付加項のない線形漸化式のこと.斉次ともいう.付加項がある場合は非同次という. \booknavref{節：同次・重ね合わせ}{説明へ.}
   \item[\hypertarget{term:characteristic}{特性方程式}] 特性方程式型・一次分数型では$a_{n+1},a_n$をともに$x$に置き換えて不動点を求める方程式.隣接3項間型では$a_{n+2},a_{n+1},a_n$を$x^2,x,1$に置き換えて,等比型の公比を求める方程式.連立型でも等比型の公比を求める.行列との関係は\sectionref*{節：漸化式と行列}で扱う. \booknavref{節：特性方程式型}{説明へ.}
-  \item[\hypertarget{term:charpoly}{特性多項式}] 定数係数の隣接多項間漸化式で,$a_{n+k}$を$x^k$に置き換えて作る多項式.$0$とおくと特性方程式になる. \booknavref{節：隣接多項型}{説明へ.}
+  \item[\hypertarget{term:charpoly}{特性多項式}] 定数係数の隣接多項間漸化式で,$a_{n+k}$を$x^k$に置き換えて作る多項式.$0$と置くと特性方程式になる. \booknavref{節：隣接多項型}{説明へ.}
   \item[\hypertarget{term:superposition}{重ね合わせの原理}] 同次の線形漸化式の解を定数倍して足したものも,また解になる性質. \booknavref{節：答えの形を見通す}{説明へ.}
   \item[\hypertarget{term:combination}{線形結合}] 数列やベクトルに定数を掛けて足したもの. \booknavref{節：答えの形を見通す}{説明へ.}
   \item[\hypertarget{term:basis}{基底}] どの対象もその組の線形結合としてただ1通りに表せるような組. \booknavref{節：二項係数で多項式を表す}{説明へ.}
@@ -87,7 +87,7 @@
   \item[\hypertarget{term:generating}{母関数}] 数列の項を係数に並べ,数列全体を1つの式として扱う道具. \booknavref{節：数列をまとめて見る}{説明へ.}
   \item[\hypertarget{term:convolution}{畳み込み}] 添字の和を合わせた項どうしの積を足す操作.母関数の積に現れる. \booknavref{節：数列をまとめて見る}{説明へ.}
   \item[\hypertarget{term:chebyshev}{チェビシェフ多項式}] 余弦の整数倍の公式を,多項式の列として表したもの. \booknavref{節：角度の整数倍}{説明へ.}
-  \item[\hypertarget{term:legendre}{ルジャンドル多項式}] 三項漸化式で作られる多項式列.本文では直交性も紹介する. \booknavref{節：角度を足す漸化式と,角度を倍にする漸化式}{説明へ.}
+  \item[\hypertarget{term:legendre}{ルジャンドル多項式}] 3項漸化式で作られる多項式列.本文では直交性も紹介する. \booknavref{節：角度を足す漸化式と,角度を倍にする漸化式}{説明へ.}
   \item[\hypertarget{term:interpolation}{ラグランジュ補間}] 有限個の点を通る多項式を作る方法. \booknavref{節：有限個の点から多項式を作る}{説明へ.}
 \end{description}
 
@@ -119,7 +119,7 @@ $a_{n+1}=n^2a_n+2^n$も,$n^2,2^n$は既知の数なので$a_n$に関して線形
 これを\textbf{\bookterm{superposition}{重ね合わせの原理}}といい,$Cu_n+Dw_n$を$u_n,w_n$の\textbf{\bookterm{combination}{線形結合}}という.
 例えば$u_{n+1}=2u_n$, $w_{n+1}=2w_n$なら
 \[
-  Cu_{n+1}+Dw_{n+1}=2(Cu_n+Dw_n).
+  Cu_{n+1}+Dw_{n+1}=2(Cu_n+Dw_n)
 \]
 ただし,$Cu_n+Dw_n$が与えられた\bookterm{initial}{初期条件}を満たすかどうかは,$C,D$の選び方による.また,非同次の式では,解どうしを足したものは一般に解にならない.
 

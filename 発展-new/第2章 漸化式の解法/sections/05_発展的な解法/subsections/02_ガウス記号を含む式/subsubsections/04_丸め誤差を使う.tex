@@ -22,13 +22,13 @@ $a_{n+1}=\lfloor\alpha a_n\rfloor$のように,無理数を掛けてから切り
     \[
       a_1=1,\qquad
       a_{n+1}=\lfloor(1+\sqrt2)a_n\rfloor
-      \quad(n\ge1).
+      \quad(n\ge1)
     \]
 \end{enumerate}
 
 \bookpart{example-gauss-role-5}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-5}{hint}]
-  \item $\alpha=1+\sqrt2$とおき,$\alpha^2=2\alpha+1$を使います.
+  \item $\alpha=1+\sqrt2$と置き,$\alpha^2=2\alpha+1$を使います.
     整数から正の1未満の誤差を引く形にして,\bookterm{floor}{ガウス記号}の値を確定しましょう.
 \end{enumerate}
 
@@ -36,17 +36,17 @@ $a_{n+1}=\lfloor\alpha a_n\rfloor$のように,無理数を掛けてから切り
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-5}{answer}]
   \item \[
       a_1=1,\quad a_2=2,\qquad
-      a_{n+2}=2a_{n+1}+a_n-1.
+      a_{n+2}=2a_{n+1}+a_n-1
     \]
-    $\alpha=1+\sqrt2,\ \beta=1-\sqrt2$とおくと,
+    $\alpha=1+\sqrt2,\ \beta=1-\sqrt2$と置くと,
     \[
-      a_n=\frac12+\frac{\alpha^n+\beta^n}{4}.
+      a_n=\frac12+\frac{\alpha^n+\beta^n}{4}
     \]
 \end{enumerate}
 
 \bookpart{example-gauss-role-5}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-5}{solution}]
-  \item $\alpha=1+\sqrt2>2$とおく.正整数$a_n$から次の項も正整数となる.
+  \item $\alpha=1+\sqrt2>2$と置く.正整数$a_n$から次の項も正整数となる.
     また,$\alpha a_n$は無理数なので,
     \[
       \varepsilon_n=\alpha a_n-a_{n+1}
@@ -56,18 +56,18 @@ $a_{n+1}=\lfloor\alpha a_n\rfloor$のように,無理数を掛けてから切り
     \begin{align*}
       \alpha a_{n+1}
       &=\alpha(\alpha a_n-\varepsilon_n)\\
-      &=2a_{n+1}+a_n-(\alpha-2)\varepsilon_n.
+      &=2a_{n+1}+a_n-(\alpha-2)\varepsilon_n
     \end{align*}
     $M_n=2a_{n+1}+a_n$は整数で,$0<(\alpha-2)\varepsilon_n<1$だから,
     \[
-      M_n-1<\alpha a_{n+1}<M_n.
+      M_n-1<\alpha a_{n+1}<M_n
     \]
     より$a_{n+2}=M_n-1$.\bookterm{initial}{初期条件}は$a_2=\lfloor1+\sqrt2\rfloor=2$である.
 
-    定数項を消すため$b_n=a_n-\frac12$とおくと,
+    定数項を消すため$b_n=a_n-\frac12$と置くと,
     \[
       b_{n+2}=2b_{n+1}+b_n,
-      \qquad b_1=\frac12,\quad b_2=\frac32.
+      \qquad b_1=\frac12,\quad b_2=\frac32
     \]
     \sectionref{節：隣接3項型}で学んだ\bookterm{characteristic}{特性方程式}は$x^2-2x-1=0$で,
     その解が$\alpha,\beta$である.

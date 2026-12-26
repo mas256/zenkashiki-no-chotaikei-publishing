@@ -19,25 +19,25 @@ $n^2=n(n-1)+n$だから,
 \]
 となる.\,$n\ge3$では階乗表示を展開して確かめられ,\,$n=0,1,2$も上の規約で成り立つ.
 同じように,\,${}_{n+1}\mathrm{C}_2-{}_n\mathrm{C}_2={}_n\mathrm{C}_1$である.
-$j=0$から$N-1$まで足すと途中が消え,従って
+$j=0$から$N-1$まで足すと途中が消え,したがって
 \BookMathLayout{\[
     \sum_{j=0}^{N-1}j^2=2\,{}_N\mathrm{C}_3+{}_N\mathrm{C}_2
-    =\frac{N(N-1)(2N-1)}6.
+    =\frac{N(N-1)(2N-1)}6
   \]}{\[
     \begin{aligned}
       \sum_{j=0}^{N-1}j^2&=2\,{}_N\mathrm{C}_3+{}_N\mathrm{C}_2\\
-      &=\frac{N(N-1)(2N-1)}6.
+      &=\frac{N(N-1)(2N-1)}6
     \end{aligned}
   \]}
 $N=n+1$とすれば,先ほどの$1^2+\cdots+n^2$の公式に戻る.
-二項係数なら,添字を一つ下げるだけで差を表せる.
+二項係数なら,添字を1つ下げるだけで差を表せる.
 
 \paragraphbf{一般の添字で確かめる}
-$n+1$個から$k$個を選ぶとき,特定の一個を選ぶかどうかで分ければ,
+$n+1$個から$k$個を選ぶとき,特定の1個を選ぶかどうかで分ければ,
 \[
   {}_{n+1}\mathrm{C}_k={}_n\mathrm{C}_k+{}_n\mathrm{C}_{k-1}\quad(k\ge1)
 \]
-である.従って
+である.したがって
 \[
   \Delta\,{}_n\mathrm{C}_k={}_n\mathrm{C}_{k-1}\quad(k\ge1)
 \]
@@ -54,12 +54,12 @@ $n+1$個から$k$個を選ぶとき,特定の一個を選ぶかどうかで分�
 一般に,\,$k=0,1,\ldots,d$について${}_n\mathrm{C}_k$は$n$の$k$次式で,
 最高次係数が0でない.高い次数から係数を合わせれば,
 $d$次以下の多項式を一意にその\bookterm{combination}{線形結合}で表せる.
-このように,対象となる式を一通りに組み合わせて表せる部品の組を\bookterm{basis}{基底}という.
+このように,対象となる式を1通りに組み合わせて表せる部品の組を\bookterm{basis}{基底}という.
 \begin{bookpoint}
   \textbf{POINT}\quad 式の部品を選ぶ\par
   目的の操作が簡単になる基底を選ぶ.
   二項係数で多項式を表せば,差分と和を下の添字の変化で扱える.
   \sectionref*{節：隣接3項型}で一般項を2つの等比数列の組み合わせで表したように,多項式も,扱いやすい部品の組み合わせで表せる.
 \end{bookpoint}
-三乗和は\bookproblemref{practice-connections}{7}{接続演習問7}で試そう.
+3乗和は\bookproblemref{practice-connections}{7}{接続演習問7}で試そう.
 % 生成物：発展-new/第4章 解法の背景と広がり/sections/03_和と差から微積分へ/subsections/01_二項係数で多項式を表す.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

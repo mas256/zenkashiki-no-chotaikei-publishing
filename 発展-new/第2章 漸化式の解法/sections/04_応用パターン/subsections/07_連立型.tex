@@ -94,19 +94,19 @@ $\bookeqbackref{sim-general-sum}{(1)}+\bookeqbackref{sim-general-difference}{(2)
 
 \bookpart{example-system-1}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-system-1}{solution}]
-  \item 二つの式を足すと$a_{n+1}+b_{n+1}=4(a_n+b_n)$なので,
+  \item 2つの式を足すと$a_{n+1}+b_{n+1}=4(a_n+b_n)$なので,
     \[
-      a_n+b_n=(a_1+b_1)4^{n-1}=2\cdot4^{n-1}.
+      a_n+b_n=(a_1+b_1)4^{n-1}=2\cdot4^{n-1}
       \booktag{sim-example-sum}{1}
     \]
     引くと$a_{n+1}-b_{n+1}=2(a_n-b_n)$なので,
     \[
-      a_n-b_n=(a_1-b_1)2^{n-1}=2\cdot2^{n-1}.
+      a_n-b_n=(a_1-b_1)2^{n-1}=2\cdot2^{n-1}
       \booktag{sim-example-difference}{2}
     \]
     $\bookeqbackref{sim-example-sum}{(1)}+\bookeqbackref{sim-example-difference}{(2)}$から$2a_n=2\cdot4^{n-1}+2\cdot2^{n-1}$,
     $\bookeqref{sim-example-sum}{(1)}-\bookeqref{sim-example-difference}{(2)}$から$2b_n=2\cdot4^{n-1}-2\cdot2^{n-1}$を得る.
-    従って,$a_n=4^{n-1}+2^{n-1},\ b_n=4^{n-1}-2^{n-1}$である.
+    したがって,$a_n=4^{n-1}+2^{n-1},\ b_n=4^{n-1}-2^{n-1}$である.
 \end{enumerate}
 
 \subsection{重みを付けて分ける}
@@ -180,7 +180,7 @@ $(u,v)=(\alpha-s,q)$と選べる.両式の係数がすべて0なら,$(1,0)$を�
     d_n=u'a_n+v'b_n
   \end{cases}
 \]
-を解いて戻す.一意に復元するには,重みの二組が比例しないこと,すなわち$uv'-u'v\ne0$が必要である.
+を解いて戻す.一意に復元するには,重みの2組が比例しないこと,すなわち$uv'-u'v\ne0$が必要である.
 \textbf{異なる2解なら,重みは比例しない.}
 もし比例すれば,同じ0でない重みが両方の係数条件を満たす.条件を引くと
 \[
@@ -189,8 +189,8 @@ $(u,v)=(\alpha-s,q)$と選べる.両式の係数がすべて0なら,$(1,0)$を�
 となり,$\alpha\ne\beta$より$u=v=0$である.これは0でない重みを選んだことに矛盾する.
 
 解が異なることは十分条件であり,必要条件ではない.
-重解では比例しない二組を取れるかで分かれる.\footnote{例えば$a_{n+1}=2a_n,\ b_{n+1}=2b_n$では$(1,0),(0,1)$を選べる.
-  二組を取れない場合は,一方の量を先に求め,残る式へ代入する.\bookproblemref{practice-basic}{25}{標準問25}では,その式を指数の付加項として解く.\booknavref{節：重解}{隣接3項間型の重解}とも比べられる.}
+重解では比例しない2組を取れるかで分かれる.\footnote{例えば$a_{n+1}=2a_n,\ b_{n+1}=2b_n$では$(1,0),(0,1)$を選べる.
+  2組を取れない場合は,一方の量を先に求め,残る式へ代入する.\bookproblemref{practice-basic}{25}{標準問25}では,その式を指数の付加項として解く.\booknavref{節：重解}{隣接3項間型の重解}とも比べられる.}
 異なる2解の場合は,このようにして等比型の数列を2つ作り,元の項を復元できる.
 重解で比例しない2組を選べない場合は,脚注のように一方の量を先に求める.
 
@@ -263,7 +263,7 @@ $p=s=3,\ q=r=1$を特性方程式へ入れると,
 \]
 となる.$x=2$なら$u+v=0$より重み$(1,-1)$,
 $x=4$なら$u=v$より$(1,1)$を選べる.
-従って取り出す量は,
+したがって取り出す量は,
 \[
   c_n=a_n-b_n,\qquad d_n=a_n+b_n
 \]

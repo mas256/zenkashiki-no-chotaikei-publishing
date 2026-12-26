@@ -258,7 +258,7 @@
     \end{scope}
   }}
 
-\newcommand{\BookFigEigen}{\BookGraph{本文の行列$A$では,二つの方向がそれぞれ3倍と1倍になる\label{図：固有方向と倍率}}{
+\newcommand{\BookFigEigen}{\BookGraph{本文の行列$A$では,2つの方向がそれぞれ3倍と1倍になる\label{図：固有方向と倍率}}{
     % A=(2,1;1,2). 作用前後を同じ座標と縮尺で表示する.
     \draw[->](-.25,0)--(3.9,0)node[right]{$x$};
     \draw[->](0,-1.6)--(0,3.6)node[above]{$y$};
@@ -311,7 +311,7 @@
   }}
 
 % Issue #26: new diagrams show the operation named by their captions.
-\newcommand{\BookFigLatticeRecurrence}{\BookDiagram{最後の一歩で格子経路を二つに分ける}{
+\newcommand{\BookFigLatticeRecurrence}{\BookDiagram{最後の一歩で格子経路を2つに分ける}{
     \draw[step=1,black!25] (0,0) grid (3,2);
     \node[below left] at (0,0) {$(0,0)$};
     \fill (3,2) circle (2pt);\node[above right] at (3,2) {$(n,m)$};
@@ -320,7 +320,7 @@
     \node[above] at (2,2) {$(n-1,m)$};
     \node[right] at (3,1) {$(n,m-1)$};
   }}
-\newcommand{\BookFigBinomialDifference}{\BookDiagram{二項係数では差分を取ると添字が一つ下がる}{
+\newcommand{\BookFigBinomialDifference}{\BookDiagram{二項係数では差分を取ると添字が1つ下がる}{
     \node[box] (a) at (0,0) {${}_n\mathrm{C}_3$};
     \node[box] (b) at (2.6,0) {${}_n\mathrm{C}_2$};
     \node[box] (c) at (5.2,0) {${}_n\mathrm{C}_1$};

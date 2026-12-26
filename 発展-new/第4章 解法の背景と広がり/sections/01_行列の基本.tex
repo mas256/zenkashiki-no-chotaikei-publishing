@@ -3,7 +3,7 @@
 
 \section{行列の基本}\label{節：行列の基本}
 
-\sectionref*{節：連立型}では,二つの\bookterm{sequence}{数列}から和と差を作り,漸化式を簡単にした.
+\sectionref*{節：連立型}では,2つの\bookterm{sequence}{数列}から和と差を作り,漸化式を簡単にした.
 例えば
 \[
   x_{n+1}=2x_n+y_n,\qquad y_{n+1}=x_n+2y_n
@@ -20,17 +20,17 @@
 \[
   A=\begin{pmatrix}2&1\\1&2\end{pmatrix}
 \]
-は二行二列の\bookterm{matrix}{行列}である.横の並びを\textbf{行},縦の並びを\textbf{列},各数を\textbf{成分}という.
-行は上から,列は左から数え,この例の第一行・第二列の成分は$1$である.
+は2行2列の\bookterm{matrix}{行列}である.横の並びを\textbf{行},縦の並びを\textbf{列},各数を\textbf{成分}という.
+行は上から,列は左から数え,この例の第1行・第2列の成分は$1$である.
 行列の定数倍は各成分をその定数倍する.
 
-また,二つの数を縦に並べた
+また,2つの数を縦に並べた
 \[
   \boldsymbol{v}=\begin{pmatrix}x\\y\end{pmatrix}
 \]
 を\textbf{\bookterm{column-vector}{列ベクトル}}と呼ぶ.
-太字の$\boldsymbol{v}$は二つの値をまとめた記号で,平面上の点$(x,y)$への矢印ともみなせる.
-0でない二つのベクトルが直交するとは,矢印が垂直に交わることである.
+太字の$\boldsymbol{v}$は2つの値をまとめた記号で,平面上の点$(x,y)$への矢印ともみなせる.
+0でない2つのベクトルが直交するとは,矢印が垂直に交わることである.
 成分が$(u_1,u_2)$と$(v_1,v_2)$なら,直交する条件は$u_1v_1+u_2v_2=0$である.
 
 \bookterm{column-vector}{列ベクトル}の足し算と定数倍は,成分ごとに行う.
@@ -40,17 +40,17 @@
   =\begin{pmatrix}x+u\\y+v\end{pmatrix},
   \qquad
   c\begin{pmatrix}x\\y\end{pmatrix}
-  =\begin{pmatrix}cx\\cy\end{pmatrix}.
+  =\begin{pmatrix}cx\\cy\end{pmatrix}
 \]
 たとえば$\begin{pmatrix}3\\1\end{pmatrix}+\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}4\\0\end{pmatrix}$である.
 等号も成分ごとの等しさを表す.
-一般の二成分のベクトルも
+一般の2成分のベクトルも
 \[
   \begin{pmatrix}x\\y\end{pmatrix}
   =\frac{x+y}{2}\begin{pmatrix}1\\1\end{pmatrix}
   +\frac{x-y}{2}\begin{pmatrix}1\\-1\end{pmatrix}
 \]
-と分けられる.本編の和と差は,この二つの係数を求める操作に対応する.
+と分けられる.本編の和と差は,この2つの係数を求める操作に対応する.
 \bookproblemref{practice-basic}{7}{標準問7}でも使うこの分解が,後で固有値に結び付く.
 
 \subsubsection{行列を掛ける}
@@ -60,7 +60,7 @@
   \begin{pmatrix}2&1\\1&2\end{pmatrix}
   \begin{pmatrix}x\\y\end{pmatrix}
   =
-  \begin{pmatrix}2x+y\\x+2y\end{pmatrix}.
+  \begin{pmatrix}2x+y\\x+2y\end{pmatrix}
 \]
 となる.各行の数を$x,y$にそれぞれ掛けて足す.
 たとえば
@@ -69,7 +69,7 @@
   =\begin{pmatrix}2\\1\end{pmatrix},
   \qquad
   A\begin{pmatrix}2\\1\end{pmatrix}
-  =\begin{pmatrix}5\\4\end{pmatrix}.
+  =\begin{pmatrix}5\\4\end{pmatrix}
 \]
 $A$は$x,y$を$2x+y,x+2y$へ移す規則を表す.
 \BookFigMatrixMap
@@ -80,7 +80,7 @@ $A$は$x,y$を$2x+y,x+2y$へ移す規則を表す.
   \begin{pmatrix}x\\y\end{pmatrix}
   =\begin{pmatrix}px+qy\\rx+sy\end{pmatrix}
 \]
-と定める.連立式$x'=px+qy,\ y'=rx+sy$を積一つにまとめたもので,$x',y'$は$A$を掛けた後の値を表す.
+と定める.連立式$x'=px+qy,\ y'=rx+sy$を積1つにまとめたもので,$x',y'$は$A$を掛けた後の値を表す.
 このように行列を掛けてベクトルを移す操作を一次変換という.
 
 また,成分ごとに展開すれば
@@ -98,10 +98,10 @@ $A$を2回掛ける操作をまとめた\bookterm{matrix}{行列}を$A^2$と書�
   \begin{aligned}
     A\left(A\begin{pmatrix}x\\y\end{pmatrix}\right)
     &=A\begin{pmatrix}2x+y\\x+2y\end{pmatrix}\\
-    &=\begin{pmatrix}5x+4y\\4x+5y\end{pmatrix}.
+    &=\begin{pmatrix}5x+4y\\4x+5y\end{pmatrix}
   \end{aligned}
 \]
-したがって$A^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$である.各成分の二乗とは異なる.
+したがって$A^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$である.各成分の2乗とは異なる.
 
 異なる\bookterm{matrix}{行列}$A,B$でも,まず$B$,次に$A$を掛ける操作を$AB$と書く.
 $B$の各列に$A$を掛けた結果を並べると,積$AB$が得られる.
@@ -114,7 +114,7 @@ $B$の各列に$A$を掛けた結果を並べると,積$AB$が得られる.
     \begin{pmatrix}
       pu+qw&pv+qz\\
       ru+sw&rv+sz
-    \end{pmatrix}.
+    \end{pmatrix}
   \end{aligned}
 \]
 右の\bookterm{matrix}{行列}から先に作用するため,一般には$AB$と$BA$は一致しない.
@@ -219,27 +219,27 @@ $I$を\textbf{\bookterm{identity}{単位行列}}という.
   +\frac12\begin{pmatrix}1\\-1\end{pmatrix}
 \]
 である.
-\booknavref{解釈：2つの解の和で表せる理由}{隣接3項間型}で一般項を2つの解の和に分けたように,ここでは$(1,0)$というベクトルを,二つの\bookterm{column-vector}{列ベクトル}の\bookterm{combination}{線形結合}で表している.
+\booknavref{解釈：2つの解の和で表せる理由}{隣接3項間型}で一般項を2つの解の和に分けたように,ここでは$(1,0)$というベクトルを,2つの\bookterm{column-vector}{列ベクトル}の\bookterm{combination}{線形結合}で表している.
 2つの部分に別々に$A$を$k$回掛ければ
 \[
   \begin{aligned}
     A^k\begin{pmatrix}1\\0\end{pmatrix}
     &=\frac{3^k}{2}\begin{pmatrix}1\\1\end{pmatrix}
     +\frac12\begin{pmatrix}1\\-1\end{pmatrix}\\
-    &=\begin{pmatrix}\frac{3^k+1}{2}\\\frac{3^k-1}{2}\end{pmatrix}.
+    &=\begin{pmatrix}\frac{3^k+1}{2}\\\frac{3^k-1}{2}\end{pmatrix}
   \end{aligned}
 \]
 本編の等比型への帰着と同じく,一定の倍数で変わる部分に分ければ,大きな累乗も計算できる.
-図では,定数倍される二つのベクトルを$\boldsymbol v,\boldsymbol w$,
+図では,定数倍される2つのベクトルを$\boldsymbol v,\boldsymbol w$,
 一般の方向の例を$\boldsymbol u=(1,0)$として描く.
 \BookFigEigen
 
-一般に,二つの異なる\bookterm{eigenvalue}{固有値}$\lambda_1,\lambda_2$に対応する\bookterm{eigenvector}{固有ベクトル}$\boldsymbol{u}_1,\boldsymbol{u}_2$があれば,どんな二成分のベクトルも
+一般に,2つの異なる\bookterm{eigenvalue}{固有値}$\lambda_1,\lambda_2$に対応する\bookterm{eigenvector}{固有ベクトル}$\boldsymbol{u}_1,\boldsymbol{u}_2$があれば,どんな2成分のベクトルも
 \[
   \boldsymbol{v}=c\boldsymbol{u}_1+d\boldsymbol{u}_2
 \]
 と表せる.
-異なる\bookterm{eigenvalue}{固有値}に対応する二つの\bookterm{eigenvector}{固有ベクトル}は,互いの定数倍にならないからである.
+異なる\bookterm{eigenvalue}{固有値}に対応する2つの\bookterm{eigenvector}{固有ベクトル}は,互いの定数倍にならないからである.
 係数$c,d$は,上下の成分を比較した連立方程式で求められる.
 その後は
 \[
@@ -257,12 +257,12 @@ $k=0$のときは元の分解式を使い,$k\ge1$で\bookterm{eigenvalue}{固有
 行列の転置も,行と列を入れ替える操作であり,$A^{\mathsf T}$と書く.
 \[
   \begin{pmatrix}p&q\\r&s\end{pmatrix}^{\mathsf T}
-  =\begin{pmatrix}p&r\\q&s\end{pmatrix}.
+  =\begin{pmatrix}p&r\\q&s\end{pmatrix}
 \]
 \bookterm{row-vector}{行ベクトル}と\bookterm{column-vector}{列ベクトル}の積は,対応する成分を掛けて足す.
 \[
   (\alpha,\beta)\begin{pmatrix}x\\y\end{pmatrix}
-  =\alpha x+\beta y.
+  =\alpha x+\beta y
 \]
 \bookterm{row-vector}{行ベクトル}を\bookterm{matrix}{行列}に掛けるときは,\bookterm{matrix}{行列}の各列との積を横に並べる.
 たとえば,先ほどの$A$について
@@ -286,19 +286,19 @@ $k=0$のときは元の分解式を使い,$k\ge1$で\bookterm{eigenvalue}{固有
 \subsection{行列式と固有値}
 
 \bookterm{eigenvalue}{固有値}の条件をまとめるため,\bookterm{matrix}{行列}式を導入する.
-二行二列の場合には
+2行2列の場合には
 \[
   \det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc
 \]
 と定める.
-\bookterm{matrix}{行列}そのものではなく,四つの成分から計算した一つの数である.
+\bookterm{matrix}{行列}そのものではなく,4つの成分から計算した1つの数である.
 
-二つの式$ax+by=0,\ cx+dy=0$について,$ad-bc\ne0$なら解は$x=y=0$だけになる.
-たとえば,第一の式を$d$倍したものから第二の式を$b$倍したものを引くと,$(ad-bc)x=0$となる.
+2つの式$ax+by=0,\ cx+dy=0$について,$ad-bc\ne0$なら解は$x=y=0$だけになる.
+たとえば,第1の式を$d$倍したものから第2の式を$b$倍したものを引くと,$(ad-bc)x=0$となる.
 同様に$(ad-bc)y=0$も得られる.
 逆に$ad-bc=0$なら,0でない解が存在する.
 実際,$(a,b)\ne(0,\,0)$なら$(x,y)=(b,-a)$が両方の式を満たす.
-$(a,b)=(0,\,0)$の場合も,残る一つの式から0でない解を選べる.
+$(a,b)=(0,\,0)$の場合も,残る1つの式から0でない解を選べる.
 
 \bookterm{eigenvalue}{固有値}の式$A\boldsymbol{u}=\lambda\boldsymbol{u}$は
 \[
@@ -308,14 +308,14 @@ $(a,b)=(0,\,0)$の場合も,残る一つの式から0でない解を選べる.
 \bookterm{matrix}{行列}の引き算は対応する成分ごとに行うので,$A=\begin{pmatrix}p&q\\r&s\end{pmatrix}$なら
 \[
   \lambda I-A
-  =\begin{pmatrix}\lambda-p&-q\\-r&\lambda-s\end{pmatrix}.
+  =\begin{pmatrix}\lambda-p&-q\\-r&\lambda-s\end{pmatrix}
 \]
 0でない解が存在する条件は
 \[
   \begin{aligned}
     \det(\lambda I-A)
     &=(\lambda-p)(\lambda-s)-qr\\
-    &=\lambda^2-(p+s)\lambda+(ps-qr)=0.
+    &=\lambda^2-(p+s)\lambda+(ps-qr)=0
   \end{aligned}
 \]
 本書ではこれを\bookterm{matrix}{行列}$A$の\textbf{固有値の方程式}と呼ぶ.\footnote{行列の\bookterm{characteristic}{特性方程式}と呼ぶのが一般的である.本編で「特性方程式」と呼んだ方程式には,この固有値の方程式にあたるものと,不動点の値を求める方程式にあたるものがあるので,この章では呼び分けておく.}

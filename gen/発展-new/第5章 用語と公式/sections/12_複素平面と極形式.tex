@@ -19,7 +19,7 @@ $z=x+yi$に対して,\,$\overline z=x-yi$を$z$の共役複素数という.
 \]
 より
 \[
-  z=r(\cos\theta+i\sin\theta).
+  z=r(\cos\theta+i\sin\theta)
 \]
 これが\bookterm{polar}{極形式}である.\,$r=|z|$は絶対値,\,$z\ne0$のとき$\theta$は\bookterm{argument}{偏角}である.
 偏角に$2\pi$の整数倍を加えても同じ点を表す.\,$z=0$では偏角は定まらない.
@@ -41,7 +41,7 @@ $z=r(\cos\theta+i\sin\theta)$に掛けて展開すると
   cz&=sr(\cos\theta+i\sin\theta)(\cos\varphi+i\sin\varphi)\\
   &=sr\{(\cos\theta\cos\varphi-\sin\theta\sin\varphi)\\
   &\qquad+i(\sin\theta\cos\varphi+\cos\theta\sin\varphi)\}\\
-  &=sr\{\cos(\theta+\varphi)+i\sin(\theta+\varphi)\}.
+  &=sr\{\cos(\theta+\varphi)+i\sin(\theta+\varphi)\}
 \end{align*}
 最後の等号で,実部と虚部に\bookterm{addition}{加法定理}を使った.
 絶対値は$s$倍になり,\,$z\ne0$のとき偏角は$\varphi$だけ増える.原点を中心に回転し,\,$s>1$なら拡大,\,$0<s<1$なら縮小,\,$s=1$なら回転だけになる.
@@ -77,23 +77,23 @@ $n=0$では両辺とも$1$である.
   e^{i\theta}=\lim_{n\to\infty}\left(1+\frac{i\theta}{n}\right)^n
 \]
 と定め,\,\sectionref{節：極限}の基本極限から値を求める.
-$\theta\ne0$とし,\,$-\frac{\pi}{2}<\varphi_n<\frac{\pi}{2}$, $\tan\varphi_n=\frac{\theta}{n}$とおく.
+$\theta\ne0$とし,\,$-\frac{\pi}{2}<\varphi_n<\frac{\pi}{2}$, $\tan\varphi_n=\frac{\theta}{n}$と置く.
 $r_n=\sqrt{1+\frac{\theta^2}{n^2}}$なら
 \[
-  1+\frac{i\theta}{n}=r_n(\cos\varphi_n+i\sin\varphi_n).
+  1+\frac{i\theta}{n}=r_n(\cos\varphi_n+i\sin\varphi_n)
 \]
 長さと角度の極限を別々に求める.
 \begin{align*}
   \log(r_n^n)
   &=\frac{\theta^2}{2n}\,
   \cfrac{\log\left(1+\cfrac{\theta^2}{n^2}\right)}{\cfrac{\theta^2}{n^2}}\longrightarrow0,\\
-  n\varphi_n&=\theta\frac{\varphi_n}{\tan\varphi_n}\longrightarrow\theta.
+  n\varphi_n&=\theta\frac{\varphi_n}{\tan\varphi_n}\longrightarrow\theta
 \end{align*}
 最初の式では$\frac{\log(1+x)}{x}\to1$,後では$\varphi_n\to0$と$\frac{x}{\tan x}\to1$を使った.
 ド・モアブルの定理から
 \[
   \left(1+\frac{i\theta}{n}\right)^n
-  =r_n^n\{\cos(n\varphi_n)+i\sin(n\varphi_n)\}.
+  =r_n^n\{\cos(n\varphi_n)+i\sin(n\varphi_n)\}
 \]
 $r_n^n\to1$と三角関数の連続性により
 \[
@@ -112,13 +112,13 @@ $r_n^n\to1$と三角関数の連続性により
 と表せる.\,$z=0$では負の整数乗を定めず,正の整数$n$について$0^n=0$とする.
 
 \subsection{複素数の実数乗}\label{節：複素数の実数乗}
-$z=re^{i\theta}$, $r>0$とし,偏角$\theta$を一つ固定すれば,実数$x$について
+$z=re^{i\theta}$, $r>0$とし,偏角$\theta$を1つ固定すれば,実数$x$について
 \[
   z^x=r^x e^{ix\theta}
 \]
 と定められる.ただし,\,$\theta$を$\theta+2\pi k$へ変えると,整数でない$x$では値が変わりうる.
 整数なら偏角の選び方によらない.
-有理数$x=\frac{m}{n}$, $n\ge1$では$\left(z^{\frac{m}{n}}\right)^n=z^m$となり,\,$z^{\frac{m}{n}}$は,\,$n$乗すると$z^m$になる数の一つである.
+有理数$x=\frac{m}{n}$, $n\ge1$では$\left(z^{\frac{m}{n}}\right)^n=z^m$となり,\,$z^{\frac{m}{n}}$は,\,$n$乗すると$z^m$になる数の1つである.
 
 \subsection{公式のまとめ}\label{節：公式のまとめ}
 \bookterm{polar}{極形式}$z=re^{i\theta}$では,加法は平行移動,乗法は長さの積と角度の和,整数乗は長さの累乗と角度の整数倍に対応する.

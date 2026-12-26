@@ -1,7 +1,7 @@
 % BOOK-FILE-ID: f-5afe2ca684ca
 \subsection{発展入門}\label{節：発展入門}
 誘導に沿って\bookterm{recurrence}{漸化式}を立てる10題である.
-操作を一回増やしたときに変わる量を選び,基本の解法へつなぐ.
+操作を1回増やしたときに変わる量を選び,基本の解法へつなぐ.
 問8では\bookterm{general}{一般項}を求めずに項の範囲を調べ,問9では整数方程式の解を作る.
 問10のみ数学IIIの指数関数の積分・部分積分を前提とする.
 問2・5・7・8では数列の極限を使う.必要に応じて\sectionref*{節：極限}を参照しよう.
@@ -41,7 +41,7 @@
     (2) 最後の文字が$0$の場合と$1$の場合に分け,$c_n,c_{n-1},c_{n-2}$の関係式を求めよ.
     ただし,$n\ge2$とする.
     \par\smallskip\noindent
-    (3) $\alpha=\frac{1+\sqrt5}{2}$,$\beta=\frac{1-\sqrt5}{2}$とおく.
+    (3) $\alpha=\frac{1+\sqrt5}{2}$,$\beta=\frac{1-\sqrt5}{2}$と置く.
     \bookterm{characteristic}{特性方程式}を使って$c_n$を求めよ.
     % B4: 大きな項を計算せずに整数の性質を調べる
   \item \bookterm{sequence}{数列}$\{a_n\}$を
@@ -65,7 +65,7 @@
     $n$は$0$以上の整数とする.
     \par\smallskip\noindent
     (1) 各三角形の重心が$O$であることを示せ.
-    さらに,$\boldsymbol a_n=\overrightarrow{OA_n}$とおいて,\,
+    さらに,$\boldsymbol a_n=\overrightarrow{OA_n}$と置いて,\,
     $\boldsymbol a_{n+1}$を$\boldsymbol a_n$で表せ.
     \par\smallskip\noindent
     (2) 三角形$A_nB_nC_n$の面積を$S_n$とする.\,
@@ -110,7 +110,7 @@
     \par\smallskip\noindent
     (1) すべての$n\ge1$について$0<a_{n+1}<a_n\le1$を示せ.
     \par\smallskip\noindent
-    (2) $b_n=\frac1{a_n}$とおく.\,
+    (2) $b_n=\frac1{a_n}$と置く.\,
     $b_{n+1}-b_n$を$a_n$で表し,
     \[
       \frac12\le b_{n+1}-b_n\le1
@@ -123,7 +123,7 @@
     \]
     を示せ.さらに,$\lim_{n\to\infty}a_n$を求めよ.
     % B9: 整数方程式の解を作る
-  \item 二つの\bookterm{sequence}{数列}$\{x_n\},\{y_n\}$を
+  \item 2つの\bookterm{sequence}{数列}$\{x_n\},\{y_n\}$を
     \[
       x_0=1,\qquad y_0=0,
     \]
@@ -142,10 +142,10 @@
     \]
     を示せ.
     \par\smallskip\noindent
-    (2) $z_n=x_n+\sqrt3\,y_n$,$w_n=x_n-\sqrt3\,y_n$とおく.\,
+    (2) $z_n=x_n+\sqrt3\,y_n$,$w_n=x_n-\sqrt3\,y_n$と置く.\,
     $z_n,w_n$を求め,$x_n,y_n$を求めよ.
     \par\smallskip\noindent
-    (3) 方程式$x^2-3y^2=1$に正の整数解が無限個あることを,この二つの\bookterm{sequence}{数列}を用いて示せ.
+    (3) 方程式$x^2-3y^2=1$に正の整数解が無限個あることを,この2つの\bookterm{sequence}{数列}を用いて示せ.
     % B10: 積分の指数を添字にする
   \item この問題では数学IIIの指数関数の積分・部分積分を用いる.\,
     $e$は自然\bookterm{logarithm}{対数}の底とし,
@@ -169,15 +169,15 @@
 \subsubsection{方針}\label{節：発展入門：方針}
 \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{practice-bridge}{hint}]
   % B1
-  \item 新しい直線上の交点は$n-1$個で,すべて異なります.その間の各部分が領域を一つずつ分けます.増える個数を\bookterm{difference}{階差}として足し合わせます.
+  \item 新しい直線上の交点は$n-1$個で,すべて異なります.その間の各部分が領域を1つずつ分けます.増える個数を\bookterm{difference}{階差}として足し合わせます.
     % B2
   \item 偶数回から偶数回になるには青,奇数回から偶数回になるには赤が必要です.「奇数回である確率」は$1-p_n$と書けます.立式後は定数の解を引きます.
     % B3
   \item 最後が$0$ならその1文字を,最後が$1$なら末尾の$01$を取り除きます.短い文字列との対応が逆向きにも成り立つことを確かめます.
     % B4
-  \item 余り$r_n$にも「二乗して2倍し1を足す」操作を行い,再び余りを取ります.平方数を$4$で割った余りは,整数の偶奇から調べられます.
+  \item 余り$r_n$にも「2乗して2倍し1を足す」操作を行い,再び余りを取ります.平方数を$4$で割った余りは,整数の偶奇から調べられます.
     % B5
-  \item 重心を原点とした三つの位置ベクトルの和は$0$です.中点の式で,他の二つのベクトルの和を置き換えます.辺長比と面積比を区別します.
+  \item 重心を原点とした3つの位置ベクトルの和は$0$です.中点の式で,他の2つのベクトルの和を置き換えます.辺長比と面積比を区別します.
     % B6
   \item 2箱なら一方の玉の個数を決めれば十分です.4箱では2箱ずつにまとめます.
     差を取るときは$T_{n-1}$の和を$k=0,\ldots,n-1$とし,$T_n$にだけある$k=n$の項を残します.
@@ -188,7 +188,7 @@
   \item $a_{n+1}=a_n(1-\frac12a_n)$と因数分解して正値を確認します.
     逆数の差を通分し,(1)から分母の範囲を決めます.不等式を足す範囲は$k=1,\ldots,n-1$です.
     % B9
-  \item (1)は二つの平方を展開して引きます.(2)は次項の$z,w$を実際に作ると等比型になります.
+  \item (1)は2つの平方を展開して引きます.(2)は次項の$z,w$を実際に作ると等比型になります.
     (3)では整数性・正値に加え,同じ解を繰り返していないことを示します.
     % B10
   \item $x^n$を微分し,$e^x$を積分するように部分積分します.
@@ -204,17 +204,17 @@
     \par\smallskip\noindent
     (3)
     \[
-      R_n=1+\frac{n(n+1)}2.
+      R_n=1+\frac{n(n+1)}2
     \]
     求める本数は$14$本である.
     % B2
   \item (1)
     \[
-      p_{n+1}=\frac13p_n+\frac23(1-p_n).
+      p_{n+1}=\frac13p_n+\frac23(1-p_n)
     \]
     (2)
     \[
-      p_n=\frac12+\frac12\left(-\frac13\right)^n.
+      p_n=\frac12+\frac12\left(-\frac13\right)^n
     \]
     (3) \bookterm{limit}{極限}は$\frac12$である.
     % B3
@@ -225,7 +225,7 @@
     (3)
     \[
       c_n=\frac{\alpha^{n+2}-\beta^{n+2}}{\sqrt5}
-      \quad(n\ge0).
+      \quad(n\ge0)
     \]
     % B4
   \item (1) $a_1=3,a_2=19,a_3=723$.
@@ -237,16 +237,16 @@
     % B5
   \item (1) 重心は常に$O$であり,
     \[
-      \boldsymbol a_{n+1}=-\frac12\boldsymbol a_n.
+      \boldsymbol a_{n+1}=-\frac12\boldsymbol a_n
     \]
     (2)
     \[
-      S_n=\frac{S_0}{4^n}.
+      S_n=\frac{S_0}{4^n}
     \]
     (3)
     \[
       \overrightarrow{OA_n}
-      =\left(-\frac12\right)^n\overrightarrow{OA_0}.
+      =\left(-\frac12\right)^n\overrightarrow{OA_0}
     \]
     $B_n,C_n$にも同様の式が成り立ち,すべて$O$へ近づく.
     % B6
@@ -259,24 +259,24 @@
       T_n-T_{n-1}=\frac{(n+1)(n+2)}2,
     \]
     \[
-      T_n=\frac{(n+1)(n+2)(n+3)}6.
+      T_n=\frac{(n+1)(n+2)(n+3)}6
     \]
     % B7
   \item (1)
     \[
       \begin{cases}
         x_{n+1}=\frac34x_n+\frac14y_n,\\[3pt]
-        y_{n+1}=\frac14x_n+\frac34y_n.
+        y_{n+1}=\frac14x_n+\frac34y_n
       \end{cases}
     \]
-    (2) $s_n=x_n+y_n,d_n=x_n-y_n$とおくと,
+    (2) $s_n=x_n+y_n,d_n=x_n-y_n$と置くと,
     \[
-      s_{n+1}=s_n,\qquad d_{n+1}=\frac12d_n.
+      s_{n+1}=s_n,\qquad d_{n+1}=\frac12d_n
     \]
     $s_0=d_0=10$より,
     \[
       x_n=5+\frac5{2^n},\qquad
-      y_n=5-\frac5{2^n}.
+      y_n=5-\frac5{2^n}
     \]
     (3) \bookterm{limit}{極限}はともに$5$（単位$\mathrm{g}$）である.
     % B8
@@ -284,7 +284,7 @@
     \par\smallskip\noindent
     (2)
     \[
-      b_{n+1}-b_n=\frac1{2-a_n},
+      b_{n+1}-b_n=\frac1{2-a_n}
     \]
     よって$\frac12\le b_{n+1}-b_n\le1$である.
     \par\smallskip\noindent
@@ -301,7 +301,7 @@
       x_n=\frac{(2+\sqrt3)^n+(2-\sqrt3)^n}{2},
     \]
     \[
-      y_n=\frac{(2+\sqrt3)^n-(2-\sqrt3)^n}{2\sqrt3}.
+      y_n=\frac{(2+\sqrt3)^n-(2-\sqrt3)^n}{2\sqrt3}
     \]
     (3) $n\ge1$の$(x_n,y_n)$は相異なる正の整数解である.
     % B10
@@ -312,7 +312,7 @@
       I_n=e-nI_{n-1}\quad(n\ge1),
     \]
     \[
-      I_1=1,\quad I_2=e-2,\quad I_3=6-2e.
+      I_1=1,\quad I_2=e-2,\quad I_3=6-2e
     \]
     (3) 設問の評価から,\bookterm{limit}{極限}は$0$である.
 \end{enumerate}
@@ -325,7 +325,7 @@
     $n$本目の直線は,平行な直線がないので以前の$n-1$本すべてと交わる.
     交点が重なると3本が1点で交わることになるから,交点は$n-1$個あり,すべて異なる.
     よって新しい直線は$n$個の部分に分かれる.
-    それぞれの部分は異なる領域を横切り,その領域を二つに分ける.
+    それぞれの部分は異なる領域を横切り,その領域を2つに分ける.
     実際,新しい直線に沿って進むと,一度横切った以前の直線を再び横切ることはないので,同じ領域へ戻ることはない.
     したがって,増える領域は$n$個であり,
     \[
@@ -338,17 +338,17 @@
     \sectionref*{節：解法を選ぶ}の「和を求める工夫」に沿って,
     \[
       R_n=R_0+\sum_{k=1}^{n}k
-      =1+\frac{n(n+1)}2.
+      =1+\frac{n(n+1)}2
     \]
     $R_{13}=92,R_{14}=106$であり,$R_n$は増加するので答えは$14$本である.
     領域を直接すべて数えるより,新しく増える部分を数える方が簡単である.
     % B2
   \item \textbf{(1)~直前の状態を分ける.}
     赤の個数が偶数になるのは,直前まで偶数で青を引く場合と,奇数で赤を引く場合である.
-    次の色は独立で,二つの場合は重ならないから,
+    次の色は独立で,2つの場合は重ならないから,
     \[
       p_{n+1}=\frac13p_n+\frac23(1-p_n)
-      =\frac23-\frac13p_n.
+      =\frac23-\frac13p_n
     \]
 
     \smallskip
@@ -356,11 +356,11 @@
     定数の解$\frac12$を引いて付加項を消すと,
     \[
       p_{n+1}-\frac12
-      =-\frac13\left(p_n-\frac12\right).
+      =-\frac13\left(p_n-\frac12\right)
     \]
     初期値$p_0=1$より,
     \[
-      p_n-\frac12=\frac12\left(-\frac13\right)^n.
+      p_n-\frac12=\frac12\left(-\frac13\right)^n
     \]
     公比の絶対値が$1$未満だから\bookterm{limit}{極限}は$\frac12$となる.
     「偶数か奇数か」だけを記録すれば,赤の正確な個数をすべて調べる必要はない.
@@ -371,7 +371,7 @@
     $n\ge2$とする.末尾が$0$ならそれを除き,末尾が$1$なら直前の$0$とともに除く.
     逆に短い文字列へ$0$または$01$を付ければ戻せるので,それぞれ$c_{n-1},c_{n-2}$通りであり,
     \[
-      c_n=c_{n-1}+c_{n-2}.
+      c_n=c_{n-1}+c_{n-2}
     \]
     $n=2$では$01$を取り除くと空の文字列になる.$c_0=1$とする意味がここにある.
 
@@ -381,7 +381,7 @@
     \[
       t^2-t-1=0
     \]
-    を作る.異なる二つの解は$\alpha,\beta$であるから,
+    を作る.異なる2つの解は$\alpha,\beta$であるから,
     \[
       c_n=A\alpha^n+B\beta^n
     \]
@@ -415,21 +415,21 @@
     \bookterm{general}{一般項}を求めず,余りの\bookterm{recurrence}{漸化式}で性質を調べた.
     % B5
   \item \textbf{(1)~図形操作をベクトルで表す.}
-    $\boldsymbol b_n=\overrightarrow{OB_n}$,$\boldsymbol c_n=\overrightarrow{OC_n}$ともおく.
+    $\boldsymbol b_n=\overrightarrow{OB_n}$,$\boldsymbol c_n=\overrightarrow{OC_n}$とも置く.
     最初の重心が$O$であることから,
     \[
       \boldsymbol a_0+\boldsymbol b_0+\boldsymbol c_0
-      =\boldsymbol0.
+      =\boldsymbol0
     \]
     中点の公式より,
     \[
       \boldsymbol a_{n+1}
       =\frac{\boldsymbol b_n+\boldsymbol c_n}{2}
     \]
-    であり,他も同様である.三式を加えるとベクトルの和は常に$\boldsymbol0$で,重心は$O$のままとなる.
+    であり,他も同様である.3式を加えるとベクトルの和は常に$\boldsymbol0$で,重心は$O$のままとなる.
     中点の式へ戻すと,
     \[
-      \boldsymbol a_{n+1}=-\frac12\boldsymbol a_n.
+      \boldsymbol a_{n+1}=-\frac12\boldsymbol a_n
     \]
     $\boldsymbol b_n,\boldsymbol c_n$にも同じ関係が成り立つ.
 
@@ -438,14 +438,14 @@
     各頂点の位置ベクトルが$-\frac12$倍されるので,三角形は$O$の反対側へ移り,相似比は$\frac12$になる.
     面積比はその平方であるから,
     \[
-      S_{n+1}=\frac14S_n,\qquad S_n=\frac{S_0}{4^n}.
+      S_{n+1}=\frac14S_n,\qquad S_n=\frac{S_0}{4^n}
     \]
     位置ベクトルにも等比型の考え方を使えば,
     \[
       \boldsymbol a_n=\left(-\frac12\right)^n\boldsymbol a_0,
     \]
     \[
-      OA_n=\left(\frac12\right)^n OA_0\longrightarrow0.
+      OA_n=\left(\frac12\right)^n OA_0\longrightarrow0
     \]
     他の頂点も同様である.面積の減少だけで収束を判断せず,各頂点と$O$の距離を調べている.
     % B6
@@ -454,23 +454,23 @@
     4箱では$A,B$への合計を$k$個とすると,$C,D$には$n-k$個入る.
     分配は$a_ka_{n-k}$通りで,異なる$k$は重ならないから,
     \[
-      T_n=\sum_{k=0}^{n}(k+1)(n-k+1).
+      T_n=\sum_{k=0}^{n}(k+1)(n-k+1)
     \]
 
     \smallskip
     \textbf{(3)~和の\bookterm{difference}{階差}を取る.}
-    \sectionref*{節：解法を選ぶ}の「総和」に沿って,添字を一つずらした和を引く.\,
+    \sectionref*{節：解法を選ぶ}の「総和」に沿って,添字を1つずらした和を引く.\,
     $n\ge1$で,
     \[
-      T_{n-1}=\sum_{k=0}^{n-1}(k+1)(n-k).
+      T_{n-1}=\sum_{k=0}^{n-1}(k+1)(n-k)
     \]
     両方にある項と,$T_n$にだけある最後の項を分けると,
     \begin{align*}
       T_n-T_{n-1}
       &=\sum_{k=0}^{n-1}(k+1)+(n+1)\\
-      &=\frac{(n+1)(n+2)}2.
+      &=\frac{(n+1)(n+2)}2
     \end{align*}
-    この右辺は,連続する三つの整数の積の差
+    この右辺は,連続する3つの整数の積の差
     \[
       \frac{(n+1)(n+2)(n+3)}6
       -\frac{n(n+1)(n+2)}6
@@ -487,23 +487,23 @@
     $n+3$個の位置から仕切りの位置3個を選べばよいので,
     \[
       T_n={}_{n+3}\mathrm{C}_3
-      =\frac{(n+1)(n+2)(n+3)}6.
+      =\frac{(n+1)(n+2)(n+3)}6
     \]
-    一つずつ増やす考え方と,一度に全体を数える考え方を比べてみよう.
+    1つずつ増やす考え方と,一度に全体を数える考え方を比べてみよう.
     % B7
   \item \textbf{(1)~1回に移る食塩.}
     十分に混ざっているため,$A$には食塩の$\frac{3}{4}$が残り,$B$から$\frac{y_n}{4}$が移る.よって,
     \[
-      x_{n+1}=\frac34x_n+\frac14y_n.
+      x_{n+1}=\frac34x_n+\frac14y_n
     \]
-    $B$についても同様に立式する.二つの取り出しは,液体を交換する前の状態から行うことに注意する.
+    $B$についても同様に立式する.2つの取り出しは,液体を交換する前の状態から行うことに注意する.
 
     \smallskip
     \textbf{(2)(3)~総量と偏りを求める.}
     \sectionref*{節：解法を選ぶ}の「複数の\bookterm{sequence}{数列}」に沿って,連立型の和と差を試す.\,
-    $s_n=x_n+y_n,d_n=x_n-y_n$とおけば,
+    $s_n=x_n+y_n,d_n=x_n-y_n$と置けば,
     \[
-      s_{n+1}=s_n,\qquad d_{n+1}=\frac12d_n.
+      s_{n+1}=s_n,\qquad d_{n+1}=\frac12d_n
     \]
     \BookMathLayout{初期値が$s_0=d_0=10$なので,$s_n=10,d_n=10\left(\frac12\right)^n$である.\,
       $x_n=\frac{s_n+d_n}{2},y_n=\frac{s_n-d_n}{2}$から解答の式を得る.\,}{初期値が$s_0=d_0=10$なので,\\
@@ -522,7 +522,7 @@
   \item \textbf{(1)~正値を確かめる.}
     $a_1=1$である.$0<a_n\le1$を仮定すると,
     \[
-      \frac12\le1-\frac12a_n<1.
+      \frac12\le1-\frac12a_n<1
     \]
     したがって,
     \[
@@ -536,11 +536,11 @@
     \[
       b_{n+1}-b_n
       =\frac{a_n-a_{n+1}}{a_na_{n+1}}
-      =\frac1{2-a_n}.
+      =\frac1{2-a_n}
     \]
     $0<a_n\le1$より$1\le2-a_n<2$であるから,
     \[
-      \frac12\le b_{n+1}-b_n\le1.
+      \frac12\le b_{n+1}-b_n\le1
     \]
     \bookterm{difference}{階差}を求め切らず,上下から押さえる.
 
@@ -548,12 +548,12 @@
     \textbf{(3)~不等式を足す.}
     $b_1=1$である.$n\ge2$では,(2)を$k=1,\ldots,n-1$について足すと,
     \[
-      \frac{n-1}{2}\le b_n-1\le n-1.
+      \frac{n-1}{2}\le b_n-1\le n-1
     \]
     よって,$\frac{n+1}{2}\le b_n\le n$である.この式は$n=1$でも成り立つ.
     すべて正なので,逆数を取ると不等号の向きが変わり,
     \[
-      \frac1n\le a_n\le\frac2{n+1}.
+      \frac1n\le a_n\le\frac2{n+1}
     \]
     両端が$0$に近づくから,はさみうちの原理で$a_n\to0$を得る.
     逆数化と\bookterm{difference}{階差}を,\bookterm{general}{一般項}から不等式の評価へ広げた.
@@ -565,7 +565,7 @@
       x_{n+1}^2-3y_{n+1}^2
       &=(2x_n+3y_n)^2\\
       &\quad-3(x_n+2y_n)^2\\
-      &=x_n^2-3y_n^2.
+      &=x_n^2-3y_n^2
     \end{align*}
     操作を繰り返しても値が変わらない量を\textbf{\bookterm{invariant}{不変量}}という.
     初期値から,$x_n^2-3y_n^2=x_0^2-3y_0^2=1$である.
@@ -576,10 +576,10 @@
     \begin{align*}
       z_{n+1}
       &=(2x_n+3y_n)+\sqrt3(x_n+2y_n)\\
-      &=(2+\sqrt3)z_n.
+      &=(2+\sqrt3)z_n
     \end{align*}
     同様に$w_{n+1}=(2-\sqrt3)w_n$である.\,
-    $z_0=w_0=1$から二つの\bookterm{geometric}{等比数列}を求め,
+    $z_0=w_0=1$から2つの\bookterm{geometric}{等比数列}を求め,
     \[
       x_n=\frac{z_n+w_n}{2},\qquad
       y_n=\frac{z_n-w_n}{2\sqrt3}
@@ -597,18 +597,18 @@
     (1)の\bookterm{invariant}{不変量}からすべて$x^2-3y^2=1$を満たすため,正の整数解が無限個得られる.
     \bookterm{general}{一般項}に無理数が現れても,\bookterm{recurrence}{漸化式}は整数性と異なる解の生成を保証する.
     % B10
-  \item \textbf{(1)(2)~指数を一つ下げる.}\par\nobreak
+  \item \textbf{(1)(2)~指数を1つ下げる.}\par\nobreak
     $I_0=\int_0^1e^x\,dx=e-1$である.\,
     $n\ge1$で,$x^n$を微分する側,$e^x$を積分する側として部分積分すると,
     \begin{align*}
       I_n&=[x^ne^x]_0^1
       -n\int_0^1x^{n-1}e^x\,dx\\
-      &=e-nI_{n-1}.
+      &=e-nI_{n-1}
     \end{align*}
     下端の項が$0$になるのは$n\ge1$だからであり,$I_0$は別に計算する必要がある.
     この関係に初期値を入れれば,
     \[
-      I_1=1,\quad I_2=e-2,\quad I_3=6-2e.
+      I_1=1,\quad I_2=e-2,\quad I_3=6-2e
     \]
     指数を添字にすると,\bookterm{recurrence}{漸化式}で前の積分を使える.
 
@@ -617,7 +617,7 @@
     $0<x<1$で$x^ne^x>0$なので,$I_n>0$である.
     また,$0\le x\le1$で$x^ne^x\le ex^n$であるから,
     \[
-      I_n\le e\int_0^1x^n\,dx=\frac{e}{n+1}.
+      I_n\le e\int_0^1x^n\,dx=\frac{e}{n+1}
     \]
     右辺が$0$に近づくので,はさみうちの原理から$I_n\to0$となる.
     値には\bookterm{recurrence}{漸化式},\bookterm{limit}{極限}には積分の評価を使った.

@@ -52,7 +52,7 @@
     \[
       a_1=2,\qquad
       a_{n+1}=a_n+\lfloor\sqrt{n+2}\rfloor
-      \quad(n\ge1).
+      \quad(n\ge1)
     \]
     必要ならば,$m=\lfloor\sqrt{n+1}\rfloor$を用いてよい.
 \end{enumerate}
@@ -65,9 +65,9 @@
 
 \bookpart{example-gauss-role-2}{answer}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-2}{answer}]
-  \item $m=\lfloor\sqrt{n+1}\rfloor$とおくと,
+  \item $m=\lfloor\sqrt{n+1}\rfloor$と置くと,
     \[
-      a_n=m(n+2)-\frac{m(m+1)(2m+1)}6.
+      a_n=m(n+2)-\frac{m(m+1)(2m+1)}6
     \]
 \end{enumerate}
 
@@ -76,9 +76,9 @@
   \item \bookterm{difference}{階差}を足すと,
     \[
       a_n=2+\sum_{k=3}^{n+1}\lfloor\sqrt k\rfloor
-      =\sum_{k=1}^{n+1}\lfloor\sqrt k\rfloor.
+      =\sum_{k=1}^{n+1}\lfloor\sqrt k\rfloor
     \]
-    $n=1$では$\sum_{k=3}^{2}$を空の和として0とする.$N=n+1,\ m=\lfloor\sqrt N\rfloor$とおく.
+    $n=1$では$\sum_{k=3}^{2}$を空の和として0とする.$N=n+1,\ m=\lfloor\sqrt N\rfloor$と置く.
     項番号$k$で足し,第$m-1$群までは全部,第$m$群は$N$までを使う.
     \[
       \begin{array}{c|c|c}
@@ -92,7 +92,7 @@
       a_n&=\sum_{j=1}^{m-1}j(2j+1)+m(N-m^2+1)\\
       &=\frac{(m-1)m(4m+1)}6\\
       &\quad+m(N-m^2+1)\\
-      &=m(N+1)-\frac{m(m+1)(2m+1)}6.
+      &=m(N+1)-\frac{m(m+1)(2m+1)}6
     \end{align*}
     $N=n+1$を戻す.$m=1$では最初の和が0となり,初項にも合う.
 
@@ -103,7 +103,7 @@
     $k=j^2,\ldots,N$の$N-j^2+1$個から,
     \begin{align*}
       a_n&=\sum_{j=1}^{m}(N-j^2+1)\\
-      &=m(N+1)-\frac{m(m+1)(2m+1)}6.
+      &=m(N+1)-\frac{m(m+1)(2m+1)}6
     \end{align*}
     群の和と,整数の組の数え直しが同じ答えを与えた.
 \end{enumerate}

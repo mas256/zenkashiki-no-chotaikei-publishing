@@ -48,8 +48,8 @@
   
   \bookpart{example-nonadjacent-1}{hint}
   \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-nonadjacent-1}{hint}]
-    \item 奇数番目と偶数番目を別々の\bookterm{sequence}{数列}とみなし,それぞれの二乗関係を調べます.
-    \item $b_n=a_n+1$とおいて定数項を消してから,奇数番目と偶数番目に分けます.
+    \item 奇数番目と偶数番目を別々の\bookterm{sequence}{数列}とみなし,それぞれの2乗関係を調べます.
+    \item $b_n=a_n+1$と置いて定数項を消してから,奇数番目と偶数番目に分けます.
     \item $a_{n+2}=0\cdot a_{n+1}+4a_n$と見て,\bookterm{characteristic}{特性方程式}を解きます.
   \end{enumerate}
   
@@ -62,7 +62,7 @@
   
   \bookpart{example-nonadjacent-1}{solution}
   \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-nonadjacent-1}{solution}]
-    \item $u_k=a_{2k-1},\,v_k=a_{2k}$とおくと,
+    \item $u_k=a_{2k-1},\,v_k=a_{2k}$と置くと,
       \[
         u_1=2,\quad v_1=3,\qquad
         u_{k+1}=u_k^2,\quad v_{k+1}=v_k^2
@@ -72,7 +72,7 @@
         u_k=2^{\,2^{k-1}},\qquad v_k=3^{\,2^{k-1}}
       \]
       となり,$u_k=a_{2k-1},v_k=a_{2k}$で戻す.
-    \item $b_n=a_n+1$とおくと,
+    \item $b_n=a_n+1$と置くと,
       \[
         b_{n+2}=a_{n+2}+1=2a_n+2=2b_n
       \]
@@ -90,14 +90,14 @@
       \[
         a_n=A\,2^{n-1}+B\,(-2)^{n-1}
       \]
-      とおける.$a_1=1,\,a_2=3$を代入すると,
+      と置ける.$a_1=1,\,a_2=3$を代入すると,
       \[
         A+B=1,\qquad 2A-2B=3
       \]
       より$A=\frac{5}{4},B=-\frac{1}{4}$と決まり,【解答】を得る.
   \end{enumerate}
   
-  \subsubsection{一周期分をまとめる}\label{節：一周期分をまとめる}
+  \subsubsection{1周期分をまとめる}\label{節：一周期分をまとめる}
   では,奇数番目と偶数番目で漸化式そのものが変わる場合はどうだろうか.
   この場合も,2回分の操作を1つにまとめてやれば,隣接2項間の漸化式になる.
   
@@ -129,11 +129,11 @@
   
   \paragraphbf{1周期への拡張}
   $a_{n+1}=p_na_n+q_n$の係数が周期$L$をもつなら,
-  $x_k=a_{1+(k-1)L}$ $(k\ge1)$と置き,$x_1=a_1$から一周期分を合成する.
+  $x_k=a_{1+(k-1)L}$ $(k\ge1)$と置き,$x_1=a_1$から1周期分を合成する.
   \[
     x_{k+1}=Px_k+Q
   \]
-  の$P$は係数$p_n$の積,$Q$は各付加項にその後の係数を掛けたものの和である.\footnote{最初の一周期の係数を$p_1,\ldots,p_L$, $q_1,\ldots,q_L$とすると,
+  の$P$は係数$p_n$の積,$Q$は各付加項にその後の係数を掛けたものの和である.\footnote{最初の1周期の係数を$p_1,\ldots,p_L$, $q_1,\ldots,q_L$とすると,
     $P=\prod_{j=1}^L p_j$, $Q=\sum_{j=1}^L q_j\prod_{i=j+1}^L p_i$である.空積は$1$とする.
     この表示は係数に$0$を含む場合も成り立つ.}
   途中の項は,元の漸化式を1回ずつ用いて求められる.

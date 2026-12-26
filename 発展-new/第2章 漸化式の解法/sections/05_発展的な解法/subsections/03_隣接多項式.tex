@@ -99,7 +99,7 @@ $u_n=\frac{a_n}{2^{n-1}}$と置き,両辺を$2^{n+2}$で割ると,
 \]
 となる.つまり$\Delta^3u_n=0$である.
 $u_1=1,\ u_2=4,\ u_3=9$だから,もう答えは分かるだろう.
-$u_n$は$n$の2次以下の式であり,初めの3項が$n^2$と一致するので,$u_n=n^2$である.
+$u_n$は$n$の二次以下の式であり,初めの3項が$n^2$と一致するので,$u_n=n^2$である.
 \[
   a_n=n^2\cdot2^{n-1}
 \]
@@ -263,7 +263,7 @@ $\alpha=1,\ p'=-2,\ q'=1$を得る.
 \]
 4項間が,連立方程式を1つ解くだけで片付いた.
 5項間でも6項間でも,求める係数の数が増えるだけで,手順は変わらない.
-難しいのは,特性方程式の解を見つける所である.\footnote{5次以上の方程式には,四則演算と累乗根だけで解を表す一般の公式がない.問題では,因数分解できる形になっていることが多い.}
+難しいのは,特性方程式の解を見つける所である.\footnote{五次以上の方程式には,四則演算と累乗根だけで解を表す一般の公式がない.問題では,因数分解できる形になっていることが多い.}
 
 \begin{bookpoint}
   \textbf{POINT}\par
@@ -287,9 +287,9 @@ $\alpha=1,\ p'=-2,\ q'=1$を得る.
 
 \bookpart{example-four-term-1}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-four-term-1}{hint}]
-  \item $d_n=a_{n+2}-2a_{n+1}+a_n$とおき,\bookterm{difference}{階差}をさらにとると一定になることを利用します.
-  \item $d_n=a_{n+2}-a_{n+1}-2a_n$とおくと$d_{n+1}=d_n$となります.\bookterm{initial}{初期条件}から$d_n=0$を導き,3項間\bookterm{recurrence}{漸化式}として解きます.
-  \item $d_n=a_{n+2}-2a_{n+1}+a_n$とおくと$d_{n+1}=3d_n$となります.得られた右辺を満たす\bookterm{sequence}{数列}を引き,\bookterm{difference}{階差}が一定の形に帰着させます.
+  \item $d_n=a_{n+2}-2a_{n+1}+a_n$と置き,\bookterm{difference}{階差}をさらにとると一定になることを利用します.
+  \item $d_n=a_{n+2}-a_{n+1}-2a_n$と置くと$d_{n+1}=d_n$となります.\bookterm{initial}{初期条件}から$d_n=0$を導き,3項間\bookterm{recurrence}{漸化式}として解きます.
+  \item $d_n=a_{n+2}-2a_{n+1}+a_n$と置くと$d_{n+1}=3d_n$となります.得られた右辺を満たす\bookterm{sequence}{数列}を引き,\bookterm{difference}{階差}が一定の形に帰着させます.
 \end{enumerate}
 
 \bookpart{example-four-term-1}{answer}
@@ -306,7 +306,7 @@ $\alpha=1,\ p'=-2,\ q'=1$を得る.
       d_{n+1}-d_n=a_{n+3}-3a_{n+2}+3a_{n+1}-a_n=0
     \]
     より$d_n=d_1=1$である.
-    $e_n=a_{n+1}-a_n$と置けば,$e_{n+1}-e_n=1,e_1=1$より$e_n=n$.従って,
+    $e_n=a_{n+1}-a_n$と置けば,$e_{n+1}-e_n=1,e_1=1$より$e_n=n$.したがって,
     \[
       a_n=a_1+\sum_{k=1}^{n-1}e_k
       =1+\sum_{k=1}^{n-1}k
@@ -317,7 +317,7 @@ $\alpha=1,\ p'=-2,\ q'=1$を得る.
     \[
       d_n=a_{n+2}-a_{n+1}-2a_n
     \]
-    とおくと,
+    と置くと,
     \[
       d_{n+1}-d_n=a_{n+3}-2a_{n+2}-a_{n+1}+2a_n=0
     \]
@@ -329,16 +329,16 @@ $\alpha=1,\ p'=-2,\ q'=1$を得る.
     \[
       a_n=A\,2^{n-1}+B(-1)^{n-1}
     \]
-    とおける.\bookterm{initial}{初期条件}より$A+B=2,\,2A-B=1$であるから$A=B=1$を得る.
+    と置ける.\bookterm{initial}{初期条件}より$A+B=2,\,2A-B=1$であるから$A=B=1$を得る.
   \item
     \[
       d_n=a_{n+2}-2a_{n+1}+a_n
     \]
-    とおくと,与えられた\bookterm{recurrence}{漸化式}から$d_{n+1}=3d_n$である.\bookterm{initial}{初期条件}より$d_1=11-2\cdot4+1=4$なので,
+    と置くと,与えられた\bookterm{recurrence}{漸化式}から$d_{n+1}=3d_n$である.\bookterm{initial}{初期条件}より$d_1=11-2\cdot4+1=4$なので,
     \[
       a_{n+2}-2a_{n+1}+a_n=4\cdot3^{n-1}
     \]
-    となる.一方,$3^{n-1}$の2\bookterm{difference}{階差}も$4\cdot3^{n-1}$である.そこで$b_n=a_n-3^{n-1}$とおくと,
+    となる.一方,$3^{n-1}$の2\bookterm{difference}{階差}も$4\cdot3^{n-1}$である.そこで$b_n=a_n-3^{n-1}$と置くと,
     \[
       b_{n+2}-2b_{n+1}+b_n=0
     \]

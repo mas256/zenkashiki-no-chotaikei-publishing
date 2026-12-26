@@ -12,7 +12,7 @@
 
 $x=\cos\theta$とすると,\bookterm{addition}{加法定理}から
 \[
-  \cos((n+1)\theta)=2x\cos(n\theta)-\cos((n-1)\theta).
+  \cos((n+1)\theta)=2x\cos(n\theta)-\cos((n-1)\theta)
 \]
 これは,本編\sectionref*{節：角度の整数倍}の\bookterm{chebyshev}{チェビシェフ多項式}$T_n$を作る規則と同じである.
 その規則を振り返ると,
@@ -25,11 +25,11 @@ $x=\cos\theta$とすると,\bookterm{addition}{加法定理}から
 \[
   T_n(\cos\theta)=\cos(n\theta)
 \]
-が成り立つ.図は$T_2$による二倍角の横座標を示す.
+が成り立つ.図は$T_2$による2倍角の横座標を示す.
 \BookFigChebyshev
 
 ここで本編の$a_1=\frac{\sqrt3}{2}$, $a_{n+1}=2a_n^2-1$に戻ろう.
-本編では$a_1=\cos(\frac{\pi}{6})$から角度を二倍ずつ進め,多項式を使えば
+本編では$a_1=\cos(\frac{\pi}{6})$から角度を2倍ずつ進め,多項式を使えば
 \[
   a_{n+1}=T_2(a_n),\qquad
   a_n=T_{2^{n-1}}(a_1)
@@ -42,17 +42,17 @@ $x=\cos\theta$とすると,\bookterm{addition}{加法定理}から
     T_m(T_k(x))
     =T_m(\cos(k\theta))
     =\cos(mk\theta)
-    =T_{mk}(x).
+    =T_{mk}(x)
   \]}{
   \[
     \begin{aligned}
       T_m(T_k(x))&=T_m(\cos(k\theta))\\
-      &=\cos(mk\theta)=T_{mk}(x).
+      &=\cos(mk\theta)=T_{mk}(x)
     \end{aligned}
   \]
 }
 この等式は $[-1,1]$ のすべての $x$ で成り立ち,両辺が多項式なので,多項式の恒等式として実数全体で成り立つ.
-したがって$T_2$を繰り返し合成する操作は,添字を二倍ずつ進める$T_2,T_4,T_8,\ldots$にまとまる.
+したがって$T_2$を繰り返し合成する操作は,添字を2倍ずつ進める$T_2,T_4,T_8,\ldots$にまとまる.
 本編の「角度の整数倍」で扱った$m$倍角にも同じことがいえる.
 整数$m\ge2$に対して$a_{n+1}=T_m(a_n)$なら
 \[
@@ -130,7 +130,7 @@ $a_n=L_{2^n}$であり,この漸化式はリュカ数の$2,4,8,16,\ldots$番目�
 \[
   P_0(x)=1,\qquad P_1(x)=x
 \]
-と三項\bookterm{recurrence}{漸化式}
+と3項\bookterm{recurrence}{漸化式}
 \BookMathLayout{
   \[
     \begin{aligned}
@@ -152,14 +152,14 @@ $a_n=L_{2^n}$であり,この漸化式はリュカ数の$2,4,8,16,\ldots$番目�
   P_2(x)=\frac{3x^2-1}{2}
 \]
 である.
-\bookterm{chebyshev}{チェビシェフ多項式}と同じく三項\bookterm{recurrence}{漸化式}から作られるが,\bookterm{legendre}{ルジャンドル多項式}では係数が $n$ にも依存する.
+\bookterm{chebyshev}{チェビシェフ多項式}と同じく3項\bookterm{recurrence}{漸化式}から作られるが,\bookterm{legendre}{ルジャンドル多項式}では係数が $n$ にも依存する.
 
 次の直交性には積分を使う.多項式と漸化式の関係を先に読みたい場合は飛ばしてよい.
 \bookterm{legendre}{ルジャンドル多項式}は,区間 $[-1,1]$ 上で重み $1$ に関して直交する.
-ここでいう直交性とは,異なる次数の二つを掛けて区間全体で積分すると $0$ になる性質である.
+ここでいう直交性とは,異なる次数の2つを掛けて区間全体で積分すると $0$ になる性質である.
 \[
   \int_{-1}^{1}P_m(x)P_n(x)\,dx=0
   \qquad(m\ne n)
 \]
-この性質は関数の表示や近似に役立つ.ここでは,三項\bookterm{recurrence}{漸化式}が生む別の多項式列として紹介する.
+この性質は関数の表示や近似に役立つ.ここでは,\,3項\bookterm{recurrence}{漸化式}が生む別の多項式列として紹介する.
 % 生成物：発展-new/第4章 解法の背景と広がり/sections/02b_角度を足すか倍にするか.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

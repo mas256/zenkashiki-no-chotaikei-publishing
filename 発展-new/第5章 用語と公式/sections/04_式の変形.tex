@@ -7,7 +7,7 @@
 \subsection{同じ数を足して引く}\label{節：同じ数を足して引く}
 $x^2+6x+5$を2乗にまとめたい.$(x+3)^2$を作るには$9$が必要なので,同じ$9$を足して引く.
 \[
-  x^2+6x+5=(x+3)^2-9+5=(x+3)^2-4.
+  x^2+6x+5=(x+3)^2-9+5=(x+3)^2-4
 \]
 これを\bookterm{square}{平方完成}という.一般の二次式でも,$a\ne0$として
 \begin{align*}
@@ -15,7 +15,7 @@ $x^2+6x+5$を2乗にまとめたい.$(x+3)^2$を作るには$9$が必要なの�
   &\quad=a\left(x^2+\frac bax\right)+c\\
   &\quad=a\left(x^2+\frac bax+\frac{b^2}{4a^2}-\frac{b^2}{4a^2}\right)+c
   \booktag{square-adjust}{☆}\\
-  &\quad=a\left(x+\frac b{2a}\right)^2-\frac{b^2}{4a}+c.
+  &\quad=a\left(x+\frac b{2a}\right)^2-\frac{b^2}{4a}+c
 \end{align*}
 \bookeqbackref{square-adjust}{☆}で値を変えずに平方を作った.二次関数の軸や最大・最小も読み取れる.
 定数をやり取りして,扱いやすい形を作る操作である.
@@ -23,26 +23,26 @@ $x^2+6x+5$を2乗にまとめたい.$(x+3)^2$を作るには$9$が必要なの�
 \subsection{部分分数分解}\label{節：部分分数分解}
 $x\ne-1,-2$なら,通分により
 \[
-  \frac1{x+1}-\frac1{x+2}=\frac1{(x+1)(x+2)}.
+  \frac1{x+1}-\frac1{x+2}=\frac1{(x+1)(x+2)}
 \]
-逆向きに使えば,分母が二次式の分数を,二つの簡単な分数の差に分けられる.
+逆向きに使えば,分母が二次式の分数を,2つの簡単な分数の差に分けられる.
 このように分数を分母の簡単な分数の和へ直すことを\bookterm{partial}{部分分数分解}という.
-分けた形で$x$を一つずつ増やして足すと,隣の項と打ち消し合う.
+分けた形で$x$を1つずつ増やして足すと,隣の項と打ち消し合う.
 
 一般に,$x\ne-a,-b$, $a\ne b$として
-分母の二つの因子$x+a,x+b$を,それぞれ別の分母として使ってみる.
+分母の2つの因子$x+a,x+b$を,それぞれ別の分母として使ってみる.
 通分すれば元と同じ分母に戻るので,あとは分子が一致するように係数を決めればよい.
 \[
   \frac1{(x+a)(x+b)}=\frac\alpha{x+a}+\frac\beta{x+b}
 \]
 と置く.通分した分子$(\alpha+\beta)x+\alpha b+\beta a$が\textbf{すべての$x$で}$1$になるには
 \[
-  \alpha+\beta=0,\qquad\alpha b+\beta a=1.
+  \alpha+\beta=0,\qquad\alpha b+\beta a=1
 \]
 $\beta=-\alpha$より$\alpha(b-a)=1$なので
 \[
   \frac1{(x+a)(x+b)}
-  =\frac1{b-a}\left(\frac1{x+a}-\frac1{x+b}\right).
+  =\frac1{b-a}\left(\frac1{x+a}-\frac1{x+b}\right)
 \]
 $a=b$ではこの形に分解できない.
 

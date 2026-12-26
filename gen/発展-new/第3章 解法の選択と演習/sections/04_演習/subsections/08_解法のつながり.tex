@@ -16,7 +16,7 @@
     $a_{n+2}=\frac{a_{n+1}^2+1}{a_n}$ $(n\ge1)$とする.
     各項が正であることを示し,
     $I_n=\frac{a_n^2+a_{n+1}^2+1}{a_na_{n+1}}$を使って\bookterm{general}{一般項}を求めよ.
-    初めの二項を正の値$x,y$に変えると,\bookterm{invariant}{不変量}の値はどう変わるか.
+    初めの2項を正の値$x,y$に変えると,\bookterm{invariant}{不変量}の値はどう変わるか.
   \item $n,m\ge0$とする.\,$A_{n,0}=A_{0,m}=1$,
     $A_{n,m}=A_{n-1,m}+A_{n,m-1}$ $(n,m\ge1)$から,
     $A_{n,m}={}_{n+m}\mathrm{C}_m$を$n+m$に関する帰納法で証明せよ.
@@ -51,29 +51,29 @@
   \item 正値性を先に帰納的に確かめます.
     次に,\,$a_na_{n+2}=a_{n+1}^2+1$を使って$I_{n+1}=I_n$を示し,
     初期値で係数を決めます.
-  \item 内側の二つの位置では添字の和が一つ小さくなっています.
+  \item 内側の2つの位置では添字の和が1つ小さくなっています.
     境界を先に確かめ,二項係数の加法公式を使います.
   \item 2回分の漸化式をまとめます.\,$x_k=a_{2k-1}$は\bookterm{constant}{定数係数}の一次\bookterm{recurrence}{漸化式}になります.
-  \item 最初の七項を計算し,直前の二項の組が戻ることを確かめます.
+  \item 最初の7項を計算し,直前の2項の組が戻ることを確かめます.
     \bookterm{initial}{初期条件}が変わる場合は文字で計算します.
   \item 保存される式は,漸化式を代入する前後で展開して比べます.
     誤差は$x_k^2-2y_k^2$の因数分解,添字の倍増は二次式の平方から得ます.
   \item 連続整数の積へ展開して恒等式を確かめます.
-    各二項係数の和は,上の添字$N$で下の添字を一つ増やしたものになります.
+    各二項係数の和は,上の添字$N$で下の添字を1つ増やしたものになります.
 \end{enumerate}
 
 \subsubsection{答え}
 \begin{enumerate}[label=\textbf{問\arabic*.},format=\bookitems{practice-connections}{answer}]
   \item $b_{n+1}-b_n=n$, $b_1=\frac32$より,
     \[
-      a_n=\frac{n(n+1)(n^2-n+3)}2.
+      a_n=\frac{n(n+1)(n^2-n+3)}2
     \]
     $v_n=\frac{n^2(n-1)(n+1)}2$を選ぶと,
     $a_n-v_n=\frac32n(n+1)$となる.
   \item $I_n=\frac{11}{3}$なので$a_{n+2}=\frac{11}{3}a_{n+1}-a_n$となる.
     $\alpha=\frac{11+\sqrt{85}}{6}$, $\beta=\frac{11-\sqrt{85}}{6}$とすると,
     \[
-      a_n=\frac{(3-\beta)\alpha^{n-1}+(\alpha-3)\beta^{n-1}}{\alpha-\beta}.
+      a_n=\frac{(3-\beta)\alpha^{n-1}+(\alpha-3)\beta^{n-1}}{\alpha-\beta}
     \]
     正の初期値$x,y$では$I_n=\frac{x^2+y^2+1}{xy}$となる.
   \item 境界と加法公式により$A_{n,m}={}_{n+m}\mathrm{C}_m$である.
@@ -81,11 +81,11 @@
   \item $k\ge1$について,
     \BookMathLayout{\[
         a_{2k-1}=\frac{1+5(-2)^{k-1}}3,\qquad
-        a_{2k}=-\frac{1+5(-2)^{k-1}}3.
+        a_{2k}=-\frac{1+5(-2)^{k-1}}3
       \]}{\[
         \begin{aligned}
           a_{2k-1}&=\frac{1+5(-2)^{k-1}}3,\\
-          a_{2k}&=-\frac{1+5(-2)^{k-1}}3.
+          a_{2k}&=-\frac{1+5(-2)^{k-1}}3
         \end{aligned}
       \]}
     絶対値が非有界になるので,\bookterm{sequence}{数列}自身は周期的ではない.
@@ -96,18 +96,18 @@
   \item $x_k^2-2y_k^2=1$が保たれ,
     \[
       r_k-\sqrt2=\frac1{y_k^2(r_k+\sqrt2)},\qquad
-      \lim_{k\to\infty}r_k=\sqrt2.
+      \lim_{k\to\infty}r_k=\sqrt2
     \]
     また$r_{2k}=\frac12\left(r_k+\frac{2}{r_k}\right)$である.
   \item
     \BookMathLayout{\[
         \sum_{j=0}^{N-1}j^3
         =6\,{}_N\mathrm{C}_4+6\,{}_N\mathrm{C}_3+{}_N\mathrm{C}_2
-        =\frac{N^2(N-1)^2}{4}.
+        =\frac{N^2(N-1)^2}{4}
       \]}{\[
         \begin{aligned}
           \sum_{j=0}^{N-1}j^3&=6\,{}_N\mathrm{C}_4+6\,{}_N\mathrm{C}_3+{}_N\mathrm{C}_2\\
-          &=\frac{N^2(N-1)^2}{4}.
+          &=\frac{N^2(N-1)^2}{4}
         \end{aligned}
       \]}
     階差を取りやすい部品へ表し直してから,部品ごとに和を取った.
@@ -127,11 +127,11 @@
     この場合は割る方法から引く量も発見できた.
     \sectionref*{節：変数係数の一次型}へ戻って比べよう.
   \item \textbf{正値と保存の確認.}
-    正の二項から次も正になる.\,$u=a_n,\ v=a_{n+1},\ w=a_{n+2}$とすると,\,$uw=v^2+1$である.
+    正の2項から次も正になる.\,$u=a_n,\ v=a_{n+1},\ w=a_{n+2}$とすると,\,$uw=v^2+1$である.
     これを不変量の分子に使えば,
     \[
       I_n=\frac{u^2+v^2+1}{uv}
-      =\frac{u^2+uw}{uv}=\frac{u+w}{v}.
+      =\frac{u^2+uw}{uv}=\frac{u+w}{v}
     \]
     次の位置でも
     \[
@@ -144,7 +144,7 @@
     特性方程式の2つの解で$a_n=C\alpha^{n-1}+D\beta^{n-1}$と置き,
     $C+D=1$, $C\alpha+D\beta=3$を解くと解答の係数になる.
     本文の例とは初期値が異なり,不変量の値も$3$とは異なる.
-    $I_n$の値は初期値によって変わるが,初期値を一組選べば,その\bookterm{sequence}{数列}の中では一定である.
+    $I_n$の値は初期値によって変わるが,初期値を1組選べば,その\bookterm{sequence}{数列}の中では一定である.
     \sectionref*{節：変わらない量を使う}へ.
   \item \textbf{境界から内側へ.}
     $n=0$または$m=0$では式は$1$になる.
@@ -161,14 +161,14 @@
     を得る.格子経路では最後の一歩が右か上かで分けた和であり,
     全歩の並べ方を直接数えても同じ二項係数になる.
     \sectionref*{節：二方向の階差}へ.
-  \item \textbf{一周期分をまとめる.}
+  \item \textbf{1周期分をまとめる.}
     $x_k=a_{2k-1}$とすると,\,$a_{2k}=-x_k$から
     $x_{k+1}=-2x_k+1$となる.
     \bookterm{fixed}{不動点}$\frac{1}{3}$を引けば$x_{k+1}-\frac{1}{3}=-2\left(x_k-\frac{1}{3}\right)$であり,
     $x_1=2$から解答の式が得られる.
-    係数の周期が$2$でも,一周期後の係数$-2$によって項の絶対値は大きくなる.
+    係数の周期が$2$でも,\,1周期後の係数$-2$によって項の絶対値は大きくなる.
     \sectionref*{節：一周期分をまとめる}へ.
-  \item \textbf{二項の組が戻る.}
+  \item \textbf{2項の組が戻る.}
     $a_3=3,a_4=2,a_5=1,a_6=1,a_7=2$なので,
     $(a_6,a_7)=(a_1,a_2)$である.連続する2項から以降の項はすべて決まるので,全体が繰り返す.
     周期$5$をもつので最小周期は$5$の約数,すなわち$1$か$5$であり,定\bookterm{sequence}{数列}ではないので$5$である.

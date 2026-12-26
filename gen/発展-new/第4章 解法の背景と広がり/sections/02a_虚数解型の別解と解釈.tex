@@ -30,7 +30,7 @@ $U\alpha^{n-1}+V\overline\alpha^{\,n-1}$がすべての項で0になるなら,�
 漸化式を満たす数列$a_n$の項がすべて実数なら,\,$a_n=\overline{a_n}$より,
 \[
   A\alpha^{n-1}+B\overline\alpha^{\,n-1}
-  =\overline B\alpha^{n-1}+\overline A\,\overline\alpha^{\,n-1}.
+  =\overline B\alpha^{n-1}+\overline A\,\overline\alpha^{\,n-1}
 \]
 係数の一意性から$A=\overline B,B=\overline A$が必要である.
 一方,実数の数列$r^{n-1}\cos((n-1)\theta)$と$r^{n-1}\sin((n-1)\theta)$も漸化式を満たし,その初めの2項は,
@@ -38,9 +38,9 @@ $U\alpha^{n-1}+V\overline\alpha^{\,n-1}$がすべての項で0になるなら,�
 $r\sin\theta\ne0$なので,漸化式を満たすどの実数の数列も,この2つの数列を実数倍して足した形にただ1通りに表せる.
 虚部を消す計算は,一般項を組み立てる2つの数列を取り替える計算だったのである.
 
-\subsubsection{初期二項の影響を分ける}
+\subsubsection{初期2項の影響を分ける}
 初めの2項が$(1,0)$となる解を$u_n$,\,$(0,1)$となる解を$v_n$としよう.
-すると$a_1u_n+a_2v_n$は元の漸化式と初期二項を満たすから,
+すると$a_1u_n+a_2v_n$は元の漸化式と初期2項を満たすから,
 \[
   a_n=a_1u_n+a_2v_n
 \]
@@ -52,14 +52,14 @@ $r\sin\theta\ne0$なので,漸化式を満たすどの実数の数列も,この2
   \end{aligned}
 \]
 である.実際,\,$n=1,2$でそれぞれ$(1,0),(0,1)$になる.
-従って,係数$C,D$を残さずに
+したがって,係数$C,D$を残さずに
 \[
   \begin{aligned}
     a_n={}&-a_1r^{n-1}\frac{\sin((n-2)\theta)}{\sin\theta}\\
           &+a_2r^{n-2}\frac{\sin((n-1)\theta)}{\sin\theta}
   \end{aligned}
 \]
-とも書ける.二つの初期値が,それぞれどの項へ影響するかを分けた表示である.
+とも書ける.\,2つの初期値が,それぞれどの項へ影響するかを分けた表示である.
 
 \subsection{指数と初項の番号}
 \subsubsection{補足：同じ数列を指数$n$で表す}
@@ -69,7 +69,7 @@ $\widetilde A=\frac{A}{\alpha}$, $\widetilde B=\frac{B}{\overline\alpha}$とす�
 \[
   \begin{aligned}
     a_n&=\widetilde A\alpha^n+\widetilde B\overline\alpha^{\,n}\\
-    &=r^n(c\cos n\theta+d\sin n\theta).
+    &=r^n(c\cos n\theta+d\sin n\theta)
   \end{aligned}
 \]
 ここで$C,D$は本編の表示
@@ -106,7 +106,7 @@ $C_0=1$, $2=\frac{\sqrt2(C_0+D_0)}{\sqrt2}=1+D_0$より$D_0=1$なので,
 となる.
 
 \subsection{連立型から複素数の等比型へ}\label{節：連立型から複素数の等比型へ}
-隣接する二項を$a_n$, $b_n=a_{n+1}$とすれば,
+隣接する2項を$a_n$, $b_n=a_{n+1}$とすれば,
 \[
   \begin{cases}
     a_{n+1}=b_n,\\
@@ -126,9 +126,9 @@ $C_0=1$, $2=\frac{\sqrt2(C_0+D_0)}{\sqrt2}=1+D_0$より$D_0=1$なので,
       &=\alpha z_n
   \end{aligned}
 \]
-となる.従って,
+となる.したがって,
 \[
-  z_n=\alpha^{n-1}(a_2-\overline\alpha a_1).
+  z_n=\alpha^{n-1}(a_2-\overline\alpha a_1)
 \]
 $\alpha=u+vi$と書けば$v>0$であり,
 \[
@@ -139,7 +139,7 @@ $\alpha=u+vi$と書けば$v>0$であり,
   a_n=\frac{y_n}{v},\qquad
   a_{n+1}=x_n+ua_n
 \]
-と元に戻せる.二つの実数を一つの複素数にまとめても,情報は失われていない.
+と元に戻せる.\,2つの実数を1つの複素数にまとめても,情報は失われていない.
 一般項の形を先に仮定しなくても,複素数の等比型を解けばよい.
 
 例えば$a_1=0,a_2=1$, $a_{n+2}=2a_{n+1}-2a_n$なら$\alpha=1+i$である.
@@ -176,10 +176,10 @@ $a_n\ne0$の範囲で$b_n=\frac{a_{n+1}}{a_n}$と置けば,
   \begin{aligned}
     w_n&=\frac{a_{n+1}-\alpha a_n}{a_{n+1}-\overline\alpha a_n}
        =\frac{\overline z_n}{z_n},\\
-    w_{n+1}&=\frac{\overline\alpha\,\overline z_n}{\alpha z_n}.
+    w_{n+1}&=\frac{\overline\alpha\,\overline z_n}{\alpha z_n}
   \end{aligned}
 \]
-$z_n$の距離が$r$倍されても,共役な二つの数の比ではその大きさが打ち消される.
+$z_n$の距離が$r$倍されても,共役な2つの数の比ではその大きさが打ち消される.
 また,\,$z_n$と$\overline z_n$の角度は逆向きに進むため,差の比では回転角が$-2\theta$となった.
 \textbf{元の数列の振幅が変わっていても,差の比は回転だけを表す}のである.
 
@@ -191,12 +191,12 @@ $z_n$の距離が$r$倍されても,共役な二つの数の比ではその大�
 \[
   b_n:\quad3,\frac{4}{3},\frac{1}{2},-2,3,\ldots
 \]
-と周期4になる.実際,\,$\alpha=1+i$だから$\frac{\overline\alpha}{\alpha}=-i$であり,\,$w_n$は4回で一周する.
+と周期4になる.実際,\,$\alpha=1+i$だから$\frac{\overline\alpha}{\alpha}=-i$であり,\,$w_n$は4回で1周する.
 一方,\,$\alpha^4=\overline\alpha^{\,4}=-4$なので,\,$a_{n+4}=-4a_n$である.元の数列自体は周期的ではない.
 
 比を使うときは零の項にも注意しよう.\,$a_n=0$では$b_n$を作れないが,元の漸化式は続けられる.
 零数列でない実数の数列なら$z_1\ne0$であり,\,$\alpha\ne0$よりすべての$z_n$も0ではない.
-従って,\,$\frac{\overline z_n}{z_n}$は$a_n=0$でも定義できる.
+したがって,\,$\frac{\overline z_n}{z_n}$は$a_n=0$でも定義できる.
 比の分母が0になることと,元の数列が定義できなくなることは別の問題である.
 
 \subsubsection{実数の角度で書き直す}
@@ -208,13 +208,13 @@ $z_n$の距離が$r$倍されても,共役な二つの数の比ではその大�
 \[
   b_{n+1}=r\frac{\sin(t_n+2\theta)}{\sin(t_n+\theta)}
 \]
-となる.従って$t_{n+1}=t_n+\theta$としてよい.分母が0でない範囲での表示である.
+となる.したがって$t_{n+1}=t_n+\theta$としてよい.分母が0でない範囲での表示である.
 $\frac{\sin(t+\theta)}{\sin t}=\cos\theta+\sin\theta\cot t$より,どの実数の$b_n$もこの形で表せる.
 一次分数型を角度を足す漸化式へ変えたことになる.
 本編\sectionref{節：三角関数型}の角度を倍にする漸化式との違いは,\,\sectionref*{節：角度を足す漸化式と,角度を倍にする漸化式}とも比べてみよう.
 
-\subsection{隣接二項から振幅を測る}\label{節：隣接二項から振幅を測る}
-$z_{n+1}=\alpha z_n$の絶対値の二乗を取ると,\,$|z_{n+1}|^2=q|z_n|^2$である.
+\subsection{隣接2項から振幅を測る}\label{節：隣接二項から振幅を測る}
+$z_{n+1}=\alpha z_n$の絶対値の2乗を取ると,\,$|z_{n+1}|^2=q|z_n|^2$である.
 これを元の項で書けば,
 \[
   \begin{aligned}
@@ -222,14 +222,14 @@ $z_{n+1}=\alpha z_n$の絶対値の二乗を取ると,\,$|z_{n+1}|^2=q|z_n|^2$�
     E_{n+1}&=qE_n
   \end{aligned}
 \]
-となる.従って$\frac{E_n}{q^{n-1}}$は$n$によらず一定であり,\,$q=1$なら$E_n$自体が不変量になる.
+となる.したがって$\frac{E_n}{q^{n-1}}$は$n$によらず一定であり,\,$q=1$なら$E_n$自体が不変量になる.
 また,
 \[
   E_n=\left(a_{n+1}+\frac{p}{2}a_n\right)^2
       +\left(q-\frac{p^2}{4}\right)a_n^2
 \]
 で,\,$q-\frac{p^2}{4}>0$である.
-一項ずつの絶対値が増減しても,隣接二項を組み合わせたこの量には単純な法則がある.
+1項ずつの絶対値が増減しても,隣接2項を組み合わせたこの量には単純な法則がある.
 $q=1$のとき,零数列を除いて$E_n$が一定となる曲線が,\,\sectionref*{節：特性方程式の解が実数でない場合と回転}で現れた楕円である.
 不変量の使い方は,本編の\sectionref{節：変わらない量を使う}へもつながる.
 
@@ -242,26 +242,26 @@ $C=D=0$なら,すべての項が0の数列である.それ以外では$R=\sqrt{C
 \[
   a_n=Rr^{n-1}\cos((n-1)\theta-\varphi)
 \]
-とまとまる.\,$\varphi$は波の位置をずらす角度(位相),\,$\theta$は一回で進む角度である.
+とまとまる.\,$\varphi$は波の位置をずらす角度(位相),\,$\theta$は1回で進む角度である.
 振幅$Rr^{n-1}$は,
 \[
   \begin{cases}
     0<r<1 & \text{減衰する},\\
     r=1 & \text{一定である},\\
-    r>1 & \text{増大する}.
+    r>1 & \text{増大する}
   \end{cases}
 \]
 これは$|a_n|\le Rr^{n-1}$という上限であり,各項の絶対値が同じ割合で変わるという意味ではない.
 
 三角関数の式でも,整数添字で周期的とは限らない.
 $r=1$かつ$\frac{\theta}{2\pi}$が有理数なら,\,$T\theta=2k\pi$となる正整数$T$と整数$k$が存在する.
-角度が一周の整数倍だけ進むので,\,$a_{n+T}=a_n$となる.
+角度が1周の整数倍だけ進むので,\,$a_{n+T}=a_n$となる.
 すべての項が0の数列を除けば,この2条件は必要でもある.先ほどの表し方の一意性を使って確かめよう.
 
 \bookterm{periodic}{周期性}の必要条件も示せる.周期$T$があるなら,
 \[
   A(\alpha^T-1)\alpha^{n-1}
-  +\overline A(\overline\alpha^{\,T}-1)\overline\alpha^{\,n-1}=0.
+  +\overline A(\overline\alpha^{\,T}-1)\overline\alpha^{\,n-1}=0
 \]
 先ほど示した表し方の一意性から,両係数が0となる.すべての項が0ではない実数の数列では$A,\overline A\ne0$なので,
 $\alpha^T=\overline\alpha^{\,T}=1$.したがって$r=1$,\,$\frac{\theta}{2\pi}$は有理数である.
@@ -272,7 +272,7 @@ $\alpha^T=\overline\alpha^{\,T}=1$.したがって$r=1$,\,$\frac{\theta}{2\pi}$�
   \alpha^m+\overline\alpha^{\,m}=2r^m\cos(m\theta),
   \qquad \alpha^m\overline\alpha^{\,m}=r^{2m}
 \]
-である.従って,元の一般項を代入すれば,
+である.したがって,元の一般項を代入すれば,
 \[
   \begin{aligned}
     a_{n+2m}&-2r^m\cos(m\theta)a_{n+m}\\
@@ -291,12 +291,12 @@ $\alpha^T=\overline\alpha^{\,T}=1$.したがって$r=1$,\,$\frac{\theta}{2\pi}$�
 \[
   a_{n+3}=a_{n+2}-a_{n+1}=-a_n
 \]
-と直接確かめられる.従って$a_{n+6}=a_n$であり,短い周期を見つける別解にもなる.
+と直接確かめられる.したがって$a_{n+6}=a_n$であり,短い周期を見つける別解にもなる.
 $\theta=\frac{\pi}{2}$なら$a_{n+2}=-r^2a_n$で,奇数番目と偶数番目がそれぞれ等比型になる.
 本編\sectionref{節：非隣接2項型}の添字を分ける方法と同じである.
 
 \subsection{階差から振動を調べる}\label{節：階差から振動を調べる}
-$b_n=\frac{a_n}{r^{n-1}}$に対する式を,添字を一つ戻して書くと,
+$b_n=\frac{a_n}{r^{n-1}}$に対する式を,添字を1つ戻して書くと,
 \[
   b_{n+1}-2\cos\theta\,b_n+b_{n-1}=0\quad(n\ge2)
 \]

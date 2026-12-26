@@ -2,7 +2,7 @@
 \subsection{応用}\label{節：応用}
 複数の解法を組み合わせる10題である.
 共通の分母,和と差,積や総和に着目し,変換する量と順番を選ぶ.
-以下,\,$n$は正の整数とし,必要なときは$S_n=\sum_{k=1}^{n}a_k$とおく.
+以下,\,$n$は正の整数とし,必要なときは$S_n=\sum_{k=1}^{n}a_k$と置く.
 
 \subsubsection{問題}\label{節：応用：問題}
 \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{practice-advanced}{problem}]
@@ -92,7 +92,7 @@
 \subsubsection{方針}\label{節：応用：方針}
 \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{practice-advanced}{hint}]
   % A1: 階乗で重みをそろえた総和
-  \item 総和の中の$\frac{a_k}{k!}$と,前項の係数$n+1$を同時に見ましょう.まず$b_n=\frac{a_n}{n!}$とおき,その部分和を消去します.得られる3項間\bookterm{recurrence}{漸化式}では,さらに$2^{n-1}$で割ります.
+  \item 総和の中の$\frac{a_k}{k!}$と,前項の係数$n+1$を同時に見ましょう.まず$b_n=\frac{a_n}{n!}$と置き,その部分和を消去します.得られる3項間\bookterm{recurrence}{漸化式}では,さらに$2^{n-1}$で割ります.
     % A2: 添字を含む分母と不動点
   \item 係数に$n$があるので,初めから一定の公比を探してもうまくいきません.まず$a_{n+1}-1$を計算し,その逆数を取ります.最後に$n$の一次式を加えて等比型にします.
     % A3: 三角形状の重みをもつ積
@@ -105,7 +105,7 @@
   \item \bookterm{logarithm}{対数}を取った後, $x_{n+1}-x_n$を新しい\bookterm{sequence}{数列}として扱います.また,\bookterm{logarithm}{対数}を取る前に$\frac{a_{n+1}}{a_n}$を作るルートもあります.
     % A7: 添字とともに動く基準点
   \item $a_n=n$を代入すると次項は$n+1$になります.
-    添字とともに動く数列を基準にし,\,$c_n=\frac{a_n}{n}$とおけば,その基準は一定の値$1$になります.
+    添字とともに動く数列を基準にし,\,$c_n=\frac{a_n}{n}$と置けば,その基準は一定の値$1$になります.
     同様に$a_n=-n$からは$-1$が現れます.その後$c_n=1,-1$からの差の比を作ります.
     % A8: 係数の和が0になる3項間関係
   \item 3つの係数を符号も含めて足すと$0$になります.式を隣接する項の差でまとめ,その\bookterm{difference}{階差}\bookterm{sequence}{数列}を\bookterm{ratio}{階比}型として解きます.最後の和には\bookterm{partial}{部分分数分解}を使います.
@@ -133,7 +133,7 @@
     % A3: 三角形状の重みをもつ積
   \item $\alpha=\frac{3+\sqrt5}{2},\quad
       \beta=\frac{3-\sqrt5}{2}$
-    とおくと,\bookterm{general}{一般項}は
+    と置くと,\bookterm{general}{一般項}は
     \[
       a_n=2^{\frac{\alpha^{n-1}-\beta^{n-1}}{\sqrt5}}
     \]
@@ -154,7 +154,7 @@
     である.
     % A6: 積の3項間関係と二重の階差
   \item $E_n=\frac{n(n-1)(2n-1)}6+2n-1$
-    とおくと,
+    と置くと,
     \[
       a_n=2^{E_n}
     \]
@@ -181,7 +181,7 @@
     \end{align*}
     である.
     % A10: 二つの平方が作る分数式
-  \item $E_n=n+1+2^{n-1}$ とおくと,\bookterm{general}{一般項}は
+  \item $E_n=n+1+2^{n-1}$ と置くと,\bookterm{general}{一般項}は
     \[
       a_n=\frac{2^{E_n}+1}{2^{E_n}-1}
     \]
@@ -196,9 +196,9 @@
       b_n=\frac{a_n}{n!},\qquad
       T_n=\sum_{k=1}^{n}b_k
     \]
-    とおく.両辺を$(n+1)!$で割れば,
+    と置く.両辺を$(n+1)!$で割れば,
     \[
-      b_{n+1}=4b_n-T_n,\qquad b_1=1.
+      b_{n+1}=4b_n-T_n,\qquad b_1=1
     \]
     これより$b_2=3$である.次の式では
     \[
@@ -213,13 +213,13 @@
     \[
       c_n=\frac{b_n}{2^{n-1}}
     \]
-    とおくと,
+    と置くと,
     \[
-      c_{n+2}-2c_{n+1}+c_n=0.
+      c_{n+2}-2c_{n+1}+c_n=0
     \]
     したがって$c_{n+1}-c_n$は一定である.初めの2項は$c_1=1$, $c_2=\frac{3}{2}$だから,
     \[
-      c_n=1+\frac{n-1}{2}=\frac{n+1}{2}.
+      c_n=1+\frac{n-1}{2}=\frac{n+1}{2}
     \]
     よって$b_n=(n+1)2^{n-2}$を$a_n=n!b_n$へ戻す.
     最初に両辺を割る変形から,総和型・重解型へと順に帰着させた.
@@ -227,7 +227,7 @@
   \item 分子と分母の係数を個別に計算するより,差を計算しよう.
     \[
       a_{n+1}-1
-      =\frac{a_n-1}{2+n(a_n-1)}.
+      =\frac{a_n-1}{2+n(a_n-1)}
     \]
     $a_1>1$であり, $a_n>1$ならば右辺も正である.したがって帰納的に$a_n>1$が成り立ち,元の分母も常に正となる.
 
@@ -235,23 +235,23 @@
     \[
       b_n=\frac{1}{a_n-1}
     \]
-    とおくと,
+    と置くと,
     \[
-      b_{n+1}=2b_n+n,\qquad b_1=1.
+      b_{n+1}=2b_n+n,\qquad b_1=1
     \]
     逆数を取ると分数型は消えるが,まだ等比型ではない.右辺の$n$を消すため,
     \[
       c_n=b_n+n+1
     \]
-    とおけば,
+    と置けば,
     \begin{align*}
       c_{n+1}
       &=2b_n+n+(n+1)+1\\
-      &=2(b_n+n+1)=2c_n.
+      &=2(b_n+n+1)=2c_n
     \end{align*}
     $c_1=3$だから$c_n=3\cdot2^{n-1}$であり,
     \[
-      b_n=3\cdot2^{n-1}-n-1.
+      b_n=3\cdot2^{n-1}-n-1
     \]
     逆数を戻して\bookterm{general}{一般項}を得る.なお, $b_1=1$で, $b_{n+1}=2b_n+n>0$なので,得られた式の分母も$0$にならない.
 
@@ -261,12 +261,12 @@
     $b_n$の式を$2^n$で割ると,
     \[
       \frac{b_{n+1}}{2^n}
-      -\frac{b_n}{2^{n-1}}=\frac{n}{2^n}.
+      -\frac{b_n}{2^{n-1}}=\frac{n}{2^n}
     \]
     したがって
     \[
       \frac{b_n}{2^{n-1}}
-      =1+\sum_{k=1}^{n-1}\frac{k}{2^k}.
+      =1+\sum_{k=1}^{n-1}\frac{k}{2^k}
     \]
     ここで
     \[
@@ -276,7 +276,7 @@
     だから総和は相殺し,
     \[
       \sum_{k=1}^{n-1}\frac{k}{2^k}
-      =2-\frac{n+1}{2^{n-1}}.
+      =2-\frac{n+1}{2^{n-1}}
     \]
     これから同じ$b_n$を得る.一次式を加える解法は,この相殺を\bookterm{auxiliary}{補助数列}の形で先に組み込んだものといえる.
     % A3: 三角形状の重みをもつ積
@@ -284,7 +284,7 @@
     \[
       x_n=\log_2a_n
     \]
-    とおける.\bookterm{logarithm}{対数}を取ると積が和になり,
+    と置ける.\bookterm{logarithm}{対数}を取ると積が和になり,
     \[
       x_{n+1}
       =n+\sum_{k=1}^{n}(n-k+1)x_k,
@@ -304,15 +304,15 @@
     \begin{align*}
       x_{n+1}-x_n
       &=1+\sum_{k=1}^{n-1}x_k+x_n\\
-      &=1+\sum_{k=1}^{n}x_k.
+      &=1+\sum_{k=1}^{n}x_k
     \end{align*}
     $n=1$でも$x_2-x_1=1+x_1$が成り立つので,この関係はすべての$n\ge1$で使える.さらに隣接する式の差を取ると,
     \[
-      x_{n+2}-2x_{n+1}+x_n=x_{n+1}.
+      x_{n+2}-2x_{n+1}+x_n=x_{n+1}
     \]
     したがって,
     \[
-      x_{n+2}-3x_{n+1}+x_n=0.
+      x_{n+2}-3x_{n+1}+x_n=0
     \]
     \bookterm{characteristic}{特性方程式}の2つの解を
     \[
@@ -322,73 +322,73 @@
     とすると, $\alpha+\beta=3$, $\alpha\beta=1$である.よって
     \[
       x_{n+2}-\beta x_{n+1}
-      =\alpha(x_{n+1}-\beta x_n).
+      =\alpha(x_{n+1}-\beta x_n)
     \]
     初期値$x_1=0$, $x_2=1$に合う形は
     \[
       x_n
       =\frac{\alpha^{n-1}-\beta^{n-1}}{\alpha-\beta}
-      =\frac{\alpha^{n-1}-\beta^{n-1}}{\sqrt5}.
+      =\frac{\alpha^{n-1}-\beta^{n-1}}{\sqrt5}
     \]
     この式は3項間の関係と2つの初期値を満たす.この漸化式では初めの2項から全項が決まるので,\,$x_n$に一致する.
-    $a_n=2^{x_n}$で戻す.指数は$0,1,3,8,21,\ldots$となり,重み付き総和の差を二回取ると巨大な積を避けられた.
+    $a_n=2^{x_n}$で戻す.指数は$0,1,3,8,21,\ldots$となり,重み付き総和の差を2回取ると巨大な積を避けられた.
     % A4: 非線形3項間式から階比を作る
   \item 各項の積の次数が$2$でそろい,各項は正なので,
     \[
       r_n=\frac{a_{n+1}}{a_n}
     \]
-    とおき,元の式を$a_na_{n+1}$で割ると,
+    と置き,元の式を$a_na_{n+1}$で割ると,
     \[
-      (n+r_n)r_{n+1}=(n+1)r_n.
+      (n+r_n)r_{n+1}=(n+1)r_n
     \]
     したがって,
     \[
       r_{n+1}=\frac{(n+1)r_n}{n+r_n},
-      \qquad r_1=2.
+      \qquad r_1=2
     \]
     ここで逆数$c_n=\frac{1}{r_n}$を取れば,
     \[
-      c_{n+1}=\frac{nc_n+1}{n+1}.
+      c_{n+1}=\frac{nc_n+1}{n+1}
     \]
     各$n$で$c_n=1$が変わらないことに注目して,
     \[
       d_n=c_n-1
     \]
-    とおくと,
+    と置くと,
     \[
-      d_{n+1}=\frac{n}{n+1}d_n,\qquad d_1=-\frac12.
+      d_{n+1}=\frac{n}{n+1}d_n,\qquad d_1=-\frac12
     \]
     よって積の相殺から
     \BookMathLayout{\[
         d_n=-\frac1{2n},\qquad
         c_n=\frac{2n-1}{2n},\qquad
-        r_n=\frac{2n}{2n-1}.
+        r_n=\frac{2n}{2n-1}
       \]}{
       \[
         \begin{aligned}
-          d_n&=-\frac1{2n},\\c_n&=\frac{2n-1}{2n},\\r_n&=\frac{2n}{2n-1}.
+          d_n&=-\frac1{2n},\\c_n&=\frac{2n-1}{2n},\\r_n&=\frac{2n}{2n-1}
         \end{aligned}
       \]
     }
     初項$a_1=1$に戻って,
     \[
-      a_n=\prod_{k=1}^{n-1}\frac{2k}{2k-1}.
+      a_n=\prod_{k=1}^{n-1}\frac{2k}{2k-1}
     \]
-    $m=n-1$とおくと分子は$2^m m!$である.分母の奇数の積については,
+    $m=n-1$と置くと分子は$2^m m!$である.分母の奇数の積については,
     \[
       (2m)!
       =(1\cdot3\cdots(2m-1))\,2^m m!
     \]
     なので,
     \[
-      a_n=\frac{4^m(m!)^2}{(2m)!}.
+      a_n=\frac{4^m(m!)^2}{(2m)!}
     \]
     $m=0$の空積は$1$なので初項も含む.最初の\bookterm{ratio}{階比}が決め手だった.
 
     \noindent \textbf{【別解】}\\
     逆数の式で,平行移動せず直接両辺に$n+1$を掛けてもよい.
     \[
-      (n+1)c_{n+1}-nc_n=1.
+      (n+1)c_{n+1}-nc_n=1
     \]
     したがって$e_n=nc_n$は公差$1$の\bookterm{arithmetic}{等差数列}であり, $e_1=\frac{1}{2}$から
     \[
@@ -400,13 +400,13 @@
     \[
       s_n=a_n+b_n,\qquad d_n=a_n-b_n
     \]
-    とおくと,
+    と置くと,
     \[
       s_{n+1}=2(n+1)s_n,\qquad s_1=2,
     \]
     \[
       d_{n+1}
-      =\frac{3d_n}{3+(n+1)d_n},\qquad d_1=1.
+      =\frac{3d_n}{3+(n+1)d_n},\qquad d_1=1
     \]
     $d_n>0$なら$d_{n+1}>0$であるから,帰納的に差は常に正となり,元の分母は$0$にならない.
 
@@ -416,24 +416,24 @@
     \]
     となる.よって
     \[
-      s_n=2^n n!.
+      s_n=2^n n!
     \]
-    一方,差の式の逆数を取って$c_n=\frac{1}{d_n}$とおけば,
+    一方,差の式の逆数を取って$c_n=\frac{1}{d_n}$と置けば,
     \[
-      c_{n+1}=c_n+\frac{n+1}{3},\qquad c_1=1.
+      c_{n+1}=c_n+\frac{n+1}{3},\qquad c_1=1
     \]
     したがって,
     \BookMathLayout{\begin{align*}
         c_n
         &=1+\frac13\sum_{k=1}^{n-1}(k+1)\\
         &=1+\frac{(n-1)(n+2)}6
-        =\frac{n^2+n+4}{6}.
+        =\frac{n^2+n+4}{6}
       \end{align*}}{
       \[
         \begin{aligned}
           c_n&=1+\frac13\sum_{k=1}^{n-1}(k+1)\\
           &=1+\frac{(n-1)(n+2)}6\\
-          &=\frac{n^2+n+4}6.
+          &=\frac{n^2+n+4}6
         \end{aligned}
       \]
     }
@@ -446,15 +446,15 @@
 
     和と差にはそれぞれに適した解法を使える.
     % A6: 積の3項間関係と二重の階差
-  \item 正値の条件を使って$x_n=\log_2a_n$とおくと,
+  \item 正値の条件を使って$x_n=\log_2a_n$と置くと,
     \BookMathLayout{\[
         x_{n+2}-2x_{n+1}+x_n=2n+1,
-        \qquad x_1=1,\quad x_2=4.
+        \qquad x_1=1,\quad x_2=4
       \]}{
       \[
         \begin{aligned}
           x_{n+2}-2x_{n+1}+x_n&=2n+1,\\
-          x_1&=1,\quad x_2=4.
+          x_1&=1,\quad x_2=4
         \end{aligned}
       \]
     }
@@ -462,45 +462,45 @@
     \[
       d_n=x_{n+1}-x_n
     \]
-    とおけば,
+    と置けば,
     \[
-      d_{n+1}-d_n=2n+1,\qquad d_1=3.
+      d_{n+1}-d_n=2n+1,\qquad d_1=3
     \]
     $2n+1=(n+1)^2-n^2$なので,
     \[
-      d_n=3+(n^2-1)=n^2+2.
+      d_n=3+(n^2-1)=n^2+2
     \]
     さらにもう一度\bookterm{difference}{階差}を加えて,
     \BookMathLayout{\begin{align*}
         x_n
         &=1+\sum_{k=1}^{n-1}(k^2+2)\\
         &=1+\frac{n(n-1)(2n-1)}6+2(n-1)\\
-        &=\frac{n(n-1)(2n-1)}6+2n-1.
+        &=\frac{n(n-1)(2n-1)}6+2n-1
       \end{align*}}{
       \[
         \begin{aligned}
           x_n&=1+\sum_{k=1}^{n-1}(k^2+2)\\
           &=1+\frac{n(n-1)(2n-1)}6\\
           &\quad+2(n-1)\\
-          &=\frac{n(n-1)(2n-1)}6+2n-1.
+          &=\frac{n(n-1)(2n-1)}6+2n-1
         \end{aligned}
       \]
     }
     最後に$a_n=2^{x_n}$と戻せばよい.
 
-    付加項は$n$に依存するが,二重の\bookterm{difference}{階差}なら二回の和で解ける.
+    付加項は$n$に依存するが,二重の\bookterm{difference}{階差}なら2回の和で解ける.
     \bookterm{characteristic}{特性方程式}より先に左辺の構造を見た.
 
     \noindent \textbf{【別解】}\\
-    $r_n=\frac{a_{n+1}}{a_n}$とおき,元の式を$a_na_{n+1}$で割ると,
+    $r_n=\frac{a_{n+1}}{a_n}$と置き,元の式を$a_na_{n+1}$で割ると,
     \[
-      r_{n+1}=2^{2n+1}r_n,\qquad r_1=8.
+      r_{n+1}=2^{2n+1}r_n,\qquad r_1=8
     \]
     これは\bookterm{ratio}{階比}型なので,
     \begin{align*}
       r_n
       &=2^{\,3+\sum_{k=1}^{n-1}(2k+1)}\\
-      &=2^{\,n^2+2}.
+      &=2^{\,n^2+2}
     \end{align*}
     もう一度比を掛け合わせて,
     \[
@@ -514,54 +514,54 @@
     \[
       c_n=\frac{a_n}{n}
     \]
-    とおくと,
+    と置くと,
     \[
       c_{n+1}
       =\frac{(n+1)c_n+1}{c_n+n+1},
-      \qquad c_1=3.
+      \qquad c_1=3
     \]
     $c_n>1$なら分母は正であり,
     \[
-      c_{n+1}-1=\frac{n(c_n-1)}{c_n+n+1}>0.
+      c_{n+1}-1=\frac{n(c_n-1)}{c_n+n+1}>0
     \]
     したがって全項$c_n>1$が成り立ち,元の分母も正となる.
 
     この式で$c_n=1,-1$を代入すると,次の項も同じ値になる.そこで,それぞれとの差を計算すると,
     \[
       c_{n+1}+1
-      =\frac{(n+2)(c_n+1)}{c_n+n+1}.
+      =\frac{(n+2)(c_n+1)}{c_n+n+1}
     \]
     同じ分母が消えるように,
     \[
       b_n=\frac{c_n-1}{c_n+1}
     \]
-    とおけば,
+    と置けば,
     \[
-      b_{n+1}=\frac{n}{n+2}b_n,\qquad b_1=\frac12.
+      b_{n+1}=\frac{n}{n+2}b_n,\qquad b_1=\frac12
     \]
     よって,
     \[
       b_n
       =\frac12\prod_{k=1}^{n-1}\frac{k}{k+2}
-      =\frac{1}{n(n+1)}.
+      =\frac{1}{n(n+1)}
     \]
     $c_n=\frac{1+b_n}{1-b_n}$だから,
     \[
-      c_n=\frac{n(n+1)+1}{n(n+1)-1}.
+      c_n=\frac{n(n+1)+1}{n(n+1)-1}
     \]
     最後に$a_n=nc_n$で戻す.両辺を割る変形から分数型,\bookterm{ratio}{階比}型へ順に変えた.
 
     \noindent \textbf{【別解】}\\
-    $c_n$の式から$u_n=\frac{1}{c_n-1}$とおいてもよい.
+    $c_n$の式から$u_n=\frac{1}{c_n-1}$と置いてもよい.
     \[
-      u_{n+1}=\frac{n+2}{n}u_n+\frac1n.
+      u_{n+1}=\frac{n+2}{n}u_n+\frac1n
     \]
     定数$\frac{1}{2}$を加えると,
     \[
       u_{n+1}+\frac12
-      =\frac{n+2}{n}\left(u_n+\frac12\right).
+      =\frac{n+2}{n}\left(u_n+\frac12\right)
     \]
-    $u_1=\frac{1}{2}$から, $u_n+\frac{1}{2}=\frac{n(n+1)}{2}$を得る.二つの不動点との差の比を取る方法と,一つの不動点との差の逆数を取ってから定数を加える方法が,同じ答えを与える.
+    $u_1=\frac{1}{2}$から, $u_n+\frac{1}{2}=\frac{n(n+1)}{2}$を得る.\,2つの不動点との差の比を取る方法と,\,1つの不動点との差の逆数を取ってから定数を加える方法が,同じ答えを与える.
     % A8: 係数の和が0になる3項間関係
   \item 係数は$n$に依存するため,\bookterm{constant}{定数係数}の\bookterm{characteristic}{特性方程式}型ではない.一方,
     \[
@@ -573,11 +573,11 @@
       &(n+2)(n+4)(a_{n+2}-a_{n+1})\\
       &\qquad=(n+1)(n+3)(a_{n+1}-a_n)
     \end{align*}
-    とまとめられる.ここで$d_n=a_{n+1}-a_n$とおけば,
+    とまとめられる.ここで$d_n=a_{n+1}-a_n$と置けば,
     \[
       d_{n+1}
       =\frac{(n+1)(n+3)}{(n+2)(n+4)}d_n,
-      \qquad d_1=1.
+      \qquad d_1=1
     \]
     2つの比に分けて掛け合わせると,
     \begin{align*}
@@ -585,7 +585,7 @@
       &=\prod_{k=1}^{n-1}
       \frac{k+1}{k+2}\frac{k+3}{k+4}\\
       &=\frac2{n+1}\frac4{n+3}
-      =\frac8{(n+1)(n+3)}.
+      =\frac8{(n+1)(n+3)}
     \end{align*}
     次に元の\bookterm{sequence}{数列}を求めるには,この\bookterm{difference}{階差}を足す.
     \[
@@ -597,7 +597,7 @@
       &=4\sum_{k=1}^{n-1}
       \left(\frac1{k+1}-\frac1{k+3}\right)\\
       &=4\left(\frac12+\frac13
-      -\frac1{n+1}-\frac1{n+2}\right).
+      -\frac1{n+1}-\frac1{n+2}\right)
     \end{align*}
     整理すると解答の式となり,\,$n=1$でも$a_1=0$に合う.
     \bookterm{difference}{階差}の\bookterm{ratio}{階比}を解き,最後に和で戻した.
@@ -615,7 +615,7 @@
     \[
       x_n=\log_2a_n,\qquad y_n=\log_2b_n
     \]
-    とおくと,
+    と置くと,
     \[
       \begin{cases}
         x_{n+1}=2x_n+y_n+2n+1,\\
@@ -628,7 +628,7 @@
     \]
     を使う.足し算では$n$の項が消えて,
     \[
-      s_{n+1}=3s_n,\qquad s_1=2,
+      s_{n+1}=3s_n,\qquad s_1=2
     \]
     引き算では
     \[
@@ -640,14 +640,14 @@
     \]
     なので,
     \[
-      d_n=2(n^2-1).
+      d_n=2(n^2-1)
     \]
     したがって,
     \[
       x_n=\frac{s_n+d_n}{2}=3^{n-1}+n^2-1,
     \]
     \[
-      y_n=\frac{s_n-d_n}{2}=3^{n-1}-n^2+1.
+      y_n=\frac{s_n-d_n}{2}=3^{n-1}-n^2+1
     \]
     指数に戻して答えを得る.\bookterm{logarithm}{対数}型から連立型へつながった.
 
@@ -656,26 +656,26 @@
     \[
       P_n=a_nb_n,\qquad R_n=\frac{a_n}{b_n}
     \]
-    とおくと,
+    と置くと,
     \BookMathLayout{
       \[
         \begin{aligned}
           P_{n+1}&=P_n^3,\quad P_1=4,\\
-          R_{n+1}&=2^{4n+2}R_n,\quad R_1=1.
+          R_{n+1}&=2^{4n+2}R_n,\quad R_1=1
         \end{aligned}
       \]
     }{
       \[
         \begin{aligned}
           P_{n+1}&=P_n^3,\quad P_1=4,\\
-          R_{n+1}&=2^{4n+2}R_n,\quad R_1=1.
+          R_{n+1}&=2^{4n+2}R_n,\quad R_1=1
         \end{aligned}
       \]
     }
     よって,
     \[
       P_n=2^{\,2\cdot3^{n-1}},\qquad
-      R_n=2^{\,2(n^2-1)}.
+      R_n=2^{\,2(n^2-1)}
     \]
     正値を使って$a_n=\sqrt{P_nR_n}$, $b_n=\sqrt{\frac{P_n}{R_n}}$と戻せば同じ答えになる.\bookterm{logarithm}{対数}の和と差は,元の\bookterm{sequence}{数列}の積と商に対応する.
     % A10: 二つの平方が作る分数式
@@ -683,12 +683,12 @@
     \BookMathLayout{\[
         a_{n+1}-1=\frac{2^{n+1}(a_n-1)^2}{D_n},
         \qquad
-        a_{n+1}+1=\frac{2(a_n+1)^2}{D_n}.
+        a_{n+1}+1=\frac{2(a_n+1)^2}{D_n}
       \]}{
       \[
         \begin{aligned}
           a_{n+1}-1&=\frac{2^{n+1}(a_n-1)^2}{D_n},\\
-          a_{n+1}+1&=\frac{2(a_n+1)^2}{D_n}.
+          a_{n+1}+1&=\frac{2(a_n+1)^2}{D_n}
         \end{aligned}
       \]
     }
@@ -696,9 +696,9 @@
     \[
       b_n=\frac{a_n-1}{a_n+1}
     \]
-    とおくと,
+    と置くと,
     \[
-      b_{n+1}=2^n b_n^2,\qquad b_1=\frac18.
+      b_{n+1}=2^n b_n^2,\qquad b_1=\frac18
     \]
     次の項が定義できる条件も確かめる.
     $D_n=(a_n+1)^2(1-2^nb_n^2)$なので,次項が定まるには$2^nb_n^2<1$が要る.
@@ -716,34 +716,34 @@
     \]
     となる.帰納法で全項が定まり,逆数と\bookterm{logarithm}{対数}も使える.
 
-    \par\smallskip\noindent\textbf{【対数で二乗を一次に変える】}\par\nopagebreak[4]
-    次に$x_n=-\log_2b_n$とおけば,
+    \par\smallskip\noindent\textbf{【対数で2乗を一次に変える】}\par\nopagebreak[4]
+    次に$x_n=-\log_2b_n$と置けば,
     \[
-      x_{n+1}=2x_n-n,\qquad x_1=3.
+      x_{n+1}=2x_n-n,\qquad x_1=3
     \]
-    $n$の一次式を消すため$y_n=x_n-n-1$とおくと,
+    $n$の一次式を消すため$y_n=x_n-n-1$と置くと,
     \[
-      y_{n+1}=2y_n,\qquad y_1=1.
+      y_{n+1}=2y_n,\qquad y_1=1
     \]
     よって$x_n=n+1+2^{n-1}=E_n$であり,
     \[
-      b_n=2^{-E_n}.
+      b_n=2^{-E_n}
     \]
     $a_n=\frac{1+b_n}{1-b_n}$と戻して答えを得る.
-    比と\bookterm{logarithm}{対数}で,分数と二乗を順に消した.
+    比と\bookterm{logarithm}{対数}で,分数と2乗を順に消した.
 
     \par\smallskip\noindent\textbf{【別解：$2$の累乗を掛ける】}\par\nopagebreak[4]
     同じ比を\bookterm{logarithm}{対数}なしで整理する.
-    $c_n=2^{n+1}b_n$とおくと,
+    $c_n=2^{n+1}b_n$と置くと,
     \[
       c_{n+1}=2^{n+2}\cdot2^n b_n^2
-        =(2^{n+1}b_n)^2=c_n^2.
+        =(2^{n+1}b_n)^2=c_n^2
     \]
     $2^{n+1}$を掛けたのは,\,$2^{n+2}\cdot2^n=(2^{n+1})^2$となり,\,$c_{n+1}=c_n^2$の形にできるためである.
-    $c_1=\frac{1}{2}$なので,二乗を繰り返すと
+    $c_1=\frac{1}{2}$なので,\,2乗を繰り返すと
     \[
       c_n=2^{-2^{n-1}},\qquad
-      b_n=2^{-n-1-2^{n-1}}.
+      b_n=2^{-n-1-2^{n-1}}
     \]
     元の$a_n$へ戻せば,同じ答えを得る.
     \par\smallskip
