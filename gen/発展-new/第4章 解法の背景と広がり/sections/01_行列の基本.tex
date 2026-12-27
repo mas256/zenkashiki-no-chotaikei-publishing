@@ -80,7 +80,7 @@ $A$は$x,y$を$2x+y,x+2y$へ移す規則を表す.
   \begin{pmatrix}x\\y\end{pmatrix}
   =\begin{pmatrix}px+qy\\rx+sy\end{pmatrix}
 \]
-と定める.連立式$x'=px+qy,\ y'=rx+sy$を積1つにまとめたもので,\,$x',y'$は$A$を掛けた後の値を表す.
+と定める.連立式$x'=px+qy,\ y'=rx+sy$を積1つにまとめたもので,\,$x',y'$は行列を掛けた後の値を表す.
 このように行列を掛けてベクトルを移す操作を一次変換という.
 
 また,成分ごとに展開すれば
@@ -230,8 +230,8 @@ $I$を\textbf{\bookterm{identity}{単位行列}}という.
   \end{aligned}
 \]
 本編の等比型への帰着と同じく,一定の倍数で変わる部分に分ければ,大きな累乗も計算できる.
-図では,定数倍される2つのベクトルを$\boldsymbol v,\boldsymbol w$,
-一般の方向の例を$\boldsymbol u=(1,0)$として描く.
+図では,定数倍される2つのベクトルを$\boldsymbol{u}_1,\boldsymbol{u}_2$,
+一般の方向の例を$\boldsymbol{v}=(1,0)$として描く.
 \BookFigEigen
 
 一般に,\,2つの異なる\bookterm{eigenvalue}{固有値}$\lambda_1,\lambda_2$に対応する\bookterm{eigenvector}{固有ベクトル}$\boldsymbol{u}_1,\boldsymbol{u}_2$があれば,どんな2成分のベクトルも
@@ -251,9 +251,9 @@ $k=0$のときは元の分解式を使い,\,$k\ge1$で\bookterm{eigenvalue}{固�
 
 \subsection{行ベクトルと左固有ベクトル}
 
-数を横に並べた$L=(\alpha,\beta)$を\textbf{\bookterm{row-vector}{行ベクトル}}という.
+数を横に並べた$(u,v)$を\textbf{\bookterm{row-vector}{行ベクトル}}という.
 \bookterm{column-vector}{列ベクトル}$\boldsymbol{\ell}$を横に並べ直す操作を\textbf{\bookterm{transpose}{転置}}といい,\,$\boldsymbol{\ell}^{\mathsf T}$と書く.
-たとえば$\boldsymbol{\ell}=\begin{pmatrix}\alpha\\\beta\end{pmatrix}$なら,\,$\boldsymbol{\ell}^{\mathsf T}=(\alpha,\beta)$である.
+たとえば$\boldsymbol{\ell}=\begin{pmatrix}u\\v\end{pmatrix}$なら,\,$\boldsymbol{\ell}^{\mathsf T}=(u,v)$である.
 行列の転置も,行と列を入れ替える操作であり,\,$A^{\mathsf T}$と書く.
 \[
   \begin{pmatrix}p&q\\r&s\end{pmatrix}^{\mathsf T}
@@ -261,8 +261,8 @@ $k=0$のときは元の分解式を使い,\,$k\ge1$で\bookterm{eigenvalue}{固�
 \]
 \bookterm{row-vector}{行ベクトル}と\bookterm{column-vector}{列ベクトル}の積は,対応する成分を掛けて足す.
 \[
-  (\alpha,\beta)\begin{pmatrix}x\\y\end{pmatrix}
-  =\alpha x+\beta y
+  (u,v)\begin{pmatrix}x\\y\end{pmatrix}
+  =ux+vy
 \]
 \bookterm{row-vector}{行ベクトル}を\bookterm{matrix}{行列}に掛けるときは,\bookterm{matrix}{行列}の各列との積を横に並べる.
 たとえば,先ほどの$A$について
@@ -273,14 +273,14 @@ $k=0$のときは元の分解式を使い,\,$k\ge1$で\bookterm{eigenvalue}{固�
   \end{aligned}
 \]
 である.
-一般に,\,0でない\bookterm{row-vector}{行ベクトル}$L$が$LA=\lambda L$を満たすとき,\,$L$を\textbf{\bookterm{left-eigen}{左固有ベクトル}}という.
-この場合,\bookterm{column-vector}{列ベクトル}$\boldsymbol{v}$から作った数$L\boldsymbol{v}$は,\,$A$を掛けた後には
+一般に,\,0でない\bookterm{row-vector}{行ベクトル}$\boldsymbol{\ell}^{\mathsf T}$が$\boldsymbol{\ell}^{\mathsf T}A=\lambda\boldsymbol{\ell}^{\mathsf T}$を満たすとき,\,$\boldsymbol{\ell}^{\mathsf T}$を\textbf{\bookterm{left-eigen}{左固有ベクトル}}という.
+この場合,\bookterm{column-vector}{列ベクトル}$\boldsymbol{v}$から作った数$\boldsymbol{\ell}^{\mathsf T}\boldsymbol{v}$は,\,$A$を掛けた後には
 \[
-  L(A\boldsymbol{v})=(LA)\boldsymbol{v}
-  =\lambda L\boldsymbol{v}
+  \boldsymbol{\ell}^{\mathsf T}(A\boldsymbol{v})=(\boldsymbol{\ell}^{\mathsf T}A)\boldsymbol{v}
+  =\lambda\boldsymbol{\ell}^{\mathsf T}\boldsymbol{v}
 \]
 となる.
-たとえば$L=(1,\,1)$なら,\,$x+y$という和が$A$を掛けるたびに$3$倍される.
+たとえば$\boldsymbol{\ell}^{\mathsf T}=(1,\,1)$なら,\,$x+y$という和が$A$を掛けるたびに$3$倍される.
 \bookterm{eigenvector}{固有ベクトル}は定数倍になる\bookterm{column-vector}{列ベクトル}を表し,\bookterm{left-eigen}{左固有ベクトル}は定数倍になる量を取り出す係数を表す.
 
 \subsection{行列式と固有値}
