@@ -92,7 +92,7 @@
 \subsubsection{方針}\label{節：応用：方針}
 \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{practice-advanced}{hint}]
   % A1: 階乗で重みをそろえた総和
-  \item 総和の中の$\frac{a_k}{k!}$と,前項の係数に含まれる$n+1$を同時に見ましょう.まず$b_n=\frac{a_n}{n!}$と置き,その部分和を消去します.得られる3項間\bookterm{recurrence}{漸化式}では,さらに$2^{n-1}$で割ります.
+  \item 総和の中の$\frac{a_k}{k!}$と,前項の係数に含まれる$n+1$の両方に注目しましょう.まず$b_n=\frac{a_n}{n!}$と置き,その部分和を消去します.得られる3項間\bookterm{recurrence}{漸化式}では,さらに$2^{n-1}$で割ります.
     % A2: 添字を含む分母と不動点
   \item 係数に$n$があるので,初めから一定の公比を探してもうまくいきません.まず$a_{n+1}-1$を計算し,その逆数を取ります.最後に$n$の一次式を加えて等比型にします.
     % A3: 三角形状の重みをもつ積
@@ -489,7 +489,7 @@
     最後に$a_n=2^{x_n}$と戻せばよい.
 
     付加項は$n$に依存するが,二重の\bookterm{difference}{階差}なら2回の和で解ける.
-    \bookterm{characteristic}{特性方程式}より先に左辺の構造を見た.
+    \bookterm{characteristic}{特性方程式}を使う前に,左辺の形に注目した.
 
     \noindent \textbf{【別解】}\\
     $r_n=\frac{a_{n+1}}{a_n}$と置き,元の式を$a_na_{n+1}$で割ると,
@@ -603,13 +603,14 @@
     \bookterm{difference}{階差}の\bookterm{ratio}{階比}を解き,最後に和で戻した.
 
     \noindent \textbf{【別解】}\\
-    \bookterm{difference}{階差}の式に両辺の係数を掛ける形のまま,
+    \bookterm{difference}{階差}の漸化式の分母を払うと,
     \[
       (n+2)(n+4)d_{n+1}
       =(n+1)(n+3)d_n
     \]
-    から$e_n=(n+1)(n+3)d_n$は一定で,$e_1=8$から$d_n=\frac{8}{(n+1)(n+3)}$を得る.
-    積で残る因子を\bookterm{auxiliary}{補助数列}へ組み込んだ.
+    となるので,$e_n=(n+1)(n+3)d_n$は一定である.
+    $e_1=8$から$d_n=\frac{8}{(n+1)(n+3)}$を得る.
+    積の計算で最後に残る因子を,初めから\bookterm{auxiliary}{補助数列}に入れておく方法である.
     % A9: 掛け算で結び付いた二つの数列
   \item 各項は正なので,
     \[
@@ -679,7 +680,7 @@
     \]
     正値を使って$a_n=\sqrt{P_nR_n}$, $b_n=\sqrt{\frac{P_n}{R_n}}$と戻せば同じ答えになる.\bookterm{logarithm}{対数}の和と差は,元の\bookterm{sequence}{数列}の積と商に対応する.
     % A10: 二つの平方が作る分数式
-  \item 分子だけを展開すると構造が見えにくくなる.分母を$D_n$と書けば,
+  \item 分子だけを展開すると構造が分かりにくくなる.分母を$D_n$と書けば,
     \BookMathLayout{\[
         a_{n+1}-1=\frac{2^{n+1}(a_n-1)^2}{D_n},
         \qquad
