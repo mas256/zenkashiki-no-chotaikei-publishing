@@ -102,7 +102,7 @@
     % A5: 和と差で異なる構造が現れる連立
   \item 2式に共通する部分と,符号だけが違う部分を分けます.和は係数が$n$に依存する\bookterm{ratio}{階比}型で,差は逆数を取ると\bookterm{difference}{階差}型になります.
     % A6: 積の3項間関係と二重の階差
-  \item \bookterm{logarithm}{対数}を取った後, $\Delta x_n=x_{n+1}-x_n$を新しい\bookterm{sequence}{数列}として扱います.また,\bookterm{logarithm}{対数}を取る前に$\frac{a_{n+1}}{a_n}$を作るルートもあります.
+  \item \bookterm{logarithm}{対数}を取って$x_n=\log_2a_n$と置きます.次に,\,$\Delta x_n=x_{n+1}-x_n$を新しい\bookterm{sequence}{数列}として扱います.また,\bookterm{logarithm}{対数}を取る前に$\frac{a_{n+1}}{a_n}$を作るルートもあります.
     % A7: 添字とともに動く基準点
   \item $a_n=n$を代入すると次項は$n+1$になります.
     添字とともに動く数列を基準にし,\,$c_n=\frac{a_n}{n}$と置けば,その基準は一定の値$1$になります.
@@ -346,27 +346,27 @@
       r_{n+1}=\frac{(n+1)r_n}{n+r_n},
       \qquad r_1=2
     \]
-    ここで逆数$c_n=\frac{1}{r_n}$を取れば,
+    ここで逆数$b_n=\frac{1}{r_n}$を取れば,
     \[
-      c_{n+1}=\frac{nc_n+1}{n+1}
+      b_{n+1}=\frac{nb_n+1}{n+1}
     \]
-    各$n$で$c_n=1$が変わらないことに注目して,
+    各$n$で$b_n=1$が変わらないことに注目して,
     \[
-      d_n=c_n-1
+      c_n=b_n-1
     \]
     と置くと,
     \[
-      d_{n+1}=\frac{n}{n+1}d_n,\qquad d_1=-\frac12
+      c_{n+1}=\frac{n}{n+1}c_n,\qquad c_1=-\frac12
     \]
     よって積の相殺から
     \BookMathLayout{\[
-        d_n=-\frac1{2n},\qquad
-        c_n=\frac{2n-1}{2n},\qquad
+        c_n=-\frac1{2n},\qquad
+        b_n=\frac{2n-1}{2n},\qquad
         r_n=\frac{2n}{2n-1}
       \]}{
       \[
         \begin{aligned}
-          d_n&=-\frac1{2n},\\c_n&=\frac{2n-1}{2n},\\r_n&=\frac{2n}{2n-1}
+          c_n&=-\frac1{2n},\\b_n&=\frac{2n-1}{2n},\\r_n&=\frac{2n}{2n-1}
         \end{aligned}
       \]
     }
@@ -388,11 +388,11 @@
     \noindent \textbf{【別解】}\\
     逆数の式で,平行移動せず直接両辺に$n+1$を掛けてもよい.
     \[
-      (n+1)c_{n+1}-nc_n=1
+      (n+1)b_{n+1}-nb_n=1
     \]
-    したがって$e_n=nc_n$は公差$1$の\bookterm{arithmetic}{等差数列}であり, $e_1=\frac{1}{2}$から
+    したがって$e_n=nb_n$は公差$1$の\bookterm{arithmetic}{等差数列}であり, $e_1=\frac{1}{2}$から
     \[
-      e_n=n-\frac12,\qquad c_n=1-\frac1{2n}
+      e_n=n-\frac12,\qquad b_n=1-\frac1{2n}
     \]
     となる.\bookterm{fixed}{不動点}を引く方法と,添字を掛けて\bookterm{difference}{階差}を一定にする方法の両方が使える.
     % A5: 和と差で異なる構造が現れる連立
