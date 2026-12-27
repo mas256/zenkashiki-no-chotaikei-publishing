@@ -90,12 +90,45 @@
   演習では,問題・方針・答え・解説の順にたどり,解説から元の問題へ戻る.
   方針のない問題群(一部の例題と確認問題,計算と検算,操作を選ぶ練習)では,問題と解答を行き来する.
 
-  特に断りが無い限りは,\,$k,l,m,n$は1以上の整数,\,$a,b,c,d,p,q,r,s,t,u,v,x,y,\lambda$は実数として扱う.
-  また,\,$\alpha,\beta,\gamma,\delta$は方程式の解として扱う.
+  特に断りが無い限りは,\,$k,l,m,n$は1以上の整数,\,$a,b,c,d,p,q,r,s,t,u,v,x,y$は実数として扱う.
+  また,\,$\alpha,\beta,\gamma$は方程式の解として扱う.
   添字は$n\ge1$を基本とする.\,$a_0$から始める場合や,文字の範囲を変える場合は,その箇所で明示する.
   $z$は複素数として扱う.
   $\therefore\,,\because\,,\Rightarrow\,,\Leftrightarrow$は左から順に「したがって」「なぜならば」「左側が成り立つならば右側が成り立つ」「同値である」を意味する.
   加えて,\,$\cdots$や$\vdots$は途中を省略する時に用いる.
+
+  \paragraphbf{文字の主な意味}
+  本書では,次の文字を主に表の意味で使う.表の右の列は,説明のある節の番号である.
+  まだ習っていない言葉もあるので,初めは読み飛ばし,途中で意味を忘れたときに戻ってくるとよい.
+  \begin{center}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{p{0.23\linewidth}|>{\raggedright}p{0.49\linewidth}|l}
+      数列&主な意味&参照\\ \hline
+      $b_n,c_n$&\bookterm{auxiliary}{補助数列}.連立型では$a_n$と組になる\bookterm{sequence}{数列}&\ref{節：補助数列}\\
+      $d_n$&\bookterm{difference}{階差}$a_{n+1}-a_n$&\ref{節：階差型}\\
+      $\Delta a_n,\Delta^2a_n$&階差と,階差の階差&\ref{節：隣接多項型}\\
+      $S_n$&初項から第$n$項までの和&\ref{節：総和型}\\
+      $h_n$&両辺を割って係数を1にする数列&\ref{節：変数係数の一次型}\\
+      $v_n$&元の\bookterm{recurrence}{漸化式}を満たす数列&\ref{節：変数係数の一次型}\\
+      $F_n$&フィボナッチ数列&\ref{節：隣接3項型}
+    \end{tabular}
+  \end{center}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{p{0.23\linewidth}|>{\raggedright}p{0.49\linewidth}|l}
+      式や数&主な意味&参照\\ \hline
+      $n$&項の番号&\ref{節：数列と漸化式}\\
+      $k$&和や積を取るときの番号&\ref{節：階差型}\\
+      $p,q$&漸化式の係数や定数項&\ref{節：特性方程式型}\\
+      $f(n)$&漸化式に現れる$n$の式&\ref{節：階差型}\\
+      $g(n)$&\bookterm{addend}{付加項}を消す\bookterm{fixed-function}{不動関数}&\ref{節：階差等比複合型}\\
+      $L$&元の漸化式を満たす定数&\ref{節：隣接3項型}\\
+      $A,B,C,D$&\bookterm{general}{一般項}に現れる,初めの項から決まる定数&\ref{節：隣接3項型}\\
+      $r,\theta$&\bookterm{polar}{極形式}の絶対値と\bookterm{argument}{偏角}&\ref{節：特性方程式の解が虚数の場合}\\
+      $\lambda$&行列の\bookterm{eigenvalue}{固有値}や,置き換えた数列の公比&\ref{節：行列の基本}
+    \end{tabular}
+  \end{center}
+  同じ文字を別の意味で使うときは,その箇所で明示する.
 
   \BookImport{f-9a5fad2d9422}
 \end{bookcolumns}
