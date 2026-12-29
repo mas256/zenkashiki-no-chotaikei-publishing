@@ -72,6 +72,12 @@
   left=5pt,right=3pt,top=3pt,bottom=3pt,
   before skip=6pt,after skip=6pt}
 
+% 答案の書き方の例。下書きと見分けられるように、細い枠で囲む。
+\newtcolorbox{bookanswer}{breakable,sharp corners,
+  colback=white,colframe=black!55,boxrule=0.5pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,parbox=false,
+  before skip=6pt,after skip=6pt}
+
 \definecolor{shadecolor}{gray}{0.80}
 
 
@@ -288,6 +294,7 @@
 {
   \group_begin:
   \booktermcuesfalse
+  \cs_set_eq:NN \BookPrereq \use_none:n
   \cs_if_exist:cTF { r@#2 }
   {
     \bookref_format:n {#2}
@@ -302,6 +309,10 @@
 \NewDocumentCommand{\sectionref}{s m}
 { \IfBooleanTF{#1}{\headingref*{#2}}{\headingref{#2}} }
 \ExplSyntaxOff
+
+% 見出しに付ける前提の印。目次・しおりにも載せ、相互参照の表示では省く。
+\DeclareRobustCommand{\BookPrereq}[1]{\nobreak{\normalfont\small〔#1〕}}
+\pdfstringdefDisableCommands{\def\BookPrereq#1{〔#1〕}}
 
 % 紙面の幅で改行位置だけを切り替える。第1引数は本編、第2引数はスマホ版。
 \newcommand{\BookMathLayout}[2]{\ifdefined\BookMobile#2\else#1\fi}

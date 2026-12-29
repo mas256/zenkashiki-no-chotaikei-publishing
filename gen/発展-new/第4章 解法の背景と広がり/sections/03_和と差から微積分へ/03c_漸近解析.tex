@@ -1,7 +1,9 @@
 % BOOK-FILE-ID: f-e93c60d1b7a4
-\section{漸近解析：誤差の縮み方}\label{節：漸近解析}
+\BookSectionMark{漸近解析：誤差の縮み方}
+\section{漸近解析：誤差の縮み方\BookPrereq{数学III}}\label{節：漸近解析}
 
 \subsection{ニュートン法の誤差}
+この節では,二階微分や積分,極限など数学IIIの内容を使う.初めて読むときは飛ばしてもよい.
 \sectionref{節：ニュートン法}では,\BookMathLayout{\,}{\\}%
 $a_{n+1}=\frac12\left(a_n+\frac{2}{a_n}\right)$の$\sqrt2$への誤差がほぼ2乗された.
 一般の\bookterm{newton}{ニュートン法}でも,誤差が2乗の定数倍以下になる条件を調べよう.
@@ -62,7 +64,7 @@ $g(\alpha)=0$, $g'(\alpha)\ne0$とし,\,$g(x)=0$の解$\alpha$の近くで$g$は
   N'(\alpha)
   =\left.\frac{g(x)g''(x)}{g'(x)^2}\right|_{x=\alpha}=0
 \]
-つまり,解のところでは一次のずれが消え,次の誤差は2乗の定数倍以下になる.
+\BookMathLayout{\par\pagebreak\noindent}{}つまり,解のところでは一次のずれが消え,次の誤差は2乗の定数倍以下になる.
 二次の項まで消えると,さらに速く近づく場合がある.\footnote{例えば$g(x)=x+x^3$で$g(x)=0$の解$0$の近くでは,\,$N(x)=\frac{2x^3}{1+3x^2}$となり,誤差は三次の大きさになる.\,$g(x)=x$なら1回で解に移る.}
 公比が一定の等比型と違い,\bookterm{newton}{ニュートン法}では誤差が小さいほど残る割合も小さくなる.
 
