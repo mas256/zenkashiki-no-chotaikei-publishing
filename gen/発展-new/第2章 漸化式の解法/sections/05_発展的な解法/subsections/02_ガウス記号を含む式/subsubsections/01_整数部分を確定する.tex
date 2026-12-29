@@ -36,8 +36,9 @@
 
 \bookpart{example-gauss-role-1}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-1}{hint}]
-  \item 整数$a_n$に対して,平方根の中身を$(a_n+2)^2$と$(a_n+3)^2$で挟みます.
-    まず各項が0以上の整数であることを確かめましょう.
+  \item まず数項を計算し,\,1項進むごとにいくつ増えるかを予想します.
+    その予想を確かめるために,整数$a_n$に対して,平方根の中身を$(a_n+2)^2$と$(a_n+3)^2$で挟みます.
+    初めに,各項が0以上の整数であることを確かめましょう.
 \end{enumerate}
 
 \bookpart{example-gauss-role-1}{answer}
@@ -49,7 +50,18 @@
 
 \bookpart{example-gauss-role-1}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-1}{solution}]
-  \item 初項と漸化式から,帰納的に各項は0以上の整数となる.
+  \item 初めの数項を計算すると,
+    \[
+      \begin{aligned}
+        a_2&=\left\lfloor\sqrt{10}\right\rfloor=3,\\
+        a_3&=\left\lfloor\sqrt{26}\right\rfloor=5,\\
+        a_4&=\left\lfloor\sqrt{50}\right\rfloor=7
+      \end{aligned}
+    \]
+    となり,\,2ずつ増えている.
+    そこで,平方根の整数部分がいつも$a_n+2$になることを示す.
+
+    初項と漸化式から,帰納的に各項は0以上の整数となる.
     0以上の整数$x$について,
     \[
       (x+2)^2\le x^2+4x+5<(x+3)^2

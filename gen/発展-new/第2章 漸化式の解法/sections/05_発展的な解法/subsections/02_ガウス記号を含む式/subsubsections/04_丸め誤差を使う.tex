@@ -29,7 +29,8 @@ $a_{n+1}=\lfloor\alpha a_n\rfloor$のように,無理数を掛けてから切り
 \bookpart{example-gauss-role-5}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-5}{hint}]
   \item $\alpha=1+\sqrt2$と置き,\,$\alpha^2=2\alpha+1$を使います.
-    整数から正の1未満の誤差を引く形にして,\bookterm{floor}{ガウス記号}の値を確定しましょう.
+    \bookterm{floor}{ガウス記号}がなければ$a_{n+2}=2a_{n+1}+a_n$となるので,まず数項を計算し,両辺がどれだけずれるかを調べましょう.
+    次に,整数から正の1未満の誤差を引く形にして,\bookterm{floor}{ガウス記号}の値を確定しましょう.
 \end{enumerate}
 
 \bookpart{example-gauss-role-5}{answer}
@@ -46,13 +47,36 @@ $a_{n+1}=\lfloor\alpha a_n\rfloor$のように,無理数を掛けてから切り
 
 \bookpart{example-gauss-role-5}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-5}{solution}]
-  \item $\alpha=1+\sqrt2>2$と置く.正整数$a_n$から次の項も正整数となる.
+  \item $\alpha=1+\sqrt2>2$と置くと,\,$\alpha^2=2\alpha+1$である.
+    もしガウス記号がなければ,\,$a_{n+1}=\alpha a_n$だから,
+    \[
+      \begin{aligned}
+        a_{n+2}=\alpha^2a_n&=2\alpha a_n+a_n\\
+        &=2a_{n+1}+a_n
+      \end{aligned}
+    \]
+    となるはずである.しかし,実際の数項は
+    \[
+      1,\ 2,\ 4,\ 9,\ 21,\ 50,\ \ldots
+    \]
+    である.左辺と右辺を比べてみよう.
+    \[
+      \begin{array}{r|cccc}
+        n&1&2&3&4\\ \hline
+        a_{n+2}&4&9&21&50\\
+        2a_{n+1}+a_n&5&10&22&51
+      \end{array}
+    \]
+    いつも左辺が1だけ小さい.切り捨てた分のずれは,毎回ちょうど1になるらしい.
+    このことを,捨てた部分に名前を付けて示す.
+
+    正整数$a_n$から次の項も正整数となる.
     また,\,$\alpha a_n$は無理数なので,
     \[
       \varepsilon_n=\alpha a_n-a_{n+1}
     \]
     は$0<\varepsilon_n<1$を満たす.
-    $\alpha^2=2\alpha+1$を使うと,
+    ここでも$\alpha^2=2\alpha+1$を使うと,
     \begin{align*}
       \alpha a_{n+1}
       &=\alpha(\alpha a_n-\varepsilon_n)\\
@@ -62,7 +86,8 @@ $a_{n+1}=\lfloor\alpha a_n\rfloor$のように,無理数を掛けてから切り
     \[
       M_n-1<\alpha a_{n+1}<M_n
     \]
-    より$a_{n+2}=M_n-1$.\bookterm{initial}{初期条件}は$a_2=\lfloor1+\sqrt2\rfloor=2$である.
+    より$a_{n+2}=M_n-1$となり,予想は正しかった.
+    \bookterm{initial}{初期条件}は$a_2=\lfloor1+\sqrt2\rfloor=2$である.
 
     定数項を消すため$b_n=a_n-\frac12$と置くと,
     \[

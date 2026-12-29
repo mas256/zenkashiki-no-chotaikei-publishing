@@ -59,7 +59,8 @@
 
 \bookpart{example-gauss-role-2}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-2}{hint}]
-  \item \bookterm{difference}{階差}を足し,$\lfloor\sqrt k\rfloor$の和にします.
+  \item まず数項を計算し,\bookterm{difference}{階差}に同じ値が何個ずつ続くかを調べます.
+    次に階差を足し,$\lfloor\sqrt k\rfloor$の和にします.
     $k=1,2$で値がともに1であることを使い,和の範囲を合わせましょう.
 \end{enumerate}
 
@@ -73,7 +74,21 @@
 
 \bookpart{example-gauss-role-2}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-2}{solution}]
-  \item \bookterm{difference}{階差}を足すと,
+  \item 初めの数項と,その\bookterm{difference}{階差}を並べると,
+    \[
+      \setlength{\arraycolsep}{3.5pt}
+      \begin{array}{r|cccccccc}
+        \text{数列}&2&3&5&7&9&11&13&16\\ \hline
+        \text{階差}&1&2&2&2&2&2&3&\cdots
+      \end{array}
+    \]
+    となる.2は5個続いていて,\booknavref{証明：ガウス型の群数列}{命題1}の$2k+1$個と合う.
+    ところが,1は3個ではなく1個しかない.
+    階差が$\lfloor\sqrt3\rfloor$から始まり,$\lfloor\sqrt1\rfloor$と$\lfloor\sqrt2\rfloor$が抜けているからである.
+    抜けた2つの和は$1+1=2$で,ちょうど初項に等しい.
+    初項をこの2つの和に置き換えれば,抜けた所が埋まる.
+
+    実際に階差を足すと,
     \[
       a_n=2+\sum_{k=3}^{n+1}\lfloor\sqrt k\rfloor
       =\sum_{k=1}^{n+1}\lfloor\sqrt k\rfloor

@@ -38,7 +38,8 @@
 
 \bookpart{example-gauss-role-7}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-7}{hint}]
-  \item 偶奇で式を分け,\,$d_n=a_{n+1}-a_n$を考えます.
+  \item まず数項を計算し,階差$d_n=a_{n+1}-a_n$を並べて規則を予想します.
+    次に,偶奇で式を分けます.
     $d_{2k}$と$d_{2k+1}$が$d_k+1$になることを示し,群ごとに足しましょう.
 \end{enumerate}
 
@@ -53,6 +54,17 @@
 \bookpart{example-gauss-role-7}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-7}{solution}]
   \item $n\ge2$では2つの添字は1以上$n-1$以下なので,\bookterm{sequence}{数列}は順に定義できる.
+    初めの数項と,その階差を並べると,
+    \[
+      \setlength{\arraycolsep}{3.5pt}
+      \begin{array}{r|cccccccc}
+        \text{数列}&2&5&9&13&18&23&28&33\\ \hline
+        \text{階差}&3&4&4&5&5&5&5&\cdots
+      \end{array}
+    \]
+    となる.\,3が1個,\,4が2個,\,5が4個と,個数が2倍になりながら続いている.
+    この規則を示す.
+
     偶奇で分けると,\,$k\ge1$について,
     \[
       \begin{aligned}
