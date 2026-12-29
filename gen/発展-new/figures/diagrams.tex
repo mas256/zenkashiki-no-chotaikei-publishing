@@ -180,6 +180,19 @@
       }
   }}
 
+\newcommand{\BookFigSixthRoots}{\BookGraph{$\alpha$を掛けるたびに,点は$60$度ずつ回る}{
+
+    \draw[->](-3,0)--(3.2,0)node[right]{実軸};\draw[->](0,-2.6)--(0,2.8)node[above]{虚軸};
+    \draw[thin,gray](0,0)circle(2);
+    \foreach \k in {0,1,2,3,4,5}{\coordinate(P\k)at({60*\k}:2);}
+    \draw[thin](P0)--(P1)--(P2)--(P3)--(P4)--(P5)--cycle;
+    \draw[dashed](0,0)--(P0)(0,0)--(P1);
+    \draw[->,thick](.55,0)arc(0:60:.55);\node at(1.28,.36){$60^\circ$};
+    \foreach \k in {0,...,5}{\fill(P\k)circle(2.3pt);}
+    \node[below right]at(P0){$\alpha^6=1$};\node[above right]at(P1){$\alpha$};\node[above left]at(P2){$\alpha^2$};
+    \node[below left]at(P3){$\alpha^3=-1$};\node[below left]at(P4){$\alpha^4$};\node[below right]at(P5){$\alpha^5$};
+  }}
+
 \newcommand{\BookFigComplexRoots}{\BookGraph{特性方程式の解の累乗は回転と伸縮の繰り返しになる}{
 
     \draw[->](-3.5,0)--(3.2,0)node[right]{実軸};\draw[->](0,-2.7)--(0,3.15)node[above]{虚軸};
