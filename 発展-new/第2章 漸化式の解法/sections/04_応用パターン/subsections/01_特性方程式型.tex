@@ -22,16 +22,20 @@
     \end{array}
   \]
   という式を考える.
-  これによって$b_n=a_n-\alpha$という$b_n$に関する等比型漸化式が得られる.
-  あとは$\alpha$について
-  \[
-    \alpha=p\alpha+q
-  \]
-  を解き,
-  \[
-    a_{n+1}-\alpha=p(a_n-\alpha)
-  \]
-  として等比型に帰着させ,一般項を得る.
+  まず$\alpha$を求めると,
+  \begin{align*}
+    &\alpha=p\alpha+q\\
+    &\therefore \quad \alpha=\frac{q}{1-p}
+  \end{align*}
+  次に$b_n=a_n-\alpha$と置けば,もとの漸化式は公比$p$,初項$a_1-\alpha$の等比型漸化式に帰着する.
+  \begin{align*}
+    &b_{n+1}=pb_n\\
+    &\therefore \quad b_n=b_1p^{n-1}\\
+     &\therefore \quad a_n=(a_1-\alpha)p^{n-1}+\alpha\\
+     &\therefore \quad a_n=\left(a_1-\frac{q}{1-p}\right)p^{n-1}\\
+     &\qquad\qquad+\frac{q}{1-p}
+  \end{align*}
+  以上より一般項を得る.
 
   $a_n=\alpha$なら$a_{n+1}=\alpha$となり,数列の値は変わらない.
   このような値$\alpha$を\bookterm{fixed}{不動点}という.
@@ -221,15 +225,7 @@
     &\alpha=p\alpha+q\\
     &\therefore \quad \alpha=\frac{q}{1-p}
   \end{align*}
-  その後は,$b_n=a_n-\alpha$と置けば,もとの漸化式は公比$p$,初項$a_1-\alpha$の等比型漸化式に帰着する.
-  \begin{align*}
-    &b_{n+1}=pb_n\\
-    &\therefore \quad b_n=b_1p^{n-1}\\
-     &\therefore \quad a_n=(a_1-\alpha)p^{n-1}+\alpha\\
-     &\therefore \quad a_n=\left(a_1-\frac{q}{1-p}\right)p^{n-1}\\
-     &\qquad\qquad+\frac{q}{1-p}
-  \end{align*}
-  以上より一般項を得る.
+  その後は,本節の最初に示したように,$b_n=a_n-\alpha$と置いて等比型に帰着させ,一般項を得る.
   
   この式変形の図形的意味を考えてみよう.
   少々突飛な発想だが,

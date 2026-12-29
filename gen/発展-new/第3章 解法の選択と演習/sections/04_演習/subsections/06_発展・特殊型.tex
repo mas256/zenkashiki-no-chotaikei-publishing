@@ -252,12 +252,12 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
   \item 展開すると,交差項が$3(u+u^{-1})$であることが分かります.
     初項を$2+2^{-1}$と表し,指数を毎回3倍にする候補を作ります.
     % E11
-  \item 余弦の倍角公式で,角度を毎回2倍にする候補を作ります.
+  \item $\cos$の倍角公式で,角度を毎回2倍にする候補を作ります.
     3回倍にした角度と元の角度との差が$2\pi$の整数倍になることを調べます.
     % E12
-  \item 正接の倍角公式を使います.
+  \item $\tan$の倍角公式を使います.
     候補の角度が$\frac{\pi}{2}$に$\pi$の整数倍を加えた値になるかを,
-    整数の偶奇で判断します.次の角度でも正接が定義できれば,\bookterm{recurrence}{漸化式}の分母も$0$になりません.
+    整数の偶奇で判断します.次の角度でも$\tan$が定義できれば,\bookterm{recurrence}{漸化式}の分母も$0$になりません.
     % E13
   \item $a_{n+1}\pm\sqrt3$の分子は平方になります.比を取って$b_{n+1}=b_n^2$を導きます.
     $b_1<0$なので,\bookterm{logarithm}{対数}を取らずにべき乗の形を帰納法で確かめます.
@@ -271,7 +271,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     $a_{n+1}-2=(a_n-2)(a_n+2)$から下からの評価を作ります.
 \end{enumerate}
 
-\subsubsection{答え}\label{節：発展・特殊型：答え}
+\subsubsection{解答}\label{節：発展・特殊型：答え}
 \begin{enumerate}[label=\textbf{問\arabic*.},leftmargin=3.8em,format=\bookitems{practice-special}{answer}]
   % E1
   \item (1)
@@ -364,7 +364,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     \[
       a_n=\tan\left(2^{n-1}\frac{\pi}{5}\right)
     \]
-    すべての項で正接が定義でき,\bookterm{recurrence}{漸化式}の分母も$0$にならない.
+    すべての項で$\tan$が定義でき,\bookterm{recurrence}{漸化式}の分母も$0$にならない.
     \par\smallskip\noindent
     (2) 周期の最小値は$4$である.
     % E13
@@ -511,7 +511,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
       \end{array}
     \]
     初項$1$からは$1,3,2,0,1,\ldots$と進む.
-    次は一意に決まるためこの4値を繰り返し,答えの\bookterm{general}{一般項}となる.
+    次は一意に決まるためこの4値を繰り返し,解答の\bookterm{general}{一般項}となる.
     4値が異なるので最小周期は$4$である.取り得る値を先に絞った.
     % E4
   \item \textbf{(1)~4項型から\bookterm{difference}{階差}へ.}
@@ -634,7 +634,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     \]
     と置ける.\,$a_1=1$から$C=1$であり,
     $a_2=0$から$D=-1$である.
-    よって答えの\bookterm{general}{一般項}を得る.\bookterm{trigonometric}{三角関数}の絶対値は$1$以下なので,
+    よって解答の\bookterm{general}{一般項}を得る.\bookterm{trigonometric}{三角関数}の絶対値は$1$以下なので,
     \[
       |a_n|\le2\left(\frac1{\sqrt2}\right)^{n-1}\longrightarrow0
     \]
@@ -656,7 +656,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     \[
       b_{2k-1}=k,\qquad b_{2k}=k-\frac12
     \]
-    逆数を取って答えの\bookterm{general}{一般項}を得る.
+    逆数を取って解答の\bookterm{general}{一般項}を得る.
 
     \smallskip
     \textbf{(2)~部分列から\bookterm{limit}{極限}へ.}
@@ -713,14 +713,14 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     $-3a_n$の項が交差項を正確に打ち消すため,同じ対称式の形を保って次へ進める.
     % E11
   \item \textbf{(1)~倍角から候補を作る.}
-    \sectionref{節：三角関数型}の余弦の倍角公式を使う.
+    \sectionref{節：三角関数型}の$\cos$の倍角公式を使う.
     $\theta_n=2^{n-1}\frac{2\pi}{7}$と置き,
     $A_n=\cos\theta_n$とすれば,
     \[
       A_{n+1}=\cos(2\theta_n)=2A_n^2-1
     \]
     初項も一致するので,帰納法により$a_n=A_n$である.
-    角度から解を作っており,余弦の値から角度を一意に決めたのではない.
+    角度から解を作っており,\,$\cos$の値から角度を一意に決めたのではない.
 
     \smallskip
     \textbf{(2)~1周の差を比べる.}
@@ -740,7 +740,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     3つの値は異なり,周期の最小値は$3$である.
     % E12
   \item \textbf{(1)~2つの分母を確認する.}
-    \sectionref{節：三角関数型}の正接の倍角公式から,
+    \sectionref{節：三角関数型}の$\tan$の倍角公式から,
     \[
       \theta_n=2^{n-1}\frac\pi5,\qquad A_n=\tan\theta_n
     \]
@@ -764,7 +764,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     となる.初項も一致するから,帰納法で$a_n=A_n$を得る.
 
     \smallskip
-    \textbf{(2)~正接の周期と角度の差.}
+    \textbf{(2)~$\tan$の周期と角度の差.}
     4回進めると,
     \[
       \theta_{n+4}-\theta_n=3\cdot2^{n-1}\pi
@@ -775,7 +775,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
       \tan\frac\pi5,\quad \tan\frac{2\pi}{5},\quad
       -\tan\frac\pi5,\quad -\tan\frac{2\pi}{5}
     \]
-    である.\,$0<\frac\pi5<\frac{2\pi}{5}<\frac\pi2$で正接は狭義に増加するから,
+    である.\,$0<\frac\pi5<\frac{2\pi}{5}<\frac\pi2$で$\tan$は狭義に増加するから,
     この4つは異なる.よって周期の最小値は$4$である.
     % E13
   \item \textbf{(1)~正値を確かめる.}
@@ -850,7 +850,7 @@ $\lfloor x\rfloor$は$x$を超えない最大の整数を表す.
     ここでの\bookterm{general}{一般項}は,調べた初項に限って使える.
     % E15
   \item \textbf{(1)~初項による振る舞い.}
-    代入すると答えの表を得る.\,$c=-1,2$は初めから定\bookterm{sequence}{数列},\,$c=-2,0$は数項後に$2$で一定になる.
+    代入すると解答の表を得る.\,$c=-1,2$は初めから定\bookterm{sequence}{数列},\,$c=-2,0$は数項後に$2$で一定になる.
 
     \smallskip
     \textbf{(2)~初項に合う表示.}
