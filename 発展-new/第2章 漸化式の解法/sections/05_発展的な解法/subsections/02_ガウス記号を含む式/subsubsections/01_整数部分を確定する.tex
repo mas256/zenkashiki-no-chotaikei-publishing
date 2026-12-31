@@ -1,7 +1,7 @@
 % BOOK-FILE-ID: f-c645fd39fc8a
-\subsubsection{整数部分を確定する}\label{節：整数部分を確定する}
+\subsection{整数部分を確定する}\label{節：整数部分を確定する}
 ガウス記号があると,そのままでは式変形ができない.
-まず考えたいのは,ガウス記号の中身の整数部分を確定させて,記号そのものを外してしまうことである.
+まず考えたいのは,ガウス記号の中身の整数部分を確定させて,記号を外してしまうことである.
 整数$k$と実数$x$に対しては
 \[
   \lfloor k+x\rfloor=k+\lfloor x\rfloor
@@ -11,7 +11,7 @@
   \lfloor a_n+\sqrt3\rfloor=a_n+1
 \]  
 という式変形によってガウス記号を外せる.
-根号が含まれる場合では,その値に近い平方数2つのうち,小さい方の平方数の平方根の正の方を外に出せば整数だけの式にすることができる.
+根号が含まれる場合は,根号の中身を前後の平方数で挟む.小さい方の平方数の正の平方根を外に出せば,整数だけの式にすることができる.
 
 \begin{bookpoint}
   \textbf{POINT}\par
@@ -24,33 +24,45 @@
     \BookMathLayout{            \[
         a_1=1,\qquad
         a_{n+1}=\left\lfloor\sqrt{a_n^2+4a_n+5}\right\rfloor
-        \quad(n\ge1).
+        \quad(n\ge1)
       \]}{            \[
         \begin{aligned}
           a_1&=1,\\
           a_{n+1}&=\left\lfloor\sqrt{a_n^2+4a_n+5}\right\rfloor
-          \\              &\quad(n\ge1).
+          \\              &\quad(n\ge1)
         \end{aligned}
       \]}
 \end{enumerate}
 
 \bookpart{example-gauss-role-1}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-1}{hint}]
-  \item 整数$a_n$に対して,平方根の中身を$(a_n+2)^2$と$(a_n+3)^2$で挟みます.
-    まず各項が非負整数であることを確かめましょう.
+  \item まず数項を計算し,1項進むごとにいくつ増えるかを予想します.
+    その予想を確かめるために,整数$a_n$に対して,平方根の中身を$(a_n+2)^2$と$(a_n+3)^2$で挟みます.
+    初めに,各項が0以上の整数であることを確かめましょう.
 \end{enumerate}
 
 \bookpart{example-gauss-role-1}{answer}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-1}{answer}]
   \item \[
-      a_n=2n-1\quad(n\ge1).
+      a_n=2n-1\quad(n\ge1)
     \]
 \end{enumerate}
 
 \bookpart{example-gauss-role-1}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-1}{solution}]
-  \item 初項と漸化式から,帰納的に各項は非負整数となる.
-    非負整数$x$について,
+  \item 初めの数項を計算すると,
+    \[
+      \begin{aligned}
+        a_2&=\left\lfloor\sqrt{10}\right\rfloor=3,\\
+        a_3&=\left\lfloor\sqrt{26}\right\rfloor=5,\\
+        a_4&=\left\lfloor\sqrt{50}\right\rfloor=7
+      \end{aligned}
+    \]
+    となり,2ずつ増えている.
+    そこで,平方根の整数部分がいつも$a_n+2$になることを示す.
+
+    初項と漸化式から,帰納的に各項は0以上の整数となる.
+    0以上の整数$x$について,
     \[
       (x+2)^2\le x^2+4x+5<(x+3)^2
     \]

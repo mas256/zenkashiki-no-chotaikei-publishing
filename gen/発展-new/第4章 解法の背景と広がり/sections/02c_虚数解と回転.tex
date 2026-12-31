@@ -1,0 +1,239 @@
+% BOOK-FILE-ID: f-8d27c5f1a36e
+\section{虚数解と回転}\label{節：虚数解と回転}
+第一部では,特性方程式の解が虚数になる場合を残してきた.\footnote{$i$は$i^2=-1$を満たす数である.虚数や共役については\sectionref{節：複素数を平面に表す}を参照.}
+一次分数型でも,連立型でも,隣接3項間型でも,特性方程式は二次方程式である.だから,どの型でも虚数解が現れることがある.
+型ごとに解いていくこともできるが,ここでは,まず3つを並べてみよう.
+
+\paragraphbf{3つの数列を並べる}
+1つ目は連立型である.
+\[
+  \begin{cases}
+    a_{n+1}=a_n-b_n\\
+    b_{n+1}=a_n+b_n
+  \end{cases}
+  \qquad a_1=2,\quad b_1=1
+\]
+$a_n$は$2,1,-2,-6,-8,-4,8,\ldots$と動く.
+
+2つ目は隣接3項間型である.
+\[
+  a_1=1,\quad a_2=3,\quad a_{n+2}=2a_{n+1}-2a_n
+\]
+こちらは$1,3,4,2,-4,-12,-16,\ldots$となる.
+
+3つ目は一次分数型である.
+\[
+  a_1=\frac12,\quad a_{n+1}=\frac{a_n+1}{1-a_n}
+\]
+こちらは$\frac12,3,-2,-\frac13,\frac12,\ldots$となり,\,4項で元に戻る.
+
+どれも,正になったり負になったりしながら,行ったり来たりしている.
+特性方程式を立てると,\,1つ目と2つ目は$x^2-2x+2=0$,\,3つ目は$x^2+1=0$となり,解は$1\pm i$と$\pm i$である.
+式の形は違うのに,どれも解が虚数で,動き方もよく似ている.なぜだろうか.
+まずは,連立型から考えよう.
+
+\subsection{連立型：符号が入れ替わる場合}\label{節：符号が入れ替わる場合}
+\sectionref{節：連立型}の和と差で分けた例では,\,2つの式の係数がきれいに入れ替わっていた.
+では,入れ替わる係数の片方だけ符号が違ったらどうだろうか.
+\[
+  \begin{cases}
+    a_{n+1}=a_n-b_n\\
+    b_{n+1}=a_n+b_n
+  \end{cases}
+\]
+足すと$a_{n+1}+b_{n+1}=2a_n$,引くと$a_{n+1}-b_{n+1}=-2b_n$となり,どちらもうまくいかない.
+こういうときこそ実験である.\,$a_1=1,\ b_1=0$から始めてみよう.
+\[
+  \begin{array}{c|cccccc}
+    n&1&2&3&4&5&6\\ \hline
+    a_n&1&1&0&-2&-4&-4\\
+    b_n&0&1&2&2&0&-4
+  \end{array}
+\]
+符号が行ったり来たりしている.先ほど並べた数列と同じ動き方である.
+
+ならば,重みに虚数を使ってみよう.\,$a_n+b_n i$を考えると,
+\begin{align*}
+  a_{n+1}+b_{n+1}i
+  &=(a_n-b_n)+(a_n+b_n)i\\
+  &=(1+i)a_n+(i-1)b_n\\
+  &=(1+i)(a_n+b_n i)
+\end{align*}
+となり,公比$1+i$の等比型になった.
+最後の変形では$i-1=i(1+i)$を使っている.
+
+一般に,
+\[
+  \begin{cases}
+    a_{n+1}=pa_n-qb_n\\
+    b_{n+1}=qa_n+pb_n
+  \end{cases}
+\]
+では,
+\[
+  a_{n+1}+b_{n+1}i=(p+qi)(a_n+b_n i)
+\]
+が成り立つ.
+$a_n,b_n$が実数なら,この1つの式だけで両方が求まる.実部が$a_n$,虚部が$b_n$だからである.
+重みを2組用意しなくても,虚数の重みなら1組で足りる.\footnote{もう1組の重みは$(1,-i)$であり,\,$a_n-b_n i$は公比$p-qi$の等比型になる.実数の場合,これは上の式の共役にすぎない.}
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  係数の入れ替わりが対称なら$a_n+b_n$と$a_n-b_n$,片方の符号だけが変わるなら$a_n+b_n i$を作る.
+\end{bookpoint}
+
+\paragraphbf{位置・座標・傾き}
+もう一度,初めに実験した式に戻ろう.
+\[
+  a_{n+1}=a_n-b_n,\qquad b_{n+1}=a_n+b_n
+\]
+複素数$a_n+b_n i$を,点$P_n(a_n,b_n)$で表してみる.公比$1+i$を掛けると,点はどう動くだろうか.
+\[
+  \begin{aligned}
+    &(1+i)(a_n+b_n i)\\
+    &\quad=(a_n+b_n i)+i(a_n+b_n i)
+  \end{aligned}
+\]
+後ろの$i(a_n+b_n i)=-b_n+a_n i$が表す点は,\,$P_n$を原点のまわりに$90$度回した点である.
+元の点と,それを$90$度回した点を足すのだから,行き先は正方形の対角線の端になる.
+対角線は辺と$45$度の角をなし,長さは辺の$\sqrt2$倍である.
+つまり,\,$P_n$は毎回$\frac\pi4$\footnote{$\frac\pi4$は$45^\circ$を表す.この角度の表し方(弧度法)については\sectionref{節：三角関数}を参照.}回りながら,原点からの距離を$\sqrt2$倍にしていく.
+$a_1=2,\ b_1=1$から始めてみよう.
+\BookFigRotation
+
+$P_n$の$x$座標は,
+\[
+  2,\ 1,\ -2,\ -6,\ -8,\ \ldots
+\]
+と動く.\,$b_n$を消去すれば,\,$x$座標は$a_{n+2}=2a_{n+1}-2a_n$を満たす.隣接3項間型である.
+$y$座標も,同じ漸化式を満たす.初めに並べた2つ目の数列$1,3,4,2,-4,\ldots$は,この$y$座標である.
+行ったり来たりする動きは,回る点の座標の動きだったのだ.
+
+では,原点と$P_n$を結ぶ直線の傾き$t_n=\frac{b_n}{a_n}$はどうだろうか.
+$a_n,a_{n+1}$が0でなければ,
+\[
+  t_{n+1}=\frac{a_n+b_n}{a_n-b_n}=\frac{1+t_n}{1-t_n}
+\]
+となる.\booknavref{節：一次分数型}{一次分数型}ではないか.
+$t_1=\frac12$なので,初めに並べた3つ目の数列になる.
+点は遠ざかっていくのに,傾きは4回で元に戻る.
+$\frac\pi4$を4回足せば$\pi$で,直線の向きが同じになるからである.
+
+位置を考えれば連立型,\,1つの座標だけを考えれば隣接3項間型,傾きを考えれば一次分数型になる.
+3つの型は,\,1つの点の動きを,別々の量で表したものだったのである.
+
+では,掛ける数が$1+i$でないときも,同じように解けるだろうか.
+隣接3項間型,一次分数型の順に考えよう.
+
+\BookImport{f-0497b0842775}
+
+\BookImport{f-7e2c5d9a04b6}
+
+\subsection{3つの型を1つにまとめる}\label{節：3つの型を1つにまとめる}
+3つの型を順に解いてきた.どの型でも,最後には複素数を掛けて回る点が現れた.
+\sectionref*{節：符号が入れ替わる場合}の例では,\,1つの点の位置・座標・傾きが,\,3つの型になっていた.
+係数がほかの値でも,同じようにまとめられるだろうか.
+
+一般の連立型から始めよう.\,$p,q,r,s$は実数とする.
+\[
+  \begin{cases}
+    a_{n+1}=pa_n+qb_n\\
+    b_{n+1}=ra_n+sb_n
+  \end{cases}
+\]
+比$c_n=\frac{a_n}{b_n}$を取ると,分母が0でない範囲で
+\[
+  c_{n+1}=\frac{pa_n+qb_n}{ra_n+sb_n}=\frac{pc_n+q}{rc_n+s}
+\]
+となり,一次分数型が現れる.
+その特性方程式$rx^2+(s-p)x-q=0$の解が,虚数$\alpha,\overline\alpha$になる場合を考えよう.
+
+2つの実数$a_n,b_n$を,\,1つの複素数
+\[
+  z_n=a_n-\overline\alpha b_n
+\]
+にまとめる.\,1つ進めると,
+\[
+  \begin{aligned}
+    z_{n+1}&=(pa_n+qb_n)-\overline\alpha(ra_n+sb_n)\\
+    &=(p-r\overline\alpha)a_n+(q-s\overline\alpha)b_n
+  \end{aligned}
+\]
+となる.\,$\overline\alpha$は特性方程式の解だから,\,$q=r\overline\alpha^{\,2}+(s-p)\overline\alpha$であり,
+\[
+  q-s\overline\alpha=r\overline\alpha^{\,2}-p\overline\alpha=-\overline\alpha(p-r\overline\alpha)
+\]
+と書ける.したがって,
+\[
+  z_{n+1}=(p-r\overline\alpha)z_n
+\]
+となる.\textbf{どの係数でも,\,1つの複素数の等比型になった.}
+この1つの式から,\,3つの型の一般項がすべて求まる.
+\begin{itemize}
+  \item 連立型では,\,$a_n$と$b_n$の両方を求める.\,$\alpha=u+vi$と書けば
+    \[
+      z_n=(a_n-ub_n)+vb_n i
+    \]
+    なので,虚部から$b_n$が,続いて実部から$a_n$が求まる.
+  \item 隣接3項間型は,隣り合う2項を組にした連立型である.必要なのは片方の数列だけなので,虚部だけを求めればよい.具体的な計算は\sectionref*{節：連立型から複素数の等比型へ}で行う.
+  \item 一次分数型では,比$c_n$だけを求める.差の比は
+    \[
+      \frac{c_n-\alpha}{c_n-\overline\alpha}
+      =\frac{a_n-\alpha b_n}{a_n-\overline\alpha b_n}
+      =\frac{\overline{z_n}}{z_n}
+    \]
+    である.\,$z_n$と$\overline{z_n}$は絶対値が等しいので,割れば打ち消し合い,角度だけが残る.
+    虚数解の一次分数型で公比の絶対値がいつも1になったのは,このためである.
+\end{itemize}
+
+\bookproblemref{example-mobius-3}{2}{一次分数型の例題(2)}で確かめよう.
+$c_{n+1}=\frac{c_n-3}{c_n+1}$の分子と分母を,それぞれ$a_{n+1}=a_n-3b_n$, $b_{n+1}=a_n+b_n$とする.
+$\alpha=\sqrt3\,i$なので,\,$z_n=a_n+\sqrt3\,b_n i$であり,公比は
+\[
+  p-r\overline\alpha=1+\sqrt3\,i
+  =2\left(\cos\frac\pi3+i\sin\frac\pi3\right)
+\]
+となる.\,$z_n$は,原点からの距離を2倍にしながら$60$度ずつ回る.
+一方,\,$\frac{\overline{z_n}}{z_n}$では距離が打ち消され,角度は逆向きに$120$度ずつ進む.
+だから,\,$a_n,b_n$がどれだけ大きくなっても,比$c_n$は3回で元に戻るのである.
+
+解が実数のときも,\,3つの型がこのようにつながっていることは変わらない.
+\sectionref*{節：連立型}では,重みを2組選び,\,2つの等比型を作った.
+解が虚数のときは,その2つが互いに共役になるので,\,1つで足りる.
+2つの実数を1つの複素数にまとめられることが,虚数解の場合の特徴である.
+実数解の場合も含めて3つの型をまとめることは,\,\chapterref{章：線形代数による統一}で行列を使って行う.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  一次分数型の特性方程式の虚数解を$\alpha,\overline\alpha$とし,\,$z_n=a_n-\overline\alpha b_n$と置くと,公比$p-r\overline\alpha$の等比型になる.
+  実部と虚部から連立型,虚部だけから隣接3項間型,共役との比から一次分数型の一般項が求まる.
+\end{bookpoint}
+
+\bookpart{example-rotation-1}{problem}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-rotation-1}{problem}]
+  \item $a_1=1,\,b_1=0,\ \begin{cases}a_{n+1}=a_n-\sqrt3\,b_n\\ b_{n+1}=\sqrt3\,a_n+b_n\end{cases}$
+\end{enumerate}
+
+\bookpart{example-rotation-1}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-rotation-1}{hint}]
+  \item $a_n+b_n i$が公比$1+\sqrt3\,i$の等比型になります.極形式に直してから累乗し,実部と虚部を読み取りましょう.
+\end{enumerate}
+
+\bookpart{example-rotation-1}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-rotation-1}{answer}]
+  \item $a_n=2^{n-1}\cos\frac{(n-1)\pi}{3},$\BookMathLayout{ }{\\}$b_n=2^{n-1}\sin\frac{(n-1)\pi}{3}$
+\end{enumerate}
+
+\bookpart{example-rotation-1}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-rotation-1}{solution}]
+  \item $z_n=a_n+b_n i$と置くと,
+    \[
+      z_{n+1}=(1+\sqrt3\,i)z_n,\qquad z_1=1
+    \]
+    である.\,$1+\sqrt3\,i=2\left(\cos\frac\pi3+i\sin\frac\pi3\right)$なので,
+    \[
+      z_n=2^{n-1}\left(\cos\frac{(n-1)\pi}{3}+i\sin\frac{(n-1)\pi}{3}\right)
+    \]
+    となる.実部が$a_n$,虚部が$b_n$である.
+\end{enumerate}
+% 生成物：発展-new/第4章 解法の背景と広がり/sections/02c_虚数解と回転.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

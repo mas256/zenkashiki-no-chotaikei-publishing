@@ -38,13 +38,15 @@
 
 \newcommand{\BookFigRoadmap}{\BookDiagram{本書全体の読み方}{
 
-    \node[box] (b) at (-3,0) {第\ref*{章：漸化式の解法}章\\\nameref*{章：漸化式の解法}};
-    \node[box] (c) at (3,0) {第\ref*{章：解法の選択と演習}章\\\nameref*{章：解法の選択と演習}};
-    \node[box] (d) at (0,-1.6) {第\ref*{章：解法の背景と広がり}章\\\nameref*{章：解法の背景と広がり}};
-    \node[box] (e) at (0,0) {第\ref*{章：用語と公式}章\\\nameref*{章：用語と公式}};
+    \node[box] (b) at (-3,0) {第\ref*{章：漸化式の解法}部\\\nameref*{章：漸化式の解法}};
+    \node[box] (c) at (3,0) {第\ref*{章：解法の選択と演習}部\\\nameref*{章：解法の選択と演習}};
+    \node[box] (f) at (0,-3.2) {第\ref*{章：漸化式と世界}部\\\nameref*{章：漸化式と世界}};
+    \node[box] (d) at (0,-1.6) {第\ref*{章：解法の背景と広がり}部\\\nameref*{章：解法の背景と広がり}};
+    \node[box] (e) at (0,0) {第\ref*{章：用語と公式}部\\\nameref*{章：用語と公式}};
     \draw[->,thick](b.north) -- ++(0,.6) -| (c.north);
     \draw[<->,thick](b.south) |- (d.west);
     \draw[->,dashed](c.south) |- (d.east);
+    \draw[->,thick](d.south)--(f.north);
     \draw[<->,dashed](b.east)--(e.west);
     \draw[<->,dashed](e.east)--(c.west);
   }}
@@ -88,9 +90,9 @@
 \newcommand{\BookFigPolar}{\BookGraph{複素数を距離と偏角で表す}{
 
     \draw[->](-.3,0)--(4.6,0)node[right]{実軸};\draw[->](0,-.25)--(0,3.4)node[above]{虚軸};
-    \coordinate(P)at(3.4,2.3);\draw[very thick,->](0,0)--(P)node[above]{$z=x+iy$};
+    \coordinate(P)at(3.4,2.3);\draw[very thick,->](0,0)--(P)node[above]{$z=x+yi$};
     \draw[dashed](P)--(3.4,0);\draw(.65,0)arc(0:34:.65);
-    \node at(1.1,.4){$\theta$};\node at(1.65,1.35){$\rho$};\node[below]at(3.4,0){$x$};\node[left]at(0,2.3){$y$};
+    \node at(1.1,.4){$\theta$};\node at(1.65,1.35){$r$};\node[below]at(3.4,0){$x$};\node[left]at(0,2.3){$y$};
   }}
 
 \newcommand{\BookFigComplexRotation}{\BookGraph{複素数の積は回転と伸縮を同時に表す}{
@@ -100,14 +102,20 @@
     \draw[dashed,->](1.1,.25)arc(13:50:1.15);\node at(1.5,.95){回転};
   }}
 
-\newcommand{\BookFigClassification}{\BookDiagram{解法の系統と,それぞれの入口}{
-
-    \node[box](a)at(0,0){漸化式}; \node[box](b)at(-2.7,-1.15){基本パターンへ帰着};\node[box](c)at(2.7,-1.15){式固有の構造};
-    \draw[->](a)--(b);\draw[->](a)--(c);
-    \node[box](d)at(-4.6,-2.6){基本パターン\\（4つ）};\node[box](e)at(-2.25,-2.6){応用パターン\\（7つ）};\node[box](f)at(.1,-2.6){発展的な\\解法};\node[box](g)at(2.8,-2.6){式の構造を使う解法};
-    \draw[->](b)--(d);\draw[->](b)--(e);\draw[->](b)--(f);\draw[->](c)--(g);
-    \draw[<->,dashed](f.east)--(g.west);
-    \node[font=\scriptsize]at(0,-3.5){入口は重なり合う};
+\newcommand{\BookFigClassification}{\BookDiagram{第一部の漸化式と,基本パターンへ戻す操作}{
+    \node[box](c)at(-2.7,0){\textbf{第\ref*{章：非線形2項間漸化式}章\ 非線形2項間}\\対数型・逆数型・一次分数型};
+    \node[box](d)at(2.7,0){\textbf{第\ref*{章：3項間・連立漸化式}章・第\ref*{章：発展的な解法}章\ 3項間・連立など}\\隣接3項間型・連立型・隣接多項間型ほか};
+    \node[box](b)at(0,-2.5){\textbf{第\ref*{章：線形2項間漸化式}章\ 線形2項間}\\特性方程式型・階差等比複合型ほか};
+    \node[box](a)at(0,-4.7){\textbf{第\ref*{章：基本型}章\ 基本パターン}\\等差型・等比型・階差型・階比型};
+    \draw[->](c)--(b);\draw[->](d)--(b);
+    \node[anchor=east,align=right]at(-1.75,-1.15){対数・逆数\\をとる};
+    \node[align=left,anchor=west]at(1.95,-1.15){2項をまとめる,\\差をとる};
+    \draw[->](b)--node[right,align=left]{不動点を引く,\\累乗で割る}(a);
+    \draw[->](c.south-|-4.3,0)--(-4.3,-4.7)--(a.west);
+    \draw[->](d.south-|4.6,0)--(4.6,-4.7)--(a.east);
+    \node[anchor=west]at(-4.25,-3.6){差の比をとる};
+    \node[anchor=east,align=right]at(4.5,-3.6){重みを\\付けて足す};
+    \node[box,dashed]at(0,-6.2){\textbf{式の構造を使う解法}\\対称式・三角関数の公式・変わらない量};
   }}
 
 \newcommand{\BookFigApproach}{\BookDiagram{『きれいな形』へ帰着させるための一連の操作}{
@@ -125,7 +133,7 @@
     \node[anchor=west]at(0,-1.8){階差型：$a_{n+1}-a_n=f(n)$}; \node[anchor=west]at(7,-1.8){差を足す};
     \node[anchor=west]at(0,-2.7){階比型：$a_{n+1}=g(n)a_n$}; \node[anchor=west]at(7,-2.7){比を掛ける};
     \foreach \y in {0,-.9,-1.8,-2.7}{\draw[->](6.3,\y)--(6.8,\y);}
-    \node[anchor=west,font=\scriptsize]at(0,-3.45){$a_n\ne0$のとき,比は$\frac{a_{n+1}}{a_n}$として読める.};
+    \node[anchor=west,font=\scriptsize]at(0,-3.45){$a_n\ne0$のとき,比は$\frac{a_{n+1}}{a_n}$と表せる.};
   }}
 
 \newcommand{\BookFigMobius}{\BookGraph{複素数の比は距離の比と偏角の差の両方を表す}{
@@ -170,6 +178,19 @@
         \draw[very thick](\k,\k)--({\k+1},\k);
         \fill(\k,\k)circle(2.3pt);\draw[fill=white]({\k+1},\k)circle(2.3pt);
       }
+  }}
+
+\newcommand{\BookFigSixthRoots}{\BookGraph{$\alpha$を掛けるたびに,点は$60$度ずつ回る}{
+
+    \draw[->](-3,0)--(3.2,0)node[right]{実軸};\draw[->](0,-2.6)--(0,2.8)node[above]{虚軸};
+    \draw[thin,gray](0,0)circle(2);
+    \foreach \k in {0,1,2,3,4,5}{\coordinate(P\k)at({60*\k}:2);}
+    \draw[thin](P0)--(P1)--(P2)--(P3)--(P4)--(P5)--cycle;
+    \draw[dashed](0,0)--(P0)(0,0)--(P1);
+    \draw[->,thick](.55,0)arc(0:60:.55);\node at(1.28,.36){$60^\circ$};
+    \foreach \k in {0,...,5}{\fill(P\k)circle(2.3pt);}
+    \node[below right]at(P0){$\alpha^6=1$};\node[above right]at(P1){$\alpha$};\node[above left]at(P2){$\alpha^2$};
+    \node[below left]at(P3){$\alpha^3=-1$};\node[below left]at(P4){$\alpha^4$};\node[below right]at(P5){$\alpha^5$};
   }}
 
 \newcommand{\BookFigComplexRoots}{\BookGraph{特性方程式の解の累乗は回転と伸縮の繰り返しになる}{
@@ -223,8 +244,8 @@
     \draw[->](d)--(e);
     \draw[->](e)--(f);
     \draw[->](f)--(g);
-    \draw[->,dashed](f.east)--node[above,align=center,font=\scriptsize]{簡単に\\ならなければ}(4.2,-4.5)
-      --(4.2,0)--(a.east);
+    \draw[->,dashed](f.east)--node[above,align=center,font=\scriptsize]{簡単に\\ならなければ}(4.9,-4.5)
+      --(4.9,0)--(a.east);
   }}
 
 \newcommand{\BookFigFallback}{\BookDiagram{行き詰まりの理由を次の方針の手掛かりにする}{
@@ -250,17 +271,18 @@
     \end{scope}
   }}
 
-\newcommand{\BookFigEigen}{\BookGraph{本文の行列$A$では,二つの方向がそれぞれ3倍と1倍になる\label{図：固有方向と倍率}}{
+\newcommand{\BookFigEigen}{\BookGraph{本文の行列$A$では,2つの方向がそれぞれ3倍と1倍になる\label{図：固有方向と倍率}}{
     % A=(2,1;1,2). 作用前後を同じ座標と縮尺で表示する.
     \draw[->](-.25,0)--(3.9,0)node[right]{$x$};
     \draw[->](0,-1.6)--(0,3.6)node[above]{$y$};
-    \draw[very thick,->](0,0)--(3,3)node[above right]{$A\boldsymbol v=(3,3)$};
-    \draw[->,thick](0,0)--(1,1)node[left]{$\boldsymbol v=(1,1)$};
-    \fill(1,-1)circle(2pt)node[right]{$\boldsymbol w=A\boldsymbol w=(1,-1)$};
+    \draw[very thick,->](0,0)--(3,3)node[above right]{$A\boldsymbol u_1=(3,3)$};
+    \draw[->,thick](0,0)--(1,1);
+    \node[anchor=east]at(-.1,1){$\boldsymbol u_1=(1,1)$};
+    \fill(1,-1)circle(2pt)node[right]{$\boldsymbol u_2=A\boldsymbol u_2=(1,-1)$};
     \draw[->,thick](0,0)--(1,-1);
     \draw[->](0,0)--(1,0);
-    \node[anchor=north west]at(1.1,-.1){$\boldsymbol u=(1,0)$};
-    \draw[->,dashed](0,0)--(2,1)node[right]{$A\boldsymbol u=(2,1)$};
+    \node[anchor=north west]at(1.1,-.1){$\boldsymbol v=(1,0)$};
+    \draw[->,dashed](0,0)--(2,1)node[right]{$A\boldsymbol v=(2,1)$};
   }}
 
 \newcommand{\BookFigChebyshev}{\BookGraph{角の倍化とチェビシェフ多項式の対応}{
@@ -303,7 +325,7 @@
   }}
 
 % Issue #26: new diagrams show the operation named by their captions.
-\newcommand{\BookFigLatticeRecurrence}{\BookDiagram{最後の一歩で格子経路を二つに分ける}{
+\newcommand{\BookFigLatticeRecurrence}{\BookDiagram{最後の一歩で格子経路を2つに分ける}{
     \draw[step=1,black!25] (0,0) grid (3,2);
     \node[below left] at (0,0) {$(0,0)$};
     \fill (3,2) circle (2pt);\node[above right] at (3,2) {$(n,m)$};
@@ -312,10 +334,10 @@
     \node[above] at (2,2) {$(n-1,m)$};
     \node[right] at (3,1) {$(n,m-1)$};
   }}
-\newcommand{\BookFigBinomialDifference}{\BookDiagram{二項係数では差分を取ると添字が一つ下がる}{
-    \node[box] (a) at (0,0) {$\binom n3$};
-    \node[box] (b) at (2.6,0) {$\binom n2$};
-    \node[box] (c) at (5.2,0) {$\binom n1$};
+\newcommand{\BookFigBinomialDifference}{\BookDiagram{二項係数では差分を取ると添字が1つ下がる}{
+    \node[box] (a) at (0,0) {${}_n\mathrm{C}_3$};
+    \node[box] (b) at (2.6,0) {${}_n\mathrm{C}_2$};
+    \node[box] (c) at (5.2,0) {${}_n\mathrm{C}_1$};
     \draw[->,thick] (a)--node[above]{$\Delta$}(b);
     \draw[->,thick] (b)--node[above]{$\Delta$}(c);
     \node at (2.6,-1) {和を取ると,逆向きに戻る};
@@ -327,4 +349,91 @@
     \draw[->,thick] (a)--node[above]{$N$}(b);
     \draw[->,thick] (b)--node[above]{$N$}(c);
     \node at (3.2,-1) {$N(r)=\frac12\left(r+\frac2r\right)$};
+  }}
+
+% 三角形の頂点を移る点の2状態（確率と漸化式）。
+\newcommand{\BookFigStateWalk}{\BookGraph{1秒ごとの移り方}{
+    \node[box] (a) at (0,0) {Aにいる\\$p_n$};
+    \node[box] (b) at (5,0) {Aにいない\\$1-p_n$};
+    \draw[->,thick] (a) to[bend left=18] node[above] {$1$} (b);
+    \draw[->,thick] (b) to[bend left=18] node[below] {$\frac12$} (a);
+    \draw[->,thick] (b) to[out=60,in=120,looseness=5] node[above] {$\frac12$} (b);
+  }}
+
+\newcommand{\BookFigCallTree}{\BookDiagram{$F_5$を求めるときの呼び出し.同じ項を何度も求めている}{
+    \begin{scope}[every node/.style={draw,rounded corners=2pt,font=\small,inner sep=3pt},level distance=1cm,
+        level 1/.style={sibling distance=4.2cm},level 2/.style={sibling distance=2.1cm},level 3/.style={sibling distance=1.05cm}]
+      \node{$F_5$}
+      child{node{$F_4$}
+        child{node[thick]{$F_3$} child{node{$F_2$}} child{node{$F_1$}}}
+        child{node{$F_2$}}}
+      child{node[thick]{$F_3$}
+        child{node{$F_2$}}
+        child{node{$F_1$}}};
+    \end{scope}
+  }}
+
+\newcommand{\BookFigCobwebLinear}{\BookDiagram{傾きが$0.6$のとき(左)と$-0.8$のとき(右)の動き}{
+    \begin{scope}
+      \draw[->,semithick](0,0)--(4.4,0) node[right]{$x$};
+      \draw[->,semithick](0,0)--(0,4.2) node[above]{$y$};
+      \draw[dashed,thin](0,0)--(4,4) node[above]{$y=x$};
+      \draw[thick](0,1.2)--(4.2,3.72);
+      \draw[semithick](.3,0)--(.3,1.38)--(1.38,1.38)--(1.38,2.028)--(2.028,2.028)--(2.028,2.4168)--(2.4168,2.4168)--(2.4168,2.65)--(2.65,2.65)--(2.65,2.79);
+      \fill(3,3)circle(1.6pt);
+      \node[below]at(.3,0){$a_1$};
+    \end{scope}
+    \begin{scope}[xshift=6cm]
+      \draw[->,semithick](0,0)--(4.4,0) node[right]{$x$};
+      \draw[->,semithick](0,0)--(0,4.2) node[above]{$y$};
+      \draw[dashed,thin](0,0)--(4,4) node[above]{$y=x$};
+      \draw[thick](0,3.6)--(4.2,.24);
+      \draw[semithick](.3,0)--(.3,3.36)--(3.36,3.36)--(3.36,.912)--(.912,.912)--(.912,2.8704)--(2.8704,2.8704)--(2.8704,1.3037)--(1.3037,1.3037)--(1.3037,2.557)--(2.557,2.557)--(2.557,1.5544)--(1.5544,1.5544)--(1.5544,2.3565)--(2.3565,2.3565);
+      \fill(2,2)circle(1.6pt);
+      \node[below]at(.3,0){$a_1$};
+    \end{scope}
+  }}
+
+\newcommand{\BookFigBifurcation}{\BookDiagram{$a_{n+1}=ra_n(1-a_n)$で,十分後に現れる値を$r$ごとに並べた図}{
+    \BookImport{f-e82b5afc7930}
+    \draw[->,semithick](-.2,0)--(8.2,0) node[right]{$r$};
+    \draw[->,semithick](-.2,0)--(-.2,4.8) node[above]{$a_n$};
+    \foreach \r/\p in {2.8/0,3.0/1.3,3.2/2.6,3.4/3.9,3.6/5.2,3.8/6.5,4.0/7.8}
+    \draw(\p,0)--(\p,-.08) node[below,font=\scriptsize]{$\r$};
+    \draw(-.2,4.4)--(-.28,4.4) node[left,font=\scriptsize]{$1$};
+    \node[left,font=\scriptsize]at(-.25,0){$0$};
+  }}
+
+\newcommand{\BookFigLadder}{\BookDiagram{1オームの抵抗を並べた,3段のはしご}{
+    \draw[thick](-.6,1.5)--(6.6,1.5) (-.6,0)--(6.6,0);
+    \foreach \x in {0,2.4,4.8}{
+      \draw[thick,fill=white](\x,1.35) rectangle ++(1,.3);
+      \node[above]at(\x+.5,1.65){$1$};
+      \draw[thick](\x+1.8,1.5)--(\x+1.8,0);
+      \draw[thick,fill=white](\x+1.65,.3) rectangle ++(.3,.9);
+      \node[right]at(\x+1.95,.75){$1$};
+    }
+    \fill(-.6,1.5)circle(1.6pt) (-.6,0)circle(1.6pt);
+  }}
+
+\newcommand{\BookFigKoch}{\BookDiagram{正三角形から始めて,3回まで繰り返した様子}{
+    \draw[thin,xshift=0.0cm] (0.000,0.000)--(1.050,1.819)--(2.100,0.000)--cycle;
+    \draw[thin,xshift=2.6cm] (0.000,0.000)--(0.350,0.606)--(0.000,1.212)--(0.700,1.212)--(1.050,1.819)--(1.400,1.212)--(2.100,1.212)--(1.750,0.606)--(2.100,0.000)--(1.400,0.000)--(1.050,-0.606)--(0.700,0.000)--cycle;
+    \draw[thin,xshift=5.2cm] (0.000,0.000)--(0.117,0.202)--(0.000,0.404)--(0.233,0.404)--(0.350,0.606)--(0.233,0.808)--(0.000,0.808)--(0.117,1.010)--(0.000,1.212)--(0.233,1.212)--(0.350,1.415)--(0.467,1.212)--(0.700,1.212)--(0.817,1.415)--(0.700,1.617)--(0.933,1.617)--(1.050,1.819)--(1.167,1.617)--(1.400,1.617)--(1.283,1.415)--(1.400,1.212)--(1.633,1.212)--(1.750,1.415)--(1.867,1.212)--(2.100,1.212)--(1.983,1.010)--(2.100,0.808)--(1.867,0.808)--(1.750,0.606)--(1.867,0.404)--(2.100,0.404)--(1.983,0.202)--(2.100,0.000)--(1.867,0.000)--(1.750,-0.202)--(1.633,0.000)--(1.400,0.000)--(1.283,-0.202)--(1.400,-0.404)--(1.167,-0.404)--(1.050,-0.606)--(0.933,-0.404)--(0.700,-0.404)--(0.817,-0.202)--(0.700,0.000)--(0.467,0.000)--(0.350,-0.202)--(0.233,0.000)--cycle;
+    \draw[thin,xshift=7.8cm] (0.000,0.000)--(0.039,0.067)--(0.000,0.135)--(0.078,0.135)--(0.117,0.202)--(0.078,0.269)--(0.000,0.269)--(0.039,0.337)--(0.000,0.404)--(0.078,0.404)--(0.117,0.472)--(0.156,0.404)--(0.233,0.404)--(0.272,0.472)--(0.233,0.539)--(0.311,0.539)--(0.350,0.606)--(0.311,0.674)--(0.233,0.674)--(0.272,0.741)--(0.233,0.808)--(0.156,0.808)--(0.117,0.741)--(0.078,0.808)--(0.000,0.808)--(0.039,0.876)--(0.000,0.943)--(0.078,0.943)--(0.117,1.010)--(0.078,1.078)--(0.000,1.078)--(0.039,1.145)--(0.000,1.212)--(0.078,1.212)--(0.117,1.280)--(0.156,1.212)--(0.233,1.212)--(0.272,1.280)--(0.233,1.347)--(0.311,1.347)--(0.350,1.415)--(0.389,1.347)--(0.467,1.347)--(0.428,1.280)--(0.467,1.212)--(0.544,1.212)--(0.583,1.280)--(0.622,1.212)--(0.700,1.212)--(0.739,1.280)--(0.700,1.347)--(0.778,1.347)--(0.817,1.415)--(0.778,1.482)--(0.700,1.482)--(0.739,1.549)--(0.700,1.617)--(0.778,1.617)--(0.817,1.684)--(0.856,1.617)--(0.933,1.617)--(0.972,1.684)--(0.933,1.751)--(1.011,1.751)--(1.050,1.819)--(1.089,1.751)--(1.167,1.751)--(1.128,1.684)--(1.167,1.617)--(1.244,1.617)--(1.283,1.684)--(1.322,1.617)--(1.400,1.617)--(1.361,1.549)--(1.400,1.482)--(1.322,1.482)--(1.283,1.415)--(1.322,1.347)--(1.400,1.347)--(1.361,1.280)--(1.400,1.212)--(1.478,1.212)--(1.517,1.280)--(1.556,1.212)--(1.633,1.212)--(1.672,1.280)--(1.633,1.347)--(1.711,1.347)--(1.750,1.415)--(1.789,1.347)--(1.867,1.347)--(1.828,1.280)--(1.867,1.212)--(1.944,1.212)--(1.983,1.280)--(2.022,1.212)--(2.100,1.212)--(2.061,1.145)--(2.100,1.078)--(2.022,1.078)--(1.983,1.010)--(2.022,0.943)--(2.100,0.943)--(2.061,0.876)--(2.100,0.808)--(2.022,0.808)--(1.983,0.741)--(1.944,0.808)--(1.867,0.808)--(1.828,0.741)--(1.867,0.674)--(1.789,0.674)--(1.750,0.606)--(1.789,0.539)--(1.867,0.539)--(1.828,0.472)--(1.867,0.404)--(1.944,0.404)--(1.983,0.472)--(2.022,0.404)--(2.100,0.404)--(2.061,0.337)--(2.100,0.269)--(2.022,0.269)--(1.983,0.202)--(2.022,0.135)--(2.100,0.135)--(2.061,0.067)--(2.100,0.000)--(2.022,0.000)--(1.983,-0.067)--(1.944,0.000)--(1.867,0.000)--(1.828,-0.067)--(1.867,-0.135)--(1.789,-0.135)--(1.750,-0.202)--(1.711,-0.135)--(1.633,-0.135)--(1.672,-0.067)--(1.633,0.000)--(1.556,0.000)--(1.517,-0.067)--(1.478,0.000)--(1.400,0.000)--(1.361,-0.067)--(1.400,-0.135)--(1.322,-0.135)--(1.283,-0.202)--(1.322,-0.269)--(1.400,-0.269)--(1.361,-0.337)--(1.400,-0.404)--(1.322,-0.404)--(1.283,-0.472)--(1.244,-0.404)--(1.167,-0.404)--(1.128,-0.472)--(1.167,-0.539)--(1.089,-0.539)--(1.050,-0.606)--(1.011,-0.539)--(0.933,-0.539)--(0.972,-0.472)--(0.933,-0.404)--(0.856,-0.404)--(0.817,-0.472)--(0.778,-0.404)--(0.700,-0.404)--(0.739,-0.337)--(0.700,-0.269)--(0.778,-0.269)--(0.817,-0.202)--(0.778,-0.135)--(0.700,-0.135)--(0.739,-0.067)--(0.700,0.000)--(0.622,0.000)--(0.583,-0.067)--(0.544,0.000)--(0.467,0.000)--(0.428,-0.067)--(0.467,-0.135)--(0.389,-0.135)--(0.350,-0.202)--(0.311,-0.135)--(0.233,-0.135)--(0.272,-0.067)--(0.233,0.000)--(0.156,0.000)--(0.117,-0.067)--(0.078,0.000)--cycle;
+  }}
+
+\newcommand{\BookFigRotation}{\BookDiagram{$\frac\pi4$ずつ回る点$P_n$と,その$x$座標}{
+    \begin{scope}[scale=.75]
+      \draw[->](-6.8,0)--(3.4,0)node[right]{$x$};\draw[->](0,-.5)--(0,4.9)node[above]{$y$};
+      \foreach \x/\y/\l/\p in {2/1/1/right,1/3/2/right,-2/4/3/above,-6/2/4/above}{
+        \draw[thin](0,0)--(\x,\y);
+        \draw[dashed](\x,\y)--(\x,0);
+        \fill(\x,\y)circle(2.2pt)node[\p]{$P_{\l}(\x,\y)$};
+        \draw[fill=white](\x,0)circle(2pt)node[below=2pt]{$\x$};}
+      \draw[->,thick](26.565:.95)arc(26.565:71.565:.95);
+      \draw[->,thick](71.565:1.15)arc(71.565:116.565:1.15);
+      \draw[->,thick](116.565:1.35)arc(116.565:161.565:1.35);
+      \node at(139:1.9){$\frac\pi4$};
+    \end{scope}
   }}

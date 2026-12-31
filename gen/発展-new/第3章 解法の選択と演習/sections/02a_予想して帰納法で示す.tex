@@ -1,0 +1,50 @@
+% BOOK-FILE-ID: f-3b9e61d0c4a7
+\subsection{予想して帰納法で示す}\label{節：予想して帰納法で示す}
+初めの数項から一般項を予想し,帰納法で確かめる方法は,どの型の漸化式にも使える.\footnote{帰納法の書き方は\sectionref{節：数学的帰納法}を参照.}
+どう変形すればよいか分からないときでも,規則さえ見つかれば答えにたどり着ける.
+
+例えば一次分数型なら,分母と分子の増え方に注目しよう.
+\bookproblemref{example-mobius-1}{3}{一次分数型の例題(3)}で試す.\\
+\bookpart{example-mobius-2}{problem}
+\begin{quote}
+  以下の\bookterm{recurrence}{漸化式}
+  \[
+    a_1=5,\, a_{n+1}=\frac{4a_{n}-9}{a_{n}-2}
+  \]
+  を満たす\bookterm{sequence}{数列}$a_n$の\bookterm{general}{一般項}を帰納法を用いて求めよ.
+\end{quote}
+\bookpart*{example-mobius-2}{hint}
+\begin{quote}
+  実験的に代入計算をしてみると,
+  \[
+    a_1=\frac{5}{1},\,a_2=\frac{11}{3},\,a_3=\frac{17}{5},\,a_4=\frac{23}{7},\,a_5=\frac{29}{9}
+  \]
+  となります.分母が2ずつ,分子が6ずつ増えていることから,\bookterm{general}{一般項}は
+  \[
+    a_n=\frac{6n-1}{2n-1}
+  \]
+  と予想できます.
+\end{quote}
+\bookpart*{example-mobius-2}{answer}
+\begin{quote}
+  予想した\bookterm{general}{一般項}を確かめる.\,$n=1$では$\frac{6-1}{2-1}=5$なので成立する.
+  正の整数$k$について,
+  \[
+    a_k=\frac{6k-1}{2k-1}
+  \]
+  が成り立つと仮定する.このとき,\bookterm{recurrence}{漸化式}より,
+  \begin{align*}
+    a_{k+1}&=\frac{4(6k-1)-9(2k-1)}{6k-1-2(2k-1)}\\
+    &=\frac{6k+5}{2k+1}
+    =\frac{6(k+1)-1}{2(k+1)-1}
+  \end{align*}
+  分母$a_k-2=\frac{2k+1}{2k-1}$も0でなく,\,$n=k+1$で成立する.
+  帰納法より,\,$a_n=\frac{6n-1}{2n-1}$がすべての正の整数$n$で成り立つ.\qed
+
+\end{quote}
+
+この漸化式は,一次分数型としては不動点を求め,差の逆数を取って解いた.
+予想から始めれば,そのどちらも要らない.
+ただし,この方法が使えるのは,数項から規則を見つけられるときである.
+数項を求める誘導が付いているなら,この方法を考えてみよう.
+% 生成物：発展-new/第3章 解法の選択と演習/sections/02a_予想して帰納法で示す.tex から scripts/tex-spacing.py が生成。編集は元原稿で行う。

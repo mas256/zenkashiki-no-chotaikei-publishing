@@ -2,7 +2,7 @@
 % subsection: 対数型 \, $a_{n+1}=pa_n^q$
 
 \subsection{\texorpdfstring{対数型  $a_{n+1}=pa_n^q$}{対数型}}\label{節：対数型}
-  今までは$a_n$に対して$f(n)$を足したり掛けたりしてきたが,$a_n$自体を掛けたり足したりしたらどうなるだろう.
+  今までは$a_n$に対して$f(n)$を足したり掛けたりしてきたが,$a_n$自体を累乗したらどうなるだろう.
 
   まずはシンプルに
   \[
@@ -16,7 +16,7 @@
   
   ここで1つの知識を思い出そう.
   対数は積を和に,累乗を定数倍に変えるものだった.
-  だから,今回のように累乗を掛け算に変換するのにはうってつけの道具であろう.\footnote{ \sectionref*{節：指数と対数}で対数について扱っている.対数に自信がない人は参照すると良い.}
+  だから,今回のように累乗を掛け算に変換するのにはうってつけの道具であろう.\footnote{ \sectionref*{節：指数と対数}で対数について扱っている.対数に自信がない人は参照するとよい.}
 
   ここで1つ断りをいれておく.
   この節の$q$は指数を表し,特性方程式型で定数項を表した$q$とは別である.
@@ -26,12 +26,12 @@
   まず$p\ne1$として,両辺の底$p$の対数を取ってみると,
   \begin{align*}
       \log_pa_{n+1}&=\log_pp+q\log_pa_n\\
-      &=q\log_pa_n+1.
+      &=q\log_pa_n+1
   \end{align*}
   ここで底を$p$とする対数をとったが,底は正で1以外なら何を選んでもよい.
   $p=1$のときは底を$p$にできないので,例えば$b_n=\log_2a_n$と置くと$b_{n+1}=qb_n$となる.
   以下では引き続き$p\ne1$の場合を考える.
-  $b_n=\log_pa_n$とおくと
+  $b_n=\log_pa_n$と置くと
   \[
     b_{n+1}=qb_n+1
   \]
@@ -94,44 +94,45 @@
   \begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-logarithmic-1}{solution}]
     \item $b_n=\log_2a_n$と置くと,
       \[
-        b_{n+1}=2b_n+1,\qquad b_1=1.
+        b_{n+1}=2b_n+1,\qquad b_1=1
       \]
       $b_n+1$は初項$2$,公比$2$の等比型なので,
       \[
-        b_n+1=2^n,\qquad a_n=2^{b_n}=2^{2^n-1}.
+        b_n+1=2^n,\qquad a_n=2^{b_n}=2^{2^n-1}
       \]
     \item $b_n=\log_2a_n$と置くと,逆数は
       \[
         b_{n+1}=-b_n,\qquad b_1=\log_2\frac12=-1
       \]
-      に変わる.従って$b_n=(-1)^n$であり,$a_n=2^{(-1)^n}$となる.
+      に変わる.したがって$b_n=(-1)^n$であり,$a_n=2^{(-1)^n}$となる.
     \item 自然\bookterm{logarithm}{対数}を取れば$\log a_{n+1}=\log a_n+n\log2$である.差を足すと,
       \[
-        \log a_n=\sum_{k=1}^{n-1}k\log2=\frac{n(n-1)}2\log2.
+        \log a_n=\sum_{k=1}^{n-1}k\log2=\frac{n(n-1)}2\log2
       \]
-      従って$a_n=2^{\frac{n(n-1)}{2}}$となる.
+      したがって$a_n=2^{\frac{n(n-1)}{2}}$となる.
     \item \bookterm{square}{平方完成}で$a_{n+1}-1=(a_n-1)^2$となる.\bookterm{logarithm}{対数}を取ると,
       \[
-        \log_2(a_{n+1}-1)=2\log_2(a_n-1).
+        \log_2(a_{n+1}-1)=2\log_2(a_n-1)
       \]
       初項は$\log_2(a_1-1)=2$だから,$\log_2(a_n-1)=2^n$であり,$a_n=2^{2^n}+1$となる.
     \item $b_n=\log_2a_n$と置くと,$b_{n+1}=2b_n-n,\ b_1=1$である.
       一次式$n+1$を引けば,
       \[
-        b_{n+1}-(n+2)=2\{b_n-(n+1)\}.
+        b_{n+1}-(n+2)=2\{b_n-(n+1)\}
       \]
       $c_n=b_n-(n+1)$は$c_{n+1}=2c_n,\ c_1=-1$を満たすので,
       \[
-        c_n=-2^{n-1},\quad b_n=n+1-2^{n-1}.
+        c_n=-2^{n-1},\quad b_n=n+1-2^{n-1}
       \]
       戻すと$a_n=2^{\,n+1-2^{n-1}}$となる.
     \item 自然\bookterm{logarithm}{対数}を取れば$\log a_{n+1}=\log a_n+\log(n+1)$である.
       \[
-        \log a_n=\log1+\log2+\cdots+\log n=\log n!.
+        \log a_n=\log1+\log2+\cdots+\log n=\log n!
       \]
-      従って$a_n=n!$となる.直接積を取っても同じ結果が得られる.
+      したがって$a_n=n!$となる.直接積を取っても同じ結果が得られる.
   \end{enumerate}
-  \paragraphbf{補足}
+  \BookMathLayout{}{\addtocontents{toc}{\protect\pagebreak}}%
+\paragraphbf{補足}
   
   (3),(6)の$\log$は底が$e$の自然\bookterm{logarithm}{対数}である.
   変形後の真数が$0$や負なら,実数の\bookterm{logarithm}{対数}は取れない.例えば(4)で初項が$1$なら定数\bookterm{sequence}{数列}$a_n=1$となり,$\log(a_n-1)$を取らずに扱う.

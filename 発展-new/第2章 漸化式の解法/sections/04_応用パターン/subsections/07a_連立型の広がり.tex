@@ -1,0 +1,99 @@
+% BOOK-FILE-ID: f-1f0a6c3e9b72
+% 連立型：3変数以上
+
+\subsection{数列が3つ以上ある場合}\label{節：数列が3つ以上ある場合}
+数列が3つに増えても,目標は変わらない.組み合わせて,等比型になる量を作ればよい.
+ただし,重みを1つずつ決めていく方法は,数列が増えるほど計算が重くなる.
+計算に入る前に,式を眺めて楽ができないか考えよう.
+
+\paragraphbf{全部足してみる}
+\[
+  \begin{cases}
+    a_{n+1}=b_n+c_n\\
+    b_{n+1}=c_n+a_n\\
+    c_{n+1}=a_n+b_n
+  \end{cases}
+\]
+$a_n,b_n,c_n$の立場が平等なので,全部足してみたくなる.$T_n=a_n+b_n+c_n$とすると,
+\[
+  T_{n+1}=2(a_n+b_n+c_n)=2T_n
+\]
+となり,和は等比型である.$T_n=2^{n-1}T_1$が求まった.
+ここで,1つ目の式を見直してほしい.右辺の$b_n+c_n$は,全体から$a_n$を除いたものである.
+\[
+  a_{n+1}=T_n-a_n=-a_n+2^{n-1}T_1
+\]
+3つの数列が絡み合っていたはずなのに,$a_n$だけの式になった.これは\sectionref{節：階差等比複合型}で解いた形である.
+$b_n,c_n$も同じ式を満たすので,初項を変えるだけで求まる.
+
+\paragraphbf{変わらない量で数列を減らす}
+もう1つ,数列を減らせる場面がある.
+\[
+  \begin{cases}
+    \displaystyle a_{n+1}=\frac23a_n+\frac14b_n\\[8pt]
+    \displaystyle b_{n+1}=\frac13a_n+\frac34b_n
+  \end{cases}
+\]
+足すと,$a_n$の係数は$\frac23+\frac13=1$,$b_n$の係数も$\frac14+\frac34=1$となる.つまり
+\[
+  a_{n+1}+b_{n+1}=a_n+b_n
+\]
+であり,和がまったく変わらない.\sectionref*{節：定数型}で出会った定数型が,ここにも現れた.
+和を$T=a_1+b_1$とすれば$b_n=T-a_n$と書けるから,
+\[
+  a_{n+1}=\frac23a_n+\frac14(T-a_n)=\frac{5}{12}a_n+\frac{T}{4}
+\]
+となり,連立型が特性方程式型になった.
+\textbf{変わらない量が1つ見つかれば,数列を1つ減らせる.}
+2つの容器の間で中身を移し合う問題や,この後に扱う確率の問題では,全体の量が変わらないことがよく使われる.
+
+\begin{bookpoint}
+  \textbf{POINT}\par
+  数列が多いときは,まず全部の和を調べる.
+  和が等比型や定数型になれば,それを使って1つの数列だけの式に直せる.
+\end{bookpoint}
+
+\bookpart{example-system-2}{problem}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-system-2}{problem}]
+  \item $a_1=1,\,b_1=2,\,c_1=3,\ \BookMathLayout{}{$\\$}\begin{cases}a_{n+1}=b_n+c_n\\ b_{n+1}=c_n+a_n\\ c_{n+1}=a_n+b_n\end{cases}$
+  \item $a_1=7,\,b_1=0,\ \begin{cases}\displaystyle a_{n+1}=\frac23a_n+\frac14b_n\\[8pt] \displaystyle b_{n+1}=\frac13a_n+\frac34b_n\end{cases}$
+\end{enumerate}
+
+\bookpart{example-system-2}{hint}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-system-2}{hint}]
+  \item 3つの和$T_n$を先に求め,$a_{n+1}=T_n-a_n$と直します.
+  \item 和が変わらないことを使って$b_n$を消去しましょう.
+\end{enumerate}
+
+\bookpart{example-system-2}{answer}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-system-2}{answer}]
+  \item $a_n=2^n+(-1)^n,\ b_n=2^n,$\BookMathLayout{ }{\\}$c_n=2^n-(-1)^n$
+  \item $a_n=3+4\left(\frac{5}{12}\right)^{n-1},$\BookMathLayout{ }{\\}$b_n=4-4\left(\frac{5}{12}\right)^{n-1}$
+\end{enumerate}
+
+\bookpart{example-system-2}{solution}
+\begin{enumerate}[label=(\arabic*),parsep=3pt,format=\bookitems{example-system-2}{solution}]
+  \item $T_n=a_n+b_n+c_n$は$T_{n+1}=2T_n,\ T_1=6$を満たすので,$T_n=6\cdot2^{n-1}$である.したがって,
+    \[
+      a_{n+1}=-a_n+6\cdot2^{n-1}
+    \]
+    となる.引く式を$k\cdot2^{n-1}$と置くと,$2k=-k+6$から$k=2$であり,
+    \[
+      a_{n+1}-2^{n+1}=-(a_n-2^n)
+    \]
+    を得る.$b_n,c_n$も同じ式を満たす.初項はそれぞれ
+    \[
+      a_1-2=-1,\quad b_1-2=0,\quad c_1-2=1
+    \]
+    なので,$a_n=2^n-(-1)^{n-1},\ b_n=2^n,\ c_n=2^n+(-1)^{n-1}$となる.
+    $-(-1)^{n-1}=(-1)^n$と整理すれば答えの形になる.
+  \item 2式を足すと$a_{n+1}+b_{n+1}=a_n+b_n$なので,$a_n+b_n=7$である.$b_n=7-a_n$を代入して,
+    \[
+      a_{n+1}=\frac{5}{12}a_n+\frac74
+    \]
+    となる.不動点は$x=\frac{5}{12}x+\frac74$より3なので,
+    \[
+      a_n-3=(a_1-3)\left(\frac{5}{12}\right)^{n-1}=4\left(\frac{5}{12}\right)^{n-1}
+    \]
+    である.$b_n=7-a_n$から$b_n$も求まる.
+\end{enumerate}

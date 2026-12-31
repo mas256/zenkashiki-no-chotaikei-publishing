@@ -33,7 +33,7 @@ def verify_sources():
         examples.add(pid)
         file_id = re.search(r'^% BOOK-FILE-ID: (f-[0-9a-f]+)$', source, re.M)
         assert file_id and f'\\BookImport{{{file_id.group(1)}}}' in overview
-        assert source.count('\\subsubsection{') == 1
+        assert source.count('\\subsection{') == 1
         assert source.count('\\begin{enumerate}') == 4
         assert len(re.findall(r'^\s*\\item\b',source,re.M)) == 4
         # All four parts exist, so each links to the next (checked while typesetting).

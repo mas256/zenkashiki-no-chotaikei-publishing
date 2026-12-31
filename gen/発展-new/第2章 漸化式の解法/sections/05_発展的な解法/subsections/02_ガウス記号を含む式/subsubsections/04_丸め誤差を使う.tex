@@ -1,14 +1,14 @@
 % BOOK-FILE-ID: f-1d78b7d19b95
-\subsubsection{丸め誤差を使う}\label{節：丸め誤差を使う}
-$a_{n+1}=\lfloor\lambda a_n\rfloor$のように,無理数を掛けてから切り捨てる漸化式を考えよう.
+\subsection{丸め誤差を使う}\label{節：丸め誤差を使う}
+$a_{n+1}=\lfloor\alpha a_n\rfloor$のように,無理数を掛けてから切り捨てる漸化式を考えよう.
 切り捨てた分が毎回違うので,そのままでは等比型にならない.
 そこで,捨てた部分に名前を付けることから始める.
 \[
-  \varepsilon_n=\lambda a_n-a_{n+1},
+  \varepsilon_n=\alpha a_n-a_{n+1},
   \qquad 0\le\varepsilon_n<1
 \]
 と置けば,\,$\varepsilon_n$の範囲が分かっているので,次の整数部分を確定できることがある.
-手掛かりになるのは,\,$\lambda^2$が$\lambda$と整数で表せることである.
+手掛かりになるのは,\,$\alpha^2$が$\alpha$と整数で表せることである.
 ただし,誤差の範囲をきちんと示せて初めて隣接3項間型に帰着できることを忘れないようにしよう.
 
 \begin{bookpoint}
@@ -22,52 +22,77 @@ $a_{n+1}=\lfloor\lambda a_n\rfloor$のように,無理数を掛けてから切�
     \[
       a_1=1,\qquad
       a_{n+1}=\lfloor(1+\sqrt2)a_n\rfloor
-      \quad(n\ge1).
+      \quad(n\ge1)
     \]
 \end{enumerate}
 
 \bookpart{example-gauss-role-5}{hint}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-5}{hint}]
-  \item $\lambda=1+\sqrt2$とおき,\,$\lambda^2=2\lambda+1$を使います.
-    整数から正の1未満の誤差を引く形にして,\bookterm{floor}{ガウス記号}の値を確定しましょう.
+  \item $\alpha=1+\sqrt2$と置き,\,$\alpha^2=2\alpha+1$を使います.
+    \bookterm{floor}{ガウス記号}がなければ$a_{n+2}=2a_{n+1}+a_n$となるので,まず数項を計算し,両辺がどれだけずれるかを調べましょう.
+    次に,整数から正の1未満の誤差を引く形にして,\bookterm{floor}{ガウス記号}の値を確定しましょう.
 \end{enumerate}
 
 \bookpart{example-gauss-role-5}{answer}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-5}{answer}]
   \item \[
       a_1=1,\quad a_2=2,\qquad
-      a_{n+2}=2a_{n+1}+a_n-1.
+      a_{n+2}=2a_{n+1}+a_n-1
     \]
-    $\alpha=1+\sqrt2,\ \beta=1-\sqrt2$とおくと,
+    $\alpha=1+\sqrt2,\ \beta=1-\sqrt2$と置くと,
     \[
-      a_n=\frac12+\frac{\alpha^n+\beta^n}{4}.
+      a_n=\frac12+\frac{\alpha^n+\beta^n}{4}
     \]
 \end{enumerate}
 
 \bookpart{example-gauss-role-5}{solution}
 \begin{enumerate}[label=(\arabic*),parsep=3pt,beginpenalty=10000,format=\bookitems{example-gauss-role-5}{solution}]
-  \item $\lambda=1+\sqrt2>2$とおく.正整数$a_n$から次の項も正整数となる.
-    また,\,$\lambda a_n$は無理数なので,
+  \item $\alpha=1+\sqrt2>2$と置くと,\,$\alpha^2=2\alpha+1$である.
+    もしガウス記号がなければ,\,$a_{n+1}=\alpha a_n$だから,
     \[
-      \varepsilon_n=\lambda a_n-a_{n+1}
+      \begin{aligned}
+        a_{n+2}=\alpha^2a_n&=2\alpha a_n+a_n\\
+        &=2a_{n+1}+a_n
+      \end{aligned}
+    \]
+    となるはずである.しかし,実際の数項は
+    \[
+      1,\ 2,\ 4,\ 9,\ 21,\ 50,\ \ldots
+    \]
+    である.左辺と右辺を比べてみよう.
+    \[
+      \begin{array}{r|cccc}
+        n&1&2&3&4\\ \hline
+        a_{n+2}&4&9&21&50\\
+        2a_{n+1}+a_n&5&10&22&51
+      \end{array}
+    \]
+    いつも左辺が1だけ小さい.切り捨てた分のずれは,毎回ちょうど1になるらしい.
+    このことを,捨てた部分に名前を付けて示す.
+
+    正整数$a_n$から次の項も正整数となる.
+    また,\,$\alpha a_n$は無理数なので,
+    \[
+      \varepsilon_n=\alpha a_n-a_{n+1}
     \]
     は$0<\varepsilon_n<1$を満たす.
-    $\lambda^2=2\lambda+1$を使うと,
+    ここでも$\alpha^2=2\alpha+1$を使うと,
     \begin{align*}
-      \lambda a_{n+1}
-      &=\lambda(\lambda a_n-\varepsilon_n)\\
-      &=2a_{n+1}+a_n-(\lambda-2)\varepsilon_n.
+      \alpha a_{n+1}
+      &=\alpha(\alpha a_n-\varepsilon_n)\\
+      &=2a_{n+1}+a_n-(\alpha-2)\varepsilon_n
     \end{align*}
-    $M_n=2a_{n+1}+a_n$は整数で,\,$0<(\lambda-2)\varepsilon_n<1$だから,
+    $M_n=2a_{n+1}+a_n$は整数で,\,$0<(\alpha-2)\varepsilon_n<1$だから,
     \[
-      M_n-1<\lambda a_{n+1}<M_n.
+      M_n-1<\alpha a_{n+1}<M_n
     \]
-    より$a_{n+2}=M_n-1$.\bookterm{initial}{初期条件}は$a_2=\lfloor1+\sqrt2\rfloor=2$である.
+    より$a_{n+2}=M_n-1$となり,予想は正しかった.
+    \bookterm{initial}{初期条件}は$a_2=\lfloor1+\sqrt2\rfloor=2$である.
 
-    定数項を消すため$b_n=a_n-\frac12$とおくと,
+    定数項を消すため$b_n=a_n-\frac12$と置くと,
     \[
       b_{n+2}=2b_{n+1}+b_n,
-      \qquad b_1=\frac12,\quad b_2=\frac32.
+      \qquad b_1=\frac12,\quad b_2=\frac32
     \]
     \sectionref{節：隣接3項型}で学んだ\bookterm{characteristic}{特性方程式}は$x^2-2x-1=0$で,
     その解が$\alpha,\beta$である.

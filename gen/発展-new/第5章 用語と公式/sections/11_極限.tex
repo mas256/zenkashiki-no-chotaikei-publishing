@@ -2,7 +2,7 @@
 % section: 極限
 
 \section{極限}\label{節：極限}
-\sectionref*{節：ニュートン法},発展演習,\,\chapterref{章：解法の背景と広がり}で使う.基本パターン・応用パターンの一般項を求める段階では後回しにできる.
+\sectionref*{節：ニュートン法},発展演習,\,\chapterref{章：解法の背景と広がり},\,\chapterref{章：漸化式と世界}で使う.基本パターン・応用パターンの一般項を求める段階では後回しにできる.
 
 \subsection{極限の考え方}\label{節：極限の考え方}
 $x$を$a$に限りなく近づけたとき,\,$f(x)$が近づく値を$\lim_{x\to a}f(x)$と書く.
@@ -18,6 +18,7 @@ $x$を$a$に限りなく近づけたとき,\,$f(x)$が近づく値を$\lim_{x\to
 有限の値に収束しないことを発散という.
 すべての項がある定数以下なら上に有界,ある定数以上なら下に有界といい,両方を満たす(すべての項の絶対値がある定数以下に収まる)とき,その数列は有界であるという.
 どんな正の数$M$を取っても,\,$n$が十分大きければ$a_n>M$となるとき,\,$a_n\to+\infty$と書く.発散の一種である.
+番号が大きくなるにつれて項が増え続けることを単調に増加する,減り続けることを単調に減少するといい,合わせて単調であるという.
 単調に増加して上に有界,または単調に減少して下に有界な数列は収束する.これは単調有界な数列の収束定理と呼ばれる.
 
 等比数列の公比$r$について,本書で使う基本的な性質をまとめる.
@@ -27,7 +28,7 @@ $x$を$a$に限りなく近づけたとき,\,$f(x)$が近づく値を$\lim_{x\to
   \item $r=-1$では$1,-1$を繰り返し,収束しない.
     $r<-1$では符号を交互に変えながら$|r^n|\to+\infty$となり,収束しない.どちらも発散である.
 \end{itemize}
-複素数列$z_n=x_n+iy_n$が$z=x+iy$に収束するとは,\,$x_n\to x$かつ$y_n\to y$となることである.
+複素数列$z_n=x_n+y_n i$が$z=x+yi$に収束するとは,\,$x_n\to x$かつ$y_n\to y$となることである.
 
 \subsection{関数の極限}\label{節：関数の極限}
 $\lim_{x\to a}f(x)$では,\,$x=a$での値ではなく,\,$x\ne a$の近くでの値を見る.
@@ -53,7 +54,7 @@ $x<a$から近づく\textbf{\bookterm{left-limit}{左側極限}}には
 \[
   \begin{aligned}
     \lim_{x\to a+}f(x)&=\lim_{x\to a^+}f(x)\\
-    &=\lim_{\substack{x\to a\\x>a}}f(x)=\lim_{x\downarrow a}f(x).
+    &=\lim_{\substack{x\to a\\x>a}}f(x)=\lim_{x\downarrow a}f(x)
   \end{aligned}
 \]
 $x\to0^+$を$x\to+0$,\,$x\to0^-$を$x\to-0$とも書く.\,$\pm0$は近づく側を表し,異なる数ではない.
@@ -63,9 +64,9 @@ $x\to0^+$を$x\to+0$,\,$x\to0^-$を$x\to-0$とも書く.\,$\pm0$は近づく側�
 片側極限にも,\,$x=a$での値そのものは関係しない.
 
 \subsection{\texorpdfstring{ネイピア数$e$}{ネイピア数e}}\label{節：ネイピア数e}
-ベルヌーイの定義では
+ベルヌーイは複利の計算から,次の極限を考えた.
 \[
-  e=\lim_{n\to\infty}\left(1+\frac1n\right)^n.
+  e=\lim_{n\to\infty}\left(1+\frac1n\right)^n
 \]
 \sectionref*{節：指数と対数}で用いた実数$x\to\infty$の表示でも同じ値になる.
 以下の基本極限を,\bookterm{euler}{オイラーの公式}の導出に使う.
@@ -73,7 +74,7 @@ $x\to0^+$を$x\to+0$,\,$x\to0^-$を$x\to-0$とも書く.\,$\pm0$は近づく側�
 \subsection{三角関数の極限}\label{節：三角関数の極限}
 角度を弧度法で表す.\,$0<x<\frac{\pi}{2}$では,単位円の扇形と内接・外接三角形の面積を比べると
 \[
-  \frac12\sin x<\frac12x<\frac12\tan x.
+  \frac12\sin x<\frac12x<\frac12\tan x
 \]
 \begin{center}
   \BookMathLayout{\begin{tikzpicture}[
@@ -167,7 +168,7 @@ $x\to0^+$を$x\to+0$,\,$x\to0^-$を$x\to-0$とも書く.\,$\pm0$は近づく側�
 $x\to+0$では$\cos x\to1$なので,はさみうちの原理から右側極限は$1$である.
 $\frac{\sin(-x)}{-x}=\frac{\sin x}{x}$なので左側も同じとなり,
 \[
-  \lim_{x\to0}\frac{\sin x}x=1.
+  \lim_{x\to0}\frac{\sin x}x=1
 \]
 ここでは,扇形の面積公式と図形の包含関係を前提にしている.
 $\frac{\tan x}{x}=\cfrac{\cfrac{\sin x}{x}}{\cos x}$より
@@ -181,29 +182,44 @@ $\log x$は自然\bookterm{logarithm}{対数}$\log_e x$を表す.
 まず$(1+x)^{\frac{1}{x}}$の極限を左右から求める.
 $x\to0^+$では$t=\frac{1}{x}\to\infty$と置くと
 \[
-  (1+x)^{\frac{1}{x}}=\left(1+\frac1t\right)^t\longrightarrow e.
+  (1+x)^{\frac{1}{x}}=\left(1+\frac1t\right)^t\longrightarrow e
 \]
 $x\to0^-$では$t=-\frac{1}{x}\to\infty$,\,$u=t-1$と置き,
 \begin{align*}
   (1+x)^{\frac{1}{x}}&=\left(1-\frac1t\right)^{-t}\\
   &=\left(1+\frac1u\right)^u
-  \left(1+\frac1u\right)\longrightarrow e.
+  \left(1+\frac1u\right)\longrightarrow e
 \end{align*}
 対数の連続性と$\log e=1$から
 \[
   \lim_{x\to0}\frac{\log(1+x)}x
-  =\log e=1.
+  =\log e=1
 \]
 また,実数$a\ne0$に対して,\,$n$が十分大きければ$1+\frac{a}{n}>0$であり,
 \[
   n\log\left(1+\frac an\right)
-  =a\cfrac{\log\left(1+\cfrac{a}{n}\right)}{\cfrac{a}{n}}\longrightarrow a.
+  =a\cfrac{\log\left(1+\cfrac{a}{n}\right)}{\cfrac{a}{n}}\longrightarrow a
 \]
 指数関数の連続性より
 \[
-  \lim_{n\to\infty}\left(1+\frac an\right)^n=e^a.
+  \lim_{n\to\infty}\left(1+\frac an\right)^n=e^a
 \]
 $a=0$でも両辺は$1$である.
+
+\subsection{微分}\label{節：微分}
+曲線$y=f(x)$上の点$(a,f(a))$と,曲線上の別の点を通る直線を考える.
+別の点を$(a,f(a))$に近づけたとき,この直線が近づく先を,\,$x=a$での接線という.
+接線の傾きを$f'(a)$と書く.
+\[
+  f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}
+\]
+$f(x)$から$f'(x)$を求めることを,微分するという.例えば$f(x)=x^2$なら,
+\[
+  \frac{(a+h)^2-a^2}{h}=2a+h\longrightarrow 2a
+\]
+より$f'(x)=2x$である.
+一般に,\,$n$が正の整数のとき,\,$x^n$を微分すると$nx^{n-1}$になる.定数を微分すると$0$になり,多項式は項ごとに微分すればよい.
+微分の逆の操作を積分という.定数は微分すると消えるので,積分で元へ戻すときは定数が1つ決まらない.これを積分定数という.
 
 \begin{bookpoint}
   \textbf{POINT}\par

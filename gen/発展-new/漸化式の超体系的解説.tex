@@ -45,6 +45,7 @@
 \else
   \newenvironment{bookcolumns}{\begin{multicols*}{2}}{\end{multicols*}}
 \fi
+\usepackage{longtable}
 \usepackage{enumitem}
 \usepackage{etoolbox}
 \usepackage{url}
@@ -69,6 +70,12 @@
 \newtcolorbox{bookpoint}{unbreakable,sharp corners,
   colback=black!3,colframe=black!55,boxrule=0pt,leftrule=1.2pt,
   left=5pt,right=3pt,top=3pt,bottom=3pt,
+  before skip=6pt,after skip=6pt}
+
+% 答案の書き方の例。下書きと見分けられるように、細い枠で囲む。
+\newtcolorbox{bookanswer}{breakable,sharp corners,
+  colback=white,colframe=black!55,boxrule=0.5pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,parbox=false,
   before skip=6pt,after skip=6pt}
 
 \definecolor{shadecolor}{gray}{0.80}
@@ -187,6 +194,23 @@
 
 \setcounter{tocdepth}{4}
 \setcounter{secnumdepth}{4}
+% 部の番号は漢数字（第一部）。
+\renewcommand{\thepart}{\kansuji\value{part}}
+% 柱に出す節の題。題に数式を含む節の直前に\BookSectionMark{短い題}を置く。
+\makeatletter
+\let\book@shortmark\@empty
+\newcommand{\BookSectionMark}[1]{\gdef\book@shortmark{#1}}
+\newcommand{\book@sectionmarkwithshort}[1]{%
+  \ifx\book@shortmark\@empty
+    \book@sectionmark{#1}%
+  \else
+    \expandafter\book@sectionmark\expandafter{\book@shortmark}%
+    \global\let\book@shortmark\@empty
+  \fi
+}
+% \pagestyleが\sectionmarkを定義し直すので、本文の開始時に差し替える。
+\AtBeginDocument{\let\book@sectionmark\sectionmark\let\sectionmark\book@sectionmarkwithshort}
+\makeatother
 
 \BookImport{f-9e72811e699c}
 % 用語の初出表示・巻末の参照案内・式番号のリンクは共通設定で扱う。
@@ -211,6 +235,7 @@
 % 同じ章の直前・直後のsectionだけは「前節」「次節」とする。
 % 現在位置がsubsection以下でも、その位置を含むsectionを基準にする。
 % \headingref*{ラベル} : 隣接していても番号とタイトルを表示する。
+% part          -> 第n部「タイトル」（番号は漢数字）
 % 既存の\chapterref・\sectionrefも同じ規則を使う（*付きも可）。
 % 見出し直後に\labelを置き、番号・タイトルの更新後は再コンパイルする。
 % \refは従来どおり番号だけを返す。式・例題の参照にもそのまま使える。
@@ -224,13 +249,22 @@
   \tl_set:Nn \l_bookref_text_tl { 第\ref*{#1} }
   \int_case:nnF { \seq_count:N \l_bookref_number_seq }
   {
-    {1}{ \tl_put_right:Nn \l_bookref_text_tl {章} }
+    {1}
+    {
+      % 部と章はどちらも番号が1つなので、リンク先の名前（part.n）で見分ける。
+      \str_if_eq:eeTF
+      { \str_range:enn { \tl_item:cn { r@#1 } {4} } {1} {5} } { part. }
+      { \tl_put_right:Nn \l_bookref_text_tl {部} }
+      { \tl_put_right:Nn \l_bookref_text_tl {章} }
+    }
     {2}{ \tl_put_right:Nn \l_bookref_text_tl {節} }
   }
   { \tl_put_right:Nn \l_bookref_text_tl {項} }
   \tl_put_right:Nn \l_bookref_text_tl {「\nameref*{#1}」}
 }
 
+\cs_generate_variant:Nn \tl_item:Nn { cn }
+\cs_generate_variant:Nn \str_range:nnn { enn }
 \cs_new_protected:Npn \bookref_format:n #1
 {
   \tl_set:Nx \l_bookref_number_tl { \getrefnumber{#1} }
@@ -260,6 +294,7 @@
 {
   \group_begin:
   \booktermcuesfalse
+  \cs_set_eq:NN \BookPrereq \use_none:n
   \cs_if_exist:cTF { r@#2 }
   {
     \bookref_format:n {#2}
@@ -274,6 +309,10 @@
 \NewDocumentCommand{\sectionref}{s m}
 { \IfBooleanTF{#1}{\headingref*{#2}}{\headingref{#2}} }
 \ExplSyntaxOff
+
+% 見出しに付ける前提の印。目次・しおりにも載せ、相互参照の表示では省く。
+\DeclareRobustCommand{\BookPrereq}[1]{\nobreak{\normalfont\small〔#1〕}}
+\pdfstringdefDisableCommands{\def\BookPrereq#1{〔#1〕}}
 
 % 紙面の幅で改行位置だけを切り替える。第1引数は本編、第2引数はスマホ版。
 \newcommand{\BookMathLayout}[2]{\ifdefined\BookMobile#2\else#1\fi}
@@ -384,6 +423,7 @@
   \BookImport{f-25d91e4fd357}
   \BookImport{f-305150da53bc}
   \BookImport{f-59229f73b5e4}
+  \BookImport{f-c71e5a9d3f08}
   \BookImport{f-3b097c7e4762}
   \BookImport{f-15716640a8d5}
 

@@ -2,20 +2,20 @@
 % 既存の演習を、読む目的に応じて選ぶための案内。
 \subsection*{演習の進め方}\label{節：演習の進め方}
 標準55題は,基本パターンと応用パターンの11パターンを混ぜてある.式を見て自分で解法を選ぶ練習である.
-1つのパターンだけを確認したいときは,\chapterref{章：漸化式の解法}の例題を使うと良い.
+1つのパターンだけを確認したいときは,\chapterref{章：漸化式の解法}の例題を使うとよい.
 以下に示す読む順番は理解の確認と読み返しのための案内であり,この順に解かなければならないわけではない.
 \par\smallskip
 まず例題の解き方を使えるか確かめたい場合は,次の12題に取り組むとよい.その後は他の問題も解き,式の特徴から解法を選ぶ練習をしよう.
 
 \paragraphbf{基本パターン}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
   \item \bookproblemref{practice-basic}{10}{標準問10}：等差型.
   \item \bookproblemref{practice-basic}{5}{標準問5}：等比型.
   \item \bookproblemref{practice-basic}{11}{標準問11}：\bookterm{difference}{階差}を書き下して足し合わせる.
-  \item \bookproblemref{practice-basic}{3}{標準問3}：階乗で割って係数を1にする.
+  \item \bookproblemref{practice-basic}{3}{標準問3}：階乗で割って係数を定数にする.
 \end{itemize}
 \paragraphbf{置き換える式を選ぶ}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
   \item \bookproblemref{practice-basic}{9}{標準問9}：\bookterm{fixed}{不動点}からの差.
   \item \bookproblemref{practice-basic}{4}{標準問4}：元の漸化式を満たす一次式との差.
   \item \bookproblemref{practice-basic}{8}{標準問8}：\bookterm{logarithm}{対数}で指数を取り出す.
@@ -23,7 +23,7 @@
   \item \bookproblemref{practice-basic}{26}{標準問26}：2つの\bookterm{fixed}{不動点}からの差の比.
 \end{itemize}
 \paragraphbf{対象を組み替える}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
   \item \bookproblemref{practice-basic}{6}{標準問6}：隣接3項間を等比型へ分ける.
   \item \bookproblemref{practice-basic}{2}{標準問2}：総和の式をずらして引く.
   \item \bookproblemref{practice-basic}{7}{標準問7}：連立する量の和と差.
@@ -46,7 +46,7 @@
 \bookproblemref{practice-bridge}{7}{問7}では,連立する量の和と差の意味も言葉で説明してみよう.
 
 \paragraphbf{解法を比較する}
-\begin{itemize}
+\begin{itemize}[beginpenalty=10000]
   \item \bookproblemref{practice-basic}{4}{標準問4}と\bookproblemref{practice-basic}{24}{問24}：引く量を探す方法と,\bookterm{difference}{階差}を取る方法や両辺を割る方法は,何を消しているか.
   \item \bookproblemref{practice-basic}{19}{標準問19}と\bookproblemref{practice-basic}{42}{問42}：積・両辺を割る方法・\bookterm{logarithm}{対数}で,条件と計算量はどう違うか.
   \item \bookproblemref{practice-basic}{23}{標準問23}と\bookproblemref{practice-basic}{25}{問25}：特性方程式の重解と,\bookterm{difference}{階差}を重ねる方法はどう結び付くか.
@@ -54,13 +54,13 @@
 短さに加え,初項・係数の変更への対応と例外の見え方も比較する.
 
 \paragraphbf{背景を学ぶ}
-\begin{itemize}
-  \item \bookproblemref{practice-bridge}{6}{発展入門問6}で箱への分配から和を作った後,\bookproblemref{practice-entrance}{3}{発展問3}へ進める.この総和は,\sectionref*{節：演習を別の視点から}で\bookterm{generating}{母関数}の積と比べられる.
+\begin{itemize}[beginpenalty=10000]
+  \item \bookproblemref{practice-bridge}{6}{発展入門問6}で箱への分配から和を作った後,\bookproblemref{practice-entrance}{3}{発展問3}へ進める.この総和は,\sectionref*{節：一定になる畳み込み和}で\bookterm{generating}{母関数}の積と比べられる.
   \item \bookproblemref{practice-bridge}{5}{発展入門問5}では位置ベクトルで中点を調べ,\bookproblemref{practice-entrance}{4}{発展問4}では辺上の分点へ広げる.図形の変化は,複素数による回転や\bookterm{matrix}{行列}の積として見直せる.
   \item \bookproblemref{practice-bridge}{8}{発展入門問8}から\bookproblemref{practice-entrance}{6}{発展問6}へは,\bookterm{general}{一般項}に限らず減り方を調べる方法を広げる.\bookproblemref{practice-bridge}{9}{発展入門問9}から\bookproblemref{practice-entrance}{9}{発展問9}へは,整数の関係を保つ漸化式を比較できる.
 \end{itemize}
 
-\paragraphbf{ガウス記号の意味を読む}
+\paragraphbf{ガウス記号の意味を考える}
 \bookproblemref{practice-special}{1}{発展・特殊型問1}では切り捨ての繰り返しと停止する値,
 \bookproblemref{practice-special}{2}{問2}では群と格子点,
 \bookproblemref{practice-special}{3}{問3}では余りと周期を確かめる.
@@ -69,11 +69,32 @@
 
 \paragraphbf{操作をつなぐ}
 \sectionref*{節：解法のつながり}では,両辺を割る方法と引き算,\bookterm{invariant}{不変量}から定数係数の漸化式を取り出す操作,
-2方向に広がる数表,一周期分の合成,整数解と近似分数,二項係数と和を扱う.
+2方向に広がる数表,1周期分の合成,整数解と近似分数,二項係数と和を扱う.
 本文の方法を確かめるなら問1・2・4・5を選べる.
-数表の二方向への広がりは\sectionref*{節：二方向の階差}と問3,
+数表の2方向への広がりは\sectionref*{節：二方向の階差}と問3,
 近似分数と和の別の解釈は\chapterref*{章：解法の背景と広がり}と問6・7を往復して読む.
 共通する操作を,異なる対象へ使う演習である.
+
+\paragraphbf{もっと問題を解きたいとき}
+本書の問題を解き終えてもまだ解き足りなければ,Webページ「漸化式の問題生成」を使うとよい.
+難易度と型を選んで出題でき,ヒントと解答も付いている.
+\par\smallskip
+{\raggedright\noindent\url{https://mas256.github.io/math-textbooks/recurrence/}\par}
+\smallskip
+型を指定しない「総合演習」では,どの型の問題なのかが解答を開くまで伏せられる.
+標準55題と同じように,式だけを見て解法を選ぶ練習になる.
+1つの型を繰り返し練習したいときは,型を指定して出題しよう.
+
+パソコンにダウンロードして使う「漸化式ラボ」もある.
+その場で新しい問題を作るので,同じ型を何問でも練習しやすい.ダウンロードした後は,インターネットにつながっていなくても使える.
+\par\smallskip
+{\raggedright\noindent\url{https://github.com/mas256/recurrence-equation-generator}\par}
+\begin{enumerate}[label=(\arabic*),parsep=3pt]
+  \item 上のページを開き,「Code」から「Download ZIP」を選ぶ.
+  \item ダウンロードしたZIPファイルを展開する.
+  \item 展開したフォルダーの中の\texttt{index.html}をブラウザーで開く.
+  \item 難易度と型を選び,「新しい問題をつくる」を押す.
+\end{enumerate}
 
 \begin{bookpoint}
   \textbf{POINT}\par
