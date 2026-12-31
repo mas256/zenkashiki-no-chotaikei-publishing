@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """catalog.json に載せる目次(toc)と正式版の履歴(history)を作る。標準ライブラリのみ使用。
 
-目次はPDFのしおり(アウトライン)の上位2階層から作る。しおりは poppler-utils の
+目次はPDFのしおり(アウトライン)の章と節から作る。章を「部」でまとめた本では、
+部を階層にせず、各章の part に部の見出しを入れる(本棚は章と節の2階層で表示するため)。しおりは poppler-utils の
 pdftohtml で読み取る。しおりのないPDFでは、TeX原稿の \\section / \\subsection を使う。
 目次を作れなくてもPDFの公開は止めず、警告だけを出す。
 """
@@ -12,6 +13,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 MAX_DEPTH = 2
+PART = re.compile(r"^第\s*[一二三四五六七八九十百]+\s*部")
 SEMVER = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 
 
@@ -38,6 +40,28 @@ def _entries(node, level, max_depth):
     return entries
 
 
+def _trim(entries, max_depth):
+    """max_depth より深い見出しを落とす。"""
+    for entry in entries:
+        if max_depth <= 1:
+            entry.pop("sections", None)
+        else:
+            _trim(entry.get("sections", []), max_depth - 1)
+    return entries
+
+
+def _lift_chapters(entries, max_depth):
+    """「第一部」のような部の見出しを外し、その下の章を部の見出し付きで並べる。"""
+    chapters = []
+    for entry in entries:
+        children = entry.get("sections")
+        if children and PART.match(entry["title"]):
+            chapters += [dict(child, part=entry["title"]) for child in children]
+        else:
+            chapters.append(entry)
+    return _trim(chapters, max_depth)
+
+
 def parse_outline_xml(text, max_depth=MAX_DEPTH):
     """pdftohtml -xml の出力から、最上位の <outline> を目次の配列にする。"""
     start = text.find("<outline>")
@@ -52,7 +76,8 @@ def parse_outline_xml(text, max_depth=MAX_DEPTH):
             break
     if end is None:
         raise ValueError("PDFのしおりが閉じていません")
-    return _entries(ET.fromstring(text[start:end]), 1, max_depth)
+    # 部を外すと1段浅くなるので、1段深く読んでから余分な階層を落とす。
+    return _lift_chapters(_entries(ET.fromstring(text[start:end]), 1, max_depth + 1), max_depth)
 
 
 def outline_from_pdf(pdf):

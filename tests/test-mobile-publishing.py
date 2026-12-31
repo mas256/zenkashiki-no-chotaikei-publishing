@@ -125,6 +125,20 @@ class PublishingTests(unittest.TestCase):
         ])
         self.assertEqual(toc.parse_outline_xml("<pdf2xml></pdf2xml>"), [])
 
+    def test_parts_are_lifted_so_that_sections_remain(self):
+        xml = ("<pdf2xml><outline><item page=\"13\">序章 学ぶ前に</item>"
+               "<outline><item page=\"13\">0.1 読み方</item></outline>"
+               "<item page=\"17\">第一部 解法</item><outline>"
+               "<item page=\"18\">第1章 基本型</item><outline><item page=\"19\">1.1 基本パターン</item>"
+               "<outline><item page=\"19\">1.1.1 等差型</item></outline></outline>"
+               "<item page=\"30\">第2章 応用</item></outline></outline></pdf2xml>")
+        self.assertEqual(toc.parse_outline_xml(xml), [
+            dict(title="序章 学ぶ前に", page=13, sections=[dict(title="0.1 読み方", page=13)]),
+            dict(title="第1章 基本型", page=18, part="第一部 解法",
+                 sections=[dict(title="1.1 基本パターン", page=19)]),
+            dict(title="第2章 応用", page=30, part="第一部 解法"),
+        ])
+
     def test_tex_headings_and_release_history(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "book.tex"
