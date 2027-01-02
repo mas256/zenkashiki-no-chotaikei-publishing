@@ -35,7 +35,7 @@ git config core.hooksPath .githooks
 
 以後のコミットでは `.githooks/pre-commit` が `gen/` を生成し直し、コミットに含めます。CIは `gen/` が原稿と一致しているか（`python3 scripts/tex-spacing.py --check`）を検査し、`gen/` を素の upLaTeX でビルドします。フックを使わずにコミットした場合は `python3 scripts/tex-spacing.py` を実行して `gen/` を含めてください。
 
-GitHub Actionsでは TeX Live 2025 の固定アーカイブ（`tlnet-final`）から必要なパッケージだけを用意し、同じ原稿からA4版とスマホ版をビルドします。インストール済み環境をキャッシュするため、2回目以降は再インストールが不要です。生成PDFはGitで追跡せず、正式版Releaseのassetとして保存します。
+GitHub Actionsでは、全教科書に共通の [mas256/latex-build](https://github.com/mas256/latex-build) がTeX Live 2025の固定イメージでA4版をビルドします。スマホ版のビルドとこの本だけの検査は `scripts/ci-before-build.sh` と `scripts/ci-after-build.sh` にあります。生成PDFはGitで追跡せず、正式版Releaseのassetとして保存します。
 
 PDFの目次は章・節・項（`chapter` から `subsubsection`）までクリックでき、本文中の見出し参照もリンクになります。例題・演習問題の番号から対応する解答へ、方針・解答・解法の番号から元の問題へ戻れます。番号のない例題を含め、例題の【例題】・【方針】・【解答】・【解法】の見出しにも同じリンクを付けています。リンク設定は両版共通の `tex/book-links.tex` にあります。
 

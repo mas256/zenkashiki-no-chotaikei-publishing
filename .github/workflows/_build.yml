@@ -1,5 +1,6 @@
-# 再利用可能なBuild。build.yml と release.yml が共通で呼ぶ。
-# Build環境(コンテナイメージ)はこのファイルにだけ書く。
+# build.yml と release.yml が共通で呼ぶ、この本のBuildの入口。
+# TeX環境とビルドの手順は mas256/latex-build で一元管理している。
+# この本だけの検査は scripts/ci-before-build.sh と scripts/ci-after-build.sh に書く。
 name: Build (reusable)
 
 on:
@@ -19,168 +20,12 @@ on:
 permissions:
   contents: read
 
-defaults:
-  run:
-    shell: bash
-
 jobs:
-  build:
-    runs-on: ubuntu-24.04
-    env:
-      MAIN_TEX: 漸化式の超体系的解説.tex
-      COMMIT: ${{ inputs.ref != '' && inputs.ref || github.sha }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
-          persist-credentials: false
-
-      - name: Verify manuscript math style
-        run: |
-          python3 tests/test-math-style.py
-          python3 scripts/verify-math-style.py
-
-      - name: Cache the frozen TeX Live toolchain
-        id: texlive_cache
-        uses: actions/cache/restore@v4
-        with:
-          path: ${{ runner.temp }}/texlive
-          key: texlive-2025-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/setup-texlive.sh', '.github/texlive/packages.txt') }}
-
-      - name: Set up TeX Live
-        env:
-          TEXLIVE_ROOT: ${{ runner.temp }}/texlive
-        run: |
-          bash scripts/setup-texlive.sh
-          echo "$TEXLIVE_ROOT/bin/x86_64-linux" >> "$GITHUB_PATH"
-          echo "TOOLCHAIN_REF=$(cat "$TEXLIVE_ROOT/repository.txt")" >> "$GITHUB_ENV"
-
-      - name: Save the prepared TeX Live toolchain
-        if: steps.texlive_cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ runner.temp }}/texlive
-          key: ${{ steps.texlive_cache.outputs.cache-primary-key }}
-
-      - name: Verify automatic punctuation spacing and the committed gen/ tree
-        run: |
-          python3 tests/test-texlex.py
-          python3 tests/test-tex-spacing.py
-          python3 scripts/tex-spacing.py --check-clean
-          python3 scripts/tex-spacing.py --check
-
-      - name: Verify common math commands
-        run: |
-          mkdir -p out/math-style
-          uplatex -halt-on-error -interaction=nonstopmode -file-line-error -output-directory=out/math-style tests/tex/book-math.tex
-
-      # gen/ carries a plain latexmkrc, so this proves it compiles without Python.
-      - name: Build gen/ with plain upLaTeX + dvipdfmx
-        working-directory: gen/発展-new
-        run: max_print_line=1000 latexmk "$MAIN_TEX"
-
-      - name: Generate the smartphone PDF from gen/
-        run: python3 scripts/build-mobile.py --no-generate
-
-      - name: Verify both layouts
-        run: python3 scripts/verify-tex-layout.py "gen/発展-new/${MAIN_TEX%.tex}.log" out/mobile/mobile.log
-
-      - name: Verify embedded fonts
-        working-directory: gen/発展-new
-        run: |
-          pdf="${MAIN_TEX%.tex}.pdf"
-          if ! command -v pdffonts >/dev/null 2>&1 || [ ! -d /usr/share/poppler/cMap/Adobe-Japan1 ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends poppler-utils poppler-data
-          fi
-          for variant in a4 mobile; do
-            if [ "$variant" = a4 ]; then pdf="${MAIN_TEX%.tex}.pdf"; else pdf=../../out/mobile/mobile.pdf; fi
-            fonts="fonts-$variant.txt"
-            pdffonts "$pdf" | tee "$fonts"
-            missing="$(awk 'NR>2 && NF>=5 && $(NF-4)!="yes"' "$fonts")"
-            [ -z "$missing" ] || { echo "::error::$variant: 埋め込まれていないフォント: $missing"; exit 1; }
-            grep -q 'HaranoAji' "$fonts" || { echo "::error::$variant: 原ノ味フォントがありません"; exit 1; }
-          done
-
-      - name: Verify contents hierarchy and wrapping in both layouts
-        run: python3 tests/test-toc-layout.py
-
-      - name: Verify both page dimensions
-        working-directory: gen/発展-new
-        run: |
-          python3 ../../scripts/verify-pdf-a4.py "${MAIN_TEX%.tex}.pdf"
-          python3 ../../scripts/verify-pdf-a4.py ../../out/mobile/mobile.pdf --width-mm 90 --height-mm 160
-
-      - name: Verify learning paths, examples, and PDF destinations
-        run: |
-          node scripts/verify-learning-design.mjs --pdf 'gen/発展-new/漸化式の超体系的解説.pdf'
-          node scripts/verify-learning-design.mjs --pdf out/mobile/mobile.pdf
-          python3 tests/test-book-parts.py
-          python3 tests/test-mobile-publishing.py
-
-      - name: Verify recurrence connections and floor-function problems with exact arithmetic
-        run: |
-          python3 scripts/verify-issue26-connections.py
-          python3 scripts/verify-gauss-patterns.py
-
-      - name: Verify glossary and exercise navigation
-        run: |
-          python3 scripts/verify-reading-navigation.py --pdf 'gen/発展-new/漸化式の超体系的解説.pdf'
-          python3 scripts/verify-reading-navigation.py --pdf out/mobile/mobile.pdf
-
-      - name: Verify PDF link margins
-        run: |
-          python3 scripts/verify-pdf-link-margins.py 'gen/発展-new/漸化式の超体系的解説.pdf'
-          python3 scripts/verify-pdf-link-margins.py out/mobile/mobile.pdf --header-height 26 --footer-height 12
-
-      - name: Verify term first-use decoration
-        run: python3 scripts/verify-term-first-use.py
-
-      - name: Collect outputs and build-info
-        working-directory: gen/発展-new
-        run: |
-          mkdir -p ../../out
-          cp "${MAIN_TEX%.tex}.pdf" ../../out/main.pdf
-          cp ../../out/mobile/mobile.pdf ../../out/mobile.pdf
-          cp fonts-a4.txt ../../out/fonts.txt
-          cp fonts-mobile.txt ../../out/fonts-mobile.txt
-          BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          TL_VERSION="$(uplatex --version | sed -n 1p)"
-          DVIPDFMX_VERSION="$(dvipdfmx --version 2>&1 | sed -n 1p)"
-          FONTS="$(awk 'FNR>2 {print $1}' fonts-a4.txt fonts-mobile.txt | sort -u)"
-          export BUILT_AT TL_VERSION DVIPDFMX_VERSION FONTS
-          perl -MJSON::PP -e '
-            my %h = (
-              commit   => $ENV{COMMIT},
-              built_at => $ENV{BUILT_AT},
-              toolchain => $ENV{TOOLCHAIN_REF},
-              tex      => $ENV{TL_VERSION},
-              dvipdfmx => $ENV{DVIPDFMX_VERSION},
-              fonts    => [ split /\n/, $ENV{FONTS} ],
-            );
-            print JSON::PP->new->canonical->pretty->encode(\%h);
-          ' > ../../out/build-info.json
-          python3 - <<'PY'
-          import hashlib, json
-          from pathlib import Path
-          output = Path('../../out')
-          info = json.loads((output / 'build-info.json').read_text())
-          info['pdfs'] = {name: {'sha256': hashlib.sha256((output / filename).read_bytes()).hexdigest()}
-                          for name, filename in [('a4', 'main.pdf'), ('mobile', 'mobile.pdf')]}
-          (output / 'build-info.json').write_text(json.dumps(info, indent=2) + '\n')
-          PY
-          cat ../../out/build-info.json
-
-      - name: Upload build outputs
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ inputs.artifact-name }}
-          path: |
-            out/*.pdf
-            out/*.txt
-            out/build-info.json
-          retention-days: ${{ inputs.retention-days }}
-          compression-level: 0
-          if-no-files-found: error
-
+  latex:
+    uses: mas256/latex-build/.github/workflows/build.yml@main
+    with:
+      book: gen/発展-new/漸化式の超体系的解説.tex
+      engine: uplatex
+      ref: ${{ inputs.ref }}
+      artifact-name: ${{ inputs.artifact-name }}
+      retention-days: ${{ inputs.retention-days }}
