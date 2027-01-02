@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CIがA4版を組んだ後に行う、スマホ版のビルドとこの本だけの検査。mas256/latex-build のビルドから呼ばれる。
+# CIがA4版を組んだ後に行う、スマホ版のビルドとこの本だけの検査。mas256/math-textbooks の共通ビルドから呼ばれる。
 # out/ に置いたPDF(main.pdf と mobile.pdf)のフォントの検査と build-info.json の作成は共通側が行う。
 set -euo pipefail
 

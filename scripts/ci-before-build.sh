@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CIがA4版を組む前に行う、この本だけの検査。mas256/latex-build のビルドから呼ばれる。
+# CIがA4版を組む前に行う、この本だけの検査。mas256/math-textbooks の共通ビルドから呼ばれる。
 set -euo pipefail
 
 echo "== 原稿の数式表記"

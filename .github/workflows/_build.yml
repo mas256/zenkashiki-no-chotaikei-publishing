@@ -1,5 +1,5 @@
 # build.yml と release.yml が共通で呼ぶ、この本のBuildの入口。
-# TeX環境とビルドの手順は mas256/latex-build で一元管理している。
+# TeX環境とビルドの手順は mas256/math-textbooks の latex-build/ で一元管理している。
 # この本だけの検査は scripts/ci-before-build.sh と scripts/ci-after-build.sh に書く。
 name: Build (reusable)
 
@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   latex:
-    uses: mas256/latex-build/.github/workflows/build.yml@main
+    uses: mas256/math-textbooks/.github/workflows/latex-build.yml@main
     with:
       book: gen/発展-new/漸化式の超体系的解説.tex
       engine: uplatex
