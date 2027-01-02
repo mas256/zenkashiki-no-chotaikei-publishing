@@ -13,7 +13,6 @@ on:
       - 'tex/**'
       - 'gen/**'
       - '.github/workflows/**'
-      - '.github/texlive/**'
       - 'scripts/**'
       - 'tests/**'
   pull_request:
@@ -24,7 +23,6 @@ on:
       - 'tex/**'
       - 'gen/**'
       - '.github/workflows/**'
-      - '.github/texlive/**'
       - 'scripts/**'
       - 'tests/**'
   workflow_dispatch:
